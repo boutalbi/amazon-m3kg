@@ -53,7 +53,21 @@ in Recall@20, though our graph holds \ratioEntBooks{} and \ratioEntMovies{} time
 fewer entities. Two differences survive, both favouring the DBpedia graph: KGCN
 on Books and, by a wide margin, RippleNet on Movies \& TV. Half the size
 therefore buys parity for the models that read triples one by one and a loss for
-the one that walks the graph, where our coarsest relations attach a
+the one that walks the graph.
+
+The models that read no graph bound the comparison from below, and the bound
+sits high: \plancherModeleBooks{} reaches \plancherSansGrapheBooks{} on Books,
+which \nbBattentPlancherBooks{} of the \nbAlgosFace{} knowledge-aware models
+beats --- each given its better graph --- and by \margePlancherBooks{}, less
+than the run-to-run spread of either. On these items the graph therefore buys
+nothing measurable, whichever one it is, so the equality of the two says they
+are equally usable here, not that either carries much signal. That is a
+property of the subset, not of the graphs: \num{8{,}696} books reachable from
+DBpedia leave a recommender little to gain from structure, which is why the
+reference experiments run on full categories.
+\todo{Completer avec Movies \& TV quand les graines BPR/LightGCN sont finies.}
+
+Our coarsest relations attach a
 near-constant value to almost every item: our largest Books entity covers
 \hubPartMkgbooks\,\% of them against \hubPartAkgbooks\,\% for theirs, and
 pruning every entity above a tenth of the items costs us \elagueMkgbooks\,\% of

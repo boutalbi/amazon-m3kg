@@ -100,6 +100,14 @@ def main():
     # Sans graphe d'abord : la ligne de base que les modeles a graphe doivent
     # battre pour que le graphe serve a quelque chose.
     n_sans = 0
+    plancher = {}          # categorie -> (meilleur recall sans graphe, nom du modele)
+    for cat in ("Books", "Movies_and_TV"):
+        for algo in SANS_GRAPHE:
+            rs = (runs.get((algo, "M3KG-AKGsubset-" + cat), [])
+                  or runs.get((algo, "Amazon-KG-5core-" + cat), []))
+            v, _e, _s, _d = cellule(rs, "recall@20")
+            if v is not None and v > plancher.get(cat, (0.0, ""))[0]:
+                plancher[cat] = (v, algo)
     for algo in SANS_GRAPHE:
         cells, stds = [], []
         vu = False
@@ -155,10 +163,35 @@ def main():
     io.open(TEX, "w", encoding="utf-8").write("\n".join(t) + "\n")
     if os.path.exists(CHIFFRES):
         s = io.open(CHIFFRES, encoding="utf-8").read()
-        s = "\n".join(l for l in s.splitlines() if "Face}" not in l)
+        # Retirer les definitions precedentes de ce script : sans quoi elles
+        # s'empilent et LaTeX garde la premiere, donc la plus ancienne.
+        s = "\n".join(l for l in s.splitlines()
+                      if "Face}" not in l
+                      and "\\plancher" not in l and "\\margePlancher" not in l
+                      and "\\nbBattentPlancher" not in l)
         s += ("\n\\newcommand{\\nbGrainesFace}{%d}\n\\newcommand{\\nbAlgosFace}{%d}\n"
               "\\newcommand{\\nbAlgosSansGrapheFace}{%d}\n"
               % (max(n_graines) if n_graines else 0, n_algos, n_sans))
+        # Combien de modeles a graphe battent la meilleure ligne de base sans
+        # graphe, en leur accordant leur meilleur des deux graphes. Ecrit par
+        # categorie : c'est la mesure de ce que le graphe apporte ici.
+        for cat, suffixe in (("Books", "Books"), ("Movies_and_TV", "Movies")):
+            if cat not in plancher:
+                continue
+            seuil, nom = plancher[cat]
+            battent, marge = 0, 0.0
+            for algo in ALGOS:
+                meilleur = max(
+                    (cellule(runs.get((algo, prefixe + cat), []), "recall@20")[0] or 0.0)
+                    for prefixe in ("Amazon-KG-5core-", "M3KG-AKGsubset-"))
+                if meilleur > seuil:
+                    battent += 1
+                    marge = max(marge, meilleur - seuil)
+            s += ("\\newcommand{\\plancherSansGraphe%s}{%.4f}\n"
+                  "\\newcommand{\\plancherModele%s}{%s}\n"
+                  "\\newcommand{\\nbBattentPlancher%s}{%d}\n"
+                  "\\newcommand{\\margePlancher%s}{%.4f}\n"
+                  % (suffixe, seuil, suffixe, nom, suffixe, battent, suffixe, marge))
         io.open(CHIFFRES, "w", encoding="utf-8").write(s)
     print("ecrit %s : %d algos avec resultats M3KG, graines %s" % (TEX, n_algos, sorted(n_graines)))
     return 0
