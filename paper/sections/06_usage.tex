@@ -59,13 +59,13 @@ The models that read no graph bound the comparison from below, and the bound
 sits high: \plancherModeleBooks{} reaches \plancherSansGrapheBooks{} on Books,
 which \nbBattentPlancherBooks{} of the \nbAlgosFace{} knowledge-aware models
 beats --- each given its better graph --- and by \margePlancherBooks{}, less
-than the run-to-run spread of either. On these items the graph therefore buys
-nothing measurable, whichever one it is, so the equality of the two says they
-are equally usable here, not that either carries much signal. That is a
-property of the subset, not of the graphs: \num{8{,}696} books reachable from
-DBpedia leave a recommender little to gain from structure, which is why the
-reference experiments run on full categories.
-\todo{Completer avec Movies \& TV quand les graines BPR/LightGCN sont finies.}
+than the run-to-run spread of either; on Movies \& TV the floor is
+\plancherSansGrapheMovies{} and the margin \margePlancherMovies{}, again inside
+it. On these items the graph therefore buys nothing measurable, whichever one it
+is, so the equality of the two says they are equally usable here, not that
+either carries much signal. That is a property of the subset, not of the graphs:
+the few thousand items reachable from DBpedia leave a recommender little to gain
+from structure, which is why the reference experiments run on full categories.
 
 Our coarsest relations attach a
 near-constant value to almost every item: our largest Books entity covers
