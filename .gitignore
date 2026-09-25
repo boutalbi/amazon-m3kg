@@ -1,0 +1,30 @@
+# Données et sorties : 47 Go, reconstruites par le pipeline ou téléchargées.
+archives/
+out_final/
+out_discover/
+out_amazonkg/
+data/
+logs*/
+*.log
+
+# Produits de compilation LaTeX ; les figures, elles, sont versionnées :
+# elles sont nécessaires pour compiler et pèsent peu.
+*.aux
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.out
+*.toc
+paper/main.pdf
+paper/main_check.pdf
+paper/main_final.pdf
+paper/supplement/supplement.pdf
+
+__pycache__/
+*.pyc
+.venv/
+
+# Dossier cree par erreur par une commande qui a ecrit dans ~ litteral.
+~/
