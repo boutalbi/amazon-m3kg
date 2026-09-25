@@ -1,0 +1,563 @@
+{
+  "category": "Toys_and_Games",
+  "generated": "2026-09-10 10:46:10",
+  "script_version": "1.0",
+  "inputs": [
+    "C:/Users/Bouta/Downloads/meta_Toys_and_Games.jsonl.gz"
+  ],
+  "two_passes": true,
+  "products_read": 890874,
+  "products_kept": 890832,
+  "triples": 10000921,
+  "avg_triples_per_product": 11.23,
+  "text_lines": 890811,
+  "image_lines": 890794,
+  "homonym_names": 17957,
+  "relations": {
+    "hasMainCategory": {
+      "triples": 868975,
+      "distinct_raw": 39,
+      "distinct_normalized": 39,
+      "reduction_pct": 0.0,
+      "sources": [
+        "main_category"
+      ]
+    },
+    "hasCategory": {
+      "triples": 2622649,
+      "distinct_raw": 924,
+      "distinct_normalized": 839,
+      "reduction_pct": 9.2,
+      "sources": [
+        "categories"
+      ]
+    },
+    "hasBrand": {
+      "triples": 795945,
+      "distinct_raw": 122907,
+      "distinct_normalized": 34068,
+      "reduction_pct": 72.3,
+      "sources": [
+        "details/Brand",
+        "details/Brand Name",
+        "details/Manufacturer",
+        "store"
+      ]
+    },
+    "hasColor": {
+      "triples": 142027,
+      "distinct_raw": 29610,
+      "distinct_normalized": 528,
+      "reduction_pct": 98.2,
+      "sources": [
+        "details/Color",
+        "details/Colour",
+        "details/Color Name",
+        "details/*Color*"
+      ]
+    },
+    "hasSize": {
+      "triples": 50885,
+      "distinct_raw": 14186,
+      "distinct_normalized": 10302,
+      "reduction_pct": 27.4,
+      "sources": [
+        "details/Size",
+        "details/Size Name",
+        "details/Item Size"
+      ]
+    },
+    "hasMaterial": {
+      "triples": 227601,
+      "distinct_raw": 10484,
+      "distinct_normalized": 3422,
+      "reduction_pct": 67.4,
+      "sources": [
+        "details/Material",
+        "details/Material Type",
+        "details/Fabric Type",
+        "details/Outer Material",
+        "details/*Material*"
+      ]
+    },
+    "hasDepartment": {
+      "triples": 93983,
+      "distinct_raw": 2681,
+      "distinct_normalized": 285,
+      "reduction_pct": 89.4,
+      "sources": [
+        "details/Department",
+        "details/Target Audience",
+        "details/Gender",
+        "details/Target gender",
+        "details/Suggested Users"
+      ]
+    },
+    "hasStyle": {
+      "triples": 241399,
+      "distinct_raw": 29114,
+      "distinct_normalized": 1570,
+      "reduction_pct": 94.6,
+      "sources": [
+        "details/Style",
+        "details/Style Name",
+        "details/Theme",
+        "details/Pattern",
+        "details/Occasion",
+        "details/Shape"
+      ]
+    },
+    "hasItemForm": {
+      "triples": 7630,
+      "distinct_raw": 301,
+      "distinct_normalized": 241,
+      "reduction_pct": 19.9,
+      "sources": [
+        "details/Item Form",
+        "details/Product Form",
+        "details/Format",
+        "details/Package Type",
+        "details/Unit Count Type"
+      ]
+    },
+    "hasSpecialFeature": {
+      "triples": 46298,
+      "distinct_raw": 5155,
+      "distinct_normalized": 704,
+      "reduction_pct": 86.3,
+      "sources": [
+        "details/Special Feature",
+        "details/Special Features",
+        "details/Product Benefits",
+        "details/Recommended Uses For Product",
+        "details/Specific Uses For Product"
+      ]
+    },
+    "hasAgeRange": {
+      "triples": 611559,
+      "distinct_raw": 4440,
+      "distinct_normalized": 8,
+      "reduction_pct": 99.8,
+      "sources": [
+        "details/Age Range (Description)",
+        "details/Age Range Description",
+        "details/Target Age Range",
+        "details/Manufacturer recommended age",
+        "details/Our Recommended age",
+        "details/Age Range",
+        "details/Manufacturer Minimum Age (MONTHS)",
+        "details/Minimum Age Recomendation",
+        "details/Reading age"
+      ]
+    },
+    "hasWeightCategory": {
+      "triples": 769473,
+      "distinct_raw": 7624,
+      "distinct_normalized": 15,
+      "reduction_pct": 99.8,
+      "sources": [
+        "details/Item Weight",
+        "details/Weight",
+        "details/Package Weight",
+        "details/Net Content Weight"
+      ]
+    },
+    "hasVolumeCategory": {
+      "triples": 492365,
+      "distinct_raw": 248435,
+      "distinct_normalized": 15,
+      "reduction_pct": 100.0,
+      "sources": [
+        "details/Product Dimensions",
+        "details/Item Dimensions LxWxH",
+        "details/Item Dimensions  LxWxH",
+        "details/Dimensions"
+      ]
+    },
+    "hasCapacityCategory": {
+      "triples": 3175,
+      "distinct_raw": 874,
+      "distinct_normalized": 10,
+      "reduction_pct": 98.9,
+      "sources": [
+        "details/Capacity",
+        "details/Item Volume",
+        "details/Liquid Volume",
+        "details/Volume",
+        "details/Capacity Total",
+        "details/Tank Volume",
+        "details/Net Content Volume",
+        "details/Bowl Capacity"
+      ]
+    },
+    "hasLoadCategory": {
+      "triples": 3548,
+      "distinct_raw": 494,
+      "distinct_normalized": 12,
+      "reduction_pct": 97.6,
+      "sources": [
+        "details/Maximum Weight Recommendation",
+        "details/Maximum weight recommendation",
+        "details/Maximum Weight Capacity",
+        "details/Load Capacity",
+        "details/Weight Limit"
+      ]
+    },
+    "hasBladeLengthCategory": {
+      "triples": 123,
+      "distinct_raw": 74,
+      "distinct_normalized": 7,
+      "reduction_pct": 90.5,
+      "sources": [
+        "details/Blade Length"
+      ]
+    },
+    "hasBatteryRequirement": {
+      "triples": 1844,
+      "distinct_raw": 4,
+      "distinct_normalized": 1,
+      "reduction_pct": 75.0,
+      "sources": [
+        "details/Batteries Required?",
+        "details/Batteries required",
+        "details/Batteries Required"
+      ]
+    },
+    "hasBatteryInclusion": {
+      "triples": 3094,
+      "distinct_raw": 5,
+      "distinct_normalized": 1,
+      "reduction_pct": 80.0,
+      "sources": [
+        "details/Batteries Included?",
+        "details/Are Batteries Included",
+        "details/Batteries Included",
+        "details/Rechargeable Battery Included"
+      ]
+    },
+    "hasAvailabilityStatus": {
+      "triples": 16388,
+      "distinct_raw": 6,
+      "distinct_normalized": 1,
+      "reduction_pct": 83.3,
+      "sources": [
+        "details/Is Discontinued By Manufacturer",
+        "details/Is Discontinued by Manufacturer"
+      ]
+    },
+    "hasPackSize": {
+      "triples": 170620,
+      "distinct_raw": 2830,
+      "distinct_normalized": 5,
+      "reduction_pct": 99.8,
+      "sources": [
+        "details/Number of Items",
+        "details/Number Of Items",
+        "details/Number of Pieces",
+        "details/Unit Count",
+        "details/Item Package Quantity",
+        "details/Number of Sets"
+      ]
+    },
+    "hasCountryOfOrigin": {
+      "triples": 91042,
+      "distinct_raw": 114,
+      "distinct_normalized": 64,
+      "reduction_pct": 43.9,
+      "sources": [
+        "details/Country of Origin",
+        "details/Country/Region of Origin",
+        "details/Country/Region of origin",
+        "details/Made in"
+      ]
+    },
+    "hasCareInstruction": {
+      "triples": 12950,
+      "distinct_raw": 448,
+      "distinct_normalized": 32,
+      "reduction_pct": 92.9,
+      "sources": [
+        "details/Care Instructions",
+        "details/Care instructions",
+        "details/Product Care Instructions",
+        "details/Cleaning Method"
+      ]
+    },
+    "hasClosureType": {
+      "triples": 5730,
+      "distinct_raw": 206,
+      "distinct_normalized": 40,
+      "reduction_pct": 80.6,
+      "sources": [
+        "details/Closure Type",
+        "details/Closure",
+        "details/Fastening Type"
+      ]
+    },
+    "hasMountingType": {
+      "triples": 9727,
+      "distinct_raw": 391,
+      "distinct_normalized": 63,
+      "reduction_pct": 83.9,
+      "sources": [
+        "details/Mounting Type",
+        "details/Installation Type",
+        "details/Installation Method"
+      ]
+    },
+    "hasPowerSource": {
+      "triples": 4205,
+      "distinct_raw": 153,
+      "distinct_normalized": 15,
+      "reduction_pct": 90.2,
+      "sources": [
+        "details/Power Source",
+        "details/Power Supply",
+        "details/Battery Type",
+        "details/Energy Source"
+      ]
+    },
+    "hasFinish": {
+      "triples": 8642,
+      "distinct_raw": 437,
+      "distinct_normalized": 68,
+      "reduction_pct": 84.4,
+      "sources": [
+        "details/Finish Type",
+        "details/Finish",
+        "details/Exterior Finish",
+        "details/Exterior",
+        "details/Surface Finish"
+      ]
+    },
+    "hasReusability": {
+      "triples": 14581,
+      "distinct_raw": 16,
+      "distinct_normalized": 13,
+      "reduction_pct": 18.8,
+      "sources": [
+        "details/Reusability",
+        "details/Reusable"
+      ]
+    },
+    "hasIncludedComponent": {
+      "triples": 34386,
+      "distinct_raw": 12954,
+      "distinct_normalized": 214,
+      "reduction_pct": 98.3,
+      "sources": [
+        "details/Included Components",
+        "details/Included Components?",
+        "details/What's in the box"
+      ]
+    },
+    "hasPriceRange": {
+      "triples": 428653,
+      "distinct_raw": 17102,
+      "distinct_normalized": 6,
+      "reduction_pct": 100.0,
+      "sources": [
+        "price"
+      ]
+    },
+    "hasRatingLevel": {
+      "triples": 890832,
+      "distinct_raw": 41,
+      "distinct_normalized": 4,
+      "reduction_pct": 90.2,
+      "sources": [
+        "average_rating"
+      ]
+    },
+    "hasPopularity": {
+      "triples": 890832,
+      "distinct_raw": 7431,
+      "distinct_normalized": 5,
+      "reduction_pct": 99.9,
+      "sources": [
+        "rating_number"
+      ]
+    },
+    "hasCharacter": {
+      "triples": 164750,
+      "distinct_raw": 21862,
+      "distinct_normalized": 788,
+      "reduction_pct": 96.4,
+      "sources": [
+        "details/Character",
+        "details/Cartoon Character",
+        "details/Theme",
+        "details/Franchise",
+        "details/Subject Character"
+      ]
+    },
+    "hasEducationalObjective": {
+      "triples": 15869,
+      "distinct_raw": 1379,
+      "distinct_normalized": 74,
+      "reduction_pct": 94.6,
+      "sources": [
+        "details/Educational Objective",
+        "details/Learning Skill",
+        "details/Skill Level"
+      ]
+    },
+    "hasPlayerCount": {
+      "triples": 25706,
+      "distinct_raw": 639,
+      "distinct_normalized": 5,
+      "reduction_pct": 99.2,
+      "sources": [
+        "details/Number of Players",
+        "details/Player Count"
+      ]
+    },
+    "hasReleaseYear": {
+      "triples": 132626,
+      "distinct_raw": 5463,
+      "distinct_normalized": 66,
+      "reduction_pct": 98.8,
+      "sources": [
+        "details/Release date",
+        "details/Release Date"
+      ]
+    },
+    "hasSafetyWarning": {
+      "triples": 20436,
+      "distinct_raw": 170,
+      "distinct_normalized": 6,
+      "reduction_pct": 96.5,
+      "sources": [
+        "details/CPSIA Cautionary Statement",
+        "details/Safety Warning",
+        "details/Warning"
+      ]
+    },
+    "hasPuzzleType": {
+      "triples": 23841,
+      "distinct_raw": 12,
+      "distinct_normalized": 12,
+      "reduction_pct": 0.0,
+      "sources": [
+        "details/Puzzle type",
+        "details/Puzzle Type"
+      ]
+    },
+    "hasRoomType": {
+      "triples": 38915,
+      "distinct_raw": 548,
+      "distinct_normalized": 44,
+      "reduction_pct": 92.0,
+      "sources": [
+        "details/Room Type",
+        "details/Recommended Room"
+      ]
+    },
+    "hasLanguage": {
+      "triples": 17617,
+      "distinct_raw": 324,
+      "distinct_normalized": 319,
+      "reduction_pct": 1.5,
+      "sources": [
+        "details/Language",
+        "details/Languages"
+      ]
+    }
+  },
+  "op_stats": {
+    "hasAgeRange:age_lu": 1220760,
+    "hasAgeRange:age_rejete": 2305,
+    "hasAgeRange:split_smart": 5555,
+    "hasAvailabilityStatus:booleen_faux": 750937,
+    "hasAvailabilityStatus:booleen_vrai": 32776,
+    "hasBatteryInclusion:booleen_faux": 15390,
+    "hasBatteryInclusion:booleen_vrai": 6188,
+    "hasBatteryRequirement:booleen_faux": 49976,
+    "hasBatteryRequirement:booleen_vrai": 3690,
+    "hasBladeLengthCategory:mesure_convertie": 246,
+    "hasBrand:below_support": 83302,
+    "hasBrand:canon": 52758,
+    "hasBrand:etiquette_retiree": 90,
+    "hasBrand:folded_prefix": 51171,
+    "hasBrand:role_retire": 90,
+    "hasCapacityCategory:mesure_convertie": 6350,
+    "hasCapacityCategory:mesure_rejetee": 1220,
+    "hasCareInstruction:below_support": 360,
+    "hasCareInstruction:canon": 24,
+    "hasCareInstruction:split_smart": 397,
+    "hasCategory:canon": 19,
+    "hasCategory:folded_plural": 10196,
+    "hasCategory:split_smart": 1525239,
+    "hasCharacter:below_support": 17707,
+    "hasCharacter:canon": 1789,
+    "hasCharacter:split_smart": 12452,
+    "hasClosureType:below_support": 149,
+    "hasClosureType:canon": 1,
+    "hasClosureType:mapped": 9734,
+    "hasClosureType:split_smart": 59,
+    "hasColor:below_support": 15030,
+    "hasColor:canon": 162,
+    "hasColor:mapped": 153276,
+    "hasColor:prefix_mapped": 289067,
+    "hasCountryOfOrigin:below_support": 72,
+    "hasCountryOfOrigin:mapped": 178192,
+    "hasDepartment:below_support": 2109,
+    "hasDepartment:canon": 1029,
+    "hasDepartment:mapped": 157520,
+    "hasDepartment:split_smart": 2690,
+    "hasEducationalObjective:below_support": 758,
+    "hasEducationalObjective:canon": 646,
+    "hasEducationalObjective:split_smart": 1830,
+    "hasFinish:below_support": 267,
+    "hasFinish:canon": 16,
+    "hasFinish:folded_prefix": 97,
+    "hasFinish:mapped": 10826,
+    "hasFinish:split_smart": 252,
+    "hasIncludedComponent:below_support": 29092,
+    "hasIncludedComponent:canon": 813,
+    "hasIncludedComponent:split_smart": 14670,
+    "hasItemForm:canon": 1,
+    "hasItemForm:split_smart": 76,
+    "hasLanguage:mapped": 28387,
+    "hasLoadCategory:mesure_convertie": 7148,
+    "hasLoadCategory:mesure_rejetee": 270,
+    "hasMaterial:canon": 706,
+    "hasMaterial:prefix_mapped": 359500,
+    "hasMountingType:below_support": 320,
+    "hasMountingType:canon": 26,
+    "hasMountingType:mapped": 14280,
+    "hasMountingType:split_smart": 133,
+    "hasPlayerCount:unparsed": 498,
+    "hasPowerSource:below_support": 99,
+    "hasPowerSource:canon": 3,
+    "hasPowerSource:mapped": 7857,
+    "hasPowerSource:split_smart": 70,
+    "hasReleaseYear:regex_mapped": 265261,
+    "hasReusability:mapped": 29140,
+    "hasRoomType:below_support": 269,
+    "hasRoomType:canon": 10,
+    "hasRoomType:split_smart": 10887,
+    "hasSafetyWarning:below_support": 1615,
+    "hasSafetyWarning:split_smart": 1916,
+    "hasSize:canon": 455,
+    "hasSize:dimension": 32528,
+    "hasSize:mapped": 34628,
+    "hasSpecialFeature:below_support": 9530,
+    "hasSpecialFeature:canon": 673,
+    "hasStyle:below_support": 20720,
+    "hasStyle:canon": 1022,
+    "hasVolumeCategory:volume": 984742,
+    "hasVolumeCategory:volume_incomplet": 1644,
+    "hasVolumeCategory:volume_rejete": 64249,
+    "hasWeightCategory:mesure_convertie": 1540014,
+    "hasWeightCategory:mesure_rejetee": 232,
+    "products_dropped_no_subject": 42
+  },
+  "files": {
+    "kg": "out_final/Toys_and_Games.kg",
+    "link": "out_final/Toys_and_Games.link",
+    "text": "out_final/Toys_and_Games.text",
+    "image": "out_final/Toys_and_Games.image",
+    "valuemap": "out_final/Toys_and_Games.valuemap.json"
+  }
+}

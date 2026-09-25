@@ -1,0 +1,351 @@
+{
+  "category": "Amazon_Fashion",
+  "generated": "2026-09-09 19:47:44",
+  "script_version": "1.0",
+  "inputs": [
+    "C:/Users/Bouta/Downloads/meta_Amazon_Fashion.jsonl.gz"
+  ],
+  "two_passes": true,
+  "products_read": 826108,
+  "products_kept": 826049,
+  "triples": 3549095,
+  "avg_triples_per_product": 4.3,
+  "text_lines": 826013,
+  "image_lines": 826048,
+  "homonym_names": 28732,
+  "relations": {
+    "hasMainCategory": {
+      "triples": 826049,
+      "distinct_raw": 1,
+      "distinct_normalized": 1,
+      "reduction_pct": 0.0,
+      "sources": [
+        "main_category"
+      ]
+    },
+    "hasCategory": {
+      "triples": 0,
+      "distinct_raw": 0,
+      "distinct_normalized": 0,
+      "reduction_pct": 0.0,
+      "sources": [
+        "categories"
+      ]
+    },
+    "hasBrand": {
+      "triples": 734644,
+      "distinct_raw": 93160,
+      "distinct_normalized": 35519,
+      "reduction_pct": 61.9,
+      "sources": [
+        "details/Brand",
+        "details/Brand Name",
+        "details/Manufacturer",
+        "store"
+      ]
+    },
+    "hasColor": {
+      "triples": 15353,
+      "distinct_raw": 3791,
+      "distinct_normalized": 59,
+      "reduction_pct": 98.4,
+      "sources": [
+        "details/Color",
+        "details/Colour",
+        "details/Color Name",
+        "details/*Color*"
+      ]
+    },
+    "hasSize": {
+      "triples": 8152,
+      "distinct_raw": 1190,
+      "distinct_normalized": 939,
+      "reduction_pct": 21.1,
+      "sources": [
+        "details/Size",
+        "details/Size Name",
+        "details/Item Size"
+      ]
+    },
+    "hasMaterial": {
+      "triples": 28444,
+      "distinct_raw": 1884,
+      "distinct_normalized": 533,
+      "reduction_pct": 71.7,
+      "sources": [
+        "details/Material",
+        "details/Material Type",
+        "details/Fabric Type",
+        "details/Outer Material",
+        "details/*Material*"
+      ]
+    },
+    "hasDepartment": {
+      "triples": 120157,
+      "distinct_raw": 1235,
+      "distinct_normalized": 106,
+      "reduction_pct": 91.4,
+      "sources": [
+        "details/Department",
+        "details/Target Audience",
+        "details/Gender",
+        "details/Target gender",
+        "details/Suggested Users"
+      ]
+    },
+    "hasStyle": {
+      "triples": 29510,
+      "distinct_raw": 3379,
+      "distinct_normalized": 302,
+      "reduction_pct": 91.1,
+      "sources": [
+        "details/Style",
+        "details/Style Name",
+        "details/Theme",
+        "details/Pattern",
+        "details/Occasion",
+        "details/Shape"
+      ]
+    },
+    "hasItemForm": {
+      "triples": 238,
+      "distinct_raw": 61,
+      "distinct_normalized": 56,
+      "reduction_pct": 8.2,
+      "sources": [
+        "details/Item Form",
+        "details/Product Form",
+        "details/Format",
+        "details/Package Type",
+        "details/Unit Count Type"
+      ]
+    },
+    "hasSpecialFeature": {
+      "triples": 8058,
+      "distinct_raw": 895,
+      "distinct_normalized": 130,
+      "reduction_pct": 85.5,
+      "sources": [
+        "details/Special Feature",
+        "details/Special Features",
+        "details/Product Benefits",
+        "details/Recommended Uses For Product",
+        "details/Specific Uses For Product"
+      ]
+    },
+    "hasAgeRange": {
+      "triples": 25222,
+      "distinct_raw": 230,
+      "distinct_normalized": 55,
+      "reduction_pct": 76.1,
+      "sources": [
+        "details/Age Range (Description)",
+        "details/Age Range Description",
+        "details/Target Age Range",
+        "details/Manufacturer recommended age",
+        "details/Age Range"
+      ]
+    },
+    "hasPackSize": {
+      "triples": 10488,
+      "distinct_raw": 185,
+      "distinct_normalized": 5,
+      "reduction_pct": 97.3,
+      "sources": [
+        "details/Number of Items",
+        "details/Number Of Items",
+        "details/Number of Pieces",
+        "details/Unit Count",
+        "details/Item Package Quantity",
+        "details/Number of Sets"
+      ]
+    },
+    "hasCountryOfOrigin": {
+      "triples": 3783,
+      "distinct_raw": 65,
+      "distinct_normalized": 31,
+      "reduction_pct": 52.3,
+      "sources": [
+        "details/Country of Origin",
+        "details/Country/Region of Origin",
+        "details/Country/Region of origin",
+        "details/Made in"
+      ]
+    },
+    "hasCareInstruction": {
+      "triples": 1504,
+      "distinct_raw": 91,
+      "distinct_normalized": 8,
+      "reduction_pct": 91.2,
+      "sources": [
+        "details/Care Instructions",
+        "details/Care instructions",
+        "details/Product Care Instructions",
+        "details/Cleaning Method"
+      ]
+    },
+    "hasClosureType": {
+      "triples": 12435,
+      "distinct_raw": 253,
+      "distinct_normalized": 41,
+      "reduction_pct": 83.8,
+      "sources": [
+        "details/Closure Type",
+        "details/Closure",
+        "details/Fastening Type"
+      ]
+    },
+    "hasMountingType": {
+      "triples": 200,
+      "distinct_raw": 49,
+      "distinct_normalized": 10,
+      "reduction_pct": 79.6,
+      "sources": [
+        "details/Mounting Type",
+        "details/Installation Type",
+        "details/Installation Method"
+      ]
+    },
+    "hasPowerSource": {
+      "triples": 54,
+      "distinct_raw": 10,
+      "distinct_normalized": 3,
+      "reduction_pct": 70.0,
+      "sources": [
+        "details/Power Source",
+        "details/Power Supply",
+        "details/Battery Type",
+        "details/Energy Source"
+      ]
+    },
+    "hasFinish": {
+      "triples": 119,
+      "distinct_raw": 45,
+      "distinct_normalized": 5,
+      "reduction_pct": 88.9,
+      "sources": [
+        "details/Finish Type",
+        "details/Finish",
+        "details/Exterior Finish",
+        "details/Exterior",
+        "details/Surface Finish"
+      ]
+    },
+    "hasReusability": {
+      "triples": 5950,
+      "distinct_raw": 7,
+      "distinct_normalized": 4,
+      "reduction_pct": 42.9,
+      "sources": [
+        "details/Reusability",
+        "details/Reusable"
+      ]
+    },
+    "hasIncludedComponent": {
+      "triples": 464,
+      "distinct_raw": 119,
+      "distinct_normalized": 2,
+      "reduction_pct": 98.3,
+      "sources": [
+        "details/Included Components",
+        "details/Included Components?",
+        "details/What's in the box"
+      ]
+    },
+    "hasPriceRange": {
+      "triples": 50244,
+      "distinct_raw": 5745,
+      "distinct_normalized": 6,
+      "reduction_pct": 99.9,
+      "sources": [
+        "price"
+      ]
+    },
+    "hasRatingLevel": {
+      "triples": 826049,
+      "distinct_raw": 41,
+      "distinct_normalized": 4,
+      "reduction_pct": 90.2,
+      "sources": [
+        "average_rating"
+      ]
+    },
+    "hasPopularity": {
+      "triples": 826049,
+      "distinct_raw": 1900,
+      "distinct_normalized": 5,
+      "reduction_pct": 99.7,
+      "sources": [
+        "rating_number"
+      ]
+    },
+    "hasFitType": {
+      "triples": 15929,
+      "distinct_raw": 455,
+      "distinct_normalized": 375,
+      "reduction_pct": 17.6,
+      "sources": [
+        "details/Fit Type",
+        "details/Fit",
+        "details/Sleeve Type",
+        "details/Closure Type",
+        "details/Neck Style"
+      ]
+    }
+  },
+  "op_stats": {
+    "hasAgeRange:below_support": 240,
+    "hasAgeRange:mapped": 46906,
+    "hasAgeRange:split_smart": 17,
+    "hasBrand:below_support": 60760,
+    "hasBrand:canon": 13992,
+    "hasBrand:folded_prefix": 14347,
+    "hasCareInstruction:below_support": 108,
+    "hasCareInstruction:canon": 5,
+    "hasCareInstruction:split_smart": 25,
+    "hasClosureType:below_support": 207,
+    "hasClosureType:mapped": 15751,
+    "hasClosureType:split_smart": 489,
+    "hasColor:below_support": 1527,
+    "hasColor:canon": 25,
+    "hasColor:mapped": 15226,
+    "hasColor:prefix_mapped": 29498,
+    "hasCountryOfOrigin:below_support": 55,
+    "hasCountryOfOrigin:mapped": 7417,
+    "hasDepartment:below_support": 885,
+    "hasDepartment:canon": 71,
+    "hasDepartment:mapped": 235618,
+    "hasDepartment:split_smart": 448,
+    "hasFinish:below_support": 52,
+    "hasFinish:canon": 1,
+    "hasFinish:mapped": 251,
+    "hasFitType:canon": 25,
+    "hasIncludedComponent:below_support": 252,
+    "hasIncludedComponent:split_smart": 84,
+    "hasItemForm:split_smart": 2,
+    "hasMaterial:canon": 67,
+    "hasMaterial:prefix_mapped": 46191,
+    "hasMountingType:below_support": 48,
+    "hasMountingType:canon": 3,
+    "hasMountingType:mapped": 284,
+    "hasMountingType:split_smart": 1,
+    "hasPowerSource:below_support": 6,
+    "hasPowerSource:mapped": 116,
+    "hasReusability:mapped": 11896,
+    "hasSize:canon": 29,
+    "hasSize:dimension": 5610,
+    "hasSize:mapped": 4252,
+    "hasSpecialFeature:below_support": 575,
+    "hasSpecialFeature:canon": 165,
+    "hasStyle:below_support": 1711,
+    "hasStyle:canon": 34,
+    "products_dropped_no_subject": 59
+  },
+  "files": {
+    "kg": "out_final/Amazon_Fashion.kg",
+    "link": "out_final/Amazon_Fashion.link",
+    "text": "out_final/Amazon_Fashion.text",
+    "image": "out_final/Amazon_Fashion.image",
+    "valuemap": "out_final/Amazon_Fashion.valuemap.json"
+  }
+}

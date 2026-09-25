@@ -1,0 +1,386 @@
+{
+  "category": "Cell_Phones_and_Accessories",
+  "generated": "2026-09-09 22:35:18",
+  "script_version": "1.0",
+  "inputs": [
+    "C:/Users/Bouta/Downloads/meta_Cell_Phones_and_Accessories.jsonl.gz"
+  ],
+  "two_passes": true,
+  "products_read": 1288490,
+  "products_kept": 1288418,
+  "triples": 13270191,
+  "avg_triples_per_product": 10.3,
+  "text_lines": 1288346,
+  "image_lines": 1286132,
+  "homonym_names": 26645,
+  "relations": {
+    "hasMainCategory": {
+      "triples": 1175987,
+      "distinct_raw": 40,
+      "distinct_normalized": 40,
+      "reduction_pct": 0.0,
+      "sources": [
+        "main_category"
+      ]
+    },
+    "hasCategory": {
+      "triples": 3631113,
+      "distinct_raw": 159,
+      "distinct_normalized": 172,
+      "reduction_pct": -8.2,
+      "sources": [
+        "categories"
+      ]
+    },
+    "hasBrand": {
+      "triples": 1182042,
+      "distinct_raw": 113830,
+      "distinct_normalized": 33099,
+      "reduction_pct": 70.9,
+      "sources": [
+        "details/Brand",
+        "details/Brand Name",
+        "details/Manufacturer",
+        "store"
+      ]
+    },
+    "hasColor": {
+      "triples": 732081,
+      "distinct_raw": 148255,
+      "distinct_normalized": 3533,
+      "reduction_pct": 97.6,
+      "sources": [
+        "details/Color",
+        "details/Colour",
+        "details/Color Name",
+        "details/*Color*"
+      ]
+    },
+    "hasSize": {
+      "triples": 4184,
+      "distinct_raw": 1780,
+      "distinct_normalized": 1332,
+      "reduction_pct": 25.2,
+      "sources": [
+        "details/Size",
+        "details/Size Name",
+        "details/Item Size"
+      ]
+    },
+    "hasMaterial": {
+      "triples": 907841,
+      "distinct_raw": 10209,
+      "distinct_normalized": 1654,
+      "reduction_pct": 83.8,
+      "sources": [
+        "details/Material",
+        "details/Material Type",
+        "details/Fabric Type",
+        "details/Outer Material",
+        "details/*Material*"
+      ]
+    },
+    "hasDepartment": {
+      "triples": 33640,
+      "distinct_raw": 1590,
+      "distinct_normalized": 143,
+      "reduction_pct": 91.0,
+      "sources": [
+        "details/Department",
+        "details/Target Audience",
+        "details/Gender",
+        "details/Target gender",
+        "details/Suggested Users"
+      ]
+    },
+    "hasStyle": {
+      "triples": 172367,
+      "distinct_raw": 3335,
+      "distinct_normalized": 372,
+      "reduction_pct": 88.8,
+      "sources": [
+        "details/Style",
+        "details/Style Name",
+        "details/Theme",
+        "details/Pattern",
+        "details/Occasion",
+        "details/Shape"
+      ]
+    },
+    "hasItemForm": {
+      "triples": 20897,
+      "distinct_raw": 172,
+      "distinct_normalized": 150,
+      "reduction_pct": 12.8,
+      "sources": [
+        "details/Item Form",
+        "details/Product Form",
+        "details/Format",
+        "details/Package Type",
+        "details/Unit Count Type"
+      ]
+    },
+    "hasSpecialFeature": {
+      "triples": 1134348,
+      "distinct_raw": 50594,
+      "distinct_normalized": 5674,
+      "reduction_pct": 88.8,
+      "sources": [
+        "details/Special Feature",
+        "details/Special Features",
+        "details/Product Benefits",
+        "details/Recommended Uses For Product",
+        "details/Specific Uses For Product"
+      ]
+    },
+    "hasAgeRange": {
+      "triples": 6525,
+      "distinct_raw": 148,
+      "distinct_normalized": 26,
+      "reduction_pct": 82.4,
+      "sources": [
+        "details/Age Range (Description)",
+        "details/Age Range Description",
+        "details/Target Age Range",
+        "details/Manufacturer recommended age",
+        "details/Age Range"
+      ]
+    },
+    "hasPackSize": {
+      "triples": 84501,
+      "distinct_raw": 418,
+      "distinct_normalized": 5,
+      "reduction_pct": 98.8,
+      "sources": [
+        "details/Number of Items",
+        "details/Number Of Items",
+        "details/Number of Pieces",
+        "details/Unit Count",
+        "details/Item Package Quantity",
+        "details/Number of Sets"
+      ]
+    },
+    "hasCountryOfOrigin": {
+      "triples": 65083,
+      "distinct_raw": 68,
+      "distinct_normalized": 29,
+      "reduction_pct": 57.4,
+      "sources": [
+        "details/Country of Origin",
+        "details/Country/Region of Origin",
+        "details/Country/Region of origin",
+        "details/Made in"
+      ]
+    },
+    "hasCareInstruction": {
+      "triples": 557,
+      "distinct_raw": 44,
+      "distinct_normalized": 9,
+      "reduction_pct": 79.5,
+      "sources": [
+        "details/Care Instructions",
+        "details/Care instructions",
+        "details/Product Care Instructions",
+        "details/Cleaning Method"
+      ]
+    },
+    "hasClosureType": {
+      "triples": 984,
+      "distinct_raw": 89,
+      "distinct_normalized": 17,
+      "reduction_pct": 80.9,
+      "sources": [
+        "details/Closure Type",
+        "details/Closure",
+        "details/Fastening Type"
+      ]
+    },
+    "hasMountingType": {
+      "triples": 68584,
+      "distinct_raw": 2314,
+      "distinct_normalized": 163,
+      "reduction_pct": 93.0,
+      "sources": [
+        "details/Mounting Type",
+        "details/Installation Type",
+        "details/Installation Method"
+      ]
+    },
+    "hasPowerSource": {
+      "triples": 4325,
+      "distinct_raw": 138,
+      "distinct_normalized": 11,
+      "reduction_pct": 92.0,
+      "sources": [
+        "details/Power Source",
+        "details/Power Supply",
+        "details/Battery Type",
+        "details/Energy Source"
+      ]
+    },
+    "hasFinish": {
+      "triples": 30888,
+      "distinct_raw": 345,
+      "distinct_normalized": 61,
+      "reduction_pct": 82.3,
+      "sources": [
+        "details/Finish Type",
+        "details/Finish",
+        "details/Exterior Finish",
+        "details/Exterior",
+        "details/Surface Finish"
+      ]
+    },
+    "hasReusability": {
+      "triples": 2003,
+      "distinct_raw": 7,
+      "distinct_normalized": 6,
+      "reduction_pct": 14.3,
+      "sources": [
+        "details/Reusability",
+        "details/Reusable"
+      ]
+    },
+    "hasIncludedComponent": {
+      "triples": 24668,
+      "distinct_raw": 3712,
+      "distinct_normalized": 81,
+      "reduction_pct": 97.8,
+      "sources": [
+        "details/Included Components",
+        "details/Included Components?",
+        "details/What's in the box"
+      ]
+    },
+    "hasPriceRange": {
+      "triples": 250247,
+      "distinct_raw": 6372,
+      "distinct_normalized": 6,
+      "reduction_pct": 99.9,
+      "sources": [
+        "price"
+      ]
+    },
+    "hasRatingLevel": {
+      "triples": 1288418,
+      "distinct_raw": 41,
+      "distinct_normalized": 4,
+      "reduction_pct": 90.2,
+      "sources": [
+        "average_rating"
+      ]
+    },
+    "hasPopularity": {
+      "triples": 1288418,
+      "distinct_raw": 7845,
+      "distinct_normalized": 5,
+      "reduction_pct": 99.9,
+      "sources": [
+        "rating_number"
+      ]
+    },
+    "hasCompatibility": {
+      "triples": 1067222,
+      "distinct_raw": 101252,
+      "distinct_normalized": 54887,
+      "reduction_pct": 45.8,
+      "sources": [
+        "details/Compatible Devices",
+        "details/Compatible Phone Models",
+        "details/Cellular Technology",
+        "details/Compatible Models"
+      ]
+    },
+    "hasConnectivity": {
+      "triples": 70484,
+      "distinct_raw": 1562,
+      "distinct_normalized": 762,
+      "reduction_pct": 51.2,
+      "sources": [
+        "details/Connectivity Technology",
+        "details/Wireless Communication Standard",
+        "details/Connector Type"
+      ]
+    },
+    "hasOperatingSystem": {
+      "triples": 22784,
+      "distinct_raw": 1435,
+      "distinct_normalized": 681,
+      "reduction_pct": 52.5,
+      "sources": [
+        "details/Operating System",
+        "details/OS"
+      ]
+    }
+  },
+  "op_stats": {
+    "hasAgeRange:below_support": 134,
+    "hasAgeRange:mapped": 12388,
+    "hasAgeRange:split_smart": 20,
+    "hasBrand:below_support": 74281,
+    "hasBrand:canon": 79001,
+    "hasBrand:etiquette_retiree": 46,
+    "hasBrand:folded_prefix": 29478,
+    "hasBrand:role_retire": 334,
+    "hasCareInstruction:below_support": 49,
+    "hasCareInstruction:canon": 3,
+    "hasCareInstruction:split_smart": 37,
+    "hasCategory:canon": 12,
+    "hasCategory:split_smart": 1538270,
+    "hasClosureType:below_support": 54,
+    "hasClosureType:canon": 1,
+    "hasClosureType:mapped": 1838,
+    "hasClosureType:split_smart": 24,
+    "hasColor:below_support": 59089,
+    "hasColor:canon": 3210,
+    "hasColor:mapped": 453445,
+    "hasColor:prefix_mapped": 1282238,
+    "hasCompatibility:canon": 135853,
+    "hasConnectivity:canon": 7493,
+    "hasCountryOfOrigin:below_support": 55,
+    "hasCountryOfOrigin:mapped": 126369,
+    "hasDepartment:below_support": 1427,
+    "hasDepartment:canon": 78,
+    "hasDepartment:mapped": 51447,
+    "hasDepartment:split_smart": 1734,
+    "hasFinish:below_support": 214,
+    "hasFinish:canon": 7,
+    "hasFinish:folded_prefix": 170,
+    "hasFinish:mapped": 35248,
+    "hasFinish:split_smart": 154,
+    "hasIncludedComponent:below_support": 6908,
+    "hasIncludedComponent:canon": 622,
+    "hasIncludedComponent:split_smart": 9415,
+    "hasItemForm:canon": 4,
+    "hasItemForm:split_smart": 5,
+    "hasMaterial:canon": 17285,
+    "hasMaterial:prefix_mapped": 1687234,
+    "hasMountingType:below_support": 1671,
+    "hasMountingType:canon": 142,
+    "hasMountingType:mapped": 38518,
+    "hasMountingType:split_smart": 8156,
+    "hasOperatingSystem:canon": 162,
+    "hasOperatingSystem:regex_mapped": 39381,
+    "hasPowerSource:below_support": 105,
+    "hasPowerSource:canon": 8,
+    "hasPowerSource:mapped": 8233,
+    "hasPowerSource:split_smart": 105,
+    "hasPriceRange:unparsed": 3692,
+    "hasReusability:mapped": 3996,
+    "hasSize:canon": 40,
+    "hasSize:dimension": 2236,
+    "hasSize:mapped": 1926,
+    "hasSpecialFeature:below_support": 49757,
+    "hasSpecialFeature:canon": 34645,
+    "hasStyle:below_support": 2325,
+    "hasStyle:canon": 76,
+    "products_dropped_no_subject": 72
+  },
+  "files": {
+    "kg": "out_final/Cell_Phones_and_Accessories.kg",
+    "link": "out_final/Cell_Phones_and_Accessories.link",
+    "text": "out_final/Cell_Phones_and_Accessories.text",
+    "image": "out_final/Cell_Phones_and_Accessories.image",
+    "valuemap": "out_final/Cell_Phones_and_Accessories.valuemap.json"
+  }
+}

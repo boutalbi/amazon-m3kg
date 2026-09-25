@@ -1,0 +1,44 @@
+% Table des operateurs de normalisation -- reponse au point 9 du rapport.
+% Ecrite a la main : elle decrit le CODE, pas les donnees, et ne change qu'avec
+% lui. Les seuils sont ceux de configs/categories.yaml et configs/rules/.
+%
+% Colonne 'Learns' : ce que l'operateur tire du corpus en passe 1. Un
+% operateur sans apprentissage applique une table ecrite a la main ; c'est la
+% distinction que le relecteur demandait de rendre explicite.
+\begin{table}[t]
+\centering
+\caption{Normalisation operators. \textbf{Learns} states what the operator
+estimates from the corpus in the first pass; a dash means it applies a
+hand-written table. Thresholds are the defaults of the released
+configuration.}
+\label{tab:operateurs}
+\setlength{\tabcolsep}{3pt}
+\scriptsize
+% largeurs fixees pour tenir dans les 12,2 cm de LNCS (la version a colonnes
+% libres debordait de 4 cm dans la marge)
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{2.0cm}@{}}
+\toprule
+Operator & Learns & Effect & Thresholds \\
+\midrule
+\multicolumn{4}{l}{\emph{Value canonicalisation (learned)}}\\
+\texttt{canon\_by\_freq}   & variant clusters & most frequent surface form per key (case, accents, punctuation; optionally spaces) & --- \\
+\texttt{fold\_by\_prefix}  & prefix index     & long value folded into a shorter, more frequent one it extends on whole words & min.\ count 3--10 \\
+\texttt{fold\_partial\_names} & surname index & bare surname attached to its full name, only if unambiguous in the corpus & min.\ count 2 \\
+\texttt{fold\_plural}      & attested pairs   & singular/plural merged when both attested; taxonomic relations only & exceptions list \\
+\texttt{split\_smart}      & fragment support & weak separator split only if each fragment is attested alone in the relation & min.\ evidence 3--5 \\
+\texttt{match\_learned}    & value vocabulary & values learned on filled records sought in the titles of empty ones & min.\ count 3, $\geq 2$ words \\
+\texttt{min\_support}      & value counts     & drops values below a support threshold & 2--5 \\
+\midrule
+\multicolumn{4}{l}{\emph{Closed vocabularies (hand-written tables)}}\\
+\texttt{map} / \texttt{prefix\_map} & --- & explicit synonym or prefix table, applied on top of learned forms & rules files \\
+\texttt{match\_lexicon} / \texttt{match\_subtype} & --- & word $n$-gram lookup in a closed lexicon; sub-types nested under their type & 258 / 286 terms \\
+\texttt{convert\_measure} / \texttt{dimension\_volume} & --- & unit conversion then class; unknown unit rejected & bins per family \\
+\texttt{parse\_*\_bin}     & --- & runtime, page count, age, price into named classes & AMPAS 40 / 240 min \\
+\texttt{boolean\_flag}     & --- & positive case only, under a value naming the fact & --- \\
+\midrule
+\multicolumn{4}{l}{\emph{Structural (declarative)}}\\
+\texttt{subsumed\_by}      & --- & generic relation drops what specific ones stated & --- \\
+\texttt{fallback\_for}     & --- & completion published only where the primary relation is empty & --- \\
+\bottomrule
+\end{tabular}
+\end{table}

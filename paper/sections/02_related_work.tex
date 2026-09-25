@@ -1,0 +1,62 @@
+% =============================================================================
+% ETAT DE L'ART
+%
+% L'introduction couvre deja les METHODES KG-aware et la critique qualitative
+% d'Amazon-KG. Cette section QUANTIFIE le manque sur trois axes et le condense
+% dans un tableau. Coupee une seconde fois (568 -> ~330 mots) le 12/09 pour
+% faire entrer les resultats a 15 categories dans les 12 pages : les
+% chiffres d'Amazon-KG sont ceux comptes dans les fichiers distribues.
+% =============================================================================
+
+\section{Existing Resources and Their Limits}
+\label{sec:related}
+
+Table~\ref{tab:comparison} quantifies, along three axes, the deficiency that
+Section~\ref{sec:intro} described.
+\input{tables/comparison}
+
+\paragraph{Coverage and scale.} KG-aware recommenders are evaluated on a
+small, stable set of single-vertical collections --- MovieLens with Satori or
+Freebase, Last.FM, Book-Crossing, Amazon-Book --- so a mechanism validated on
+films is validated on films, and cross-domain claims juxtapose collections
+differing in source and protocol as much as in domain. The cause is structural:
+entity linking needs an encyclopaedic page, which a film or a musician has and
+a stroller does not. Amazon-KG v2.0~\cite{wang2024amazonkg} makes the cost
+explicit: linked to DBpedia, its files hold \num{8{,}696} Books and
+\num{4{,}896} Movies \& TV items out of catalogues of millions. \emph{The
+linkage step, not the source corpus, bounds the resource.}
+
+\paragraph{Modality completeness.} Multimodal recommendation relies on an
+equally narrow set --- the Amazon Baby, Sports and Clothing subsets of
+MMRec~\cite{zhou2023mmrec}, TikTok and Kwai from MMGCN~\cite{wei2019mmgcn}
+--- reported throughout a literature of over a hundred
+papers~\cite{zhou2023comprehensive,deldjoo2021multimodal,wang2020multimodal}.
+None carries a graph, and they ship feature vectors rather than raw modalities,
+freezing the encoder of their release date into the benchmark. Recent
+micro-video collections do release raw content ---
+MicroLens~\cite{ni2023microlens}, PixelRec~\cite{cheng2023pixelrec},
+NineRec~\cite{zhang2024ninerec} --- but on one medium and without a graph.
+
+\paragraph{Corpus and product graphs.} Amazon Reviews
+2023~\cite{hou2024amazonreviews} (\num{48.19}M items, \num{571.54}M reviews,
+images and descriptions) is the corpus most of the above are carved from,
+but its \texttt{details} field is an unnormalised dump of seller attributes;
+turning it into a graph is redone, ad hoc and undocumented, by every group
+that needs a category. Building a product graph from a catalogue is not new
+--- AutoKnow~\cite{dong2020autoknow}, with OpenTag~\cite{zheng2018opentag}
+and CERES~\cite{lockard2018ceres} as extractors, does so inside Amazon ---
+but it consumes the internal catalogue and behavioural signals, and neither
+input, models nor output are distributed. Open product graphs exist on other
+catalogues: OpenBG~\cite{deng2023openbg} and AliCoCo~\cite{luo2020alicoco}
+release Alibaba concept graphs, and FolkScope~\cite{yu2023folkscope} an
+intention graph built over Amazon reviews; none aligns its entities with the
+text and the image of the items, nor with interactions. On the extraction
+side, MAVE~\cite{yang2022mave} is the reference benchmark for reading
+attribute values from Amazon product pages, a task our title lexicons address
+on a closed vocabulary (Section~\ref{sec:norm:titles}). Multimodal KGs
+(MMKG~\cite{liu2019mmkg}, Richpedia~\cite{wang2020richpedia},
+VisualSem~\cite{alberts2021visualsem}, MMpedia~\cite{wu2023mmpedia}) attach
+images to encyclopaedic entities and carry no product or interaction. We
+work from the public dump alone with a pipeline anyone can run, release the
+graph, and follow the Open Graph Benchmark~\cite{hu2020ogb} conventions: one
+identifier space, fixed splits, loaders shipped with the data.

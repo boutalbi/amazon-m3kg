@@ -1,0 +1,31 @@
+% GENERE PAR paper/generate_head_to_head.py -- NE PAS EDITER A LA MAIN
+\begin{table}[t]
+\centering
+\caption{Head-to-head on the exact items and interactions of Amazon-KG v2.0: the same model, the same splits, either graph. Recall@20 and NDCG@20 on the test split, mean$\pm$std over \nbGrainesFace{} seeds; bold marks the better graph when the gap exceeds both standard deviations. The two models above the rule read no graph, so one value per category is reported across both columns; they say what these items are worth without any graph at all. KGNNLS coincides with KGCN on binarised interactions and is not reported separately.}
+\label{tab:faceaface}
+\setlength{\tabcolsep}{3pt}
+\scriptsize
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{Books} & \multicolumn{4}{c}{Movies \& TV} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-9}
+ & \multicolumn{2}{c}{Recall@20} & \multicolumn{2}{c}{NDCG@20} & \multicolumn{2}{c}{Recall@20} & \multicolumn{2}{c}{NDCG@20} \\
+Model & A-KG & M3KG & A-KG & M3KG & A-KG & M3KG & A-KG & M3KG \\
+\midrule
+BPR & \multicolumn{2}{c}{---} & \multicolumn{2}{c}{---} & \multicolumn{2}{c}{---} & \multicolumn{2}{c}{---} \\
+LightGCN & \multicolumn{2}{c}{---} & \multicolumn{2}{c}{---} & \multicolumn{2}{c}{---} & \multicolumn{2}{c}{---} \\
+\midrule
+CKE & 0.1718 & 0.1718 & 0.0800 & 0.0796 & 0.1590 & 0.1592 & 0.0711 & 0.0703 \\[-1pt]
+ & {\tiny$\pm$0.0009} & {\tiny$\pm$0.0025} & {\tiny$\pm$0.0004} & {\tiny$\pm$0.0018} & {\tiny$\pm$0.0060} & {\tiny$\pm$0.0040} & {\tiny$\pm$0.0039} & {\tiny$\pm$0.0017} \\
+\addlinespace[2pt]
+CFKG & 0.1598 & \textbf{0.1652} & 0.0729 & \textbf{0.0757} & \textbf{0.1657} & 0.1575 & 0.0741 & 0.0699 \\[-1pt]
+ & {\tiny$\pm$0.0027} & {\tiny$\pm$0.0015} & {\tiny$\pm$0.0020} & {\tiny$\pm$0.0012} & {\tiny$\pm$0.0022} & {\tiny$\pm$0.0079} & {\tiny$\pm$0.0012} & {\tiny$\pm$0.0043} \\
+\addlinespace[2pt]
+KGCN & \textbf{0.1415} & 0.1338 & \textbf{0.0620} & 0.0587 & 0.1382 & 0.1330 & 0.0598 & 0.0574 \\[-1pt]
+ & {\tiny$\pm$0.0030} & {\tiny$\pm$0.0033} & {\tiny$\pm$0.0013} & {\tiny$\pm$0.0020} & {\tiny$\pm$0.0052} & {\tiny$\pm$0.0069} & {\tiny$\pm$0.0026} & {\tiny$\pm$0.0013} \\
+\addlinespace[2pt]
+RippleNet & 0.0933 & 0.0927 & 0.0384 & 0.0382 & \textbf{0.1099} & 0.0854 & \textbf{0.0475} & 0.0360 \\[-1pt]
+ & {\tiny$\pm$0.0053} & {\tiny$\pm$0.0030} & {\tiny$\pm$0.0024} & {\tiny$\pm$0.0008} & {\tiny$\pm$0.0022} & {\tiny$\pm$0.0078} & {\tiny$\pm$0.0007} & {\tiny$\pm$0.0031} \\
+\bottomrule
+\end{tabular}
+\end{table}

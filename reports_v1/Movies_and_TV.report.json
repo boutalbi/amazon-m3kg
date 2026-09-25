@@ -1,0 +1,192 @@
+{
+  "category": "Movies_and_TV",
+  "generated": "2026-09-10 09:30:09",
+  "script_version": "1.0",
+  "inputs": [
+    "C:/Users/Bouta/Downloads/meta_Movies_and_TV.jsonl.gz"
+  ],
+  "two_passes": true,
+  "products_read": 748224,
+  "products_kept": 432592,
+  "triples": 4318491,
+  "avg_triples_per_product": 9.98,
+  "text_lines": 432552,
+  "image_lines": 418643,
+  "homonym_names": 33862,
+  "relations": {
+    "hasMainCategory": {
+      "triples": 397329,
+      "distinct_raw": 30,
+      "distinct_normalized": 29,
+      "reduction_pct": 3.3,
+      "sources": [
+        "main_category"
+      ]
+    },
+    "hasCategory": {
+      "triples": 1012768,
+      "distinct_raw": 771,
+      "distinct_normalized": 823,
+      "reduction_pct": -6.7,
+      "sources": [
+        "categories"
+      ]
+    },
+    "hasStore": {
+      "triples": 181926,
+      "distinct_raw": 218077,
+      "distinct_normalized": 34198,
+      "reduction_pct": 84.3,
+      "sources": [
+        "store"
+      ]
+    },
+    "hasActor": {
+      "triples": 899735,
+      "distinct_raw": 325198,
+      "distinct_normalized": 198268,
+      "reduction_pct": 39.0,
+      "sources": [
+        "details/Actors",
+        "details/Starring",
+        "details/Actor",
+        "details/Cast",
+        "details/Featured Actors"
+      ]
+    },
+    "hasDirector": {
+      "triples": 244020,
+      "distinct_raw": 120666,
+      "distinct_normalized": 60636,
+      "reduction_pct": 49.7,
+      "sources": [
+        "details/Director",
+        "details/Directors",
+        "details/Directed by"
+      ]
+    },
+    "hasWriter": {
+      "triples": 103704,
+      "distinct_raw": 31519,
+      "distinct_normalized": 32162,
+      "reduction_pct": -2.0,
+      "sources": [
+        "details/Writers",
+        "details/Writer",
+        "details/Screenwriter"
+      ]
+    },
+    "hasProducer": {
+      "triples": 179453,
+      "distinct_raw": 187871,
+      "distinct_normalized": 70573,
+      "reduction_pct": 62.4,
+      "sources": [
+        "details/Producers",
+        "details/Producer"
+      ]
+    },
+    "hasContributor": {
+      "triples": 169755,
+      "distinct_raw": 149776,
+      "distinct_normalized": 76241,
+      "reduction_pct": 49.1,
+      "sources": [
+        "details/Contributor"
+      ]
+    },
+    "hasStudio": {
+      "triples": 206984,
+      "distinct_raw": 48578,
+      "distinct_normalized": 2874,
+      "reduction_pct": 94.1,
+      "sources": [
+        "details/Studio",
+        "details/Distributor",
+        "details/Label"
+      ]
+    },
+    "hasGenre": {
+      "triples": 195301,
+      "distinct_raw": 8074,
+      "distinct_normalized": 48,
+      "reduction_pct": 99.4,
+      "sources": [
+        "details/Genre",
+        "details/Genres"
+      ]
+    },
+    "hasRuntimeCategory": {
+      "triples": 272616,
+      "distinct_raw": 4398,
+      "distinct_normalized": 5,
+      "reduction_pct": 99.9,
+      "sources": [
+        "details/Runtime",
+        "details/Run time",
+        "details/Duration"
+      ]
+    },
+    "hasLanguage": {
+      "triples": 320614,
+      "distinct_raw": 14814,
+      "distinct_normalized": 175,
+      "reduction_pct": 98.8,
+      "sources": [
+        "details/Language",
+        "details/Subtitles"
+      ]
+    },
+    "hasAudioFormat": {
+      "triples": 134286,
+      "distinct_raw": 0,
+      "distinct_normalized": 159,
+      "reduction_pct": 0.0,
+      "sources": [
+        "<derivee>"
+      ]
+    }
+  },
+  "op_stats": {
+    "hasActor:canon": 5122,
+    "hasActor:etiquette_retiree": 227,
+    "hasActor:person_rejected": 154689,
+    "hasActor:role_retire": 480,
+    "hasActor:split_smart": 702,
+    "hasCategory:canon": 9,
+    "hasCategory:folded_plural": 4815,
+    "hasCategory:split_smart": 197168,
+    "hasContributor:canon": 11997,
+    "hasContributor:person_rejected": 349117,
+    "hasContributor:subsume": 456505,
+    "hasDirector:canon": 2880,
+    "hasDirector:etiquette_retiree": 36,
+    "hasDirector:person_rejected": 69522,
+    "hasDirector:role_retire": 74,
+    "hasGenre:mapped": 71294,
+    "hasGenre:split_smart": 157729,
+    "hasLanguage:mapped": 674570,
+    "hasProducer:canon": 1275,
+    "hasProducer:etiquette_retiree": 8,
+    "hasProducer:person_rejected": 21326,
+    "hasProducer:role_retire": 159,
+    "hasRuntimeCategory:unparsed": 220,
+    "hasStore:canon": 848,
+    "hasStudio:below_support": 15525,
+    "hasStudio:canon": 9684,
+    "hasStudio:folded_prefix": 10953,
+    "hasStudio:mapped": 157513,
+    "hasStudio:prefix_mapped": 293267,
+    "hasWriter:canon": 263,
+    "hasWriter:person_rejected": 1682,
+    "products_dropped_no_subject": 314002,
+    "products_dropped_too_few_relations": 1630
+  },
+  "files": {
+    "kg": "out_final/Movies_and_TV.kg",
+    "link": "out_final/Movies_and_TV.link",
+    "text": "out_final/Movies_and_TV.text",
+    "image": "out_final/Movies_and_TV.image",
+    "valuemap": "out_final/Movies_and_TV.valuemap.json"
+  }
+}

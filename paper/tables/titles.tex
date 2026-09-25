@@ -1,0 +1,39 @@
+% Chiffres mesures sur la construction complete d'Amazon_Fashion (150 000
+% produits) et de Digital_Music (70 530 produits), comparee a la serie
+% precedente qui n'exploitait que les champs de fiche.
+% A REGENERER A LA MAIN si les lexiques changent -- ce tableau ne sort pas de
+% generate_tables.py, car il compare deux versions de la ressource et non
+% deux categories.
+\begin{table}[t]
+\centering
+\caption{Share of products carrying each attribute, before and after reading
+the title with a closed lexicon. \textbf{Before} uses the product record
+alone. Dashes mark relations that did not exist. The two categories are the
+sparsest of the corpus, which is why they were chosen.}
+\label{tab:titres}
+\setlength{\tabcolsep}{5pt}
+\small
+\begin{tabular}{llrr}
+\toprule
+Category & Relation & Before & After \\
+\midrule
+\multirow{6}{*}{Amazon Fashion}
+ & Target audience   & 14.5\% & \textbf{95.3\%} \\
+ & Product type      & ---    & \textbf{92.0\%} \\
+ & Colour            &  1.9\% & \textbf{78.7\%} \\
+ & Size              &  1.0\% & \textbf{55.0\%} \\
+ & Product sub-type  & ---    & \textbf{53.7\%} \\
+ & Material          &  3.4\% & \textbf{42.9\%} \\
+\cmidrule(l){2-4}
+ & \emph{Triples per product} & \emph{4.30} & \textbf{\emph{8.36}} \\
+\midrule
+\multirow{4}{*}{Digital Music}
+ & Media format      & ---    & \textbf{22.0\%} \\
+ & Release type      & ---    & \textbf{16.3\%} \\
+ & Genre             &  0.3\% & \textbf{12.9\%} \\
+ & Artist            & 67.2\% & \textbf{71.2\%} \\
+\cmidrule(l){2-4}
+ & \emph{Triples per product} & \emph{4.96} & \textbf{\emph{5.69}} \\
+\bottomrule
+\end{tabular}
+\end{table}

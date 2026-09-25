@@ -1,0 +1,364 @@
+{
+  "category": "Arts_Crafts_and_Sewing",
+  "generated": "2026-09-09 19:32:22",
+  "script_version": "1.0",
+  "inputs": [
+    "C:/Users/Bouta/Downloads/meta_Arts_Crafts_and_Sewing.jsonl.gz"
+  ],
+  "two_passes": true,
+  "products_read": 801446,
+  "products_kept": 801384,
+  "triples": 8176550,
+  "avg_triples_per_product": 10.2,
+  "text_lines": 801362,
+  "image_lines": 801072,
+  "homonym_names": 11424,
+  "relations": {
+    "hasMainCategory": {
+      "triples": 721121,
+      "distinct_raw": 38,
+      "distinct_normalized": 38,
+      "reduction_pct": 0.0,
+      "sources": [
+        "main_category"
+      ]
+    },
+    "hasCategory": {
+      "triples": 2666072,
+      "distinct_raw": 755,
+      "distinct_normalized": 609,
+      "reduction_pct": 19.3,
+      "sources": [
+        "categories"
+      ]
+    },
+    "hasBrand": {
+      "triples": 707257,
+      "distinct_raw": 97824,
+      "distinct_normalized": 30333,
+      "reduction_pct": 69.0,
+      "sources": [
+        "details/Brand",
+        "details/Brand Name",
+        "details/Manufacturer",
+        "store"
+      ]
+    },
+    "hasColor": {
+      "triples": 310515,
+      "distinct_raw": 74292,
+      "distinct_normalized": 1596,
+      "reduction_pct": 97.9,
+      "sources": [
+        "details/Color",
+        "details/Colour",
+        "details/Color Name",
+        "details/*Color*"
+      ]
+    },
+    "hasSize": {
+      "triples": 102015,
+      "distinct_raw": 31012,
+      "distinct_normalized": 18831,
+      "reduction_pct": 39.3,
+      "sources": [
+        "details/Size",
+        "details/Size Name",
+        "details/Item Size"
+      ]
+    },
+    "hasMaterial": {
+      "triples": 480400,
+      "distinct_raw": 19464,
+      "distinct_normalized": 4994,
+      "reduction_pct": 74.3,
+      "sources": [
+        "details/Material",
+        "details/Material Type",
+        "details/Fabric Type",
+        "details/Outer Material",
+        "details/*Material*"
+      ]
+    },
+    "hasDepartment": {
+      "triples": 30885,
+      "distinct_raw": 818,
+      "distinct_normalized": 102,
+      "reduction_pct": 87.5,
+      "sources": [
+        "details/Department",
+        "details/Target Audience",
+        "details/Gender",
+        "details/Target gender",
+        "details/Suggested Users"
+      ]
+    },
+    "hasStyle": {
+      "triples": 279482,
+      "distinct_raw": 20543,
+      "distinct_normalized": 1229,
+      "reduction_pct": 94.0,
+      "sources": [
+        "details/Style",
+        "details/Style Name",
+        "details/Theme",
+        "details/Pattern",
+        "details/Occasion",
+        "details/Shape"
+      ]
+    },
+    "hasItemForm": {
+      "triples": 68561,
+      "distinct_raw": 825,
+      "distinct_normalized": 528,
+      "reduction_pct": 36.0,
+      "sources": [
+        "details/Item Form",
+        "details/Product Form",
+        "details/Format",
+        "details/Package Type",
+        "details/Unit Count Type"
+      ]
+    },
+    "hasSpecialFeature": {
+      "triples": 57505,
+      "distinct_raw": 5283,
+      "distinct_normalized": 607,
+      "reduction_pct": 88.5,
+      "sources": [
+        "details/Special Feature",
+        "details/Special Features",
+        "details/Product Benefits",
+        "details/Recommended Uses For Product",
+        "details/Specific Uses For Product"
+      ]
+    },
+    "hasAgeRange": {
+      "triples": 173814,
+      "distinct_raw": 1385,
+      "distinct_normalized": 255,
+      "reduction_pct": 81.6,
+      "sources": [
+        "details/Age Range (Description)",
+        "details/Age Range Description",
+        "details/Target Age Range",
+        "details/Manufacturer recommended age",
+        "details/Age Range"
+      ]
+    },
+    "hasPackSize": {
+      "triples": 264140,
+      "distinct_raw": 3973,
+      "distinct_normalized": 5,
+      "reduction_pct": 99.9,
+      "sources": [
+        "details/Number of Items",
+        "details/Number Of Items",
+        "details/Number of Pieces",
+        "details/Unit Count",
+        "details/Item Package Quantity",
+        "details/Number of Sets"
+      ]
+    },
+    "hasCountryOfOrigin": {
+      "triples": 76254,
+      "distinct_raw": 134,
+      "distinct_normalized": 77,
+      "reduction_pct": 42.5,
+      "sources": [
+        "details/Country of Origin",
+        "details/Country/Region of Origin",
+        "details/Country/Region of origin",
+        "details/Made in"
+      ]
+    },
+    "hasCareInstruction": {
+      "triples": 28431,
+      "distinct_raw": 618,
+      "distinct_normalized": 39,
+      "reduction_pct": 93.7,
+      "sources": [
+        "details/Care Instructions",
+        "details/Care instructions",
+        "details/Product Care Instructions",
+        "details/Cleaning Method"
+      ]
+    },
+    "hasClosureType": {
+      "triples": 8657,
+      "distinct_raw": 310,
+      "distinct_normalized": 47,
+      "reduction_pct": 84.8,
+      "sources": [
+        "details/Closure Type",
+        "details/Closure",
+        "details/Fastening Type"
+      ]
+    },
+    "hasMountingType": {
+      "triples": 44697,
+      "distinct_raw": 468,
+      "distinct_normalized": 64,
+      "reduction_pct": 86.3,
+      "sources": [
+        "details/Mounting Type",
+        "details/Installation Type",
+        "details/Installation Method"
+      ]
+    },
+    "hasPowerSource": {
+      "triples": 5387,
+      "distinct_raw": 212,
+      "distinct_normalized": 27,
+      "reduction_pct": 87.3,
+      "sources": [
+        "details/Power Source",
+        "details/Power Supply",
+        "details/Battery Type",
+        "details/Energy Source"
+      ]
+    },
+    "hasFinish": {
+      "triples": 26342,
+      "distinct_raw": 807,
+      "distinct_normalized": 108,
+      "reduction_pct": 86.6,
+      "sources": [
+        "details/Finish Type",
+        "details/Finish",
+        "details/Exterior Finish",
+        "details/Exterior",
+        "details/Surface Finish"
+      ]
+    },
+    "hasReusability": {
+      "triples": 13701,
+      "distinct_raw": 12,
+      "distinct_normalized": 9,
+      "reduction_pct": 25.0,
+      "sources": [
+        "details/Reusability",
+        "details/Reusable"
+      ]
+    },
+    "hasIncludedComponent": {
+      "triples": 47523,
+      "distinct_raw": 8326,
+      "distinct_normalized": 186,
+      "reduction_pct": 97.8,
+      "sources": [
+        "details/Included Components",
+        "details/Included Components?",
+        "details/What's in the box"
+      ]
+    },
+    "hasPriceRange": {
+      "triples": 374315,
+      "distinct_raw": 11965,
+      "distinct_normalized": 6,
+      "reduction_pct": 99.9,
+      "sources": [
+        "price"
+      ]
+    },
+    "hasRatingLevel": {
+      "triples": 801384,
+      "distinct_raw": 41,
+      "distinct_normalized": 4,
+      "reduction_pct": 90.2,
+      "sources": [
+        "average_rating"
+      ]
+    },
+    "hasPopularity": {
+      "triples": 801384,
+      "distinct_raw": 5095,
+      "distinct_normalized": 5,
+      "reduction_pct": 99.9,
+      "sources": [
+        "rating_number"
+      ]
+    },
+    "hasCraftType": {
+      "triples": 86708,
+      "distinct_raw": 17518,
+      "distinct_normalized": 2601,
+      "reduction_pct": 85.2,
+      "sources": [
+        "details/Craft Type",
+        "details/Product Type",
+        "details/Item Type Name",
+        "details/Theme"
+      ]
+    }
+  },
+  "op_stats": {
+    "hasAgeRange:below_support": 1192,
+    "hasAgeRange:canon": 122,
+    "hasAgeRange:mapped": 242785,
+    "hasAgeRange:split_smart": 22228,
+    "hasBrand:below_support": 63243,
+    "hasBrand:canon": 35816,
+    "hasBrand:etiquette_retiree": 300,
+    "hasBrand:folded_prefix": 38010,
+    "hasBrand:role_retire": 2374,
+    "hasCareInstruction:below_support": 524,
+    "hasCareInstruction:canon": 62,
+    "hasCareInstruction:split_smart": 2439,
+    "hasCategory:canon": 5,
+    "hasCategory:split_smart": 1483144,
+    "hasClosureType:below_support": 225,
+    "hasClosureType:canon": 31,
+    "hasClosureType:mapped": 14708,
+    "hasClosureType:split_smart": 192,
+    "hasColor:below_support": 38982,
+    "hasColor:canon": 880,
+    "hasColor:mapped": 309078,
+    "hasColor:prefix_mapped": 565350,
+    "hasCountryOfOrigin:below_support": 92,
+    "hasCountryOfOrigin:mapped": 148026,
+    "hasCraftType:below_support": 16032,
+    "hasCraftType:canon": 198,
+    "hasDepartment:below_support": 664,
+    "hasDepartment:canon": 11,
+    "hasDepartment:mapped": 55724,
+    "hasDepartment:split_smart": 433,
+    "hasFinish:below_support": 408,
+    "hasFinish:canon": 86,
+    "hasFinish:folded_prefix": 389,
+    "hasFinish:mapped": 37196,
+    "hasFinish:split_smart": 537,
+    "hasIncludedComponent:below_support": 16907,
+    "hasIncludedComponent:canon": 478,
+    "hasIncludedComponent:split_smart": 8791,
+    "hasItemForm:canon": 233,
+    "hasItemForm:split_smart": 2961,
+    "hasMaterial:canon": 748,
+    "hasMaterial:prefix_mapped": 731942,
+    "hasMountingType:below_support": 431,
+    "hasMountingType:canon": 1544,
+    "hasMountingType:mapped": 22523,
+    "hasMountingType:split_smart": 6552,
+    "hasPowerSource:below_support": 113,
+    "hasPowerSource:canon": 15,
+    "hasPowerSource:mapped": 9226,
+    "hasPowerSource:split_smart": 328,
+    "hasPriceRange:unparsed": 320,
+    "hasReusability:mapped": 27387,
+    "hasSize:canon": 1034,
+    "hasSize:dimension": 87959,
+    "hasSize:mapped": 33772,
+    "hasSpecialFeature:below_support": 4726,
+    "hasSpecialFeature:canon": 901,
+    "hasStyle:below_support": 8807,
+    "hasStyle:canon": 501,
+    "products_dropped_no_subject": 62
+  },
+  "files": {
+    "kg": "out_final/Arts_Crafts_and_Sewing.kg",
+    "link": "out_final/Arts_Crafts_and_Sewing.link",
+    "text": "out_final/Arts_Crafts_and_Sewing.text",
+    "image": "out_final/Arts_Crafts_and_Sewing.image",
+    "valuemap": "out_final/Arts_Crafts_and_Sewing.valuemap.json"
+  }
+}

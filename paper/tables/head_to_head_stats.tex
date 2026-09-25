@@ -1,0 +1,17 @@
+% GENERE PAR paper/head_to_head_stats.py -- NE PAS EDITER A LA MAIN
+\begin{table}[t]
+\centering
+\caption{The four graphs of the head-to-head: Amazon-KG v2.0 and \resourcename{} rebuilt on the same items. Triples per item count only triples whose head is an item; Amazon-KG also carries triples between intermediate entities.}
+\label{tab:faceaface_stats}
+\small
+\begin{tabular}{llrrrrr}
+\toprule
+Category & Graph & Triples & Relations & Entities & Items with $\geq 1$ triple & Triples/item \\
+\midrule
+Books & Amazon-KG v2.0 & 80\,684 & 20 & 35\,995 & 8\,696 (100.0\%) & 8.00 \\
+Books & \resourcename & 74\,387 & 11 & 17\,425 & 8\,693 (100.0\%) & 8.56 \\
+Movies \& TV & Amazon-KG v2.0 & 151\,515 & 20 & 53\,096 & 4\,896 (100.0\%) & 21.81 \\
+Movies \& TV & \resourcename & 65\,249 & 13 & 25\,988 & 4\,792 (97.9\%) & 13.62 \\
+\bottomrule
+\end{tabular}
+\end{table}

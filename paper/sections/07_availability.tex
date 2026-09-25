@@ -1,0 +1,30 @@
+% =============================================================================
+% DISPONIBILITE -- section obligatoire pour ECIR (critere "Availability").
+% L'appel exige : URL permanente, licence ouverte, documentation, tutoriel, et
+% ressource ACCESSIBLE AUX RELECTEURS pendant la relecture (lien anonyme).
+%
+% A FAIRE AVANT SOUMISSION : deposer, remplacer \zenodoDOI dans main.tex,
+% verifier le lien de relecture depuis une session privee, faire confirmer la
+% licence par la tutelle.
+% =============================================================================
+
+\section{Availability and Maintenance}
+\label{sec:availability}
+
+The resource is deposited on Zenodo under DOI
+\texttt{\zenodoDOI}\footnote{\url{\zenodoURL}}, versioned and preserved
+independently of any institution of ours, each version carrying its own DOI
+under one concept DOI. Three kinds of content are released under distinct
+terms. The \emph{normalised attributes}, the value maps and the audit reports
+are ours: CC~BY~4.0, code under MIT. Product \emph{titles and descriptions} are
+carried verbatim from Amazon Reviews 2023~\cite{hou2024amazonreviews}, which
+its authors distribute publicly for research without stating a licence; we pass
+them on for research use with attribution, and the pipeline rebuilds them from
+the upstream dump. The \emph{images} are URLs only, never pixels: they are
+copyrighted works of sellers, and we will honour any takedown request. Code is
+at \url{\repoURL}: one Python script needing only a YAML parser, a README with
+the file formats, loading code and rebuild commands, the relation vocabulary per
+category, and every audit report. We commit to rebuilding against future
+releases of Amazon Reviews and to tracking corrections as public issues; the
+pipeline being deterministic and cheap, a reported error can be fixed and the
+category republished in hours.

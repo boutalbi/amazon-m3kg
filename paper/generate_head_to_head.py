@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+r"""Table du face-a-face Amazon-KG v2.0 / Amazon-M3KG (memes produits, memes
+interactions, seul le graphe change) pour la section 6.
+
+Sources :
+  M3KG      : C:/Users/Bouta/PycharmProjects/M3KG_vs_AmazonKG/results/*.json
+              (run_all.py, 3 graines)
+  Amazon-KG : idem (relance dans le meme environnement, memes graines)
+
+Ecrit paper/tables/head_to_head.tex : Recall@20 et NDCG@20, moyenne +- ecart-type
+sur les graines, une colonne par graphe, le meilleur des deux en gras ; et
+les macros \nbGrainesFace, \nbAlgosFace dans numbers.tex.
+"""
+import glob
+import io
+import json
+import os
+import re
+import statistics
+import sys
+
+RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+EXP = r"C:/Users/Bouta/PycharmProjects/M3KG_vs_AmazonKG"
+LOGS_TR = r"C:/Users/Bouta/PycharmProjects/TensorRec/log"
+TEX = os.path.join(RACINE, "paper", "tables", "head_to_head.tex")
+CHIFFRES = os.path.join(RACINE, "paper", "tables", "numbers.tex")
+ALGOS = ["CKE", "CFKG", "KGCN", "RippleNet"]   # KGNNLS = KGCN (notes binaires) ; KTUP, MKR retires
+# Ces deux-la ne lisent aucun graphe. Le .inter etant identique dans les deux
+# dossiers, une seule valeur par categorie, etalee sur les deux colonnes : elle
+# dit ce que valent ces items sans graphe du tout.
+SANS_GRAPHE = ["BPR", "LightGCN"]
+_TEST = re.compile(r"test result: OrderedDict\(\[(.*)\]\)")
+_KV = re.compile(r"\('([a-z]+@\d+)', ([0-9.]+)\)")
+
+
+def runs_experience():
+    out = {}
+    for f in glob.glob(os.path.join(EXP, "results", "*.json")):
+        r = json.load(io.open(f, encoding="utf-8"))
+        out.setdefault((r["algo"], r["dataset"]), []).append(r["test_result"])
+    return out
+
+
+def runs_journaux():
+    out = {}
+    for f in sorted(glob.glob(os.path.join(LOGS_TR, "*", "*Amazon-KG-5core*.log")), key=os.path.getmtime):
+        algo = os.path.basename(os.path.dirname(f))
+        m = re.search(r"Amazon-KG-5core-(Books|Movies_and_TV)", os.path.basename(f))
+        if not m:
+            continue
+        t = _TEST.findall(io.open(f, encoding="utf-8", errors="replace").read())
+        if not t:
+            continue
+        res = {k: float(v) for k, v in _KV.findall(t[-1])}
+        if "recall@20" in res:
+            out[(algo, "Amazon-KG-5core-" + m.group(1))] = [res]   # le plus recent gagne
+    return out
+
+
+def cellule(rs, m):
+    """(moyenne, ecart-type, texte moyenne, texte ecart-type) -- l'ecart-type
+    va sur une seconde ligne sous la valeur, pour tenir dans la largeur."""
+    vals = [r[m] for r in rs if m in r]
+    if not vals:
+        return None, 0.0, "", ""
+    if len(vals) == 1:
+        return vals[0], 0.0, "%.4f" % vals[0], ""
+    return (statistics.mean(vals), statistics.stdev(vals), "%.4f" % statistics.mean(vals),
+            "{\\tiny$\\pm$%.4f}" % statistics.stdev(vals))
+
+
+def main():
+    # Uniquement les JSON de l'experience : les journaux TensorRec melangent
+    # plusieurs modeles dans un meme fichier (attribution fausse, cf. 14/09).
+    runs = runs_experience()
+    t = []
+    a = t.append
+    a(r"% GENERE PAR paper/generate_head_to_head.py -- NE PAS EDITER A LA MAIN")
+    a(r"\begin{table}[t]")
+    a(r"\centering")
+    a(r"\caption{Head-to-head on the exact items and interactions of Amazon-KG v2.0: "
+      r"the same model, the same splits, either graph. Recall@20 and NDCG@20 on the "
+      r"test split, mean$\pm$std over \nbGrainesFace{} seeds; bold marks the better "
+      r"graph when the gap exceeds both standard deviations. The two models above the "
+      r"rule read no graph, so one value per category is reported across both columns; "
+      r"they say what these items are worth without any graph at all. KGNNLS coincides "
+      r"with KGCN on binarised interactions and is not reported separately.}")
+    a(r"\label{tab:faceaface}")
+    a(r"\setlength{\tabcolsep}{3pt}")
+    a(r"\scriptsize")
+    a(r"\begin{tabular}{l" + "rrrr" * 2 + "}")
+    a(r"\toprule")
+    a(r" & \multicolumn{4}{c}{Books} & \multicolumn{4}{c}{Movies \& TV} \\")
+    a(r"\cmidrule(lr){2-5} \cmidrule(lr){6-9}")
+    a(r" & \multicolumn{2}{c}{Recall@20} & \multicolumn{2}{c}{NDCG@20} & \multicolumn{2}{c}{Recall@20} & \multicolumn{2}{c}{NDCG@20} \\")
+    a(r"Model & A-KG & M3KG & A-KG & M3KG & A-KG & M3KG & A-KG & M3KG \\")
+    a(r"\midrule")
+
+    # Sans graphe d'abord : la ligne de base que les modeles a graphe doivent
+    # battre pour que le graphe serve a quelque chose.
+    n_sans = 0
+    for algo in SANS_GRAPHE:
+        cells, stds = [], []
+        vu = False
+        for cat in ("Books", "Movies_and_TV"):
+            for m in ("recall@20", "ndcg@20"):
+                rs = (runs.get((algo, "M3KG-AKGsubset-" + cat), [])
+                      or runs.get((algo, "Amazon-KG-5core-" + cat), []))
+                v, e, s, d = cellule(rs, m)
+                if rs:
+                    vu = True
+                cells.append(r"\multicolumn{2}{c}{%s}" % (s or "---"))
+                stds.append(r"\multicolumn{2}{c}{%s}" % d)
+        n_sans += 1 if vu else 0
+        porte = any("{}" not in x for x in stds)
+        a(r"%s & %s \\%s" % (algo, " & ".join(cells), "[-1pt]" if porte else ""))
+        if porte:
+            a(r" & %s \\" % " & ".join(stds))
+    if SANS_GRAPHE:
+        a(r"\midrule")
+
+    n_graines = set()
+    n_algos = 0
+    for i_algo, algo in enumerate(ALGOS):
+        cells, stds = [], []
+        vu = False
+        for cat in ("Books", "Movies_and_TV"):
+            for m in ("recall@20", "ndcg@20"):
+                ra = runs.get((algo, "Amazon-KG-5core-" + cat), [])
+                rm = runs.get((algo, "M3KG-AKGsubset-" + cat), [])
+                va, ea, sa, da = cellule(ra, m)
+                vm, em, sm, dm = cellule(rm, m)
+                if rm:
+                    n_graines.add(len(rm))
+                    vu = True
+                # gras seulement si l'ecart depasse le plus grand des deux
+                # ecarts-types : une difference dans le bruit n'a pas de gagnant
+                if va is not None and vm is not None and abs(vm - va) > max(ea, em):
+                    if vm > va:
+                        sm = r"\textbf{%s}" % sm
+                    else:
+                        sa = r"\textbf{%s}" % sa
+                cells += [sa or "---", sm or "---"]
+                stds += [da, dm]
+        n_algos += 1 if vu else 0
+        if i_algo:
+            a(r"\addlinespace[2pt]")
+        a(r"%s & %s \\[-1pt]" % (algo, " & ".join(cells)))
+        a(r" & %s \\" % " & ".join(stds))
+    a(r"\bottomrule")
+    a(r"\end{tabular}")
+    a(r"\end{table}")
+    os.makedirs(os.path.dirname(TEX), exist_ok=True)
+    io.open(TEX, "w", encoding="utf-8").write("\n".join(t) + "\n")
+    if os.path.exists(CHIFFRES):
+        s = io.open(CHIFFRES, encoding="utf-8").read()
+        s = "\n".join(l for l in s.splitlines() if "Face}" not in l)
+        s += ("\n\\newcommand{\\nbGrainesFace}{%d}\n\\newcommand{\\nbAlgosFace}{%d}\n"
+              "\\newcommand{\\nbAlgosSansGrapheFace}{%d}\n"
+              % (max(n_graines) if n_graines else 0, n_algos, n_sans))
+        io.open(CHIFFRES, "w", encoding="utf-8").write(s)
+    print("ecrit %s : %d algos avec resultats M3KG, graines %s" % (TEX, n_algos, sorted(n_graines)))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

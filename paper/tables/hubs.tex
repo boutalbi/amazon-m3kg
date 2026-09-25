@@ -1,0 +1,17 @@
+% GENERE PAR paper/hub_stats.py -- NE PAS EDITER A LA MAIN
+\begin{table}[t]
+\centering
+\caption{Hub entities of the four head-to-head graphs. \textbf{Largest} is the number of items attached to the single most connected entity; \textbf{Top 1\,\%} the share of the item-to-item connectivity the highest-degree percentile accounts for; \textbf{Pruned} the share of triples lost when every entity attached to more than \num{10}\,\% of the items is dropped, the same rule on both sides.}
+\label{tab:hubs}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Category & Graph & Items & Largest & Top 1\,\% & Pruned \\
+\midrule
+Books & Amazon-KG v2.0 & 8\,696 & 557 (6.4\%) & 89.2\% & 0.0\% \\
+Books & \resourcename & 8\,696 & 8\,673 (99.7\%) & 99.9\% & 51.7\% \\
+Movies \& TV & Amazon-KG v2.0 & 4\,896 & 1\,614 (33.0\%) & 95.2\% & 3.7\% \\
+Movies \& TV & \resourcename & 4\,896 & 4\,658 (95.1\%) & 99.9\% & 32.2\% \\
+\bottomrule
+\end{tabular}
+\end{table}

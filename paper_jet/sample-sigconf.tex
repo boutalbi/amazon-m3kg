@@ -1,0 +1,310 @@
+%%
+%% This is file `sample-sigconf.tex',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% samples.dtx  (with options: `all,proceedings,bibtex,sigconf')
+%% 
+%% IMPORTANT NOTICE:
+%% 
+%% For the copyright see the source file.
+%% 
+%% Any modified versions of this file must be renamed
+%% with new filenames distinct from sample-sigconf.tex.
+%% 
+%% For distribution of the original source see the terms
+%% for copying and modification in the file samples.dtx.
+%% 
+%% This generated file may be distributed as long as the
+%% original source files, as listed above, are part of the
+%% same distribution. (The sources need not necessarily be
+%% in the same archive or directory.)
+%%
+%%
+%% Commands for TeXCount
+%TC:macro \cite [option:text,text]
+%TC:macro \citep [option:text,text]
+%TC:macro \citet [option:text,text]
+%TC:envir table 0 1
+%TC:envir table* 0 1
+%TC:envir tabular [ignore] word
+%TC:envir displaymath 0 word
+%TC:envir math 0 word
+%TC:envir comment 0 0
+%%
+%% The first command in your LaTeX source must be the \documentclass
+%% command.
+%%
+%% For submission and review of your manuscript please change the
+%% command to \documentclass[manuscript, screen, review]{acmart}.
+%%
+%% When submitting camera ready or to TAPS, please change the command
+%% to \documentclass[sigconf]{acmart} or whichever template is required
+%% for your publication.
+%%
+%%
+\documentclass[sigconf]{acmart}
+%%
+%% \BibTeX command to typeset BibTeX logo in the docs
+\AtBeginDocument{%
+  \providecommand\BibTeX{{%
+    Bib\TeX}}}
+
+%% Rights management information.  This information is sent to you
+%% when you complete the rights form.  These commands have SAMPLE
+%% values in them; it is your responsibility as an author to replace
+%% the commands and values with those provided to you when you
+%% complete the rights form.
+\setcopyright{acmlicensed}
+\copyrightyear{2018}
+\acmYear{2018}
+\acmDOI{XXXXXXX.XXXXXXX}
+%% These commands are for a PROCEEDINGS abstract or paper.
+\acmConference[Conference acronym 'XX]{Make sure to enter the correct
+  conference title from your rights confirmation email}{June 03--05,
+  2018}{Woodstock, NY}
+%%
+%%  Uncomment \acmBooktitle if the title of the proceedings is different
+%%  from ``Proceedings of ...''!
+%%
+%%\acmBooktitle{Woodstock '18: ACM Symposium on Neural Gaze Detection,
+%%  June 03--05, 2018, Woodstock, NY}
+\acmISBN{978-1-4503-XXXX-X/2018/06}
+
+
+%%
+%% Submission ID.
+%% Use this when submitting an article to a sponsored event. You'll
+%% receive a unique submission ID from the organizers
+%% of the event, and this ID should be used as the parameter to this command.
+%%\acmSubmissionID{123-A56-BU3}
+
+%%
+%% For managing citations, it is recommended to use bibliography
+%% files in BibTeX format.
+%%
+%% You can then either use BibTeX with the ACM-Reference-Format style,
+%% or BibLaTeX with the acmnumeric or acmauthoryear sytles, that include
+%% support for advanced citation of software artefact from the
+%% biblatex-software package, also separately available on CTAN.
+%%
+%% Look at the sample-*-biblatex.tex files for templates showcasing
+%% the biblatex styles.
+%%
+
+%%
+%% The majority of ACM publications use numbered citations and
+%% references.  The command \citestyle{authoryear} switches to the
+%% "author year" style.
+%%
+%% If you are preparing content for an event
+%% sponsored by ACM SIGGRAPH, you must use the "author year" style of
+%% citations and references.
+%% Uncommenting
+%% the next command will enable that style.
+%%\citestyle{acmauthoryear}
+
+
+%%
+%% end of the preamble, start of the body of the document source.
+\begin{document}
+
+%%
+%% The "title" command has an optional parameter,
+%% allowing the author to define a "short title" to be used in page headers.
+\title{Amazon-M3KG: A Multimodal, Metadata-derived, Multi-domain Knowledge Graph Amazon Dataset.}
+
+%%
+%% The "author" command and its associated commands are used to define
+%% the authors and their affiliations.
+%% Of note is the shared affiliation of the first two authors, and the
+%% "authornote" and "authornotemark" commands
+%% used to denote shared contribution to the research.
+
+
+%%
+%% By default, the full list of authors will be used in the page
+%% headers. Often, this list is too long, and will overlap
+%% other information printed in the page headers. This command allows
+%% the author to define a more concise list
+%% of authors' names for this purpose.
+%\renewcommand{\shortauthors}{Trovato et al.}
+
+%%
+%% The abstract is a short summary of the work to be presented in the
+%% article.
+\begin{abstract}
+Cross-domain recommendation (CDR) faces significant challenges due to data sparsity and the cold-start problem. While knowledge graphs (KGs) offer promising solutions by providing structured semantic information, existing KG-enhanced datasets suffer from limitations such as sparse entity linking, noisy relations, limited domain coverage, and lack of multimodal integration. This paper introduces \textbf{Amazon-M3KG}, a novel multimodal knowledge graph dataset designed to overcome these limitations. Amazon-M3KG is constructed by processing Amazon metadata and employing Large Language Model (LLM) prompting to extract coherent, normalized triples across diverse product domains. Unlike previous datasets, Amazon-M3KG provides high-quality entity alignments, normalized relations, and multimodal integration (textual, visual, and structural knowledge) for items beyond traditional domains like books and movies. We detail the dataset construction methodology, provide comprehensive statistical analyses, and demonstrate its utility through benchmark experiments with state-of-the-art KG-aware recommendation models. The dataset is publicly released to foster research in robust, knowledge-aware cross-domain recommender systems and availabel at \url{https://www. put the github link here}.
+\end{abstract}
+
+%%
+%% The code below is generated by the tool at http://dl.acm.org/ccs.cfm.
+%% Please copy and paste the code instead of the example below.
+%%
+\begin{CCSXML}
+<ccs2012>
+ <concept>
+  <concept_id>00000000.0000000.0000000</concept_id>
+  <concept_desc>Do Not Use This Code, Generate the Correct Terms for Your Paper</concept_desc>
+  <concept_significance>500</concept_significance>
+ </concept>
+ <concept>
+  <concept_id>00000000.00000000.00000000</concept_id>
+  <concept_desc>Do Not Use This Code, Generate the Correct Terms for Your Paper</concept_desc>
+  <concept_significance>300</concept_significance>
+ </concept>
+ <concept>
+  <concept_id>00000000.00000000.00000000</concept_id>
+  <concept_desc>Do Not Use This Code, Generate the Correct Terms for Your Paper</concept_desc>
+  <concept_significance>100</concept_significance>
+ </concept>
+ <concept>
+  <concept_id>00000000.00000000.00000000</concept_id>
+  <concept_desc>Do Not Use This Code, Generate the Correct Terms for Your Paper</concept_desc>
+  <concept_significance>100</concept_significance>
+ </concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Do Not Use This Code~Generate the Correct Terms for Your Paper}
+\ccsdesc[300]{Do Not Use This Code~Generate the Correct Terms for Your Paper}
+\ccsdesc{Do Not Use This Code~Generate the Correct Terms for Your Paper}
+\ccsdesc[100]{Do Not Use This Code~Generate the Correct Terms for Your Paper}
+
+%%
+%% Keywords. The author(s) should pick words that accurately describe
+%% the work being presented. Separate the keywords with commas.
+\keywords{Recommender Systems, Amazon Dataset, Knowledge Graphs, Multimodal data.}
+%% A "teaser" image appears between the author and affiliation
+%% information and the body of the document, and typically spans the
+%% page.
+
+
+\received{20 February 2007}
+\received[revised]{12 March 2009}
+\received[accepted]{5 June 2009}
+
+%%
+%% This command processes the author and affiliation and title
+%% information and builds the first part of the formatted document.
+\maketitle
+
+
+\section{Introduction}
+
+
+Incorporating multimodal item representations---such as textual descriptions, visual features, and structured knowledge---has become increasingly important in modern recommender systems. In cross-domain recommendation (CDR), where data sparsity and cold-start problems are prevalent, leveraging diverse modalities can enrich item profiling and facilitate robust knowledge transfer across domains~\cite{deldjoo2021multimodal,wang2020multimodal}. While traditional approaches rely primarily on interaction data or unstructured metadata, integrating structured knowledge from knowledge graphs (KGs) offers a promising avenue to capture semantic and relational cues that transcend domain boundaries.
+
+Knowledge graphs organize vast amounts of factual and relational information into structured triples (subject--predicate--object), where entities are nodes and their relationships are edges~\cite{ji2022survey}. This graph structure captures not only isolated facts but also rich interconnections among them, enabling more sophisticated querying and reasoning than flat tables or unstructured text. In recommendation systems, KGs allow us to enrich item representations through shared concepts, attributes, and entities~\cite{guo2020survey}. This multimodal, knowledge-aware paradigm not only improves recommendation accuracy but also enhances interpretability and user trust~\cite{tiddi2022explainable}.
+
+Cross-domain recommendation aims to improve recommendation performance in a target domain by transferring knowledge from auxiliary domains~\cite{zhu2021cross}. This is particularly valuable in real-world platforms where user interactions are sparse or imbalanced across domains. Knowledge graphs, which encode real-world facts as structured triples, provide a powerful mechanism for representing items and their interrelations in a machine-readable format~\cite{ji2022survey}. By aligning items with KG entities, recommender systems can exploit semantic attributes and relational paths to infer cross-domain preferences, thereby improving both accuracy and interpretability~\cite{wang2024amazonkg}. For example, shared attributes like actors, directors, genres, or topics can effectively bridge movie and book domains. Similarly, for product domains like clothing, attributes such as category, brand, style, and material are crucial for robust item representation.
+
+A growing body of research has explored the integration of knowledge graphs into recommendation frameworks. Early efforts such as \textbf{CKE} (Collaborative Knowledge base Embedding) jointly embed structural, textual, and visual knowledge to enrich item representations~\cite{zhang2016collaborative}. \textbf{RippleNet} propagates user preferences along KG paths, capturing multi-hop relational dependencies to refine user embeddings~\cite{wang2018ripplenet}. \textbf{KGAT} (Knowledge Graph Attention Network) employs graph attention mechanisms to model high-order connectivity and attribute-aware interactions~\cite{wang2019kgat}. More recent approaches like \textbf{CKAN} (Collaborative Knowledge-aware Attention Network) and \textbf{KGIN} (Knowledge Graph Intent Network) further incorporate intent modeling and relational attention to capture fine-grained user intents~\cite{wang2021ckan,wang2022kgin}. In the cross-domain setting, methods such as \textbf{CD-MF} leverage KG-derived semantic similarities to regularize matrix factorization across domains~\cite{fernandez2019addressing}, while \textbf{BiTGCF} uses graph convolutional networks to transfer user features via shared KG entities~\cite{liu2020cross}. These works collectively underscore the potential of KGs to enhance both single-domain and cross-domain recommendation through semantic enrichment and relational reasoning.
+
+Despite the proliferation of KG-aware recommendation algorithms, publicly available datasets that provide high-quality alignments between recommendation items and knowledge graph entities remain scarce. Existing resources include \textbf{KB4Rec}, which links MovieLens and Book-Crossing datasets with the Microsoft Satori KG~\cite{zhao2019kb4rec}, and \textbf{Amazon-Book-Movie}, which aligns Amazon product data with Freebase~\cite{he2020amazon}. However, these datasets often exhibit limitations such as sparse entity linking, narrow domain scope, or reliance on deprecated knowledge bases (e.g., Freebase). The recent \textbf{Amazon-KG} dataset~\cite{wang2024amazonkg} attempted to address these issues by connecting Amazon reviews to the DBpedia knowledge base for cross-domain recommendation between books and movies. While a valuable contribution, our analysis reveals several critical, unaddressed challenges that limit its utility and generalizability:
+\begin{enumerate}
+    \item \textbf{Lack of Relation Normalization and Missed Connections:} The extracted triples in Amazon-KG are not normalized, leading to missed relational connections between items. For instance, as shown in Figure~\ref{fig:normalisationProblem}, while the movies \textit{``Stone''} and \textit{``Prison Song''} share a strong connection through the contributor Robert De Niro, no link exists between them in the provided KG. Processing raw Amazon metadata, however, reveals multiple meaningful connections.
+    \begin{figure}[h!]
+     \hspace{-1cm}
+    \centering
+    \includegraphics[height = 4.5cm, width=5cm]{Figures/amazon_kg_v2_graph.png}
+    \hspace{-1cm}
+    \includegraphics[height = 4.5cm, width=5cm]{Figures/amazon_kg_v3_graph.png}
+
+    \caption{\textbf{Left}: Amazon-KG Knowledge graph including the two movies  \textit{"Stone"} and \textit{"Prison Song"}. Right: Knwoledge graph of the same two movies extracted from processed Amazon metadata.}
+    \label{fig:normalisationProblem}
+    \end{figure}
+
+
+
+\item \textbf{Presence of Noisy and Inconsistent Relations:} The dataset contains a vast amount of knowledge that can be informative but is often noisy. For example, Figure~\ref{fig:LinksProblem} shows the KG for two books by J.K. Rowling. Beyond the basic author link, the graph is populated with numerous subject relations (e.g., \textit{``Fiction\_set\_in\_1995''}, \textit{``Fiction\_set\_in\_1994''}) that are inconsistent and offer limited semantic value for recommendation. A significant issue is that the generic \textit{subject} relationship appears with high frequency but conveys heterogeneous information—sometimes referring to the author, other times to the genre, theme, or temporal setting—all under the same relation name. This lack of semantic specificity reduces the informativeness of these connections and introduces ambiguity in cross-domain knowledge transfer.
+
+  \begin{figure}[h!]
+    \hspace{-1cm}
+    \centering
+    \includegraphics[height = 4.5cm, width=4.5cm]{Figures/amazon_kg_v2_graph_books.png}
+    \hspace{-0.5cm}
+    \includegraphics[height = 4.5cm, width=4.5cm]{Figures/amazon_kg_v3_graph_books.png}
+     \vspace{-0.5cm}
+    \caption{\textbf{Left}: Amazon-KG Knowledge graph including the two books  \textit{"The Casual Vacancy"} and \textit{"Harry Potter and the Goblet of Fire"}. Right: Knwoledge graph of the same two books extracted from processed Amazon metadata.}
+    \label{fig:LinksProblem}
+    \end{figure}
+
+    \item \textbf{Limited Domain Applicability:} The pipeline proposed by Amazon-KG for extracting triples from DBpedia is applicable only to a narrow set of product types (e.g., Movies, Books, Music, Games). It fails for broader categories such as clothing, sports, or baby products, as DBpedia lacks comprehensive coverage for these items. As illustrated in Figure~\ref{fig:itemTypeProblem}, constructing a KG for such domains necessitates extracting structured knowledge directly from the rich metadata available on platforms like Amazon.
+      \begin{figure}[h!]
+        \vspace{-0.7cm}
+    \centering
+    \includegraphics[height = 8cm, width=9cm]{Figures/amazon_kg_sports_graph.png}
+     \vspace{-0.5cm}
+    \caption{ Knowledge graph of three sport products sharing some common infromation.}
+    \label{fig:itemTypeProblem}
+    \end{figure}
+
+\item \textbf{Underutilization of Textual Descriptions:} The textual descriptions in item metadata represent an untapped resource for KG enrichment. By employing Large Language Model (LLM) prompting, we can extract consistent and informative triples that are not present in existing KGs. For instance, applying this to the books in Figure~\ref{fig:LLMprompting} allows for the creation of a significantly more informative and coherent knowledge graph, as conceptualized in Figure~\ref{fig:llm_enriched}.
+
+\end{enumerate}
+
+Furthermore, few existing datasets support truly \textit{multimodal} KG integration---where textual, visual, and structural knowledge are jointly aligned---which is essential for advancing next-generation, knowledge-aware CDR systems.
+To address these gaps, this work introduces \textbf{Amazon-M3KG}, a novel, challenging resource: a \textbf{coherent, normalized, and broadly applicable cross-domain recommendation dataset}. We detail its construction, which leverages processed Amazon metadata and LLM-based enrichment to create high-quality, domain-agnostic knowledge graphs. This dataset is designed to foster the development of more robust and generalizable knowledge-aware CDR algorithms.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\section{Amazon-M3KG Dataset Construction}
+
+\subsection{Extracting KG Triples from Metadata Details }
+\subsubsection{Attributs Selection}
+\subsubsection{Attributs Extraction}
+
+
+\subsection{Triples Normalization}
+\subsubsection{Attribut Names Normalization}
+\subsubsection{Values Normalization}
+
+
+\subsection{Triples Extraction Using LLM Prompting }
+
+
+
+\begin{table}[h!]
+  \caption{Frequency of Special Characters}
+  \label{tab:freq}
+  \begin{tabular}{ccl}
+    \toprule
+    Datasets &From metadata& From LLM prompting\\
+    \midrule
+    Movies & 1 in 1,000& For Swedish names\\
+    Books & 1 in 5& Common in math\\
+    Clothings & 4 in 5 & Used in business\\
+    Sports & 1 in 40,000& Unexplained usage\\   
+    Baby & 1 in 40,000& Unexplained usage\\
+  \bottomrule
+\end{tabular}
+\end{table}
+
+
+\bibliographystyle{acm}
+%\balance
+\bibliography{software}
+
+\end{document}
+%\endinput
+%%
+%% End of file `sample-sigconf.tex'.
+%7245456313
+
+%Moreover, KGs enable multi-hop reasoning, allowing systems to traverse relational paths that connect items across seemingly disparate domains \cite{wang2018ripplenet,wang2019kgat}.
+
+\begin{figure} [h!]
+
+    \centering
+    \includegraphics[width=0.5\linewidth]{Figures/amazon_kg_v3_graph_books.png}
+    
+    \caption{Enriched Books Knowledge graph with LLM Prompting.}
+    \label{fig:llm_enriched}
+\end{figure}
+\end{enumerate}

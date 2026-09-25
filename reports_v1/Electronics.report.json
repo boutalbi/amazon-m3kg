@@ -1,0 +1,450 @@
+{
+  "category": "Electronics",
+  "generated": "2026-09-09 23:44:33",
+  "script_version": "1.0",
+  "inputs": [
+    "C:/Users/Bouta/Downloads/meta_Electronics.jsonl.gz"
+  ],
+  "two_passes": true,
+  "products_read": 1610012,
+  "products_kept": 1609896,
+  "triples": 17529772,
+  "avg_triples_per_product": 10.89,
+  "text_lines": 1609792,
+  "image_lines": 1609532,
+  "homonym_names": 37551,
+  "relations": {
+    "hasMainCategory": {
+      "triples": 1503566,
+      "distinct_raw": 42,
+      "distinct_normalized": 42,
+      "reduction_pct": 0.0,
+      "sources": [
+        "main_category"
+      ]
+    },
+    "hasCategory": {
+      "triples": 6197130,
+      "distinct_raw": 1200,
+      "distinct_normalized": 829,
+      "reduction_pct": 30.9,
+      "sources": [
+        "categories"
+      ]
+    },
+    "hasBrand": {
+      "triples": 1486501,
+      "distinct_raw": 163157,
+      "distinct_normalized": 51774,
+      "reduction_pct": 68.3,
+      "sources": [
+        "details/Brand",
+        "details/Brand Name",
+        "details/Manufacturer",
+        "store"
+      ]
+    },
+    "hasColor": {
+      "triples": 612501,
+      "distinct_raw": 107332,
+      "distinct_normalized": 1832,
+      "reduction_pct": 98.3,
+      "sources": [
+        "details/Color",
+        "details/Colour",
+        "details/Color Name",
+        "details/*Color*"
+      ]
+    },
+    "hasMaterial": {
+      "triples": 263710,
+      "distinct_raw": 10720,
+      "distinct_normalized": 2900,
+      "reduction_pct": 72.9,
+      "sources": [
+        "details/Material",
+        "details/Material Type",
+        "details/Fabric Type",
+        "details/Outer Material",
+        "details/*Material*"
+      ]
+    },
+    "hasDepartment": {
+      "triples": 73004,
+      "distinct_raw": 3373,
+      "distinct_normalized": 470,
+      "reduction_pct": 86.1,
+      "sources": [
+        "details/Department",
+        "details/Target Audience",
+        "details/Gender",
+        "details/Target gender",
+        "details/Suggested Users"
+      ]
+    },
+    "hasStyle": {
+      "triples": 170081,
+      "distinct_raw": 14045,
+      "distinct_normalized": 877,
+      "reduction_pct": 93.8,
+      "sources": [
+        "details/Style",
+        "details/Style Name",
+        "details/Theme",
+        "details/Pattern",
+        "details/Occasion",
+        "details/Shape"
+      ]
+    },
+    "hasItemForm": {
+      "triples": 25081,
+      "distinct_raw": 470,
+      "distinct_normalized": 361,
+      "reduction_pct": 23.2,
+      "sources": [
+        "details/Item Form",
+        "details/Product Form",
+        "details/Format",
+        "details/Package Type",
+        "details/Unit Count Type"
+      ]
+    },
+    "hasSpecialFeature": {
+      "triples": 678688,
+      "distinct_raw": 48939,
+      "distinct_normalized": 5582,
+      "reduction_pct": 88.6,
+      "sources": [
+        "details/Special Feature",
+        "details/Special Features",
+        "details/Product Benefits",
+        "details/Recommended Uses For Product",
+        "details/Specific Uses For Product"
+      ]
+    },
+    "hasAgeRange": {
+      "triples": 62247,
+      "distinct_raw": 851,
+      "distinct_normalized": 94,
+      "reduction_pct": 89.0,
+      "sources": [
+        "details/Age Range (Description)",
+        "details/Age Range Description",
+        "details/Target Age Range",
+        "details/Manufacturer recommended age",
+        "details/Age Range"
+      ]
+    },
+    "hasPackSize": {
+      "triples": 214371,
+      "distinct_raw": 1077,
+      "distinct_normalized": 5,
+      "reduction_pct": 99.5,
+      "sources": [
+        "details/Number of Items",
+        "details/Number Of Items",
+        "details/Number of Pieces",
+        "details/Unit Count",
+        "details/Item Package Quantity",
+        "details/Number of Sets"
+      ]
+    },
+    "hasCountryOfOrigin": {
+      "triples": 143669,
+      "distinct_raw": 125,
+      "distinct_normalized": 66,
+      "reduction_pct": 47.2,
+      "sources": [
+        "details/Country of Origin",
+        "details/Country/Region of Origin",
+        "details/Country/Region of origin",
+        "details/Made in"
+      ]
+    },
+    "hasCareInstruction": {
+      "triples": 14604,
+      "distinct_raw": 490,
+      "distinct_normalized": 49,
+      "reduction_pct": 90.0,
+      "sources": [
+        "details/Care Instructions",
+        "details/Care instructions",
+        "details/Product Care Instructions",
+        "details/Cleaning Method"
+      ]
+    },
+    "hasClosureType": {
+      "triples": 14964,
+      "distinct_raw": 241,
+      "distinct_normalized": 38,
+      "reduction_pct": 84.2,
+      "sources": [
+        "details/Closure Type",
+        "details/Closure",
+        "details/Fastening Type"
+      ]
+    },
+    "hasMountingType": {
+      "triples": 124191,
+      "distinct_raw": 4804,
+      "distinct_normalized": 340,
+      "reduction_pct": 92.9,
+      "sources": [
+        "details/Mounting Type",
+        "details/Installation Type",
+        "details/Installation Method"
+      ]
+    },
+    "hasPowerSource": {
+      "triples": 107707,
+      "distinct_raw": 1302,
+      "distinct_normalized": 92,
+      "reduction_pct": 92.9,
+      "sources": [
+        "details/Power Source",
+        "details/Power Supply",
+        "details/Battery Type",
+        "details/Energy Source"
+      ]
+    },
+    "hasFinish": {
+      "triples": 32616,
+      "distinct_raw": 930,
+      "distinct_normalized": 122,
+      "reduction_pct": 86.9,
+      "sources": [
+        "details/Finish Type",
+        "details/Finish",
+        "details/Exterior Finish",
+        "details/Exterior",
+        "details/Surface Finish"
+      ]
+    },
+    "hasReusability": {
+      "triples": 32360,
+      "distinct_raw": 20,
+      "distinct_normalized": 16,
+      "reduction_pct": 20.0,
+      "sources": [
+        "details/Reusability",
+        "details/Reusable"
+      ]
+    },
+    "hasIncludedComponent": {
+      "triples": 92168,
+      "distinct_raw": 21037,
+      "distinct_normalized": 463,
+      "reduction_pct": 97.8,
+      "sources": [
+        "details/Included Components",
+        "details/Included Components?",
+        "details/What's in the box"
+      ]
+    },
+    "hasPriceRange": {
+      "triples": 526481,
+      "distinct_raw": 28900,
+      "distinct_normalized": 6,
+      "reduction_pct": 100.0,
+      "sources": [
+        "price"
+      ]
+    },
+    "hasRatingLevel": {
+      "triples": 1609896,
+      "distinct_raw": 41,
+      "distinct_normalized": 4,
+      "reduction_pct": 90.2,
+      "sources": [
+        "average_rating"
+      ]
+    },
+    "hasPopularity": {
+      "triples": 1609896,
+      "distinct_raw": 10508,
+      "distinct_normalized": 5,
+      "reduction_pct": 100.0,
+      "sources": [
+        "rating_number"
+      ]
+    },
+    "hasCompatibility": {
+      "triples": 708736,
+      "distinct_raw": 50977,
+      "distinct_normalized": 37142,
+      "reduction_pct": 27.1,
+      "sources": [
+        "details/Compatible Devices",
+        "details/Compatible Phone Models",
+        "details/Cellular Technology",
+        "details/Compatible Models"
+      ]
+    },
+    "hasConnectivity": {
+      "triples": 483200,
+      "distinct_raw": 10394,
+      "distinct_normalized": 5323,
+      "reduction_pct": 48.8,
+      "sources": [
+        "details/Connectivity Technology",
+        "details/Wireless Communication Standard",
+        "details/Connector Type"
+      ]
+    },
+    "hasOperatingSystem": {
+      "triples": 91537,
+      "distinct_raw": 7119,
+      "distinct_normalized": 3219,
+      "reduction_pct": 54.8,
+      "sources": [
+        "details/Operating System",
+        "details/OS"
+      ]
+    },
+    "hasScreenSize": {
+      "triples": 128952,
+      "distinct_raw": 1579,
+      "distinct_normalized": 6,
+      "reduction_pct": 99.6,
+      "sources": [
+        "details/Screen Size",
+        "details/Display Size"
+      ]
+    },
+    "hasResolution": {
+      "triples": 37903,
+      "distinct_raw": 1450,
+      "distinct_normalized": 980,
+      "reduction_pct": 32.4,
+      "sources": [
+        "details/Resolution",
+        "details/Display Resolution Maximum",
+        "details/Maximum Display Resolution"
+      ]
+    },
+    "hasFormFactor": {
+      "triples": 213937,
+      "distinct_raw": 1609,
+      "distinct_normalized": 149,
+      "reduction_pct": 90.7,
+      "sources": [
+        "details/Form Factor",
+        "details/Shell Type",
+        "details/Style Type"
+      ]
+    },
+    "hasPlatform": {
+      "triples": 139457,
+      "distinct_raw": 6255,
+      "distinct_normalized": 176,
+      "reduction_pct": 97.2,
+      "sources": [
+        "details/Hardware Platform",
+        "details/Compatible Platform",
+        "details/Operating System"
+      ]
+    },
+    "hasProcessorBrand": {
+      "triples": 63770,
+      "distinct_raw": 560,
+      "distinct_normalized": 80,
+      "reduction_pct": 85.7,
+      "sources": [
+        "details/Processor Brand",
+        "details/Chipset Brand",
+        "details/CPU Manufacturer"
+      ]
+    },
+    "hasMemoryType": {
+      "triples": 66848,
+      "distinct_raw": 394,
+      "distinct_normalized": 68,
+      "reduction_pct": 82.7,
+      "sources": [
+        "details/Computer Memory Type",
+        "details/Memory Type",
+        "details/RAM Memory Technology"
+      ]
+    }
+  },
+  "op_stats": {
+    "hasAgeRange:below_support": 769,
+    "hasAgeRange:canon": 32,
+    "hasAgeRange:mapped": 118103,
+    "hasAgeRange:split_smart": 770,
+    "hasBrand:below_support": 96756,
+    "hasBrand:canon": 91993,
+    "hasBrand:etiquette_retiree": 316,
+    "hasBrand:folded_prefix": 61561,
+    "hasBrand:role_retire": 2114,
+    "hasCareInstruction:below_support": 433,
+    "hasCareInstruction:canon": 28,
+    "hasCareInstruction:split_smart": 1532,
+    "hasCategory:split_smart": 4469974,
+    "hasClosureType:below_support": 152,
+    "hasClosureType:canon": 1,
+    "hasClosureType:mapped": 26983,
+    "hasClosureType:split_smart": 952,
+    "hasColor:below_support": 55534,
+    "hasColor:canon": 1249,
+    "hasColor:mapped": 333009,
+    "hasColor:prefix_mapped": 1157161,
+    "hasCompatibility:canon": 49852,
+    "hasConnectivity:canon": 22935,
+    "hasCountryOfOrigin:below_support": 92,
+    "hasCountryOfOrigin:mapped": 283628,
+    "hasDepartment:below_support": 3152,
+    "hasDepartment:canon": 129,
+    "hasDepartment:mapped": 112471,
+    "hasDepartment:split_smart": 2376,
+    "hasFinish:below_support": 423,
+    "hasFinish:canon": 37,
+    "hasFinish:folded_prefix": 918,
+    "hasFinish:mapped": 33607,
+    "hasFinish:split_smart": 1453,
+    "hasFormFactor:below_support": 1522,
+    "hasFormFactor:canon": 1013,
+    "hasFormFactor:split_smart": 2679,
+    "hasIncludedComponent:below_support": 41421,
+    "hasIncludedComponent:canon": 3434,
+    "hasIncludedComponent:split_smart": 58109,
+    "hasItemForm:canon": 82,
+    "hasItemForm:split_smart": 954,
+    "hasMaterial:canon": 1528,
+    "hasMaterial:prefix_mapped": 436022,
+    "hasMemoryType:below_support": 609,
+    "hasMemoryType:canon": 1440,
+    "hasMountingType:below_support": 2688,
+    "hasMountingType:canon": 1058,
+    "hasMountingType:mapped": 127318,
+    "hasMountingType:split_smart": 11903,
+    "hasOperatingSystem:canon": 944,
+    "hasOperatingSystem:regex_mapped": 149844,
+    "hasPlatform:below_support": 3159,
+    "hasPlatform:canon": 4300,
+    "hasPlatform:split_smart": 19715,
+    "hasPowerSource:below_support": 1062,
+    "hasPowerSource:canon": 203,
+    "hasPowerSource:mapped": 187938,
+    "hasPowerSource:split_smart": 11610,
+    "hasPriceRange:unparsed": 532,
+    "hasProcessorBrand:below_support": 582,
+    "hasProcessorBrand:canon": 73,
+    "hasProcessorBrand:mapped": 121962,
+    "hasResolution:canon": 493,
+    "hasResolution:regex_mapped": 44264,
+    "hasReusability:mapped": 64684,
+    "hasSpecialFeature:below_support": 72784,
+    "hasSpecialFeature:canon": 27659,
+    "hasStyle:below_support": 10735,
+    "hasStyle:canon": 385,
+    "products_dropped_no_subject": 116
+  },
+  "files": {
+    "kg": "out_final/Electronics.kg",
+    "link": "out_final/Electronics.link",
+    "text": "out_final/Electronics.text",
+    "image": "out_final/Electronics.image",
+    "valuemap": "out_final/Electronics.valuemap.json"
+  }
+}

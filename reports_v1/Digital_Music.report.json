@@ -1,0 +1,327 @@
+{
+  "category": "Digital_Music",
+  "generated": "2026-09-09 13:31:11",
+  "script_version": "1.0",
+  "inputs": [
+    "C:/Users/Bouta/Downloads/meta_Digital_Music.jsonl.gz"
+  ],
+  "two_passes": true,
+  "products_read": 70537,
+  "products_kept": 70530,
+  "triples": 350066,
+  "avg_triples_per_product": 4.96,
+  "text_lines": 70464,
+  "image_lines": 70529,
+  "homonym_names": 1280,
+  "relations": {
+    "hasMainCategory": {
+      "triples": 70530,
+      "distinct_raw": 1,
+      "distinct_normalized": 1,
+      "reduction_pct": 0.0,
+      "sources": [
+        "main_category"
+      ]
+    },
+    "hasCategory": {
+      "triples": 13,
+      "distinct_raw": 8,
+      "distinct_normalized": 8,
+      "reduction_pct": 0.0,
+      "sources": [
+        "categories"
+      ]
+    },
+    "hasBrand": {
+      "triples": 27627,
+      "distinct_raw": 32427,
+      "distinct_normalized": 2384,
+      "reduction_pct": 92.6,
+      "sources": [
+        "details/Brand",
+        "details/Brand Name",
+        "details/Manufacturer",
+        "store"
+      ]
+    },
+    "hasDepartment": {
+      "triples": 36,
+      "distinct_raw": 25,
+      "distinct_normalized": 2,
+      "reduction_pct": 92.0,
+      "sources": [
+        "details/Department",
+        "details/Target Audience",
+        "details/Gender",
+        "details/Target gender",
+        "details/Suggested Users"
+      ]
+    },
+    "hasStyle": {
+      "triples": 232,
+      "distinct_raw": 19,
+      "distinct_normalized": 2,
+      "reduction_pct": 89.5,
+      "sources": [
+        "details/Style",
+        "details/Style Name",
+        "details/Theme",
+        "details/Pattern",
+        "details/Occasion",
+        "details/Shape"
+      ]
+    },
+    "hasItemForm": {
+      "triples": 30,
+      "distinct_raw": 18,
+      "distinct_normalized": 15,
+      "reduction_pct": 16.7,
+      "sources": [
+        "details/Item Form",
+        "details/Product Form",
+        "details/Format",
+        "details/Package Type",
+        "details/Unit Count Type"
+      ]
+    },
+    "hasSpecialFeature": {
+      "triples": 15,
+      "distinct_raw": 11,
+      "distinct_normalized": 2,
+      "reduction_pct": 81.8,
+      "sources": [
+        "details/Special Feature",
+        "details/Special Features",
+        "details/Product Benefits",
+        "details/Recommended Uses For Product",
+        "details/Specific Uses For Product"
+      ]
+    },
+    "hasAgeRange": {
+      "triples": 12,
+      "distinct_raw": 19,
+      "distinct_normalized": 1,
+      "reduction_pct": 94.7,
+      "sources": [
+        "details/Age Range (Description)",
+        "details/Age Range Description",
+        "details/Target Age Range",
+        "details/Manufacturer recommended age",
+        "details/Age Range"
+      ]
+    },
+    "hasPackSize": {
+      "triples": 124,
+      "distinct_raw": 7,
+      "distinct_normalized": 3,
+      "reduction_pct": 57.1,
+      "sources": [
+        "details/Number of Items",
+        "details/Number Of Items",
+        "details/Number of Pieces",
+        "details/Unit Count",
+        "details/Item Package Quantity",
+        "details/Number of Sets"
+      ]
+    },
+    "hasCountryOfOrigin": {
+      "triples": 2302,
+      "distinct_raw": 36,
+      "distinct_normalized": 17,
+      "reduction_pct": 52.8,
+      "sources": [
+        "details/Country of Origin",
+        "details/Country/Region of Origin",
+        "details/Country/Region of origin",
+        "details/Made in"
+      ]
+    },
+    "hasCareInstruction": {
+      "triples": 0,
+      "distinct_raw": 1,
+      "distinct_normalized": 0,
+      "reduction_pct": 100.0,
+      "sources": [
+        "details/Care Instructions",
+        "details/Care instructions",
+        "details/Product Care Instructions",
+        "details/Cleaning Method"
+      ]
+    },
+    "hasClosureType": {
+      "triples": 0,
+      "distinct_raw": 1,
+      "distinct_normalized": 0,
+      "reduction_pct": 100.0,
+      "sources": [
+        "details/Closure Type",
+        "details/Closure",
+        "details/Fastening Type"
+      ]
+    },
+    "hasMountingType": {
+      "triples": 0,
+      "distinct_raw": 2,
+      "distinct_normalized": 0,
+      "reduction_pct": 100.0,
+      "sources": [
+        "details/Mounting Type",
+        "details/Installation Type",
+        "details/Installation Method"
+      ]
+    },
+    "hasPowerSource": {
+      "triples": 0,
+      "distinct_raw": 4,
+      "distinct_normalized": 0,
+      "reduction_pct": 100.0,
+      "sources": [
+        "details/Power Source",
+        "details/Power Supply",
+        "details/Battery Type",
+        "details/Energy Source"
+      ]
+    },
+    "hasFinish": {
+      "triples": 0,
+      "distinct_raw": 2,
+      "distinct_normalized": 0,
+      "reduction_pct": 100.0,
+      "sources": [
+        "details/Finish Type",
+        "details/Finish",
+        "details/Exterior Finish",
+        "details/Exterior",
+        "details/Surface Finish"
+      ]
+    },
+    "hasReusability": {
+      "triples": 0,
+      "distinct_raw": 0,
+      "distinct_normalized": 0,
+      "reduction_pct": 0.0,
+      "sources": [
+        "details/Reusability",
+        "details/Reusable"
+      ]
+    },
+    "hasIncludedComponent": {
+      "triples": 144,
+      "distinct_raw": 30,
+      "distinct_normalized": 2,
+      "reduction_pct": 93.3,
+      "sources": [
+        "details/Included Components",
+        "details/Included Components?",
+        "details/What's in the box"
+      ]
+    },
+    "hasPriceRange": {
+      "triples": 40121,
+      "distinct_raw": 7197,
+      "distinct_normalized": 6,
+      "reduction_pct": 99.9,
+      "sources": [
+        "price"
+      ]
+    },
+    "hasRatingLevel": {
+      "triples": 70530,
+      "distinct_raw": 39,
+      "distinct_normalized": 4,
+      "reduction_pct": 89.7,
+      "sources": [
+        "average_rating"
+      ]
+    },
+    "hasPopularity": {
+      "triples": 70530,
+      "distinct_raw": 2374,
+      "distinct_normalized": 5,
+      "reduction_pct": 99.8,
+      "sources": [
+        "rating_number"
+      ]
+    },
+    "hasArtist": {
+      "triples": 47429,
+      "distinct_raw": 39483,
+      "distinct_normalized": 30047,
+      "reduction_pct": 23.9,
+      "sources": [
+        "details/Artist",
+        "details/Performer",
+        "details/Contributor",
+        "store"
+      ]
+    },
+    "hasRecordLabel": {
+      "triples": 20166,
+      "distinct_raw": 15049,
+      "distinct_normalized": 1269,
+      "reduction_pct": 91.6,
+      "sources": [
+        "details/Label",
+        "details/Record Label",
+        "details/Manufacturer"
+      ]
+    },
+    "hasGenre": {
+      "triples": 225,
+      "distinct_raw": 28,
+      "distinct_normalized": 1,
+      "reduction_pct": 96.4,
+      "sources": [
+        "details/Genre",
+        "details/Style",
+        "details/Format"
+      ]
+    }
+  },
+  "op_stats": {
+    "hasAgeRange:below_support": 31,
+    "hasAgeRange:mapped": 26,
+    "hasArtist:canon": 266,
+    "hasArtist:etiquette_retiree": 120977,
+    "hasArtist:person_rejected": 9420,
+    "hasArtist:role_retire": 105694,
+    "hasArtist:split_smart": 113,
+    "hasBrand:below_support": 25394,
+    "hasBrand:canon": 3099,
+    "hasBrand:etiquette_retiree": 65892,
+    "hasBrand:folded_prefix": 5172,
+    "hasBrand:role_retire": 29885,
+    "hasCareInstruction:below_support": 1,
+    "hasCategory:split_smart": 2,
+    "hasClosureType:below_support": 2,
+    "hasClosureType:mapped": 4,
+    "hasCountryOfOrigin:below_support": 35,
+    "hasCountryOfOrigin:mapped": 4242,
+    "hasDepartment:below_support": 22,
+    "hasDepartment:mapped": 28,
+    "hasFinish:below_support": 2,
+    "hasFinish:mapped": 2,
+    "hasGenre:below_support": 42,
+    "hasGenre:canon": 1,
+    "hasIncludedComponent:below_support": 40,
+    "hasIncludedComponent:split_smart": 10,
+    "hasMountingType:below_support": 3,
+    "hasMountingType:mapped": 6,
+    "hasPowerSource:below_support": 5,
+    "hasPowerSource:mapped": 8,
+    "hasRecordLabel:below_support": 11770,
+    "hasRecordLabel:canon": 2557,
+    "hasRecordLabel:etiquette_retiree": 4,
+    "hasRecordLabel:folded_prefix": 4441,
+    "hasSpecialFeature:below_support": 14,
+    "hasStyle:below_support": 25,
+    "products_dropped_no_subject": 7
+  },
+  "files": {
+    "kg": "out_final/Digital_Music.kg",
+    "link": "out_final/Digital_Music.link",
+    "text": "out_final/Digital_Music.text",
+    "image": "out_final/Digital_Music.image",
+    "valuemap": "out_final/Digital_Music.valuemap.json"
+  }
+}

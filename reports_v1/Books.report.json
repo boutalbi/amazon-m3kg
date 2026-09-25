@@ -1,0 +1,170 @@
+{
+  "category": "Books",
+  "generated": "2026-09-09 17:38:52",
+  "script_version": "1.0",
+  "inputs": [
+    "C:/Users/Bouta/Downloads/meta_Books.jsonl.gz"
+  ],
+  "two_passes": true,
+  "products_read": 4448181,
+  "products_kept": 4397635,
+  "triples": 37334002,
+  "avg_triples_per_product": 8.49,
+  "text_lines": 4397282,
+  "image_lines": 3047966,
+  "homonym_names": 349142,
+  "relations": {
+    "hasMainCategory": {
+      "triples": 4390148,
+      "distinct_raw": 24,
+      "distinct_normalized": 24,
+      "reduction_pct": 0.0,
+      "sources": [
+        "main_category"
+      ]
+    },
+    "hasCategory": {
+      "triples": 11728624,
+      "distinct_raw": 2723,
+      "distinct_normalized": 1890,
+      "reduction_pct": 30.6,
+      "sources": [
+        "categories"
+      ]
+    },
+    "hasPageRange": {
+      "triples": 3414739,
+      "distinct_raw": 3698,
+      "distinct_normalized": 5,
+      "reduction_pct": 99.9,
+      "sources": [
+        "details/Print length",
+        "details/Print Length",
+        "details/Hardcover",
+        "details/Paperback",
+        "details/Mass Market Paperback",
+        "details/Board book",
+        "details/Library Binding",
+        "details/Spiral-bound"
+      ]
+    },
+    "hasPublisher": {
+      "triples": 3881360,
+      "distinct_raw": 2425964,
+      "distinct_normalized": 281296,
+      "reduction_pct": 88.4,
+      "sources": [
+        "details/Publisher",
+        "details/publisher"
+      ]
+    },
+    "hasLanguage": {
+      "triples": 3953207,
+      "distinct_raw": 1088,
+      "distinct_normalized": 1081,
+      "reduction_pct": 0.6,
+      "sources": [
+        "details/Language",
+        "details/language"
+      ]
+    },
+    "hasAuthor": {
+      "triples": 5128036,
+      "distinct_raw": 3089829,
+      "distinct_normalized": 1768101,
+      "reduction_pct": 42.8,
+      "sources": [
+        "author/name",
+        "details/Author",
+        "details/Contributor",
+        "details/Editor",
+        "store"
+      ]
+    },
+    "hasFormat": {
+      "triples": 3489465,
+      "distinct_raw": 198439,
+      "distinct_normalized": 13,
+      "reduction_pct": 100.0,
+      "sources": [
+        "subtitle",
+        "details/Format",
+        "details/Binding"
+      ]
+    },
+    "hasEdition": {
+      "triples": 290078,
+      "distinct_raw": 198431,
+      "distinct_normalized": 322,
+      "reduction_pct": 99.8,
+      "sources": [
+        "subtitle",
+        "details/Edition"
+      ]
+    },
+    "hasReadingAge": {
+      "triples": 435633,
+      "distinct_raw": 319,
+      "distinct_normalized": 263,
+      "reduction_pct": 17.6,
+      "sources": [
+        "details/Reading age",
+        "details/Reading Age"
+      ]
+    },
+    "hasGradeLevel": {
+      "triples": 304582,
+      "distinct_raw": 174,
+      "distinct_normalized": 128,
+      "reduction_pct": 26.4,
+      "sources": [
+        "details/Grade level",
+        "details/Grade Level"
+      ]
+    },
+    "hasPublicationYear": {
+      "triples": 318130,
+      "distinct_raw": 11446,
+      "distinct_normalized": 169,
+      "reduction_pct": 98.5,
+      "sources": [
+        "details/Publication date",
+        "details/Publication Date"
+      ]
+    }
+  },
+  "op_stats": {
+    "hasAuthor:canon": 85727,
+    "hasAuthor:etiquette_retiree": 431930,
+    "hasAuthor:folded_partial": 5135,
+    "hasAuthor:person_rejected": 30556,
+    "hasAuthor:role_garde": 8943067,
+    "hasAuthor:role_retire": 540104,
+    "hasAuthor:split_smart": 5454,
+    "hasCategory:canon": 10,
+    "hasCategory:mapped": 577514,
+    "hasCategory:split_smart": 8901354,
+    "hasEdition:below_support": 8773,
+    "hasEdition:canon": 1299,
+    "hasEdition:regex_mapped": 40508,
+    "hasFormat:regex_mapped": 6550485,
+    "hasGradeLevel:below_support": 231,
+    "hasLanguage:mapped": 7654844,
+    "hasPageRange:unparsed": 20736,
+    "hasPublicationYear:regex_mapped": 636268,
+    "hasPublisher:canon": 103484,
+    "hasPublisher:folded_prefix": 289376,
+    "hasPublisher:prefix_mapped": 2753092,
+    "hasPublisher:regex_mapped": 3427985,
+    "hasReadingAge:below_support": 328,
+    "products_dropped_no_subject": 3,
+    "products_dropped_too_few_relations": 50543
+  },
+  "files": {
+    "kg": "out_final/Books.kg",
+    "link": "out_final/Books.link",
+    "text": "out_final/Books.text",
+    "image": "out_final/Books.image",
+    "valuemap": "out_final/Books.valuemap.json"
+  }
+}

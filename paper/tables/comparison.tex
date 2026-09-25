@@ -1,0 +1,51 @@
+% =============================================================================
+% Tableau comparatif -- coeur de l'argument de nouveaute.
+% TOUS les chiffres marques (?) doivent etre verifies dans l'article d'origine.
+% Colonnes : domaines couverts | items | KG (triplets) | texte | image | brut ?
+% =============================================================================
+\begin{table}[t]
+\centering
+\caption{Openly available resources for knowledge-aware and multimodal
+recommendation. \textbf{Dom.} is the number of product verticals covered.
+\textbf{Raw} indicates whether the modalities are distributed as raw content
+(text, image URL) rather than as frozen feature vectors; recent single-medium
+collections also do so~\cite{ni2023microlens,cheng2023pixelrec,zhang2024ninerec}.
+Counts are those of the released files for
+\resourcename{} and for Amazon-KG v2.0, and those reported by the original
+paper otherwise.}
+\label{tab:comparison}
+\setlength{\tabcolsep}{4pt}
+\footnotesize
+\begin{tabular}{lrrrccc}
+\toprule
+Resource & Dom. & Items & KG triples & Text & Image & Raw \\
+\midrule
+\multicolumn{7}{l}{\emph{Knowledge-graph-enhanced}}\\
+% RippleNet, tab. 1 : MovieLens-1M 2 445 items, 1 241 995 triplets ;
+% Book-Crossing 14 967 items, 151 500 triplets. 3 846 etait le Last.FM de
+% KGCN recopie sur la mauvaise ligne.
+MovieLens-1M + KG~\cite{wang2018ripplenet} & 1 & 2{,}445 & 1.24M & --- & --- & --- \\
+% KGCN, tab. 1 : Last.FM 3 846 items, 15 518 triplets (KGAT utilise un autre
+% Last-FM, a 48 123 items).
+Last.FM + KG~\cite{wang2019kgcn}           & 1 & 3{,}846 & 15{,}518 & --- & --- & --- \\
+Book-Crossing + KG~\cite{wang2018ripplenet}& 1 & 14{,}967 & 151{,}500 & --- & --- & --- \\
+% KGAT, tab. 1 : Amazon-book 24 915 items, 2 557 746 triplets.
+Amazon-Book~\cite{wang2019kgat}            & 1 & 24{,}915 & 2.56M & --- & --- & --- \\
+Amazon-KG v2.0~\cite{wang2024amazonkg}     & 2 & 13{,}592 & 232{,}199 & --- & --- & --- \\
+\midrule
+\multicolumn{7}{l}{\emph{Multimodal}}\\
+Amazon Baby~\cite{zhou2023mmrec}      & 1 & 19{,}445 & --- & $\checkmark$ & $\checkmark$ & --- \\
+Amazon Sports~\cite{zhou2023mmrec}    & 1 & 18{,}357 & --- & $\checkmark$ & $\checkmark$ & --- \\
+Amazon Clothing~\cite{zhou2023mmrec}  & 1 & 23{,}033 & --- & $\checkmark$ & $\checkmark$ & --- \\
+TikTok~\cite{wei2019mmgcn}            & 1 & 76{,}085 & --- & $\checkmark$ & $\checkmark$ & --- \\
+\midrule
+\multicolumn{7}{l}{\emph{Large-scale corpus (no KG)}}\\
+Amazon Reviews 2023~\cite{hou2024amazonreviews} & 33 & 48.19M & --- & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+\midrule
+% Ligne branchee sur tables/numbers.tex : elle suit la reconstruction sans
+% retouche a la main. Ne pas y ecrire de nombre en dur.
+\textbf{\resourcename{} (ours)} & \textbf{\nbCategories{}} & \textbf{\nbProduits{}} &
+  \textbf{\nbTriplets{}} & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+\bottomrule
+\end{tabular}
+\end{table}

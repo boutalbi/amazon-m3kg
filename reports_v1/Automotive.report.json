@@ -1,0 +1,392 @@
+{
+  "category": "Automotive",
+  "generated": "2026-09-09 21:43:40",
+  "script_version": "1.0",
+  "inputs": [
+    "C:/Users/Bouta/Downloads/meta_Automotive.jsonl.gz"
+  ],
+  "two_passes": true,
+  "products_read": 2003129,
+  "products_kept": 2003030,
+  "triples": 21044320,
+  "avg_triples_per_product": 10.51,
+  "text_lines": 2003000,
+  "image_lines": 2002863,
+  "homonym_names": 32382,
+  "relations": {
+    "hasMainCategory": {
+      "triples": 1968914,
+      "distinct_raw": 38,
+      "distinct_normalized": 38,
+      "reduction_pct": 0.0,
+      "sources": [
+        "main_category"
+      ]
+    },
+    "hasCategory": {
+      "triples": 7145465,
+      "distinct_raw": 2232,
+      "distinct_normalized": 1116,
+      "reduction_pct": 50.0,
+      "sources": [
+        "categories"
+      ]
+    },
+    "hasBrand": {
+      "triples": 1913090,
+      "distinct_raw": 103616,
+      "distinct_normalized": 36891,
+      "reduction_pct": 64.4,
+      "sources": [
+        "details/Brand",
+        "details/Brand Name",
+        "details/Manufacturer",
+        "store"
+      ]
+    },
+    "hasColor": {
+      "triples": 546926,
+      "distinct_raw": 61605,
+      "distinct_normalized": 1215,
+      "reduction_pct": 98.0,
+      "sources": [
+        "details/Color",
+        "details/Colour",
+        "details/Color Name",
+        "details/*Color*"
+      ]
+    },
+    "hasMaterial": {
+      "triples": 602237,
+      "distinct_raw": 17711,
+      "distinct_normalized": 4346,
+      "reduction_pct": 75.5,
+      "sources": [
+        "details/Material",
+        "details/Material Type",
+        "details/Fabric Type",
+        "details/Outer Material",
+        "details/*Material*"
+      ]
+    },
+    "hasDepartment": {
+      "triples": 38544,
+      "distinct_raw": 800,
+      "distinct_normalized": 72,
+      "reduction_pct": 91.0,
+      "sources": [
+        "details/Department",
+        "details/Target Audience",
+        "details/Gender",
+        "details/Target gender",
+        "details/Suggested Users"
+      ]
+    },
+    "hasStyle": {
+      "triples": 292664,
+      "distinct_raw": 18169,
+      "distinct_normalized": 1259,
+      "reduction_pct": 93.1,
+      "sources": [
+        "details/Style",
+        "details/Style Name",
+        "details/Theme",
+        "details/Pattern",
+        "details/Occasion",
+        "details/Shape"
+      ]
+    },
+    "hasItemForm": {
+      "triples": 35789,
+      "distinct_raw": 639,
+      "distinct_normalized": 383,
+      "reduction_pct": 40.1,
+      "sources": [
+        "details/Item Form",
+        "details/Product Form",
+        "details/Format",
+        "details/Package Type",
+        "details/Unit Count Type"
+      ]
+    },
+    "hasSpecialFeature": {
+      "triples": 402795,
+      "distinct_raw": 63453,
+      "distinct_normalized": 7582,
+      "reduction_pct": 88.1,
+      "sources": [
+        "details/Special Feature",
+        "details/Special Features",
+        "details/Product Benefits",
+        "details/Recommended Uses For Product",
+        "details/Specific Uses For Product"
+      ]
+    },
+    "hasAgeRange": {
+      "triples": 95229,
+      "distinct_raw": 392,
+      "distinct_normalized": 64,
+      "reduction_pct": 83.7,
+      "sources": [
+        "details/Age Range (Description)",
+        "details/Age Range Description",
+        "details/Target Age Range",
+        "details/Manufacturer recommended age",
+        "details/Age Range"
+      ]
+    },
+    "hasPackSize": {
+      "triples": 282504,
+      "distinct_raw": 1602,
+      "distinct_normalized": 5,
+      "reduction_pct": 99.7,
+      "sources": [
+        "details/Number of Items",
+        "details/Number Of Items",
+        "details/Number of Pieces",
+        "details/Unit Count",
+        "details/Item Package Quantity",
+        "details/Number of Sets"
+      ]
+    },
+    "hasCountryOfOrigin": {
+      "triples": 336106,
+      "distinct_raw": 126,
+      "distinct_normalized": 76,
+      "reduction_pct": 39.7,
+      "sources": [
+        "details/Country of Origin",
+        "details/Country/Region of Origin",
+        "details/Country/Region of origin",
+        "details/Made in"
+      ]
+    },
+    "hasCareInstruction": {
+      "triples": 10480,
+      "distinct_raw": 227,
+      "distinct_normalized": 19,
+      "reduction_pct": 91.6,
+      "sources": [
+        "details/Care Instructions",
+        "details/Care instructions",
+        "details/Product Care Instructions",
+        "details/Cleaning Method"
+      ]
+    },
+    "hasClosureType": {
+      "triples": 47253,
+      "distinct_raw": 581,
+      "distinct_normalized": 72,
+      "reduction_pct": 87.6,
+      "sources": [
+        "details/Closure Type",
+        "details/Closure",
+        "details/Fastening Type"
+      ]
+    },
+    "hasMountingType": {
+      "triples": 169691,
+      "distinct_raw": 2927,
+      "distinct_normalized": 309,
+      "reduction_pct": 89.4,
+      "sources": [
+        "details/Mounting Type",
+        "details/Installation Type",
+        "details/Installation Method"
+      ]
+    },
+    "hasPowerSource": {
+      "triples": 16337,
+      "distinct_raw": 626,
+      "distinct_normalized": 45,
+      "reduction_pct": 92.8,
+      "sources": [
+        "details/Power Source",
+        "details/Power Supply",
+        "details/Battery Type",
+        "details/Energy Source"
+      ]
+    },
+    "hasFinish": {
+      "triples": 563500,
+      "distinct_raw": 8148,
+      "distinct_normalized": 450,
+      "reduction_pct": 94.5,
+      "sources": [
+        "details/Finish Type",
+        "details/Finish",
+        "details/Exterior Finish",
+        "details/Exterior",
+        "details/Surface Finish"
+      ]
+    },
+    "hasReusability": {
+      "triples": 57951,
+      "distinct_raw": 12,
+      "distinct_normalized": 9,
+      "reduction_pct": 25.0,
+      "sources": [
+        "details/Reusability",
+        "details/Reusable"
+      ]
+    },
+    "hasIncludedComponent": {
+      "triples": 43368,
+      "distinct_raw": 19900,
+      "distinct_normalized": 281,
+      "reduction_pct": 98.6,
+      "sources": [
+        "details/Included Components",
+        "details/Included Components?",
+        "details/What's in the box"
+      ]
+    },
+    "hasPriceRange": {
+      "triples": 1131940,
+      "distinct_raw": 48077,
+      "distinct_normalized": 6,
+      "reduction_pct": 100.0,
+      "sources": [
+        "price"
+      ]
+    },
+    "hasRatingLevel": {
+      "triples": 2003030,
+      "distinct_raw": 41,
+      "distinct_normalized": 4,
+      "reduction_pct": 90.2,
+      "sources": [
+        "average_rating"
+      ]
+    },
+    "hasPopularity": {
+      "triples": 2003030,
+      "distinct_raw": 5633,
+      "distinct_normalized": 5,
+      "reduction_pct": 99.9,
+      "sources": [
+        "rating_number"
+      ]
+    },
+    "hasVehicleFitment": {
+      "triples": 667788,
+      "distinct_raw": 32475,
+      "distinct_normalized": 26240,
+      "reduction_pct": 19.2,
+      "sources": [
+        "details/Vehicle Service Type",
+        "details/Compatible Vehicles",
+        "details/Vehicle Type",
+        "details/Position"
+      ]
+    },
+    "hasFitType": {
+      "triples": 166811,
+      "distinct_raw": 1626,
+      "distinct_normalized": 69,
+      "reduction_pct": 95.8,
+      "sources": [
+        "details/Fit Type",
+        "details/Fit"
+      ]
+    },
+    "hasPartPosition": {
+      "triples": 429502,
+      "distinct_raw": 254,
+      "distinct_normalized": 67,
+      "reduction_pct": 73.6,
+      "sources": [
+        "details/Auto Part Position",
+        "details/Position",
+        "details/Placement on Vehicle"
+      ]
+    },
+    "hasLightSource": {
+      "triples": 73376,
+      "distinct_raw": 1543,
+      "distinct_normalized": 205,
+      "reduction_pct": 86.7,
+      "sources": [
+        "details/Light Source Type",
+        "details/Bulb Type",
+        "details/Light Type"
+      ]
+    }
+  },
+  "op_stats": {
+    "hasAgeRange:below_support": 350,
+    "hasAgeRange:canon": 4,
+    "hasAgeRange:mapped": 182118,
+    "hasAgeRange:split_smart": 2045,
+    "hasBrand:below_support": 60025,
+    "hasBrand:canon": 61008,
+    "hasBrand:etiquette_retiree": 146,
+    "hasBrand:folded_prefix": 58384,
+    "hasBrand:role_retire": 188,
+    "hasCareInstruction:below_support": 190,
+    "hasCareInstruction:canon": 2,
+    "hasCareInstruction:split_smart": 207,
+    "hasCategory:canon": 1080,
+    "hasCategory:split_smart": 4243238,
+    "hasClosureType:below_support": 353,
+    "hasClosureType:canon": 10,
+    "hasClosureType:mapped": 68892,
+    "hasClosureType:split_smart": 6552,
+    "hasColor:below_support": 28027,
+    "hasColor:canon": 551,
+    "hasColor:mapped": 344591,
+    "hasColor:prefix_mapped": 911282,
+    "hasCountryOfOrigin:below_support": 83,
+    "hasCountryOfOrigin:mapped": 662638,
+    "hasDepartment:below_support": 716,
+    "hasDepartment:canon": 6,
+    "hasDepartment:mapped": 72926,
+    "hasDepartment:split_smart": 335,
+    "hasFinish:below_support": 2735,
+    "hasFinish:canon": 3224,
+    "hasFinish:folded_prefix": 18605,
+    "hasFinish:mapped": 728994,
+    "hasFinish:split_smart": 17538,
+    "hasFitType:below_support": 2162,
+    "hasFitType:canon": 29,
+    "hasFitType:mapped": 315627,
+    "hasFitType:split_smart": 1286,
+    "hasIncludedComponent:below_support": 26430,
+    "hasIncludedComponent:canon": 1042,
+    "hasIncludedComponent:split_smart": 24316,
+    "hasItemForm:canon": 8,
+    "hasItemForm:split_smart": 1103,
+    "hasLightSource:below_support": 1459,
+    "hasLightSource:canon": 1084,
+    "hasLightSource:mapped": 132865,
+    "hasLightSource:split_smart": 8674,
+    "hasMaterial:canon": 1682,
+    "hasMaterial:prefix_mapped": 1007191,
+    "hasMountingType:below_support": 2150,
+    "hasMountingType:canon": 1485,
+    "hasMountingType:mapped": 184025,
+    "hasMountingType:split_smart": 6508,
+    "hasPartPosition:below_support": 8,
+    "hasPartPosition:canon": 233,
+    "hasPartPosition:split_smart": 26107,
+    "hasPowerSource:below_support": 628,
+    "hasPowerSource:canon": 354,
+    "hasPowerSource:mapped": 27437,
+    "hasPowerSource:split_smart": 1013,
+    "hasPriceRange:unparsed": 144,
+    "hasReusability:mapped": 115831,
+    "hasSpecialFeature:below_support": 122696,
+    "hasSpecialFeature:canon": 12934,
+    "hasStyle:below_support": 10579,
+    "hasStyle:canon": 662,
+    "hasVehicleFitment:canon": 12996,
+    "products_dropped_no_subject": 99
+  },
+  "files": {
+    "kg": "out_final/Automotive.kg",
+    "link": "out_final/Automotive.link",
+    "text": "out_final/Automotive.text",
+    "image": "out_final/Automotive.image",
+    "valuemap": "out_final/Automotive.valuemap.json"
+  }
+}

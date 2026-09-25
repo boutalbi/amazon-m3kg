@@ -1,0 +1,95 @@
+\section{Introduction}
+\label{sec:intro}
+
+Multimodal item representations --- text, image and structured knowledge ---
+have become central to recommender systems, and most of all to cross-domain
+recommendation (CDR), where the target domain is sparse and knowledge must be
+transferred from an auxiliary one~\cite{deldjoo2021multimodal,wang2020multimodal,zhu2021cross}.
+Knowledge graphs encode facts as subject--predicate--object
+triples~\cite{ji2022survey}, let a recommender enrich items through shared
+entities~\cite{guo2020survey} and make its decisions
+inspectable~\cite{tiddi2022explainable}: actors, directors and genres bridge
+films and books; brand, style and material do the same across physical
+categories. A substantial body of work exploits this
+signal~\cite{zhang2016collaborative,wang2018ripplenet,wang2019kgat,wang2021ckan,wang2022kgin},
+and in the cross-domain setting~\cite{fernandez2019addressing,liu2020cross}.
+\emph{The resources these methods are evaluated on, more than the methods
+themselves, now bound what can be shown.}
+
+Public datasets aligning items with KG entities remain scarce: KB4Rec links
+MovieLens and Book-Crossing to Satori~\cite{zhao2019kb4rec}, Amazon-Book-Movie
+aligns Amazon products with Freebase~\cite{he2020amazon}, and Amazon-KG
+v2.0~\cite{wang2024amazonkg}, the closest to our aim, connects Amazon
+reviews to DBpedia for book--film transfer. Our analysis of the latter
+reveals four unaddressed limits.
+\textbf{(1)~No normalisation, hence missed connections:} \textit{Stone}
+and \textit{Prison Song} share Robert De Niro, yet no path connects them
+(Figure~\ref{fig:paires}a), because he appears under two node names;
+processed metadata reveals four shared entities.
+\textbf{(2)~Noisy, unspecific relations:} a single generic
+\textit{subject} relation carries the author, genre, theme, setting, year and
+publisher of a novel; the author is encoded twice
+and \texttt{Horror\_Fiction} and \texttt{Horror\_fiction} are two nodes.
+\textbf{(3)~Limited domain applicability:} linking to DBpedia works for
+films, books and music and fails for clothing, sports or baby products, which
+have no encyclopaedic entry.
+\textbf{(4)~No aligned modalities:} the graph is distributed alone; the
+text and image the same records carry are not aligned with it on a common
+identifier.
+
+% La paire de films, deux panneaux, meme rendu et memes reglages
+% (paper/original_rendering.py, generate_figures.sh). La paire de romans est
+% passee au supplement, faute de place. Un ecart assume et documente la : les
+% deux produits sont ancres a 45 unites l'un de l'autre, sans quoi le ressort
+% les colle et ecrase entre eux les entites partagees.
+\begin{figure}[tb]
+\centering
+\begin{minipage}[t]{0.49\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{figures/amazon_kg_v2_movies.pdf}\\[1pt]
+  {\small (a) Amazon-KG v2.0 --- no shared entity}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{figures/m3kg_movies.pdf}\\[1pt]
+  {\small (b) \resourcename{} --- four shared entities, in yellow}
+\end{minipage}
+
+\caption{The films \textit{Stone} (2010) and \textit{Prison Song}, same
+rendering and settings. They share Robert De Niro, who starred in the first and
+produced the second, but he appears under two node names in
+\textbf{(a)} --- \texttt{Robert\_De\_Niro} and
+\texttt{Films\_produced\_by\_Robert\_De\_Niro} --- so no path connects the
+films. Normalisation makes him a single entity and \textbf{(b)} reaches four
+entities from both. Every entity of both graphs is shown; nothing is
+truncated. The same pair of Stephen King novels, where a single generic
+\textit{subject} relation carries author, genre, theme and publisher alike, is
+in the supplementary material.}
+\label{fig:paires}
+\end{figure}
+
+This work introduces \resourcename{} (\emph{Metadata-derived,
+Multi-domain, Multimodal} Knowledge Graph), a coherent, normalised and
+broadly applicable tri-modal resource. Its knowledge graph is derived from the product
+metadata itself rather than by linking to an encyclopaedia, which removes the
+coverage bottleneck that bounds existing resources and makes one procedure
+applicable to any category. Our contributions are:
+\begin{enumerate}
+\item a tri-modal resource covering \nbCategories{} Amazon categories,
+      \nbProduits{} products and \nbTriplets{} normalised triples, with text
+      and image aligned on the same identifier;
+\item a normalisation method \emph{learned from the corpus} rather than
+      hand-written, which carries over to a category it was not written for:
+      \nbCatHeritees{} of the \nbCategories{} categories declare no relation of
+      their own and are built by inheritance alone, at the audit quality of the
+      \nbCatConfigurees{} configured ones and about half their coverage
+      (Section~\ref{sec:normalisation});
+\item an audit tool measuring the quality of the produced graph, released with
+      the data so that users can judge each relation for themselves;
+\item an evaluation setting frozen with the data: \nbInteractionsCinqCore{}
+      interactions in 5-core form, split chronologically per user and shipped
+      as RecBole files next to the graph and the item--entity link, together
+      with three cross-domain pairs whose held-out users are fixed, so that
+      later work compares on identical data
+      (Section~\ref{sec:usage:baselines}).
+\end{enumerate}

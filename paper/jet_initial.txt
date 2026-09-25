@@ -1,0 +1,249 @@
+Amazon-M3KG: A Multimodal, Metadata-derived, Multi-domain
+Knowledge Graph Amazon Dataset.
+Abstract
+Cross-domain recommendation (CDR) faces significant challenges
+due to data sparsity and the cold-start problem. While knowledge
+graphs (KGs) offer promising solutions by providing structured
+semantic information, existing KG-enhanced datasets suffer from
+limitations such as sparse entity linking, noisy relations, limited
+domain coverage, and lack of multimodal integration. This paper
+introducesAmazon-M3KG, a novel multimodal knowledge graph
+dataset designed to overcome these limitations. Amazon-M3KG
+is constructed by processing Amazon metadata and employing
+Large Language Model (LLM) prompting to extract coherent, nor-
+malized triples across diverse product domains. Unlike previous
+datasets, Amazon-M3KG provides high-quality entity alignments,
+normalized relations, and multimodal integration (textual, visual,
+and structural knowledge) for items beyond traditional domains like
+books and movies. We detail the dataset construction methodology,
+provide comprehensive statistical analyses, and demonstrate its util-
+ity through benchmark experiments with state-of-the-art KG-aware
+recommendation models. The dataset is publicly released to foster
+research in robust, knowledge-aware cross-domain recommender
+systems and availabel at https://www.putthegithublinkhere.
+CCS Concepts
+•Do Not Use This Code → Generate the Correct Terms for
+Your Paper;Generate the Correct Terms for Your Paper; Generate
+the Correct Terms for Your Paper; Generate the Correct Terms for
+Your Paper.
+Keywords
+Recommender Systems, Amazon Dataset, Knowledge Graphs, Mul-
+timodal data.
+ACM Reference Format:
+. 2018. Amazon-M3KG: A Multimodal, Metadata-derived, Multi-domain
+Knowledge Graph Amazon Dataset.. InProceedings of Make sure to en-
+ter the correct conference title from your rights confirmation email (Confer-
+ence acronym ’XX).ACM, New York, NY, USA, 3 pages. https://doi.org/
+XXXXXXX.XXXXXXX
+1 Introduction
+Incorporating multimodal item representations—such as textual
+descriptions, visual features, and structured knowledge—has be-
+come increasingly important in modern recommender systems.
+Permission to make digital or hard copies of all or part of this work for personal or
+classroom use is granted without fee provided that copies are not made or distributed
+for profit or commercial advantage and that copies bear this notice and the full citation
+on the first page. Copyrights for components of this work owned by others than the
+author(s) must be honored. Abstracting with credit is permitted. To copy otherwise, or
+republish, to post on servers or to redistribute to lists, requires prior specific permission
+and/or a fee. Request permissions from permissions@acm.org.
+Conference acronym ’XX, Woodstock, NY
+©2018 Copyright held by the owner/author(s). Publication rights licensed to ACM.
+ACM ISBN 978-1-4503-XXXX-X/2018/06
+https://doi.org/XXXXXXX.XXXXXXX
+In cross-domain recommendation (CDR), where data sparsity and
+cold-start problems are prevalent, leveraging diverse modalities can
+enrich item profiling and facilitate robust knowledge transfer across
+domains [1, 12]. While traditional approaches rely primarily on
+interaction data or unstructured metadata, integrating structured
+knowledge from knowledge graphs (KGs) offers a promising av-
+enue to capture semantic and relational cues that transcend domain
+boundaries.
+Knowledge graphs organize vast amounts of factual and rela-
+tional information into structured triples (subject–predicate–object),
+where entities are nodes and their relationships are edges [5]. This
+graph structure captures not only isolated facts but also rich in-
+terconnections among them, enabling more sophisticated query-
+ing and reasoning than flat tables or unstructured text. In recom-
+mendation systems, KGs allow us to enrich item representations
+through shared concepts, attributes, and entities [ 3]. This multi-
+modal, knowledge-aware paradigm not only improves recommen-
+dation accuracy but also enhances interpretability and user trust [7].
+Cross-domain recommendation aims to improve recommenda-
+tion performance in a target domain by transferring knowledge
+from auxiliary domains [16]. This is particularly valuable in real-
+world platforms where user interactions are sparse or imbalanced
+across domains. Knowledge graphs, which encode real-world facts
+as structured triples, provide a powerful mechanism for represent-
+ing items and their interrelations in a machine-readable format [5].
+By aligning items with KG entities, recommender systems can ex-
+ploit semantic attributes and relational paths to infer cross-domain
+preferences, thereby improving both accuracy and interpretabil-
+ity [13]. For example, shared attributes like actors, directors, genres,
+or topics can effectively bridge movie and book domains. Simi-
+larly, for product domains like clothing, attributes such as category,
+brand, style, and material are crucial for robust item representation.
+A growing body of research has explored the integration of
+knowledge graphs into recommendation frameworks. Early efforts
+such asCKE(Collaborative Knowledge base Embedding) jointly
+embed structural, textual, and visual knowledge to enrich item rep-
+resentations [14].RippleNetpropagates user preferences along KG
+paths, capturing multi-hop relational dependencies to refine user
+embeddings [10].KGAT(Knowledge Graph Attention Network)
+employs graph attention mechanisms to model high-order connec-
+tivity and attribute-aware interactions [11]. More recent approaches
+likeCKAN(Collaborative Knowledge-aware Attention Network)
+andKGIN(Knowledge Graph Intent Network) further incorporate
+intent modeling and relational attention to capture fine-grained
+user intents [8, 9]. In the cross-domain setting, methods such as
+CD-MFleverage KG-derived semantic similarities to regularize
+matrix factorization across domains [2], whileBiTGCFuses graph
+convolutional networks to transfer user features via shared KG en-
+tities [6]. These works collectively underscore the potential of KGs
+to enhance both single-domain and cross-domain recommendation
+through semantic enrichment and relational reasoning.
+Conference acronym ’XX, June 03–05, 2018, Woodstock, NY
+Despite the proliferation of KG-aware recommendation algo-
+rithms, publicly available datasets that provide high-quality align-
+ments between recommendation items and knowledge graph en-
+tities remain scarce. Existing resources includeKB4Rec, which
+links MovieLens and Book-Crossing datasets with the Microsoft
+Satori KG [ 15], andAmazon-Book-Movie, which aligns Ama-
+zon product data with Freebase [4]. However, these datasets often
+exhibit limitations such as sparse entity linking, narrow domain
+scope, or reliance on deprecated knowledge bases (e.g., Freebase).
+The recentAmazon-KGdataset [ 13] attempted to address these
+issues by connecting Amazon reviews to the DBpedia knowledge
+base for cross-domain recommendation between books and movies.
+While a valuable contribution, our analysis reveals several critical,
+unaddressed challenges that limit its utility and generalizability:
+(1) Lack of Relation Normalization and Missed Connec-
+tions:The extracted triples in Amazon-KG are not normal-
+ized, leading to missed relational connections between items.
+For instance, as shown in Figure 1, while the movies“Stone”
+and“Prison Song”share a strong connection through the con-
+tributor Robert De Niro, no link exists between them in the
+provided KG. Processing raw Amazon metadata, however,
+reveals multiple meaningful connections.
+Figure 1: Left: Amazon-KG Knowledge graph including the
+two movies"Stone"and"Prison Song". Right: Knwoledge
+graph of the same two movies extracted from processed Ama-
+zon metadata.
+(2) Presence of Noisy and Inconsistent Relations:The dataset
+contains a vast amount of knowledge that can be informative
+but is often noisy. For example, Figure 2 shows the KG for
+two books by J.K. Rowling. Beyond the basic author link,
+the graph is populated with numerous subject relations (e.g.,
+“Fiction_set_in_1995”,“Fiction_set_in_1994”) that are incon-
+sistent and offer limited semantic value for recommendation.
+A significant issue is that the genericsubjectrelationship
+appears with high frequency but conveys heterogeneous
+information—sometimes referring to the author, other times
+to the genre, theme, or temporal setting—all under the same
+relation name. This lack of semantic specificity reduces the
+informativeness of these connections and introduces ambi-
+guity in cross-domain knowledge transfer.
+Figure 2: Left: Amazon-KG Knowledge graph including the
+two books"The Casual Vacancy"and"Harry Potter and the
+Goblet of Fire". Right: Knwoledge graph of the same two books
+extracted from processed Amazon metadata.
+(3) Limited Domain Applicability:The pipeline proposed
+by Amazon-KG for extracting triples from DBpedia is ap-
+plicable only to a narrow set of product types (e.g., Movies,
+Books, Music, Games). It fails for broader categories such as
+clothing, sports, or baby products, as DBpedia lacks compre-
+hensive coverage for these items. As illustrated in Figure 3,
+constructing a KG for such domains necessitates extract-
+ing structured knowledge directly from the rich metadata
+available on platforms like Amazon.
+Figure 3: Knowledge graph of three sport products sharing
+some common infromation.
+(4) Underutilization of Textual Descriptions:The textual de-
+scriptions in item metadata represent an untapped resource
+for KG enrichment. By employing Large Language Model
+(LLM) prompting, we can extract consistent and informative
+triples that are not present in existing KGs. For instance, ap-
+plying this to the books in Figure ?? allows for the creation
+of a significantly more informative and coherent knowledge
+graph, as conceptualized in Figure??.
+Amazon-M3KG: A Multimodal, Metadata-derived, Multi-domain Knowledge Graph Amazon Dataset. Conference acronym ’XX, June 03–05, 2018, Woodstock, NY
+Furthermore, few existing datasets support trulymultimodalKG
+integration—where textual, visual, and structural knowledge are
+jointly aligned—which is essential for advancing next-generation,
+knowledge-aware CDR systems. To address these gaps, this work
+introducesAmazon-M3KG, a novel, challenging resource: aco-
+herent, normalized, and broadly applicable cross-domain rec-
+ommendation dataset. We detail its construction, which leverages
+processed Amazon metadata and LLM-based enrichment to create
+high-quality, domain-agnostic knowledge graphs. This dataset is de-
+signed to foster the development of more robust and generalizable
+knowledge-aware CDR algorithms.
+2 Amazon-M3KG Dataset Construction
+2.1 Extracting KG Triples from Metadata Details
+2.1.1 Attributs Selection.
+2.1.2 Attributs Extraction.
+2.2 Triples Normalization
+2.2.1 Attribut Names Normalization.
+2.2.2 Values Normalization.
+2.3 Triples Extraction Using LLM Prompting
+Table 1: Frequency of Special Characters
+Datasets From metadata From LLM prompting
+Movies 1 in 1,000 For Swedish names
+Books 1 in 5 Common in math
+Clothings 4 in 5 Used in business
+Sports 1 in 40,000 Unexplained usage
+Baby 1 in 40,000 Unexplained usage
+References
+[1] Deldjoo, Y., Schedl, M., Cremonesi, P., and Pasi, G.Multimodal recommenda-
+tion systems: A survey.ACM Computing Surveys 55, 4 (2021), 1–38.
+[2] Fernandez-Tobias, I., Cantador, I., Tomeo, P., Di Noia, T., and Di Sciascio,
+E.Addressing the user cold start with cross-domain collaborative filtering:
+Leveraging item metadata in matrix factorization.User Modeling and User-
+Adapted Interaction 29, 2 (2019), 443–486.
+[3] Guo, Q., Zhuang, F., Qin, C., Zhu, H., Xie, X., Xiong, H., and He, Q.A survey on
+knowledge graph-based recommender systems.IEEE Transactions on Knowledge
+and Data Engineering 34, 8 (2020), 3549–3568.
+[4] He, M., Zhang, J., Y ang, P., and Y ao, K.Amazon-book-movie: A cross-domain
+dataset for recommendation with knowledge graphs. InProceedings of the 29th
+ACM International Conference on Information & Knowledge Management(2020),
+pp. 2165–2168.
+[5] Ji, S., Pan, S., Cambria, E., Marttinen, P., and Yu, P. S.A survey on knowledge
+graphs: Representation, acquisition and applications.IEEE Transactions on Neural
+Networks and Learning Systems 33, 2 (2022), 494–514.
+[6] Liu, M., Li, J., Li, G., and Pan, P.Cross domain recommendation via bi-directional
+transfer graph collaborative filtering networks. InProceedings of the 29th ACM
+International Conference on Information & Knowledge Management(2020), pp. 885–
+894.
+[7] Tiddi, I., and Schlobach, S.Knowledge graphs as tools for explainable machine
+learning: A survey.Artificial Intelligence 302(2022), 103627.
+[8] W ang, C., Zhang, M., Ma, W., W ang, Y., Liu, S., and Ma, S.Collaborative
+knowledge-aware attention network for recommendation. InProceedings of the
+30th ACM International Conference on Information & Knowledge Management
+(2021), pp. 259–268.
+[9] W ang, C., Zhang, M., Ma, W., W ang, Y., Liu, S., and Ma, S.Knowledge graph
+intent network for multi-behavior recommendation. InProceedings of the 45th
+International ACM SIGIR Conference on Research and Development in Information
+Retrieval(2022), pp. 1875–1884.
+[10] W ang, H., Zhang, F., W ang, J., Zhao, M., Li, W., Xie, X., and Guo, M.Ripplenet:
+Propagating user preferences on the knowledge graph for recommender systems.
+InProceedings of the 27th ACM International Conference on Information and
+Knowledge Management(2018), pp. 417–426.
+[11] W ang, X., He, X., Cao, Y., Liu, M., and Chua, T.-S.Kgat: Knowledge graph
+attention network for recommendation. InProceedings of the 25th ACM SIGKDD
+International Conference on Knowledge Discovery & Data Mining(2019), pp. 950–
+958.
+[12] W ang, X., He, X., Nie, L., and Chua, T.-S.Multimodal recommender systems: A
+survey.IEEE Transactions on Multimedia 22(2020), 2345–2368.
+[13] W ang, Y., Xie, Q., Tang, M., Li, L., Yuan, J., and Liu, Y.Amazon-kg: A knowledge
+graph enhanced cross-domain recommendation dataset. InProceedings of the 47th
+International ACM SIGIR Conference on Research and Development in Information
+Retrieval(2024), pp. 1–8.
+[14] Zhang, F., Yuan, N. J., Lian, D., Xie, X., and Ma, W.-Y.Collaborative knowledge
+base embedding for recommender systems. InProceedings of the 22nd ACM
+SIGKDD International Conference on Knowledge Discovery and Data Mining(2016),
+pp. 353–362.
+[15] Zhao, W. X., He, G., Y ang, K., Dou, H., Huang, J., Ouyang, S., and Wen, J.-R.
+Kb4rec: A data set for linking knowledge bases with recommender systems.Data
+Intelligence 1, 2 (2019), 121–136.
+[16] Zhu, F., W ang, Y., Chen, C., Zhou, J., Li, L., and Liu, G.Cross-domain recom-
+mendation: Challenges, progress, and prospects. 4721–4728.
+Received 20 February 2007; revised 12 March 2009; accepted 5 June 2009

@@ -1,0 +1,149 @@
+% =============================================================================
+% NORMALISATION -- la contribution technique reelle.
+%
+% Coupee une seconde fois le 12/09 (1 459 -> ~950 mots) pour tenir les 12
+% pages avec les resultats a 15 categories. Tout chiffre mesure est conserve ;
+% la table des titres (tab:titres) et l'effet par categorie (tab:effet) sont
+% passes au supplement, le texte cite les totaux par macros. Principe
+% inchange : la normalisation est APPRISE SUR LE CORPUS, les tables ecrites a
+% la main ne couvrent que ce que la statistique ne peut pas deviner.
+% =============================================================================
+
+\section{Normalising the Knowledge Graph}
+\label{sec:normalisation}
+
+Raw metadata cannot be used as a graph as-is. Three problems must be solved in
+order: which keys denote the same relation, which values denote the same
+entity, and what to do when the record is empty.
+
+\paragraph{Procedure.} Each relation is a declared pipeline of operators
+(listed with their thresholds in the supplement) applied in two streaming
+passes over the category. Pass~1 \emph{learns}: every learning operator counts the variants,
+prefixes, surnames, plural pairs or fragments it will need; the learned
+tables are frozen to \texttt{valuemap.json}. Pass~2 \emph{applies} them and
+writes the triples; nothing is decided from a single record. Hand-written
+tables enter only where frequency cannot infer the answer --- that \texttt{R}
+means \texttt{Red}, that 40 minutes separates a short from a feature --- and
+their weight is measurable: \partApprise{} of the published triples come from
+the \nbRelationsApprises{} relations whose values are learned
+(\partAppriseCorr{} of them with a small correction table on top),
+\partManuelle{} from the \nbRelationsManuelles{} relations whose values are a
+closed vocabulary --- classes of quantities, age bands, title lexicons ---
+where a learned vocabulary would be meaningless.
+
+\subsection{Relation Names}
+\label{sec:norm:names}
+
+Several keys routinely denote one relation. We detect them by comparing value
+sets, splitting multi-valued fields first: \texttt{Actors} and
+\texttt{Starring} coincide exactly on Movies (Jaccard $1.0$), \texttt{store}
+and \texttt{Brand} at $0.76$ with $0.995$ containment on All Beauty; on Books,
+\texttt{Print length}, \texttt{Hardcover}, \texttt{Paperback} and two more all
+carry the page count. Two guards keep false positives out: a candidate pair
+needs at least four non-generic values, since boolean keys match everything;
+and case-insensitive lookup must merge rather than drop, since key names vary
+\emph{within} a record. A generic key may also repeat a specific one:
+\texttt{Contributor} lists cast, director and producers, so every actor was
+emitted twice --- the defect we hold against Amazon-KG, where the author sits
+under both \textit{author} and \textit{subject}. A relation may therefore
+declare itself \emph{subsumed} by more specific ones and keep only what they
+have not stated; on Movies \& TV this removes \num{456{,}505} triples.
+
+\subsection{Values}
+\label{sec:norm:values}
+
+Values are clustered on a key that ignores case, accents and punctuation ---
+optionally whitespace, merging \texttt{J. K. Rowling}, \texttt{JK Rowling}
+and \texttt{jkrowling} --- and the most frequent surface form is kept. Two
+more foldings are learned: a long value is absorbed into a shorter, more
+frequent one it extends on whole words, and a bare surname is attached to its
+full name \emph{only when unambiguous} --- \texttt{King} is left alone while
+Stephen and Tabitha King both occur. Singular and plural of a taxonomy node
+are merged only when both are attested and only on taxonomic relations:
+\texttt{Thriller} (\num{217{,}030}) and \texttt{Thrillers} (\num{135{,}737})
+become one, \texttt{Glasses} and \texttt{Shorts} are protected; on Books this
+fires on 32 pairs, all correct on inspection.
+
+\paragraph{Multi-valued attributes.} \texttt{Blankets \& Swaddling} is two
+categories; \texttt{Bath \& Body Works} is one brand. No syntactic rule
+separates these: taxonomic relations always split on a conjunction, since a
+node such as \texttt{Swaddling} rarely occurs alone; everywhere else a weak
+separator splits only if \emph{each fragment is attested on its own in the
+same relation}. No brand or artist name was broken.
+
+\paragraph{Quantities.} Raw quantities are near-continuous and carry no
+collaborative signal, so we distribute a class, never the figure: physical
+quantities are converted to one unit per family and binned, runtime follows the
+AMPAS short/feature threshold. They are among the best-populated keys
+(\texttt{Item Weight} on \num{88.8}\,\% of products) yet were unusable, each
+seller picking a unit. An unknown unit is rejected, never guessed:
+\texttt{16 Teeth} in a capacity field is dropped, not read as 16~ml. Booleans
+emit only the positive case under a value that names the fact, since a shared
+\texttt{Yes} node would be a spurious edge; ages become developmental bands.
+These classes add \effetMesuresTriplets{} triples on relations that previously
+produced none. Bin edges and thresholds are in the released configuration.
+
+\paragraph{Role annotations.} Amazon appends the role and fragments of the
+sheet to a name (\texttt{Wayv (Artist) Format: Audio Cd}); \num{720{,}592}
+values carried such a suffix. Two closed lists strip them without touching
+\texttt{BMG Rights Management (US) LLC}, and \num{13{,}261} triples whose
+\emph{entire} object was a sheet label are removed rather than repaired.
+
+\subsection{Reading the Title When the Record Is Empty}
+\label{sec:norm:titles}
+
+Normalisation cannot create a fact the record lacks, and on Amazon Fashion the
+record lacks almost everything: \num{1.9}\,\% of \num{826{,}049} products carry
+a colour, \num{3.4}\,\% a material, \num{1.0}\,\% a size, none a product type.
+The title carries them all --- \emph{Women's Cotton Maxi Dress Black XL}
+states audience, material, type, sub-type, colour and size in six words.
+
+We read it with a \emph{closed lexicon}, deliberately not named-entity
+recognition: a term absent from the lexicon produces nothing, so the values of
+these relations are exactly those of the lexicon we distribute, and the
+lexicon normalises in the same pass (\texttt{tee}, \texttt{tshirt},
+\texttt{t-shirt} point to one label). Three decisions were forced by the data.
+Matching is on word $n$-grams, not regular expressions --- an order of
+magnitude cheaper, and \texttt{tie} can no longer fire inside
+\emph{Aesthetic}. The product type is the \emph{most repeated} term, ties
+broken on the right, because marketplace titles stack keywords. And sub-types
+are searched only under their own type, or \emph{Boot Cut Jeans} becomes a
+boot; the sub-type also yields a taxonomy edge whose subject is the type.
+Artists, an open vocabulary, are \emph{learned} instead: names from usable
+records are sought in the titles of the others and published only where the
+primary relation produced nothing (\num{2{,}759} products gained an artist,
+\num{6{,}325} matches were discarded on that ground).
+
+Measured on every category before the tri-modal filter, the title lexicons
+add \effetLexiquesTriplets{} triples, Amazon Fashion going from \num{2.30} to
+\num{6.50} per product, and the audience lexicon \effetAudienceProduits{}
+triples on \effetAudienceCats{} categories; the per-category and
+per-relation breakdown is in the supplementary material.
+
+\subsection{Measuring Quality}
+\label{sec:norm:audit}
+
+Reduction rate is a poor signal --- high when normalisation over-merges, low
+when the attribute was clean --- so we release an audit tool that scores every
+relation on four axes: under-normalisation (final values that should have
+merged), over-normalisation (learned merges between forms sharing no word),
+pollution (HTML, \texttt{n/a}, bare numbers) and quasi-identifiers.
+Table~\ref{tab:stats} gives the score per category. Frequency-based
+canonicalisation does not over-merge: on All Beauty the audit finds zero
+learned merger between forms sharing no word. But normalisation cannot repair
+a misused field: \texttt{hasColor} scored 37/100 because sellers repurpose it
+as a variant label (\texttt{2pcs}, \texttt{Set 1}) and \num{87}\,\% of its
+values occurred once; such a relation calls for selection, not clustering,
+and the released report lets a user see which relations are which before
+building on them.
+
+\paragraph{Reaching a category nobody configured.} A category needs no block of
+its own: it inherits a sibling's, or the generic profile of \nbRelGenerique{}
+relations. \nbCatHeritees{} of the \nbCategories{} were built that way, so the
+transfer is measured, not promised. Quality survives, coverage does not: median
+audit score \qMedianHeritee{} against \qMedianConfig{} for the
+\nbCatConfigurees{} configured categories, but \relMedianHeritee{} relations
+against \relMedianConfig{} and \tppMedianHeritee{} triples per product against
+\tppMedianConfig{}. A sibling costs almost nothing --- \catSoeur{} keeps
+\catSoeurRel{} relations on the \catSoeurSource{} block alone --- while the
+generic profile, used by \nbCatGenerique{} small categories, gives the thin end.

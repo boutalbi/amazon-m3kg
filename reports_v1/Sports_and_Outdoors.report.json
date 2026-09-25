@@ -1,0 +1,589 @@
+{
+  "category": "Sports_and_Outdoors",
+  "generated": "2026-09-09 19:01:15",
+  "script_version": "1.0",
+  "inputs": [
+    "C:/Users/Bouta/Downloads/meta_Sports_and_Outdoors.jsonl.gz"
+  ],
+  "two_passes": true,
+  "products_read": 1587421,
+  "products_kept": 1587291,
+  "triples": 17985843,
+  "avg_triples_per_product": 11.33,
+  "text_lines": 1587255,
+  "image_lines": 1586755,
+  "homonym_names": 102500,
+  "relations": {
+    "hasMainCategory": {
+      "triples": 1337352,
+      "distinct_raw": 42,
+      "distinct_normalized": 42,
+      "reduction_pct": 0.0,
+      "sources": [
+        "main_category"
+      ]
+    },
+    "hasCategory": {
+      "triples": 5580043,
+      "distinct_raw": 2306,
+      "distinct_normalized": 1094,
+      "reduction_pct": 52.6,
+      "sources": [
+        "categories"
+      ]
+    },
+    "hasBrand": {
+      "triples": 1429727,
+      "distinct_raw": 178063,
+      "distinct_normalized": 54723,
+      "reduction_pct": 69.3,
+      "sources": [
+        "details/Brand",
+        "details/Brand Name",
+        "details/Manufacturer",
+        "store"
+      ]
+    },
+    "hasColor": {
+      "triples": 841076,
+      "distinct_raw": 129978,
+      "distinct_normalized": 3118,
+      "reduction_pct": 97.6,
+      "sources": [
+        "details/Color",
+        "details/Colour",
+        "details/Color Name",
+        "details/*Color*"
+      ]
+    },
+    "hasSize": {
+      "triples": 479079,
+      "distinct_raw": 102929,
+      "distinct_normalized": 61999,
+      "reduction_pct": 39.8,
+      "sources": [
+        "details/Size",
+        "details/Size Name",
+        "details/Item Size"
+      ]
+    },
+    "hasMaterial": {
+      "triples": 836232,
+      "distinct_raw": 38698,
+      "distinct_normalized": 9074,
+      "reduction_pct": 76.6,
+      "sources": [
+        "details/Material",
+        "details/Material Type",
+        "details/Fabric Type",
+        "details/Outer Material",
+        "details/*Material*"
+      ]
+    },
+    "hasDepartment": {
+      "triples": 597771,
+      "distinct_raw": 7449,
+      "distinct_normalized": 615,
+      "reduction_pct": 91.7,
+      "sources": [
+        "details/Department",
+        "details/Target Audience",
+        "details/Gender",
+        "details/Target gender",
+        "details/Suggested Users"
+      ]
+    },
+    "hasStyle": {
+      "triples": 390769,
+      "distinct_raw": 81400,
+      "distinct_normalized": 5082,
+      "reduction_pct": 93.8,
+      "sources": [
+        "details/Style",
+        "details/Style Name",
+        "details/Theme",
+        "details/Pattern",
+        "details/Occasion",
+        "details/Shape"
+      ]
+    },
+    "hasItemForm": {
+      "triples": 13048,
+      "distinct_raw": 407,
+      "distinct_normalized": 288,
+      "reduction_pct": 29.2,
+      "sources": [
+        "details/Item Form",
+        "details/Product Form",
+        "details/Format",
+        "details/Package Type",
+        "details/Unit Count Type"
+      ]
+    },
+    "hasSpecialFeature": {
+      "triples": 319406,
+      "distinct_raw": 20566,
+      "distinct_normalized": 1802,
+      "reduction_pct": 91.2,
+      "sources": [
+        "details/Special Feature",
+        "details/Special Features",
+        "details/Product Benefits",
+        "details/Recommended Uses For Product",
+        "details/Specific Uses For Product"
+      ]
+    },
+    "hasAgeRange": {
+      "triples": 230716,
+      "distinct_raw": 2188,
+      "distinct_normalized": 262,
+      "reduction_pct": 88.0,
+      "sources": [
+        "details/Age Range (Description)",
+        "details/Age Range Description",
+        "details/Target Age Range",
+        "details/Manufacturer recommended age",
+        "details/Age Range"
+      ]
+    },
+    "hasPackSize": {
+      "triples": 399896,
+      "distinct_raw": 1150,
+      "distinct_normalized": 5,
+      "reduction_pct": 99.6,
+      "sources": [
+        "details/Number of Items",
+        "details/Number Of Items",
+        "details/Number of Pieces",
+        "details/Unit Count",
+        "details/Item Package Quantity",
+        "details/Number of Sets"
+      ]
+    },
+    "hasCountryOfOrigin": {
+      "triples": 79922,
+      "distinct_raw": 163,
+      "distinct_normalized": 93,
+      "reduction_pct": 42.9,
+      "sources": [
+        "details/Country of Origin",
+        "details/Country/Region of Origin",
+        "details/Country/Region of origin",
+        "details/Made in"
+      ]
+    },
+    "hasCareInstruction": {
+      "triples": 108254,
+      "distinct_raw": 1249,
+      "distinct_normalized": 54,
+      "reduction_pct": 95.7,
+      "sources": [
+        "details/Care Instructions",
+        "details/Care instructions",
+        "details/Product Care Instructions",
+        "details/Cleaning Method"
+      ]
+    },
+    "hasClosureType": {
+      "triples": 107178,
+      "distinct_raw": 2239,
+      "distinct_normalized": 148,
+      "reduction_pct": 93.4,
+      "sources": [
+        "details/Closure Type",
+        "details/Closure",
+        "details/Fastening Type"
+      ]
+    },
+    "hasMountingType": {
+      "triples": 68500,
+      "distinct_raw": 2013,
+      "distinct_normalized": 232,
+      "reduction_pct": 88.5,
+      "sources": [
+        "details/Mounting Type",
+        "details/Installation Type",
+        "details/Installation Method"
+      ]
+    },
+    "hasPowerSource": {
+      "triples": 31774,
+      "distinct_raw": 531,
+      "distinct_normalized": 43,
+      "reduction_pct": 91.9,
+      "sources": [
+        "details/Power Source",
+        "details/Power Supply",
+        "details/Battery Type",
+        "details/Energy Source"
+      ]
+    },
+    "hasFinish": {
+      "triples": 47554,
+      "distinct_raw": 1200,
+      "distinct_normalized": 148,
+      "reduction_pct": 87.7,
+      "sources": [
+        "details/Finish Type",
+        "details/Finish",
+        "details/Exterior Finish",
+        "details/Exterior",
+        "details/Surface Finish"
+      ]
+    },
+    "hasReusability": {
+      "triples": 56042,
+      "distinct_raw": 55,
+      "distinct_normalized": 48,
+      "reduction_pct": 12.7,
+      "sources": [
+        "details/Reusability",
+        "details/Reusable"
+      ]
+    },
+    "hasIncludedComponent": {
+      "triples": 158169,
+      "distinct_raw": 85957,
+      "distinct_normalized": 1447,
+      "reduction_pct": 98.3,
+      "sources": [
+        "details/Included Components",
+        "details/Included Components?",
+        "details/What's in the box"
+      ]
+    },
+    "hasPriceRange": {
+      "triples": 484556,
+      "distinct_raw": 22219,
+      "distinct_normalized": 6,
+      "reduction_pct": 100.0,
+      "sources": [
+        "price"
+      ]
+    },
+    "hasRatingLevel": {
+      "triples": 1587291,
+      "distinct_raw": 41,
+      "distinct_normalized": 4,
+      "reduction_pct": 90.2,
+      "sources": [
+        "average_rating"
+      ]
+    },
+    "hasPopularity": {
+      "triples": 1587291,
+      "distinct_raw": 7013,
+      "distinct_normalized": 5,
+      "reduction_pct": 99.9,
+      "sources": [
+        "rating_number"
+      ]
+    },
+    "hasSportType": {
+      "triples": 468947,
+      "distinct_raw": 15060,
+      "distinct_normalized": 489,
+      "reduction_pct": 96.8,
+      "sources": [
+        "details/Sport Type",
+        "details/Sport",
+        "details/Activity",
+        "details/Recommended Uses For Product"
+      ]
+    },
+    "hasHandOrientation": {
+      "triples": 73641,
+      "distinct_raw": 871,
+      "distinct_normalized": 3,
+      "reduction_pct": 99.7,
+      "sources": [
+        "details/Hand Orientation",
+        "details/Handedness",
+        "details/Hand"
+      ]
+    },
+    "hasSkillLevel": {
+      "triples": 26134,
+      "distinct_raw": 712,
+      "distinct_normalized": 95,
+      "reduction_pct": 86.7,
+      "sources": [
+        "details/Skill Level",
+        "details/Experience Level"
+      ]
+    },
+    "hasFishingTechnique": {
+      "triples": 23011,
+      "distinct_raw": 1091,
+      "distinct_normalized": 109,
+      "reduction_pct": 90.0,
+      "sources": [
+        "details/Fishing Technique",
+        "details/Fishing Type"
+      ]
+    },
+    "hasBikeType": {
+      "triples": 22533,
+      "distinct_raw": 1230,
+      "distinct_normalized": 161,
+      "reduction_pct": 86.9,
+      "sources": [
+        "details/Bike Type",
+        "details/Bicycle Type"
+      ]
+    },
+    "hasBrakeStyle": {
+      "triples": 9039,
+      "distinct_raw": 389,
+      "distinct_normalized": 45,
+      "reduction_pct": 88.4,
+      "sources": [
+        "details/Brake Style",
+        "details/Brake Type"
+      ]
+    },
+    "hasWaterResistance": {
+      "triples": 18488,
+      "distinct_raw": 4,
+      "distinct_normalized": 2,
+      "reduction_pct": 50.0,
+      "sources": [
+        "details/Water Resistance Level",
+        "details/Water Resistance"
+      ]
+    },
+    "hasUvProtection": {
+      "triples": 87,
+      "distinct_raw": 19,
+      "distinct_normalized": 2,
+      "reduction_pct": 89.5,
+      "sources": [
+        "details/UV Protection",
+        "details/Uv Protection"
+      ]
+    },
+    "hasUsage": {
+      "triples": 3347,
+      "distinct_raw": 445,
+      "distinct_normalized": 407,
+      "reduction_pct": 8.5,
+      "sources": [
+        "details/Indoor/Outdoor Usage",
+        "details/Indoor Outdoor Usage",
+        "details/Usage"
+      ]
+    },
+    "hasStrapType": {
+      "triples": 14692,
+      "distinct_raw": 302,
+      "distinct_normalized": 73,
+      "reduction_pct": 75.8,
+      "sources": [
+        "details/Strap Type"
+      ]
+    },
+    "hasSeason": {
+      "triples": 17239,
+      "distinct_raw": 293,
+      "distinct_normalized": 212,
+      "reduction_pct": 27.6,
+      "sources": [
+        "details/Seasons",
+        "details/Season"
+      ]
+    },
+    "hasPattern": {
+      "triples": 72765,
+      "distinct_raw": 2064,
+      "distinct_normalized": 85,
+      "reduction_pct": 95.9,
+      "sources": [
+        "details/Pattern",
+        "details/Print"
+      ]
+    },
+    "hasShape": {
+      "triples": 108973,
+      "distinct_raw": 1829,
+      "distinct_normalized": 166,
+      "reduction_pct": 90.9,
+      "sources": [
+        "details/Shape",
+        "details/Blade Shape"
+      ]
+    },
+    "hasLeague": {
+      "triples": 75022,
+      "distinct_raw": 1051,
+      "distinct_normalized": 136,
+      "reduction_pct": 87.1,
+      "sources": [
+        "details/League",
+        "details/Sports League"
+      ]
+    },
+    "hasTeamName": {
+      "triples": 40513,
+      "distinct_raw": 7966,
+      "distinct_normalized": 1547,
+      "reduction_pct": 80.6,
+      "sources": [
+        "details/Team Name",
+        "details/Team"
+      ]
+    },
+    "hasTargetSpecies": {
+      "triples": 63228,
+      "distinct_raw": 3335,
+      "distinct_normalized": 433,
+      "reduction_pct": 87.0,
+      "sources": [
+        "details/Target Species",
+        "details/Species"
+      ]
+    },
+    "hasModelYear": {
+      "triples": 104610,
+      "distinct_raw": 138,
+      "distinct_normalized": 72,
+      "reduction_pct": 47.8,
+      "sources": [
+        "details/Model Year",
+        "details/Year"
+      ]
+    },
+    "hasVehicleType": {
+      "triples": 33279,
+      "distinct_raw": 1286,
+      "distinct_normalized": 125,
+      "reduction_pct": 90.3,
+      "sources": [
+        "details/Vehicle Service Type",
+        "details/Vehicle Type"
+      ]
+    },
+    "hasRoomType": {
+      "triples": 38649,
+      "distinct_raw": 839,
+      "distinct_normalized": 71,
+      "reduction_pct": 91.5,
+      "sources": [
+        "details/Room Type",
+        "details/Recommended Room"
+      ]
+    }
+  },
+  "op_stats": {
+    "hasAgeRange:below_support": 1607,
+    "hasAgeRange:canon": 289,
+    "hasAgeRange:mapped": 431699,
+    "hasAgeRange:split_smart": 4064,
+    "hasBikeType:below_support": 1425,
+    "hasBikeType:canon": 94,
+    "hasBikeType:mapped": 33989,
+    "hasBrakeStyle:below_support": 385,
+    "hasBrakeStyle:canon": 13,
+    "hasBrakeStyle:mapped": 12282,
+    "hasBrand:below_support": 112872,
+    "hasBrand:canon": 56583,
+    "hasBrand:etiquette_retiree": 194,
+    "hasBrand:folded_prefix": 102925,
+    "hasBrand:role_retire": 282,
+    "hasCareInstruction:below_support": 961,
+    "hasCareInstruction:canon": 93,
+    "hasCareInstruction:split_smart": 9056,
+    "hasCategory:canon": 16,
+    "hasCategory:split_smart": 2836589,
+    "hasClosureType:below_support": 797,
+    "hasClosureType:canon": 230,
+    "hasClosureType:mapped": 181052,
+    "hasClosureType:split_smart": 16409,
+    "hasColor:below_support": 50937,
+    "hasColor:canon": 1438,
+    "hasColor:mapped": 557215,
+    "hasColor:prefix_mapped": 1517360,
+    "hasCountryOfOrigin:below_support": 118,
+    "hasCountryOfOrigin:mapped": 154588,
+    "hasDepartment:below_support": 5862,
+    "hasDepartment:canon": 1038,
+    "hasDepartment:mapped": 1086150,
+    "hasDepartment:split_smart": 24828,
+    "hasFinish:below_support": 504,
+    "hasFinish:canon": 118,
+    "hasFinish:folded_prefix": 719,
+    "hasFinish:mapped": 71840,
+    "hasFinish:split_smart": 1052,
+    "hasFishingTechnique:below_support": 849,
+    "hasFishingTechnique:canon": 115,
+    "hasFishingTechnique:mapped": 40938,
+    "hasHandOrientation:mapped": 147288,
+    "hasIncludedComponent:below_support": 117827,
+    "hasIncludedComponent:canon": 5747,
+    "hasIncludedComponent:split_smart": 94823,
+    "hasItemForm:canon": 6,
+    "hasItemForm:split_smart": 219,
+    "hasLeague:below_support": 1061,
+    "hasLeague:canon": 30,
+    "hasMaterial:canon": 3759,
+    "hasMaterial:prefix_mapped": 1302792,
+    "hasMountingType:below_support": 1574,
+    "hasMountingType:canon": 379,
+    "hasMountingType:mapped": 59683,
+    "hasMountingType:split_smart": 3416,
+    "hasPattern:below_support": 2300,
+    "hasPattern:canon": 35,
+    "hasPattern:mapped": 105170,
+    "hasPattern:split_smart": 454,
+    "hasPowerSource:below_support": 389,
+    "hasPowerSource:canon": 54,
+    "hasPowerSource:mapped": 59414,
+    "hasPowerSource:split_smart": 1799,
+    "hasPriceRange:unparsed": 1492,
+    "hasReusability:mapped": 111755,
+    "hasRoomType:below_support": 263,
+    "hasRoomType:canon": 187,
+    "hasRoomType:split_smart": 4233,
+    "hasSeason:canon": 365,
+    "hasSeason:mapped": 24806,
+    "hasShape:below_support": 2457,
+    "hasShape:canon": 67,
+    "hasShape:mapped": 182325,
+    "hasSize:canon": 10324,
+    "hasSize:dimension": 296339,
+    "hasSize:mapped": 341908,
+    "hasSkillLevel:below_support": 518,
+    "hasSkillLevel:canon": 227,
+    "hasSkillLevel:mapped": 48090,
+    "hasSpecialFeature:below_support": 16233,
+    "hasSpecialFeature:canon": 6942,
+    "hasSportType:below_support": 6381,
+    "hasSportType:canon": 956,
+    "hasSportType:mapped": 691889,
+    "hasSportType:split_smart": 75965,
+    "hasStrapType:below_support": 303,
+    "hasStrapType:canon": 23,
+    "hasStrapType:mapped": 20275,
+    "hasStyle:below_support": 65305,
+    "hasStyle:canon": 5453,
+    "hasTargetSpecies:below_support": 1613,
+    "hasTargetSpecies:canon": 351,
+    "hasTargetSpecies:split_smart": 10278,
+    "hasTeamName:below_support": 5955,
+    "hasTeamName:canon": 3145,
+    "hasUsage:canon": 15,
+    "hasUsage:mapped": 4612,
+    "hasUvProtection:mapped": 174,
+    "hasVehicleType:below_support": 1059,
+    "hasVehicleType:canon": 422,
+    "hasVehicleType:split_smart": 3432,
+    "hasWaterResistance:mapped": 36980,
+    "products_dropped_no_subject": 130
+  },
+  "files": {
+    "kg": "out_final/Sports_and_Outdoors.kg",
+    "link": "out_final/Sports_and_Outdoors.link",
+    "text": "out_final/Sports_and_Outdoors.text",
+    "image": "out_final/Sports_and_Outdoors.image",
+    "valuemap": "out_final/Sports_and_Outdoors.valuemap.json"
+  }
+}

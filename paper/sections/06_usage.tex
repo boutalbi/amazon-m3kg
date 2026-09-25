@@ -1,0 +1,62 @@
+% =============================================================================
+% EXPERIENCES -- protocole de reference et face-a-face Amazon-KG. L'usage
+% (chargement, formats, reproduction) est dans le README du depot GitHub.
+%
+% Resserree pour les 12 pages : extrait de code ramene a l'essentiel (la
+% jointure sur .link), protocole des experiences fige mais condense, commandes
+% de reproduction en une ligne chacune. Le format des fichiers est deja dans
+% le tableau de la section 3, il n'est pas repete.
+% =============================================================================
+
+\section{Experiments}
+\label{sec:usage}
+
+\paragraph{Reference experiments.}
+\label{sec:usage:baselines}
+\todo{Resultats a produire (action A2 du plan) ; protocole fige.}
+Three categories differing in density are evaluated on the frozen splits
+released with the resource (5-core, chronological per user, 80/10/10), with
+Recall@20 and NDCG@20 against all non-interacted items, by four systems
+isolating one factor each: collaborative filtering alone, text and image, the
+graph alone, all three together.
+
+\paragraph{A cross-domain setting, released rather than run.} Spanning
+\nbCategories{} categories that share entities and users affords a setting a
+single-category resource cannot express, so we freeze one: three
+source--target pairs on the measured user overlap, \num{10{,}000} users per
+target held out and scored against a warm test set of the others. Pairs, user
+lists and checksums are released; we run no system on them.
+
+\paragraph{Head-to-head with Amazon-KG.} A second setting isolates the
+\emph{graph}: on the exact items and interactions of Amazon-KG v2.0
+(\num{8{,}696} books, \num{4{,}896} films), our graph is rebuilt for those
+items alone --- from the 2023 metadata, and from the 2014 metadata for the
+\num{471} books and \num{221} films no longer listed --- giving
+\mkgTriplesBooks{} and \mkgTriplesMovies{} triples under \mkgRelBooks{} and
+\mkgRelMovies{} named relations, against their \akgTriplesBooks{} and
+\akgTriplesMovies{} under \akgRelBooks{}; per item, \mkgTppBooks{} versus
+\akgTppBooks{} on books and \mkgTppMovies{} versus \akgTppMovies{} on films,
+where DBpedia's \texttt{dct:subject} makes their graph denser. The same
+\nbAlgosFace{} RecBole models, identical hyperparameters, random 80/10/10
+splits --- the protocol of Amazon-KG v2.0 itself, kept here so that their
+published numbers stay comparable, where everything else in this resource
+ships chronological splits --- and \nbGrainesFace{} seeds run with either graph
+(Table~\ref{tab:faceaface}). Both settings are released as RecBole
+directories; the full graph statistics are in the supplement.
+
+\input{tables/head_to_head}
+
+The two runs serve the same users, so the comparison is paired on users rather
+than on seeds: a Wilcoxon signed-rank test per model and category, Holm-corrected
+over the eight comparisons of each metric. Six of the eight are indistinguishable
+in Recall@20, though our graph holds \ratioEntBooks{} and \ratioEntMovies{} times
+fewer entities. Two differences survive, both favouring the DBpedia graph: KGCN
+on Books and, by a wide margin, RippleNet on Movies \& TV. Half the size
+therefore buys parity for the models that read triples one by one and a loss for
+the one that walks the graph, where our coarsest relations attach a
+near-constant value to almost every item: our largest Books entity covers
+\hubPartMkgbooks\,\% of them against \hubPartAkgbooks\,\% for theirs, and
+pruning every entity above a tenth of the items costs us \elagueMkgbooks\,\% of
+our triples and them \elagueAkgbooks\,\% (supplementary material). Both graphs
+run the released configuration, with one early-stopping exception noted in the
+supplementary material.

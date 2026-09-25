@@ -1,0 +1,97 @@
+% =============================================================================
+% STATISTIQUES DE LA RESSOURCE
+%
+% Regle absolue : AUCUN nombre ecrit a la main. Tout passe par le tableau
+% (tables/stats.tex) ou par les macros (tables/numbers.tex), regeneres par
+% paper/generate_tables.py depuis les rapports de construction.
+%
+% Resserree pour les 12 pages : trois paragraphes, un par lecture du tableau.
+% =============================================================================
+
+\section{Resource Statistics}
+\label{sec:stats}
+
+\input{tables/stats_short}   % table courte ; la table complete (tables/stats) est dans le supplement
+
+\resourcename{} covers \nbCategories{} categories, \nbProduits{} products and
+\nbTriplets{} triples, \moyTriplets{} per product on average.
+Table~\ref{tab:stats} reports each category separately, because the aggregate
+hides what a user choosing a domain needs to know.
+
+\paragraph{Density varies by a factor of \ratioTpp{}.}
+\catPlusRiche{} carries \tppPlusRiche{} triples per product,
+\catPlusPauvre{} \tppPlusPauvre{}. The spread follows how much structured
+description the marketplace requires per product type: a running shoe is
+listed with a sport, a closure and a material; a fashion item with a brand
+and little else, which is why the title is read there
+(Section~\ref{sec:norm:titles}).
+
+\paragraph{Text is universal, images are not.} Every category reaches
+essentially complete text coverage, since a title suffices. Image coverage is
+complete almost everywhere but falls to \imageFaible{} of built products
+on \catImageFaible{}, where many records carry no cover. Since only
+tri-modal products are published (Section~\ref{sec:construction}), this is
+where the \textbf{Kept} column drops, and it is the column to read to know
+how much of a category the filter cost. Two corrections
+lie behind it (Section~\ref{sec:limitations}): a second image schema that took
+Movies \& TV from half to full coverage, and a shared placeholder URL, excluded
+from the count.
+
+\paragraph{Audit score.} The last column is the audit
+score of Section~\ref{sec:norm:audit}, from \scoreMin{} to \scoreMax{} with a
+median of \scoreMed{}. The released report lists every relation with its diagnosis, so a user can
+discard the two or three weak relations of a category rather than the
+category; the lowest scores belong to open vocabularies, such as personal
+names, which no clustering closes.
+
+% Cartes de chaleur generees par paper/overlap_figure.py (dans
+% generate_figures.sh) depuis overlap.json et shared_users.json.
+\begin{figure}[tb]
+\centering
+
+\includegraphics[width=\linewidth]{figures/overlap_heatmaps_top10.pdf}
+\caption{Cross-domain overlap between the ten largest categories, as Jaccard
+indices (\%). Left: shared entities of the graph, \texttt{hasMainCategory}
+excluded, on a logarithmic colour scale. Right: shared users, counting only
+reviews on released products. Diagonal left blank. The full
+\nbCategories{}$\times$\nbCategories{} matrices are in the supplementary
+material, and the counts per relation are released with the resource.}
+\label{fig:recouvrement}
+\end{figure}
+
+\paragraph{Cross-domain links are measured, on both sides.} Two categories
+are linked in the graph when they share entities, and in the interactions
+when they share users; Figure~\ref{fig:recouvrement} gives both matrices.
+On the graph side, \nbPairesEntitesDix{} of the \nbPairesEntites{} category pairs
+share at least 1\,\% of their entities; the closest pair is
+\paireEntitesMax{} at \jaccardEntitesMax\,\%, with
+\nbEntitesPaireMax{} shared entities of which \nbEntitesRelPaireMax{} enter
+through \texttt{\relEntitesPaireMax}. Brands carry most of the sharing
+between neighbouring verticals, artists between the two music categories,
+and the three media categories are linked to each other and to nothing else.
+Distant verticals link differently: Books and Movies \& TV share
+\pontsLivresFilms{} entities but only \pontsMemeRelation{} under the same
+relation, \pontAuteurActeur{} being \texttt{hasAuthor} on one side and
+\texttt{hasActor} on the other --- the adaptation link, which a
+same-relation count reports as absent. Counting entities one for one also gives
+\texttt{English} the weight of \texttt{Stephen King}, so each is reweighted by
+$\log(\nbCategories{}/\text{categories holding it})$: the ranking holds,
+\paireIdfMax{} first at \jaccardIdfMax\,\% against \jaccardIdfMaxBrut\,\%, but
+no pair gains and \pairePerteIdf{} loses \pertePartIdf\,\%, having shared only
+commonplace values.
+On the interaction side, \nbUtilisateursTotal{} distinct users interact with
+the resource and \partUtilisateursMultiCat\,\% of them
+(\nbUtilisateursMultiCat) appear in at least two categories, up to
+\nbUtilisateursPaireMax{} between \paireUtilisateursMax; user overlap is
+densest between the large physical-goods categories and nearly absent for
+Digital Music.
+
+\paragraph{Interactions.} Filtering Amazon Reviews 2023 to released products
+leaves \nbInteractionsTotal{} user--product pairs, \nbInteractionsCinqCore{}
+after a 5-core. The filter is not free: on \catAvisRetenusMin{} only
+\partAvisRetenusMin\,\% of the reviews concern a released product, the rest
+targeting items dropped at construction or lacking an image.
+\nbCatCinqCoreVide{} categories, Amazon Fashion and Appliances among them,
+have an empty 5-core --- their reviewers rated one item each --- and are
+distributed with their full interaction file only (the list is in the
+supplement).

@@ -1,0 +1,72 @@
+% =============================================================================
+% LIMITES, ETHIQUE, BIAIS -- section obligatoire : l'appel ECIR demande
+% explicitement de traiter les biais et leur attenuation.
+%
+% Ecrite en entier pour la version 12 pages. Deux chiffres restent a mesurer
+% (marques par \todo) ; tout le reste est etabli.
+% =============================================================================
+
+\section{Limitations, Ethics and Fairness}
+\label{sec:limitations}
+
+\paragraph{Coverage, geographic and linguistic bias.} Metadata are supplied by
+sellers and established brands document their products better, so density
+correlates with commercial weight and a recommender trained on the graph
+inherits a popularity bias; we do not correct it, but the classes released in
+\texttt{.signal} make it measurable. The corpus is also the United States
+catalogue, and our title lexicons are English-only by design: a Japanese or
+Spanish title yields no title-derived triple --- under-described, not
+mis-described.
+
+\paragraph{Selection bias of the tri-modal filter.} Publishing only
+products that carry all three modalities is a selection: \nbProduits{} of the
+\nbProduitsConstruits{} built products remain (\keptGlobal{}), the loss
+concentrated on \catRetentionMin{} (\retentionMin{} kept) and
+\catRetentionSecond{} (\retentionSecond{}), where many records carry no cover,
+so there the subset leans towards recent, commercially maintained editions. The
+filter reaches the interactions too: on \catAvisRetenusMin{} only
+\partAvisRetenusMin\,\% of the reviews concern a released product, and
+\nbCatCinqCoreVide{} categories have an empty 5-core. Coverage stops at the
+catalogue: we build the \nbCategories{} named categories in full, while the
+remaining \itemsInconnus{} items sit in an \emph{Unknown} bucket with no
+consistent attribute schema.
+
+\todo{Quantifier la part de valeurs non latines.}
+
+\paragraph{People are identified by name.} Products carry an identifier, people
+do not, so \texttt{hasAuthor} and \texttt{hasActor} meet on a string: part of
+the \pontsLivresFilms{} entities Books and Movies \& TV share are two people
+with one name, and the released files cannot tell which.
+
+\paragraph{Transfer is not free.} A category with no block of its own is still
+built at the same audit score, but with about half the relations and half the
+triples per product; two of the \nbCatGenerique{} on the generic profile are
+too thin to be scored at all. The evidence is observational: those categories
+are also small, and a small category is sparse to begin with, so part of the
+gap is size rather than transfer. Separating the two asks for a
+leave-one-category-out rebuild, which we have not run.
+
+\paragraph{Normalisation is lossy.} Merging \texttt{Thrillers} into
+\texttt{Thriller} is right; merging two forms that only look alike is not,
+and the audit measures both directions (Section~\ref{sec:norm:audit}). The
+full \texttt{valuemap} --- every variant and its canonical form --- is
+published so that any merge can be inspected and reversed. What we release
+are the normalised values, not the seller's original fields, so checking that
+a raw key was attached to the right relation asks for the upstream dump.
+Nor does a product name identify a product --- \num{34.9}\,\% of CDs and
+\num{21.4}\,\% of films share theirs with another item, and an earlier design
+keyed on names merged thirty-five distinct \emph{A Christmas Carol} into one
+subject --- so every subject now carries its identifier.
+
+\paragraph{Images are URLs.} We distribute links, not pixels, which keeps the
+resource within the terms of the source corpus but makes it depend on a third
+party. Amazon serves images under two schemas --- catalogue keys and, for
+Prime Video, responsive-width keys --- and reading only the first left
+Movies \& TV at \num{52}\,\% coverage; \num{7{,}532} products shared one
+placeholder URL and are excluded. Links also die: on \dateLiensMorts{} a
+stratified sample of \nbLiensTestes{} main-image URLs (fixed seed) answered
+with \tauxLiensMorts\,\% failures (95\,\% upper bound
+\tauxLiensMortsHaut\,\%), and the measurement script is released so the figure
+can be taken again later. As for personal data, none of the users' is
+redistributed; the person names in the graph --- authors, actors, artists ---
+are public catalogue information about public work.

@@ -1,0 +1,56 @@
+% =============================================================================
+% CONSTRUCTION -- resserree pour la limite des 12 pages. Le tableau des
+% fichiers est conserve, la justification de la desambiguisation passe en un
+% paragraphe (le chiffre reste : 34,9 % d'homonymes sur CDs), le detail des
+% homonymes est en section 8.
+% =============================================================================
+
+\section{Resource Construction}
+\label{sec:construction}
+
+We build on the per-category metadata files of Amazon Reviews
+2023~\cite{hou2024amazonreviews}. \todo{Version, date de telechargement et
+somme de controle de chaque fichier.} Each category is distributed as
+tab-separated files keyed on \texttt{parent\_asin}: \texttt{.kg}
+(subject, relation, value), \texttt{.link} (subject, product identifier,
+homonym count, display name), \texttt{.text} (title and description),
+\texttt{.image} (variant, URL), \texttt{.signal} (rating and popularity
+classes, kept out of the graph), plus \texttt{.report.json} (per-relation
+statistics) and \texttt{.valuemap.json} (the learned canonicalisation,
+inspectable and reversible); an N-Triples serialisation and the RecBole
+files of Section~\ref{sec:usage} accompany them. Subjects carry their
+identifier, so joining the three modalities is a three-way join on
+\texttt{product\_id}; loading code and rebuild commands are in the
+repository README.
+
+\paragraph{Tri-modal by construction.} A product is published only if it
+carries all three modalities --- triples, text and image. Of
+\nbProduitsConstruits{} products built, \nbProduits{} pass this filter; the
+category that loses most is \catRetentionMin{}, at \retentionMin{} retained,
+because many of its records carry no image. A resource in which a third of
+the products lack a modality would be tri-modal in name only; the filter
+lets Table~\ref{tab:stats} report one product count rather than three.
+
+\paragraph{Evaluation signals kept out of the graph.}
+\texttt{average\_rating} and \texttt{rating\_number} are aggregates computed
+by Amazon over \emph{all} reviews --- including those an experiment will
+place in its test split --- so as graph relations they would let any
+KG-aware model read the test signal. They are distributed in a separate
+\texttt{.signal} file, with a warning in its header, for analysis and never
+for training; the triple counts in this paper exclude them.
+
+\paragraph{Subject.} The subject is \texttt{name~\#\#product\_id}, not the
+name alone: \num{34.9}\,\% of CDs \& Vinyl products share their name with
+another item (Section~\ref{sec:limitations}). The suffix is uniform so the
+format has no special case, and \texttt{.link} keeps the display name.
+
+\paragraph{Attribute selection.} Metadata carry hundreds of keys per
+category, most useless for recommendation --- identifiers, free text,
+shipping notes. Rather than curate per category, we score every key on a
+sample and keep those \emph{shared} between products: sufficient coverage,
+moderate cardinality, low per-product uniqueness. On Automotive,
+\texttt{OEM Part Number} has \num{23.8}\,\% coverage but \num{28{,}849}
+distinct values and is rejected as a quasi-identifier;
+\texttt{Auto Part Position}, at \num{8.4}\,\% coverage and 40 values, is
+kept. A value nearly unique to each product carries no collaborative signal,
+however informative it looks to a reader.
