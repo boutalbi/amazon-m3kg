@@ -167,8 +167,8 @@ def main():
         # s'empilent et LaTeX garde la premiere, donc la plus ancienne.
         s = "\n".join(l for l in s.splitlines()
                       if "Face}" not in l
-                      and "\\plancher" not in l and "\\margePlancher" not in l
-                      and "\\nbBattentPlancher" not in l)
+                      and "Plancher" not in l and "\\plancher" not in l
+                      and "\\meilleurKg" not in l)
         s += ("\n\\newcommand{\\nbGrainesFace}{%d}\n\\newcommand{\\nbAlgosFace}{%d}\n"
               "\\newcommand{\\nbAlgosSansGrapheFace}{%d}\n"
               % (max(n_graines) if n_graines else 0, n_algos, n_sans))
@@ -179,19 +179,29 @@ def main():
             if cat not in plancher:
                 continue
             seuil, nom = plancher[cat]
-            battent, marge = 0, 0.0
+            battent, meilleur_kg, nom_kg = 0, 0.0, ""
             for algo in ALGOS:
-                meilleur = max(
+                v_algo = max(
                     (cellule(runs.get((algo, prefixe + cat), []), "recall@20")[0] or 0.0)
                     for prefixe in ("Amazon-KG-5core-", "M3KG-AKGsubset-"))
-                if meilleur > seuil:
+                if v_algo > seuil:
                     battent += 1
-                    marge = max(marge, meilleur - seuil)
+                if v_algo > meilleur_kg:
+                    meilleur_kg, nom_kg = v_algo, algo
+            # Ecart signe : positif quand le modele sans graphe est devant. Il
+            # remplace une simple marge, qui n'aurait aucun sens le jour ou plus
+            # aucun modele a graphe ne depasse le plancher.
+            ecart = seuil - meilleur_kg
             s += ("\\newcommand{\\plancherSansGraphe%s}{%.4f}\n"
                   "\\newcommand{\\plancherModele%s}{%s}\n"
                   "\\newcommand{\\nbBattentPlancher%s}{%d}\n"
-                  "\\newcommand{\\margePlancher%s}{%.4f}\n"
-                  % (suffixe, seuil, suffixe, nom, suffixe, battent, suffixe, marge))
+                  "\\newcommand{\\meilleurKg%s}{%s}\n"
+                  "\\newcommand{\\meilleurKgValeur%s}{%.4f}\n"
+                  "\\newcommand{\\avancePlancher%s}{%.4f}\n"
+                  "\\newcommand{\\avancePlancherRel%s}{%.0f}\n"
+                  % (suffixe, seuil, suffixe, nom, suffixe, battent,
+                     suffixe, nom_kg, suffixe, meilleur_kg, suffixe, ecart,
+                     suffixe, 100.0 * ecart / meilleur_kg if meilleur_kg else 0.0))
         io.open(CHIFFRES, "w", encoding="utf-8").write(s)
     print("ecrit %s : %d algos avec resultats M3KG, graines %s" % (TEX, n_algos, sorted(n_graines)))
     return 0

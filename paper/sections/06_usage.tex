@@ -55,17 +55,19 @@ on Books and, by a wide margin, RippleNet on Movies \& TV. Half the size
 therefore buys parity for the models that read triples one by one and a loss for
 the one that walks the graph.
 
-The models that read no graph bound the comparison from below, and the bound
-sits high: \plancherModeleBooks{} reaches \plancherSansGrapheBooks{} on Books,
-which \nbBattentPlancherBooks{} of the \nbAlgosFace{} knowledge-aware models
-beats --- each given its better graph --- and by \margePlancherBooks{}, less
-than the run-to-run spread of either; on Movies \& TV the floor is
-\plancherSansGrapheMovies{} and the margin \margePlancherMovies{}, again inside
-it. On these items the graph therefore buys nothing measurable, whichever one it
-is, so the equality of the two says they are equally usable here, not that
-either carries much signal. That is a property of the subset, not of the graphs:
-the few thousand items reachable from DBpedia leave a recommender little to gain
-from structure, which is why the reference experiments run on full categories.
+The models that read no graph were meant to bound the comparison from below;
+they top it. \plancherModeleBooks{} reaches \plancherSansGrapheBooks{} on Books
+and \plancherSansGrapheMovies{} on Movies \& TV, ahead of every knowledge-aware
+model on either graph --- \avancePlancherRelBooks\,\% and
+\avancePlancherRelMovies\,\% above the best of them, \meilleurKgBooks{} at
+\meilleurKgValeurBooks{} and \meilleurKgMovies{} at \meilleurKgValeurMovies{}.
+On these items the graph is not merely useless but a handicap to the models
+built around it, so the equality of the two graphs says they are equally usable
+here and nothing about the worth of either. We read that as a property of the
+subset: a few thousand items selected for having a DBpedia page are dense enough
+in interactions that structure adds nothing a collaborative signal does not
+already carry. It is also why the reference experiments run on whole categories,
+where the graph reaches items no encyclopaedia describes.
 
 Our coarsest relations attach a
 near-constant value to almost every item: our largest Books entity covers
