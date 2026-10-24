@@ -42,6 +42,37 @@ def runs_experience():
     return out
 
 
+def tests_apparies():
+    """(modele, categorie, metrique) -> p corrige de Holm, et significativite.
+
+    Produit par M3KG_vs_AmazonKG/paired_tests.py : Wilcoxon apparie sur les
+    utilisateurs, les deux graphes servant les memes, avec correction de Holm
+    sur les huit comparaisons de chaque metrique."""
+    chemin = os.path.join(EXP, "paired_tests.json")
+    if not os.path.exists(chemin):
+        return {}
+    out = {}
+    for r in json.load(io.open(chemin, encoding="utf-8")):
+        out[(r["model"], r["category"], r["metric"])] = (r["p_holm"],
+                                                         r["significant_holm_5pct"])
+    return out
+
+
+def format_p(p):
+    """Un p lisible dans une cellule etroite."""
+    if p is None:
+        return ""
+    if p >= 0.1:
+        return "%.2f" % p
+    if p >= 0.001:
+        return "%.3f" % p
+    expo = 0
+    while p < 1:
+        p *= 10
+        expo += 1
+    return "$10^{-%d}$" % expo
+
+
 def runs_journaux():
     out = {}
     for f in sorted(glob.glob(os.path.join(LOGS_TR, "*", "*Amazon-KG-5core*.log")), key=os.path.getmtime):
@@ -74,6 +105,7 @@ def main():
     # Uniquement les JSON de l'experience : les journaux TensorRec melangent
     # plusieurs modeles dans un meme fichier (attribution fausse, cf. 14/09).
     runs = runs_experience()
+    tests = tests_apparies()
     t = []
     a = t.append
     a(r"% GENERE PAR paper/generate_head_to_head.py -- NE PAS EDITER A LA MAIN")
@@ -81,8 +113,11 @@ def main():
     a(r"\centering")
     a(r"\caption{Head-to-head on the exact items and interactions of Amazon-KG v2.0: "
       r"the same model, the same splits, either graph. Recall@20 and NDCG@20 on the "
-      r"test split, mean$\pm$std over \nbGrainesFace{} seeds; bold marks the better "
-      r"graph when the gap exceeds both standard deviations. The two models above the "
+      r"test split, mean$\pm$std over \nbGrainesFace{} seeds. The third line of each "
+      r"block gives $p$ from a Wilcoxon signed-rank test paired on users --- both "
+      r"graphs serve the same ones --- after Holm correction over the eight "
+      r"comparisons of each metric; bold marks the better graph where that test is "
+      r"significant at 5\,\%. The two models above the "
       r"rule read no graph, so one value per category is reported across both columns; "
       r"they say what these items are worth without any graph at all. KGNNLS coincides "
       r"with KGCN on binarised interactions and is not reported separately.}")
@@ -142,9 +177,11 @@ def main():
                 if rm:
                     n_graines.add(len(rm))
                     vu = True
-                # gras seulement si l'ecart depasse le plus grand des deux
-                # ecarts-types : une difference dans le bruit n'a pas de gagnant
-                if va is not None and vm is not None and abs(vm - va) > max(ea, em):
+                # Le gras suit le test apparie corrige, et non plus l'heuristique
+                # « ecart superieur aux deux ecarts-types » : celle-ci declarait
+                # gagnantes des differences que le test ne retient pas.
+                _p, signif = tests.get((algo, cat, m), (None, False))
+                if signif and va is not None and vm is not None:
                     if vm > va:
                         sm = r"\textbf{%s}" % sm
                     else:
@@ -155,7 +192,15 @@ def main():
         if i_algo:
             a(r"\addlinespace[2pt]")
         a(r"%s & %s \\[-1pt]" % (algo, " & ".join(cells)))
-        a(r" & %s \\" % " & ".join(stds))
+        a(r" & %s \\[-1pt]" % " & ".join(stds))
+        # Troisieme ligne : le p corrige, centre sous chaque paire de colonnes.
+        ps = []
+        for cat in ("Books", "Movies_and_TV"):
+            for m in ("recall@20", "ndcg@20"):
+                p_h, _sig = tests.get((algo, cat, m), (None, False))
+                texte = ("$p=$%s" % format_p(p_h)) if p_h is not None else ""
+                ps.append(r"\multicolumn{2}{c}{\tiny %s}" % texte)
+        a(r" & %s \\" % " & ".join(ps))
     a(r"\bottomrule")
     a(r"\end{tabular}")
     a(r"\end{table}")
