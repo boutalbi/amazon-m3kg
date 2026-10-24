@@ -47,8 +47,10 @@ directories; the full graph statistics are in the supplement.
 \input{tables/head_to_head}
 
 The two runs serve the same users, so the comparison is paired on users rather
-than on seeds: a Wilcoxon signed-rank test per model and category, Holm-corrected
-over the eight comparisons of each metric. Six of the eight are indistinguishable
+than on seeds --- thousands of pairs instead of the \nbGrainesFace{} a seed-wise
+test would offer, which is why we pair rather than add seeds: a Wilcoxon
+signed-rank test per model and category, Holm-corrected over the eight
+comparisons of each metric. Six of the eight are indistinguishable
 in Recall@20, though our graph holds \ratioEntBooks{} and \ratioEntMovies{} times
 fewer entities. Two differences survive, both favouring the DBpedia graph: KGCN
 on Books and, by a wide margin, RippleNet on Movies \& TV. Half the size
