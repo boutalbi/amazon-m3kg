@@ -3,6 +3,11 @@ archives/
 out_final/
 out_discover/
 out_amazonkg/
+# Graphes non normalisés de l'ablation : rebâtis par build_raw_graph.py depuis
+# les métadonnées sources.
+out_ablation/
+# Images du cold-start : 1,2 Go tirés des URL publiées, jamais versionnés.
+out_coldstart/
 data/
 logs*/
 *.log
@@ -18,9 +23,11 @@ logs*/
 *.out
 *.toc
 paper/main.pdf
-paper/main_check.pdf
 paper/main_final.pdf
 paper/supplement/supplement.pdf
+# Les compilations de contrôle, quel que soit le -jobname employé.
+paper/*_check.pdf
+paper/probe.*
 
 __pycache__/
 *.pyc
