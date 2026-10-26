@@ -24,7 +24,11 @@ the upstream dump. The \emph{images} are URLs only, never pixels: they are
 copyrighted works of sellers, and we will honour any takedown request. Code is
 at \url{\repoURL}: one Python script needing only a YAML parser, a README with
 the file formats, loading code and rebuild commands, the relation vocabulary per
-category, and every audit report. We commit to rebuilding against future
+category, and every audit report. The evaluation settings ship as code rather
+than as numbers to be taken on trust: the cold-item draw, the cross-domain
+pairs with their held-out users, and the scripts rebuilding the un-normalised
+comparison graphs, each recording the SHA-256 of what it writes so that a
+rebuilt copy can be checked against ours. We commit to rebuilding against future
 releases of Amazon Reviews and to tracking corrections as public issues; the
 pipeline being deterministic and cheap, a reported error can be fixed and the
 category republished in hours.

@@ -9,8 +9,16 @@
 \label{sec:construction}
 
 We build on the per-category metadata files of Amazon Reviews
-2023~\cite{hou2024amazonreviews}. \todo{Version, date de telechargement et
-somme de controle de chaque fichier.} Each category is distributed as
+2023~\cite{hou2024amazonreviews}, taken from the \texttt{raw/meta\_categories}
+files of its public repository and read in September 2026; the
+\nbCatDatees{} categories were built on \dateBuild{} with version
+\versionPipeline{} of the pipeline. These files are served from the
+repository's default branch, which its maintainers can replace in place, and no
+checksum is published per input file, so an identical re-download cannot be
+guaranteed by us. Rather than pin inputs we do not control, we pin the outputs:
+every released file is listed with its SHA-256, and each category's
+\texttt{.report.json} records the product and triple counts, and the pipeline
+version, that a rebuild has to reproduce. Each category is distributed as
 tab-separated files keyed on \texttt{parent\_asin}: \texttt{.kg}
 (subject, relation, value), \texttt{.link} (subject, product identifier,
 homonym count, display name), \texttt{.text} (title and description),
@@ -38,6 +46,13 @@ place in its test split --- so as graph relations they would let any
 KG-aware model read the test signal. They are distributed in a separate
 \texttt{.signal} file, with a warning in its header, for analysis and never
 for training; the triple counts in this paper exclude them.
+\texttt{Best Sellers Rank}, the other popularity field of \texttt{details}, is
+read by no relation of any category and so appears nowhere in the graph. Two
+fields we do keep are nevertheless late-snapshot values and we flag them
+rather than imply otherwise: \texttt{price}, which becomes a coarse
+\texttt{hasPriceRange} class, and \texttt{store}, a seller name the seller can
+edit. Neither aggregates reviews, so neither carries the test labels, but both
+describe the catalogue as of the download and not as of the interactions.
 
 \paragraph{Subject.} The subject is \texttt{name~\#\#product\_id}, not the
 name alone: \num{34.9}\,\% of CDs \& Vinyl products share their name with

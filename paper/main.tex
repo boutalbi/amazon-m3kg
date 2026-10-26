@@ -140,7 +140,7 @@ bAlgosFace}{??}
         Prenom Nom\inst{1}}
 % Sans titre court, LNCS imprime "Title Suppressed Due to Excessive Length"
 % dans l'en-tete courant de chaque page.
-\titlerunning{Amazon-M3KG: A Product KG at Catalogue Scale}
+\titlerunning{\resourcename: A Normalised Product Knowledge Graph}
 \authorrunning{Nom et al.}
 \institute{Laboratoire, Universite, Ville, Pays\\
            \email{prenom.nom@univ.fr}}
@@ -162,10 +162,11 @@ any product category, including those DBpedia does not cover. We release
 normalised triples, every product carrying its text, its image and its graph
 neighbourhood on a single identifier, together with the construction pipeline,
 the normalisation rules and an audit tool that measures the quality of the
-produced graph relation by relation. Data and code are available under open
+produced graph relation by relation. Reference settings are frozen with the
+data, including \nbPairesCdr{} cross-domain pairs with fixed held-out users, on
+which the graph alone and untrained ranks a cold user's target items well above
+chance and still below popularity. Data and code are available under open
 licences on Zenodo and GitHub.
-\todo{Ajouter une phrase de resultats de reference quand le point 1 du plan
-de revision sera fait.}
 \keywords{Recommender systems \and Knowledge graphs \and Multimodal
 resources \and Cross-domain recommendation \and Dataset}
 \end{abstract}

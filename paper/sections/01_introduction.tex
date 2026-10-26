@@ -33,9 +33,12 @@ and \texttt{Horror\_Fiction} and \texttt{Horror\_fiction} are two nodes.
 \textbf{(3)~Limited domain applicability:} linking to DBpedia works for
 films, books and music and fails for clothing, sports or baby products, which
 have no encyclopaedic entry.
-\textbf{(4)~No aligned modalities:} the graph is distributed alone; the
-text and image the same records carry are not aligned with it on a common
-identifier.
+\textbf{(4)~Modalities left on the side:} the graph is distributed alone, so
+whoever wants the text and the image of the same products rejoins them by hand
+on each release. The join itself is no achievement --- the corpus is already
+keyed on \texttt{parent\_asin} --- and we do not claim it as one; what the
+release spares is the per-category rework, and the contribution of this paper
+is the graph and its normalisation.
 
 % La paire de films, deux panneaux, meme rendu et memes reglages
 % (paper/original_rendering.py, generate_figures.sh). La paire de romans est
@@ -56,15 +59,12 @@ identifier.
 \end{minipage}
 
 \caption{The films \textit{Stone} (2010) and \textit{Prison Song}, same
-rendering and settings. They share Robert De Niro, who starred in the first and
-produced the second, but he appears under two node names in
-\textbf{(a)} --- \texttt{Robert\_De\_Niro} and
-\texttt{Films\_produced\_by\_Robert\_De\_Niro} --- so no path connects the
-films. Normalisation makes him a single entity and \textbf{(b)} reaches four
-entities from both. Every entity of both graphs is shown; nothing is
-truncated. The same pair of Stephen King novels, where a single generic
-\textit{subject} relation carries author, genre, theme and publisher alike, is
-in the supplementary material.}
+rendering and settings, every entity shown. They share Robert De Niro, who
+starred in the first and produced the second, but in \textbf{(a)} he appears as
+both \texttt{Robert\_De\_Niro} and
+\texttt{Films\_produced\_by\_Robert\_De\_Niro}, so no path connects the films;
+normalisation makes him one entity and \textbf{(b)} reaches four shared
+entities. A second pair, of Stephen King novels, is in the supplement.}
 \label{fig:paires}
 \end{figure}
 
@@ -78,18 +78,25 @@ applicable to any category. Our contributions are:
 \item a tri-modal resource covering \nbCategories{} Amazon categories,
       \nbProduits{} products and \nbTriplets{} normalised triples, with text
       and image aligned on the same identifier;
-\item a normalisation method \emph{learned from the corpus} rather than
-      hand-written, which carries over to a category it was not written for:
-      \nbCatHeritees{} of the \nbCategories{} categories declare no relation of
-      their own and are built by inheritance alone, at the audit quality of the
-      \nbCatConfigurees{} configured ones and about half their coverage
-      (Section~\ref{sec:normalisation});
+\item a two-pass normalisation pipeline that learns from the corpus where the
+      corpus is dense enough to be learned from and falls back on closed
+      lexicons where it is not. We state the split rather than claim a fully
+      learned method: \partToucheManuel{} of triples pass through a
+      hand-written resource at some point --- a correction table or one of
+      \nbTermesLexiques{} lexicon terms in \nbFichiersRegles{} rule files ---
+      and the remainder comes from corpus statistics alone. What the learned
+      part buys is transfer: \nbCatHeritees{} of the \nbCategories{} categories
+      declare no relation of their own and are built by inheritance, at the
+      audit quality of the \nbCatConfigurees{} configured ones and about half
+      their coverage (Section~\ref{sec:normalisation});
 \item an audit tool measuring the quality of the produced graph, released with
       the data so that users can judge each relation for themselves;
 \item an evaluation setting frozen with the data: \nbInteractionsCinqCore{}
       interactions in 5-core form, split chronologically per user and shipped
       as RecBole files next to the graph and the item--entity link, together
-      with three cross-domain pairs whose held-out users are fixed, so that
-      later work compares on identical data
-      (Section~\ref{sec:usage:baselines}).
+      with two frozen settings aimed at what a warm benchmark cannot see: an
+      item cold-start split, where the three modalities are the only signal and
+      where we find the graph complements the text rather than restating it,
+      and \nbPairesCdr{} cross-domain pairs with fixed held-out users
+      (Section~\ref{sec:usage}).
 \end{enumerate}

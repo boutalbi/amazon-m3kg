@@ -16,7 +16,15 @@
 \resourcename{} covers \nbCategories{} categories, \nbProduits{} products and
 \nbTriplets{} triples, \moyTriplets{} per product on average.
 Table~\ref{tab:stats} reports each category separately, because the aggregate
-hides what a user choosing a domain needs to know.
+hides what a user choosing a domain needs to know. A triple count also hides
+how much of it separates anything, so we give the figure next to its pruned
+form: dropping every entity carried by more than \seuilElagage\,\% of a
+category's items --- the rule of the hub analysis --- leaves
+\tripletsRetenus{} triples, \partRetenue\,\% of the total, from
+\partRetenueMin\,\% on \catRetenueMin{} to \partRetenueMax\,\% on
+\catRetenueMax{}. A third of the release is therefore near-constant
+description, and we would rather say which third than leave the headline
+figure to stand alone.
 
 \paragraph{Density varies by a factor of \ratioTpp{}.}
 \catPlusRiche{} carries \tppPlusRiche{} triples per product,
@@ -51,11 +59,10 @@ names, which no clustering closes.
 
 \includegraphics[width=\linewidth]{figures/overlap_heatmaps_top10.pdf}
 \caption{Cross-domain overlap between the ten largest categories, as Jaccard
-indices (\%). Left: shared entities of the graph, \texttt{hasMainCategory}
-excluded, on a logarithmic colour scale. Right: shared users, counting only
-reviews on released products. Diagonal left blank. The full
-\nbCategories{}$\times$\nbCategories{} matrices are in the supplementary
-material, and the counts per relation are released with the resource.}
+indices (\%), diagonal blank. Left: shared graph entities,
+\texttt{hasMainCategory} excluded, logarithmic colour scale. Right: shared
+users, counting only reviews on released products. The full
+\nbCategories{}$\times$\nbCategories{} matrices are in the supplement.}
 \label{fig:recouvrement}
 \end{figure}
 
@@ -95,3 +102,16 @@ targeting items dropped at construction or lacking an image.
 have an empty 5-core --- their reviewers rated one item each --- and are
 distributed with their full interaction file only (the list is in the
 supplement).
+
+\paragraph{The graph is bipartite, and we say so.} Products are attached to
+attribute values; two entities are almost never attached to each other. Beyond
+the sub-type edges of \nbCatEntiteEntite{} categories, the release holds
+\aretesEntiteEntite{} entity--entity edges against \aretesItemAttribut{}
+product--value ones, one edge in \unSurEntiteEntite{}. This bounds what the
+resource can offer: a path between two products always runs through a shared
+value, so a method that reasons over chains of relations between entities ---
+an author who influenced an author who wrote a book --- will find nothing here,
+and Section~\ref{sec:usage} shows one such model paying for it. Linking the
+canonical values that are real-world things, people and studios and brands,
+to an encyclopaedic identifier where one exists would add that layer; it is
+the obvious extension and it is not in this release.

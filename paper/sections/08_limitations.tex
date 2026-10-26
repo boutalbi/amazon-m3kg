@@ -16,7 +16,18 @@ inherits a popularity bias; we do not correct it, but the classes released in
 \texttt{.signal} make it measurable. The corpus is also the United States
 catalogue, and our title lexicons are English-only by design: a Japanese or
 Spanish title yields no title-derived triple --- under-described, not
-mis-described.
+mis-described. The normalisation rules are Latin-script rules too, since they
+lowercase, split on English connectors and compare forms after stripping Latin
+accents, so a value written in another script passes through them untouched.
+We measured how much that concerns: on a reservoir sample of \echNonLatin{}
+triples drawn from each of the \nbCatNonLatin{} categories,
+\partNonLatin\,\% of released triples carry a value with at least one
+non-Latin letter (\partNonLatinEgal\,\%, CI95
+\partNonLatinIcBas--\partNonLatinIcHaut\,\%, weighting each category equally),
+mostly \scriptsNonLatins{}, and the share peaks at \partNonLatinMax\,\% on
+\catNonLatinMax{}, where artist and label names are often Japanese. The
+untreated remainder is therefore small but not uniform, and it is largest
+exactly where names matter most.
 
 \paragraph{Selection bias of the tri-modal filter.} Publishing only
 products that carry all three modalities is a selection: \nbProduits{} of the
@@ -30,8 +41,6 @@ filter reaches the interactions too: on \catAvisRetenusMin{} only
 catalogue: we build the \nbCategories{} named categories in full, while the
 remaining \itemsInconnus{} items sit in an \emph{Unknown} bucket with no
 consistent attribute schema.
-
-\todo{Quantifier la part de valeurs non latines.}
 
 \paragraph{People are identified by name.} Products carry an identifier, people
 do not, so \texttt{hasAuthor} and \texttt{hasActor} meet on a string: part of

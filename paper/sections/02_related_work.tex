@@ -42,7 +42,19 @@ NineRec~\cite{zhang2024ninerec} --- but on one medium and without a graph.
 images and descriptions) is the corpus most of the above are carved from,
 but its \texttt{details} field is an unnormalised dump of seller attributes;
 turning it into a graph is redone, ad hoc and undocumented, by every group
-that needs a category. Building a product graph from a catalogue is not new
+that needs a category. Building a graph from Amazon metadata is itself not new:
+CFKG~\cite{ai2018cfkg}, one of our baselines, already did so, and the dumps
+have long shipped \texttt{also\_bought} and \texttt{also\_viewed} edges. The
+difference is what is read and what is done to it. CFKG takes a handful of
+coarse keys --- brand, category, co-purchase --- for one vertical at a time,
+uses them inside a model rather than releasing a resource, and normalises
+nothing; we read the whole attribute dump, normalise its values, audit the
+result and align it with text, images and interactions across
+\nbCategories{} categories. Neighbouring releases make the same contrast:
+Amazon-M2~\cite{jin2023amazonm2} publishes multilingual shopping sessions
+without a graph, and COSMO~\cite{yang2024cosmo} mines commonsense assertions
+from Amazon behaviour but is neither derived from the public dump nor aligned
+with released items. Building a product graph from a catalogue is not new
 --- AutoKnow~\cite{dong2020autoknow}, with OpenTag~\cite{zheng2018opentag}
 and CERES~\cite{lockard2018ceres} as extractors, does so inside Amazon ---
 but it consumes the internal catalogue and behavioural signals, and neither

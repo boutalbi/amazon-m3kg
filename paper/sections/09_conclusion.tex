@@ -6,6 +6,18 @@ collections span one or two, covers \nbProduits{} products where linkage-based
 resources retain a few thousand, and aligns text, image and graph on one
 identifier. Because one pipeline builds every category, with one normalisation
 and one format, \emph{the domain becomes the only variable}: a mechanism can be
-evaluated across verticals at constant protocol. Product descriptions remain an
-untapped source of triples; extracting them reproducibly, without a proprietary
-model, is the question we leave open.
+evaluated across verticals at constant protocol.
+
+Two findings bound what to expect of it. Normalising the values is not
+cosmetic: at identical keys it multiplies by \facteurAblationMin{} to
+\facteurAblationMax{} the share of item pairs the graph puts two hops apart,
+over a vocabulary it shrinks rather than grows. And on cold items, where
+content is the only signal there is, the graph adds \froidApportGraphe{}
+Recall@20 to a text baseline against \froidApportImage{} for a pretrained
+visual encoder: it complements the product page rather than restating it. On
+warm, popular items under the field's 5-core we measured no such gain and
+report that plainly --- that protocol sees a median \couvCoeurMediane\,\% of
+the items the graph describes, and we would rather say so than present the
+resource as more than it is. Product descriptions remain an untapped source of
+triples; extracting them reproducibly, without a proprietary model, is the
+question we leave open.

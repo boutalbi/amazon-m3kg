@@ -147,3 +147,44 @@ against \relMedianConfig{} and \tppMedianHeritee{} triples per product against
 \tppMedianConfig{}. A sibling costs almost nothing --- \catSoeur{} keeps
 \catSoeurRel{} relations on the \catSoeurSource{} block alone --- while the
 generic profile, used by \nbCatGenerique{} small categories, gives the thin end.
+
+\paragraph{Does normalisation connect the catalogue?} The point of merging
+forms that denote the same thing is to put products in touch that no
+interaction connects, so we measure that directly rather than assert it. On
+\nbCatAblation{} categories --- two configured, one built by inheritance --- we
+rebuild the graph from the same products without normalising, in two variants:
+every \texttt{details} key with its values verbatim, which is the graph a
+dump gives, and the keys our configuration selects with the values still
+verbatim, which separates key selection from value treatment. Each graph is
+then asked what share of item pairs sit two hops apart, that is share an
+entity, after pruning the entities carried by more than a tenth of the items,
+since one attached to everything connects everything and measures nothing.
+Pairs are drawn at random from the products all four graphs describe, so the
+arms are compared on one population (Table~\ref{tab:ablation}).
+
+\input{tables/ablation}
+
+Normalisation multiplies two-hop connectivity by \facteurAblationMin{} to
+\facteurAblationMax{} at identical keys and inputs --- on \catAblationMax{},
+\ablationAvant\,\% of pairs become \ablationApres\,\% --- and it does so while
+\emph{shrinking} the entity vocabulary, on \catAblationRef{} from
+\entAblationBrut{} entities to \entAblationNorm{}, a factor of
+\ratioVocabAblation{}. That is the mechanism rather than a side effect: the same
+descriptive content spread over a vocabulary that small must be shared. Key
+selection on its own explains none of it, and if anything costs a little
+(\ablationToutesCles\,\% with every key against \ablationCles\,\% with ours).
+One caveat belongs here rather than in a rebuttal: on Movies \& TV the complete
+pipeline ends up no better connected than the raw dump, because the keys our
+configuration drops there would themselves have connected items; what it buys
+on that category is the same connectivity over far fewer entities, which is
+worth having for a model but is not a gain in reach.
+
+\paragraph{Reading the audit score.} The per-category score is the mean of the
+per-relation scores \emph{weighted by triples}, which is why \texttt{hasColor}
+at 37/100 barely moves a category: it is one relation among many and not a
+large one. The weighting is a choice worth stating, since it lets a poor
+relation with few triples hide, and the unweighted mean over relations is
+accordingly lower, \qNonPondereMoyen{} against \qPondereMoyen{} across the
+\nbCategories{} categories. We report the weighted figure because it describes
+the triples a user actually loads, and release the per-relation scores because
+they are the ones to read before building on a relation.
