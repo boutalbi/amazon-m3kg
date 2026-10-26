@@ -20,12 +20,25 @@ Recall@20 and NDCG@20 against all non-interacted items, by four systems
 isolating one factor each: collaborative filtering alone, text and image, the
 graph alone, all three together.
 
-\paragraph{A cross-domain setting, released rather than run.} Spanning
-\nbCategories{} categories that share entities and users affords a setting a
-single-category resource cannot express, so we freeze one: three
-source--target pairs on the measured user overlap, \num{10{,}000} users per
-target held out and scored against a warm test set of the others. Pairs, user
-lists and checksums are released; we run no system on them.
+\paragraph{A cross-domain setting, and what the graph alone reaches on it.}
+Spanning \nbCategories{} categories that share entities and users affords a
+setting a single-category resource cannot express, so we freeze one:
+\nbPairesCdr{} source--target pairs on the measured user overlap,
+\nbFroidsCdr{} users per target held out of training and scored against a warm
+test set of the others. A cold user has no target interaction, so a target-only
+model can offer nothing but popularity; we ask what the graph offers without any
+model at all, ranking target items by the inverse-frequency weight of the
+entities they share with that user's source items. All \nbPairesCdr{} pairs beat
+a random order and none reaches popularity, from \cdrRatioMin{} to
+\cdrRatioMax{} of its Recall@20. The ranking is instructive: it inverts the
+entity overlap exactly (Spearman $\rho=\cdrRho{}$, $p=\cdrRhoP{}$ over the
+\nbPairesCdr{} pairs, exact permutation). \cdrPaireRecouvrementMax{} shares the
+most entities of any pair, \cdrJaccardRecouvrementMax\,\%, and reaches the least,
+\cdrRatioRecouvrementMax{}, while \cdrPaireMax{} shares the fewest and reaches
+the most. What a bridge is worth is not how many entities carry it but how few
+items each of them names --- the same cardinality effect the hub measurement
+shows. Pairs, held-out user lists and checksums are released, so the floor we
+report is one later work can be held to.
 
 \paragraph{Head-to-head with Amazon-KG.} A second setting isolates the
 \emph{graph}: on the exact items and interactions of Amazon-KG v2.0
