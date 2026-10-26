@@ -1,0 +1,24 @@
+% GENERE PAR paper/coldstart_macros.py -- NE PAS EDITER A LA MAIN
+\begin{table}[tb]
+\centering
+\caption{Item cold-start: items taken out of training entirely, ranked for each user from content alone. A user is the mean of the warm items they touched, a candidate is scored by cosine with it, and the scores of several modalities are standardised per user before being summed. Popularity is not a baseline here: a cold item has no interaction and popularity assigns it nothing, which is the difficulty. Last column: the paired Wilcoxon of the full combination against the best single modality, over users, Holm-corrected.}
+\label{tab:coldstart}
+\small
+\begin{tabular}{lrr}
+\toprule
+ & \multicolumn{2}{c}{Video Games} \\
+\cmidrule(lr){2-3}
+Signal & R@20 & N@20 \\
+\midrule
+Random order & 0.0033 & 0.0012 \\
+\midrule
+Image alone & 0.0229 & 0.0095 \\
+Graph alone & 0.0429 & 0.0170 \\
+Text alone & 0.0462 & 0.0189 \\
+Text $+$ image & 0.0488 & 0.0203 \\
+Graph $+$ image & 0.0518 & 0.0212 \\
+Graph $+$ text & 0.0593 & 0.0243 \\
+All three & \textbf{0.0628} & \textbf{0.0264} \\
+\bottomrule
+\end{tabular}
+\end{table}

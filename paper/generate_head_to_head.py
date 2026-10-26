@@ -35,9 +35,18 @@ _KV = re.compile(r"\('([a-z]+@\d+)', ([0-9.]+)\)")
 
 
 def runs_experience():
+    """Les enregistrements d'execution RecBole du dossier de resultats.
+
+    Le dossier accueille aussi des resultats qui ne sont pas des executions --
+    le cold-start y depose les scores de ses signaux -- donc on ne retient que
+    les fichiers qui portent bien les clefs d'une execution, au lieu de
+    supposer que tout JSON du dossier en est une.
+    """
     out = {}
     for f in glob.glob(os.path.join(EXP, "results", "*.json")):
         r = json.load(io.open(f, encoding="utf-8"))
+        if not isinstance(r, dict) or "algo" not in r or "test_result" not in r:
+            continue
         out.setdefault((r["algo"], r["dataset"]), []).append(r["test_result"])
     return out
 
@@ -112,15 +121,14 @@ def main():
     a(r"\begin{table}[t]")
     a(r"\centering")
     a(r"\caption{Head-to-head on the exact items and interactions of Amazon-KG v2.0: "
-      r"the same model, the same splits, either graph. Recall@20 and NDCG@20 on the "
-      r"test split, mean$\pm$std over \nbGrainesFace{} seeds. The third line of each "
-      r"block gives $p$ from a Wilcoxon signed-rank test paired on users --- both "
-      r"graphs serve the same ones --- after Holm correction over the eight "
-      r"comparisons of each metric; bold marks the better graph where that test is "
-      r"significant at 5\,\%. The two models above the "
-      r"rule read no graph, so one value per category is reported across both columns; "
-      r"they say what these items are worth without any graph at all. KGNNLS coincides "
-      r"with KGCN on binarised interactions and is not reported separately.}")
+      r"same model, same splits, either graph. Mean$\pm$std over \nbGrainesFace{} "
+      r"seeds on the test split. Each block's third line gives $p$ from a Wilcoxon "
+      r"signed-rank test paired on users --- both graphs serve the same ones --- "
+      r"Holm-corrected over the eight comparisons of each metric; bold marks the "
+      r"better graph where that test is significant at 5\,\%. The two models above "
+      r"the rule read no graph, so one value spans both columns. "
+      r"KGNNLS~\cite{wang2019kgnnls} coincides with KGCN on binarised "
+      r"interactions and is not listed.}")
     a(r"\label{tab:faceaface}")
     a(r"\setlength{\tabcolsep}{3pt}")
     a(r"\scriptsize")
@@ -211,12 +219,34 @@ def main():
         # Retirer les definitions precedentes de ce script : sans quoi elles
         # s'empilent et LaTeX garde la premiere, donc la plus ancienne.
         s = "\n".join(l for l in s.splitlines()
-                      if "Face}" not in l
+                      if "Face}" not in l and "Recall}" not in l and "Ndcg}" not in l
                       and "Plancher" not in l and "\\plancher" not in l
                       and "\\meilleurKg" not in l)
         s += ("\n\\newcommand{\\nbGrainesFace}{%d}\n\\newcommand{\\nbAlgosFace}{%d}\n"
               "\\newcommand{\\nbAlgosSansGrapheFace}{%d}\n"
               % (max(n_graines) if n_graines else 0, n_algos, n_sans))
+        # Combien de comparaisons sont tranchees, metrique par metrique, et
+        # dans quel sens. Le texte ne discutait que le rappel, alors que le
+        # NDCG departage une comparaison de plus.
+        for m, suffixe in (("recall@20", "Recall"), ("ndcg@20", "Ndcg")):
+            total = signif = pour_akg = 0
+            for (algo, cat, metrique), (_p, sig) in tests.items():
+                if metrique != m or algo not in ALGOS:
+                    continue
+                total += 1
+                if not sig:
+                    continue
+                signif += 1
+                va = cellule(runs.get((algo, "Amazon-KG-5core-" + cat), []), m)[0]
+                vm = cellule(runs.get((algo, "M3KG-AKGsubset-" + cat), []), m)[0]
+                if va is not None and vm is not None and va > vm:
+                    pour_akg += 1
+            s += ("\\newcommand{\\nbCompar%s}{%d}\n"
+                  "\\newcommand{\\nbSignif%s}{%d}\n"
+                  "\\newcommand{\\nbNonSignif%s}{%d}\n"
+                  "\\newcommand{\\nbSignifAkg%s}{%d}\n"
+                  % (suffixe, total, suffixe, signif, suffixe, total - signif,
+                     suffixe, pour_akg))
         # Combien de modeles a graphe battent la meilleure ligne de base sans
         # graphe, en leur accordant leur meilleur des deux graphes. Ecrit par
         # categorie : c'est la mesure de ce que le graphe apporte ici.

@@ -1,0 +1,18 @@
+% GENERE PAR paper/full_category_macros.py -- NE PAS EDITER A LA MAIN
+\begin{table}[tb]
+\centering
+\caption{Whole categories, on the chronological splits released with the resource: LightGCN against the same model whose item embeddings start from the graph. Mean$\pm$std over \nbGrainesFace{} seeds, and the difference paired by seed, the seed fixing the model and not the split. \textbf{Graph} is the share of the graph's items the 5-core keeps.}
+\label{tab:pleine}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Category & Graph & Metric & LightGCN & +\,graph init & Paired \\
+\midrule
+Industrial \& Scientific & 6.0\% & Recall@20 & 0.0447\,$\pm$\,0.0007 & 0.0455\,$\pm$\,0.0007 & $+0.0008$ (2/3) \\
+ & & NDCG@20 & 0.0208\,$\pm$\,0.0004 & 0.0209\,$\pm$\,0.0003 & $+0.0002$ (2/3) \\
+\addlinespace[2pt]
+Video Games & 18.7\% & Recall@20 & 0.0809\,$\pm$\,0.0012 & 0.0815\,$\pm$\,0.0004 & $+0.0005$ (2/3) \\
+ & & NDCG@20 & 0.0363\,$\pm$\,0.0006 & 0.0365\,$\pm$\,0.0003 & $+0.0002$ (2/3) \\
+\bottomrule
+\end{tabular}
+\end{table}

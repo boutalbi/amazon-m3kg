@@ -1,7 +1,7 @@
 % GENERE PAR paper/generate_head_to_head.py -- NE PAS EDITER A LA MAIN
 \begin{table}[t]
 \centering
-\caption{Head-to-head on the exact items and interactions of Amazon-KG v2.0: the same model, the same splits, either graph. Recall@20 and NDCG@20 on the test split, mean$\pm$std over \nbGrainesFace{} seeds. The third line of each block gives $p$ from a Wilcoxon signed-rank test paired on users --- both graphs serve the same ones --- after Holm correction over the eight comparisons of each metric; bold marks the better graph where that test is significant at 5\,\%. The two models above the rule read no graph, so one value per category is reported across both columns; they say what these items are worth without any graph at all. KGNNLS coincides with KGCN on binarised interactions and is not reported separately.}
+\caption{Head-to-head on the exact items and interactions of Amazon-KG v2.0: same model, same splits, either graph. Mean$\pm$std over \nbGrainesFace{} seeds on the test split. Each block's third line gives $p$ from a Wilcoxon signed-rank test paired on users --- both graphs serve the same ones --- Holm-corrected over the eight comparisons of each metric; bold marks the better graph where that test is significant at 5\,\%. The two models above the rule read no graph, so one value spans both columns. KGNNLS~\cite{wang2019kgnnls} coincides with KGCN on binarised interactions and is not listed.}
 \label{tab:faceaface}
 \setlength{\tabcolsep}{3pt}
 \scriptsize

@@ -34,8 +34,30 @@ CIBLE = os.path.join(RACINE, "paper", "tables", "stats.tex")
 CHIFFRES = os.path.join(RACINE, "paper", "tables", "numbers.tex")
 
 
+def scores_recalcules():
+    """categorie -> score pondere sur les SEULES relations publiees.
+
+    Le « score global » imprime dans le journal d'audit a ete calcule sur un
+    graphe qui portait encore les deux signaux d'evaluation, que la ressource
+    ne publie pas et qui, parfaits par construction, tirent la moyenne vers le
+    haut. Le tableau doit decrire ce qui est publie, donc on prend le score
+    recalcule par recompute_audit_scores.py.
+    """
+    chemin = os.path.join(RACINE, "out_final", "audit_scores.json")
+    if not os.path.exists(chemin):
+        return {}
+    d = json.load(io.open(chemin, encoding="utf-8"))
+    return dict((l["categorie"], l) for l in d["categories"])
+
+
+_RECALC = None
+
+
 def lire_audit(categorie):
     """Score global, couverture tri-modale, texte et image, lus dans l'audit."""
+    global _RECALC
+    if _RECALC is None:
+        _RECALC = scores_recalcules()
     chemin = None
     for dossier in LOGS_CANDIDATS:
         candidat = os.path.join(dossier, categorie + ".audit.txt")
@@ -50,7 +72,9 @@ def lire_audit(categorie):
     texte = re.search(r"texte ([\d.]+)%", txt)
     image = re.search(r"image ([\d.]+)%", txt)
     val = lambda m: float(m.group(1)) if m else None
-    return (int(score.group(1)) if score else None,
+    recalc = _RECALC.get(categorie, {}).get("publie")
+    return (int(round(recalc)) if recalc is not None
+            else (int(score.group(1)) if score else None),
             val(trimod), val(texte), val(image))
 
 
@@ -156,16 +180,19 @@ def ecrire_table_courte(lignes, total_produits, total_triplets):
     a(r"\begin{table}[t]")
     a(r"\centering")
     a(r"\caption{\resourcename{} statistics: the %d largest categories, the "
-      r"%d others aggregated, and the total; the full table is in the "
-      r"supplement. Every published product carries all three modalities; "
-      r"\textbf{Kept} is the share of built products that passed this filter, "
-      r"\textbf{Rel.} the number of relation types carrying at least one "
-      r"triple, \textbf{T/P} the mean number of triples per product "
-      r"(evaluation signals excluded), \textbf{Q} the audit score "
+      r"%d others aggregated, the total; the full table is in the supplement. "
+      r"Every published product carries all three modalities, and \textbf{Kept} "
+      r"is the share of built products that passed that filter. \textbf{Rel.} "
+      r"counts relation types with at least one triple, \textbf{T/P} triples "
+      r"per product (evaluation signals excluded), \textbf{Q} the audit score "
       r"(Section~\ref{sec:norm:audit}).}" % (len(tete), len(reste)))
     a(r"\label{tab:stats}")
-    a(r"\setlength{\tabcolsep}{4pt}")
-    a(r"\small")
+    # Sept colonnes, des noms de categorie entiers, des nombres a huit chiffres
+    # et des intervalles sur la ligne d'agregat : en \small la ligne depasse la
+    # justification de 32 pt, en \footnotesize de 19. La table du face-a-face
+    # est deja en \scriptsize, donc la mise en page reste homogene.
+    a(r"\setlength{\tabcolsep}{3pt}")
+    a(r"\scriptsize")
     a(r"\begin{tabular}{lrrrrrr}")
     a(r"\toprule")
     a(r"Category & Products & Triples & Rel. & T/P & Kept & Q \\")

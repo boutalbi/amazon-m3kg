@@ -38,6 +38,31 @@ from build_trimodal_kg import make_plan, load_config, _effective_ops  # noqa: E4
 
 OUT = os.path.join(RACINE, "out_final", "reports")   # rapports copies hors archive
 CHIFFRES = os.path.join(RACINE, "paper", "tables", "numbers.tex")
+REGLES = os.path.join(RACINE, "configs", "rules")
+
+
+def _termes(o):
+    """Taille d'un lexique ecrit a la main : une chaine listee, ou une cle de
+    table de correspondance, compte pour un terme. Les cles de commentaire
+    (prefixees d'un souligne) n'en sont pas."""
+    n = 0
+    if isinstance(o, dict):
+        for cle, v in o.items():
+            if cle.startswith("_"):
+                continue
+            n += 1 if isinstance(v, str) else _termes(v)
+    elif isinstance(o, list):
+        n += sum(1 for x in o if isinstance(x, str))
+    return n
+
+
+def taille_lexiques():
+    """(nombre de termes, nombre de fichiers de regles)."""
+    import glob
+    total, fichiers = 0, sorted(glob.glob(os.path.join(REGLES, "*.json")))
+    for p in fichiers:
+        total += _termes(json.load(io.open(p, encoding="utf-8")))
+    return total, len(fichiers)
 
 APPRIS = {"canon_by_freq", "fold_by_prefix", "fold_partial_names", "fold_plural",
           "match_learned", "min_support"}
@@ -109,16 +134,29 @@ def main():
     # macros
     if os.path.exists(CHIFFRES):
         s = io.open(CHIFFRES, encoding="utf-8").read()
-        s = "\n".join(l for l in s.splitlines() if "partApprise" not in l
-                      and "partManuelle" not in l and "partBrute" not in l)
+        # Tout nom que l'on va redefinir doit etre retire d'abord : un second
+        # \newcommand du meme nom est une erreur LaTeX, pas un remplacement.
+        a_nous = ("partApprise", "partAppriseCorr", "partManuelle",
+                  "partToucheManuel", "partBrute", "nbRelationsApprises",
+                  "nbRelationsManuelles", "nbTermesLexiques", "nbFichiersRegles")
+        s = "\n".join(l for l in s.splitlines()
+                      if not any(r"\newcommand{\%s}" % n in l for n in a_nous))
         pc = lambda v: r"%.1f\%%" % (100.0 * v / total)
         s += "\n" + "\n".join([
             r"\newcommand{\partApprise}{%s}" % pc(par_classe["apprise"] + par_classe["apprise+corr"]),
             r"\newcommand{\partAppriseCorr}{%s}" % pc(par_classe["apprise+corr"]),
             r"\newcommand{\partManuelle}{%s}" % pc(par_classe["manuelle"]),
+            # Tout ce qui passe par une ressource ecrite a la main, lexique
+            # ferme ou table de correction : la part a annoncer plutot que de
+            # laisser croire que la chaine est entierement apprise.
+            r"\newcommand{\partToucheManuel}{%s}"
+            % pc(par_classe["manuelle"] + par_classe["apprise+corr"]),
             r"\newcommand{\partBrute}{%s}" % pc(par_classe["brute"]),
             r"\newcommand{\nbRelationsApprises}{%d}" % (len(par_classe_rel["apprise"]) + len(par_classe_rel["apprise+corr"])),
             r"\newcommand{\nbRelationsManuelles}{%d}" % len(par_classe_rel["manuelle"]),
+            r"\newcommand{\nbTermesLexiques}{%s}"
+            % format(taille_lexiques()[0], ",").replace(",", "\\,"),
+            r"\newcommand{\nbFichiersRegles}{%d}" % taille_lexiques()[1],
         ]) + "\n"
         io.open(CHIFFRES, "w", encoding="utf-8").write(s)
         print("\nmacros ajoutees a numbers.tex")

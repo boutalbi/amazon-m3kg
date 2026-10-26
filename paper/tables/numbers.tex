@@ -6,7 +6,7 @@
 \newcommand{\moyTriplets}{9.9}
 \newcommand{\scoreMin}{92}
 \newcommand{\scoreMax}{100}
-\newcommand{\scoreMed}{98}
+\newcommand{\scoreMed}{97}
 \newcommand{\triModalMin}{69.3\%}
 \newcommand{\nbProduitsConstruits}{34\,635\,066}
 \newcommand{\retentionMin}{69.3\%}
@@ -23,12 +23,6 @@
 \newcommand{\ratioTpp}{6.7}
 \newcommand{\catImageFaible}{Books}
 \newcommand{\imageFaible}{69.3\%}
-\newcommand{\partApprise}{71.3\%}
-\newcommand{\partAppriseCorr}{23.8\%}
-\newcommand{\partManuelle}{28.7\%}
-\newcommand{\partBrute}{0.0\%}
-\newcommand{\nbRelationsApprises}{133}
-\newcommand{\nbRelationsManuelles}{40}
 \newcommand{\effetAudienceProduits}{13{,}924{,}002}
 \newcommand{\effetAudienceCats}{30}
 \newcommand{\effetLexiquesTriplets}{32{,}580{,}694}
@@ -98,6 +92,52 @@
 \newcommand{\partPontsCroises}{99.6}
 \newcommand{\pontsMemeRelation}{190}
 \newcommand{\pontAuteurActeur}{31\,435}
+\newcommand{\paireEntitesMax}{Amazon Fashion--Clothing Shoes \& Jewelry}
+\newcommand{\jaccardEntitesMax}{21.25}
+\newcommand{\nbEntitesPaireMax}{28{,}685}
+\newcommand{\relEntitesPaireMax}{hasBrand}
+\newcommand{\nbEntitesRelPaireMax}{26{,}978}
+\newcommand{\nbPairesEntitesDix}{260}
+\newcommand{\nbPairesEntites}{528}
+\newcommand{\paireIdfMax}{Amazon Fashion--Clothing Shoes \& Jewelry}
+\newcommand{\jaccardIdfMax}{16.83}
+\newcommand{\jaccardIdfMaxBrut}{21.25}
+\newcommand{\pairePerteIdf}{Gift Cards--Subscription Boxes}
+\newcommand{\pertePartIdf}{92}
+\newcommand{\partApprise}{71.3\%}
+\newcommand{\partAppriseCorr}{23.8\%}
+\newcommand{\partManuelle}{28.7\%}
+\newcommand{\partToucheManuel}{52.5\%}
+\newcommand{\partBrute}{0.0\%}
+\newcommand{\nbRelationsApprises}{133}
+\newcommand{\nbRelationsManuelles}{40}
+\newcommand{\nbTermesLexiques}{3\,054}
+\newcommand{\nbFichiersRegles}{6}
+\newcommand{\nbGrainesFace}{3}
+\newcommand{\nbAlgosFace}{4}
+\newcommand{\nbAlgosSansGrapheFace}{2}
+\newcommand{\nbComparRecall}{8}
+\newcommand{\nbSignifRecall}{2}
+\newcommand{\nbNonSignifRecall}{6}
+\newcommand{\nbSignifAkgRecall}{2}
+\newcommand{\nbComparNdcg}{8}
+\newcommand{\nbSignifNdcg}{3}
+\newcommand{\nbNonSignifNdcg}{5}
+\newcommand{\nbSignifAkgNdcg}{3}
+\newcommand{\plancherSansGrapheBooks}{0.2011}
+\newcommand{\plancherModeleBooks}{LightGCN}
+\newcommand{\nbBattentPlancherBooks}{0}
+\newcommand{\meilleurKgBooks}{CKE}
+\newcommand{\meilleurKgValeurBooks}{0.1718}
+\newcommand{\avancePlancherBooks}{0.0294}
+\newcommand{\avancePlancherRelBooks}{17}
+\newcommand{\plancherSansGrapheMovies}{0.1890}
+\newcommand{\plancherModeleMovies}{LightGCN}
+\newcommand{\nbBattentPlancherMovies}{0}
+\newcommand{\meilleurKgMovies}{CFKG}
+\newcommand{\meilleurKgValeurMovies}{0.1657}
+\newcommand{\avancePlancherMovies}{0.0232}
+\newcommand{\avancePlancherRelMovies}{14}
 \newcommand{\hubItemsAkgbooks}{557}
 \newcommand{\hubPartAkgbooks}{6.4}
 \newcommand{\topPctAkgbooks}{89.2}
@@ -122,35 +162,27 @@
 \newcommand{\relHubValeursAkgmovies}{16\,357}
 \newcommand{\relHubMkgmovies}{hasMainCategory}
 \newcommand{\relHubValeursMkgmovies}{5}
-\newcommand{\paireEntitesMax}{Amazon Fashion--Clothing Shoes \& Jewelry}
-\newcommand{\jaccardEntitesMax}{21.25}
-\newcommand{\nbEntitesPaireMax}{28{,}685}
-\newcommand{\relEntitesPaireMax}{hasBrand}
-\newcommand{\nbEntitesRelPaireMax}{26{,}978}
-\newcommand{\nbPairesEntitesDix}{260}
-\newcommand{\nbPairesEntites}{528}
-\newcommand{\paireIdfMax}{Amazon Fashion--Clothing Shoes \& Jewelry}
-\newcommand{\jaccardIdfMax}{16.83}
-\newcommand{\jaccardIdfMaxBrut}{21.25}
-\newcommand{\pairePerteIdf}{Gift Cards--Subscription Boxes}
-\newcommand{\pertePartIdf}{92}
-\newcommand{\nbGrainesFace}{3}
-\newcommand{\nbAlgosFace}{4}
-\newcommand{\nbAlgosSansGrapheFace}{2}
-\newcommand{\plancherSansGrapheBooks}{0.2011}
-\newcommand{\plancherModeleBooks}{LightGCN}
-\newcommand{\nbBattentPlancherBooks}{0}
-\newcommand{\meilleurKgBooks}{CKE}
-\newcommand{\meilleurKgValeurBooks}{0.1718}
-\newcommand{\avancePlancherBooks}{0.0294}
-\newcommand{\avancePlancherRelBooks}{17}
-\newcommand{\plancherSansGrapheMovies}{0.1890}
-\newcommand{\plancherModeleMovies}{LightGCN}
-\newcommand{\nbBattentPlancherMovies}{0}
-\newcommand{\meilleurKgMovies}{CFKG}
-\newcommand{\meilleurKgValeurMovies}{0.1657}
-\newcommand{\avancePlancherMovies}{0.0232}
-\newcommand{\avancePlancherRelMovies}{14}
+\newcommand{\nbCatPleine}{2}
+\newcommand{\catPleineBasse}{Industrial \& Scientific}
+\newcommand{\catPleineHaute}{Video Games}
+\newcommand{\couvPleineBasse}{6.0}
+\newcommand{\couvPleineHaute}{18.7}
+\newcommand{\ecartPleineBasse}{+0.0008}
+\newcommand{\ecartPleineHaute}{+0.0005}
+\newcommand{\refPleineBasse}{0.0447}
+\newcommand{\refPleineHaute}{0.0809}
+\newcommand{\ecartNdcgPleineBasse}{+0.0002}
+\newcommand{\ecartNdcgPleineHaute}{+0.0002}
+\newcommand{\positifsPleineBasse}{2/3}
+\newcommand{\positifsPleineHaute}{2/3}
+\newcommand{\couvCoeurMin}{0.3}
+\newcommand{\couvCoeurMax}{34.9}
+\newcommand{\couvCoeurMediane}{15.7}
+\newcommand{\nbCatCoeur}{27}
+\newcommand{\nbEpoquesPleine}{100}
+\newcommand{\dimSvdPleine}{64}
+\newcommand{\itemsInitPleine}{25\,845}
+\newcommand{\itemsHorsPleine}{401\,535}
 \newcommand{\nbPairesCdr}{5}
 \newcommand{\nbFroidsCdr}{10\,000}
 \newcommand{\cdrRatioMin}{0.03}
@@ -162,3 +194,70 @@
 \newcommand{\cdrRatioRecouvrementMax}{0.03}
 \newcommand{\cdrRho}{-1.00}
 \newcommand{\cdrRhoP}{0.017}
+\newcommand{\dateBuild}{10--16 September 2026}
+\newcommand{\versionPipeline}{1.0}
+\newcommand{\nbCatDatees}{33}
+\newcommand{\partNonLatin}{0.025}
+\newcommand{\partNonLatinEgal}{0.035}
+\newcommand{\partNonLatinIcBas}{0.033}
+\newcommand{\partNonLatinIcHaut}{0.036}
+\newcommand{\catNonLatinMax}{Digital Music}
+\newcommand{\partNonLatinMax}{0.27}
+\newcommand{\scriptsNonLatins}{Chinese, Japanese and Korean ideographs and katakana}
+\newcommand{\echNonLatin}{6\,021\,461}
+\newcommand{\nbCatNonLatin}{33}
+\newcommand{\nbCatAblation}{3}
+\newcommand{\facteurAblationMin}{1.9}
+\newcommand{\facteurAblationMax}{2.7}
+\newcommand{\catAblationMax}{Video Games}
+\newcommand{\ablationAvant}{4.32}
+\newcommand{\ablationApres}{11.77}
+\newcommand{\catAblationRef}{Movies \& TV}
+\newcommand{\entAblationBrut}{534\,127}
+\newcommand{\entAblationNorm}{423\,536}
+\newcommand{\ratioVocabAblation}{1}
+\newcommand{\ablationCles}{1.92}
+\newcommand{\ablationToutesCles}{8.49}
+\newcommand{\itemsAblationRef}{367\,874}
+\newcommand{\aretesEntiteEntite}{262}
+\newcommand{\aretesItemAttribut}{325\,567\,233}
+\newcommand{\partEntiteEntite}{0.0001}
+\newcommand{\unSurEntiteEntite}{1\,242\,624}
+\newcommand{\nbCatEntiteEntite}{2}
+\newcommand{\qPondereMoyen}{97.3}
+\newcommand{\qNonPondereMoyen}{94.4}
+\newcommand{\qAvecSignaux}{97.7}
+\newcommand{\ecartSignauxMoyen}{0.4}
+\newcommand{\ecartSignauxMax}{2.1}
+\newcommand{\catEcartSignauxMax}{Digital Music}
+\newcommand{\poidsSignauxMoyen}{18.4}
+\newcommand{\tripletsRetenus}{216\,408\,133}
+\newcommand{\partRetenue}{66.5}
+\newcommand{\partElaguee}{33.5}
+\newcommand{\seuilElagage}{10}
+\newcommand{\catRetenueMin}{Gift Cards}
+\newcommand{\partRetenueMin}{31.5}
+\newcommand{\catRetenueMax}{Industrial \& Scientific}
+\newcommand{\partRetenueMax}{81.3}
+\newcommand{\nbCatElaguees}{33}
+\newcommand{\nbCatFroid}{1}
+\newcommand{\catFroid}{Video Games}
+\newcommand{\itemsFroids}{5\,000}
+\newcommand{\usersFroid}{19\,812}
+\newcommand{\froidHasard}{0.0033}
+\newcommand{\froidMeilleurSeul}{text alone}
+\newcommand{\froidMeilleurSeulVal}{0.0462}
+\newcommand{\froidComplet}{0.0628}
+\newcommand{\froidGraphe}{0.0429}
+\newcommand{\froidTexte}{0.0462}
+\newcommand{\froidGain}{+0.0166}
+\newcommand{\froidGainPct}{36}
+\newcommand{\froidP}{10^{-23}}
+\newcommand{\froidGagnants}{734/1\,143}
+\newcommand{\nbModalitesFroid}{3}
+\newcommand{\froidApportGraphe}{+0.0131}
+\newcommand{\froidApportGrapheP}{10^{-15}}
+\newcommand{\froidApportImage}{+0.0027}
+\newcommand{\froidApportImageP}{0.032}
+\newcommand{\froidImage}{0.0229}
+\newcommand{\froidTexteImage}{0.0488}

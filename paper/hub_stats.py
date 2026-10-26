@@ -154,7 +154,10 @@ def macros(mesures):
         valeurs.append(("relHub" + cle.capitalize(), rel.replace("_", "\\_")))
         valeurs.append(("relHubValeurs" + cle.capitalize(),
                         "{:,}".format(info["valeurs"]).replace(",", "\\,")))
-    noms = set(n for n, _ in valeurs)
+    # Le nom lu dans le fichier porte sa contre-oblique : sans elle la
+    # comparaison echoue, les definitions s'empilent, et un second \newcommand
+    # du meme nom est une erreur LaTeX et non un remplacement.
+    noms = set("\\" + n for n, _ in valeurs)
     lignes = [l for l in io.open(CHIFFRES, encoding="utf-8").read().split("\n")
               if l.strip() and not (l.startswith(r"\newcommand")
                                     and l.split("{")[1].split("}")[0] in noms)]
