@@ -66,8 +66,8 @@ def main():
         for d, pref, cat, _ in JEUX:
             v = S[d]
             s += ("\n\\newcommand{\\%sTriples%s}{%s}\n\\newcommand{\\%sTpp%s}{%.1f}\n\\newcommand{\\%sRel%s}{%d}\n\\newcommand{\\%sLinked%s}{%s}\n\\newcommand{\\%sEnt%s}{%s}"
-                  % (pref, cat, "{:,}".format(v["triples"]).replace(",", "{,}"), pref, cat, v["tpp"], pref, cat, v["relations"],
-                     pref, cat, "{:,}".format(v["linked"]).replace(",", "{,}"), pref, cat, "{:,}".format(v["entities"]).replace(",", "{,}")))
+                  % (pref, cat, "{:,}".format(v["triples"]).replace(",", r"\,"), pref, cat, v["tpp"], pref, cat, v["relations"],
+                     pref, cat, "{:,}".format(v["linked"]).replace(",", r"\,"), pref, cat, "{:,}".format(v["entities"]).replace(",", r"\,")))
         # rapports Amazon-KG / M3KG, pour le texte
         for cat, da, dm in (("Books", "Amazon-KG-5core-Books", "M3KG-AKGsubset-Books"),
                             ("Movies", "Amazon-KG-5core-Movies_and_TV", "M3KG-AKGsubset-Movies_and_TV")):

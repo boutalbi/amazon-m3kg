@@ -81,7 +81,7 @@ def main():
               "\\newcommand{\\partAvisRetenusMin}{%.0f}\n\\newcommand{\\catAvisRetenusMin}{%s}\n"
               "\\newcommand{\\nbCatCinqCoreVide}{%d}\n\\newcommand{\\catsCinqCoreVide}{%s}\n"
               "\\newcommand{\\nbCatInteractions}{%d}\n"
-              % ("{:,}".format(tot_inter).replace(",", "{,}"), "{:,}".format(tot_core).replace(",", "{,}"),
+              % ("{:,}".format(tot_inter).replace(",", r"\,"), "{:,}".format(tot_core).replace(",", r"\,"),
                  100 * pire[2] / max(1, pire[1]), pire[0].replace("_and_", " \\& ").replace("_", " "),
                  len(vides), " and ".join(v.replace("_and_", " \\& ").replace("_", " ") for v in vides),
                  len(lignes)))

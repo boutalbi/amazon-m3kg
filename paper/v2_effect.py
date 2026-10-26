@@ -153,7 +153,7 @@ def main():
         s += ("\n\\newcommand{\\effetAudienceProduits}{%s}\n\\newcommand{\\effetAudienceCats}{%d}\n"
               "\\newcommand{\\effetLexiquesTriplets}{%s}\n\\newcommand{\\effetMesuresTriplets}{%s}\n"
               "\\newcommand{\\effetSubsomptionTriplets}{%s}\n"
-              % tuple("{:,}".format(x).replace(",", "{,}") if isinstance(x, int) and i != 1 else x
+              % tuple("{:,}".format(x).replace(",", r"\,") if isinstance(x, int) and i != 1 else x
                       for i, x in enumerate((tot["aud_prod"], tot["aud_cats"], tot["lex"], tot["mes"], tot["sub"]))))
         io.open(CHIFFRES, "w", encoding="utf-8").write(s)
     print("%-30s %9s %7s %7s %10s %10s %10s %10s" % ("categorie", "produits", "T/P v1", "T/P v2", "lexiques", "mesures", "audience", "subsomp."))

@@ -47,7 +47,7 @@ and case-insensitive lookup must merge rather than drop, since key names vary
 emitted twice --- the defect we hold against Amazon-KG, where the author sits
 under both \textit{author} and \textit{subject}. A relation may therefore
 declare itself \emph{subsumed} by more specific ones and keep only what they
-have not stated; on Movies \& TV this removes \num{456{,}505} triples.
+have not stated; on Movies \& TV this removes \num{456\,505} triples.
 
 \subsection{Values}
 \label{sec:norm:values}
@@ -60,7 +60,7 @@ frequent one it extends on whole words, and a bare surname is attached to its
 full name \emph{only when unambiguous} --- \texttt{King} is left alone while
 Stephen and Tabitha King both occur. Singular and plural of a taxonomy node
 are merged only when both are attested and only on taxonomic relations:
-\texttt{Thriller} (\num{217{,}030}) and \texttt{Thrillers} (\num{135{,}737})
+\texttt{Thriller} (\num{217\,030}) and \texttt{Thrillers} (\num{135\,737})
 become one, \texttt{Glasses} and \texttt{Shorts} are protected; on Books this
 fires on 32 pairs, all correct on inspection.
 
@@ -84,16 +84,16 @@ These classes add \effetMesuresTriplets{} triples on relations that previously
 produced none. Bin edges and thresholds are in the released configuration.
 
 \paragraph{Role annotations.} Amazon appends the role and fragments of the
-sheet to a name (\texttt{Wayv (Artist) Format: Audio Cd}); \num{720{,}592}
+sheet to a name (\texttt{Wayv (Artist) Format: Audio Cd}); \num{720\,592}
 values carried such a suffix. Two closed lists strip them without touching
-\texttt{BMG Rights Management (US) LLC}, and \num{13{,}261} triples whose
+\texttt{BMG Rights Management (US) LLC}, and \num{13\,261} triples whose
 \emph{entire} object was a sheet label are removed rather than repaired.
 
 \subsection{Reading the Title When the Record Is Empty}
 \label{sec:norm:titles}
 
 Normalisation cannot create a fact the record lacks, and on Amazon Fashion the
-record lacks almost everything: \num{1.9}\,\% of \num{826{,}049} products carry
+record lacks almost everything: \num{1.9}\,\% of \num{826\,049} products carry
 a colour, \num{3.4}\,\% a material, \num{1.0}\,\% a size, none a product type.
 The title carries them all --- \emph{Women's Cotton Maxi Dress Black XL}
 states audience, material, type, sub-type, colour and size in six words.
@@ -111,8 +111,8 @@ are searched only under their own type, or \emph{Boot Cut Jeans} becomes a
 boot; the sub-type also yields a taxonomy edge whose subject is the type.
 Artists, an open vocabulary, are \emph{learned} instead: names from usable
 records are sought in the titles of the others and published only where the
-primary relation produced nothing (\num{2{,}759} products gained an artist,
-\num{6{,}325} matches were discarded on that ground).
+primary relation produced nothing (\num{2\,759} products gained an artist,
+\num{6\,325} matches were discarded on that ground).
 
 Measured on every category before the tri-modal filter, the title lexicons
 add \effetLexiquesTriplets{} triples, Amazon Fashion going from \num{2.30} to

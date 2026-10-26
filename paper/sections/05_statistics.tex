@@ -93,15 +93,20 @@ the resource and \partUtilisateursMultiCat\,\% of them
 densest between the large physical-goods categories and nearly absent for
 Digital Music.
 
-\paragraph{Interactions.} Filtering Amazon Reviews 2023 to released products
-leaves \nbInteractionsTotal{} user--product pairs, \nbInteractionsCinqCore{}
-after a 5-core. The filter is not free: on \catAvisRetenusMin{} only
+% Les deux nombres a neuf chiffres sont des blocs insecables que la
+% justification ne sait pas placer : on laisse TeX etirer les espaces de ce
+% paragraphe plutot que de deborder la colonne de 13 pt.
+\begin{sloppypar}
+\paragraph{Interactions.} Filtered to released products, Amazon Reviews 2023
+leaves \nbInteractionsTotal{} user--product pairs; a 5-core keeps
+\nbInteractionsCinqCore{} of them. The filter is not free: on \catAvisRetenusMin{} only
 \partAvisRetenusMin\,\% of the reviews concern a released product, the rest
 targeting items dropped at construction or lacking an image.
 \nbCatCinqCoreVide{} categories, Amazon Fashion and Appliances among them,
 have an empty 5-core --- their reviewers rated one item each --- and are
 distributed with their full interaction file only (the list is in the
 supplement).
+\end{sloppypar}
 
 \paragraph{The graph is bipartite, and we say so.} Products are attached to
 attribute values; two entities are almost never attached to each other. Beyond

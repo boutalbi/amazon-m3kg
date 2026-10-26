@@ -170,13 +170,13 @@ def ecrire_sorties(args, cats, resultats):
         nb_paires_10 = sum(1 for x in resultats["paires"].values() if x["jaccard"] >= 0.01)
         s = io.open(chiffres, encoding="utf-8").read()
         s = "\n".join(l for l in s.splitlines() if "Entites" not in l)
-        s += ("\n\\newcommand{\\paireEntitesMax}{%s--%s}\n\\newcommand{\\jaccardEntitesMax}{%.2f}\n"
+        s += ("\n\\newcommand{\\paireEntitesMax}{%s and %s}\n\\newcommand{\\jaccardEntitesMax}{%.2f}\n"
               "\\newcommand{\\nbEntitesPaireMax}{%s}\n\\newcommand{\\relEntitesPaireMax}{%s}\n"
               "\\newcommand{\\nbEntitesRelPaireMax}{%s}\n\\newcommand{\\nbPairesEntitesDix}{%d}\n"
               "\\newcommand{\\nbPairesEntites}{%d}\n"
               % (court[pa].replace("&", "\\&"), court[pb].replace("&", "\\&"), 100 * v["jaccard"],
-                 "{:,}".format(v["partagees"]).replace(",", "{,}"), rel.replace("_", "\\_"),
-                 "{:,}".format(n).replace(",", "{,}"), nb_paires_10, len(resultats["paires"])))
+                 "{:,}".format(v["partagees"]).replace(",", r"\,"), rel.replace("_", "\\_"),
+                 "{:,}".format(n).replace(",", r"\,"), nb_paires_10, len(resultats["paires"])))
         io.open(chiffres, "w", encoding="utf-8").write(s)
 
         # Weighting each shared entity by log(N / categories holding it) asks how
@@ -188,16 +188,20 @@ def ecrire_sorties(args, cats, resultats):
             pire = min(perte, key=lambda kv: kv[1]["jaccard_idf"] / kv[1]["jaccard"]) \
                 if perte else tete
             pa, pb = pire[0].split("|")
-            noms = {"paireIdfMax", "jaccardIdfMax", "jaccardIdfMaxBrut",
-                    "pairePerteIdf", "pertePartIdf"}
+            # Le nom lu dans le fichier porte sa contre-oblique : sans elle le
+            # filtre ne retire rien, les definitions s'empilent, et un second
+            # \newcommand du meme nom est une erreur LaTeX.
+            noms = set("\\" + n for n in
+                       ("paireIdfMax", "jaccardIdfMax", "jaccardIdfMaxBrut",
+                        "pairePerteIdf", "pertePartIdf"))
             s = io.open(chiffres, encoding="utf-8").read()
             s = "\n".join(l for l in s.splitlines()
                           if not (l.startswith(r"\newcommand")
                                   and l.split("{")[1].split("}")[0] in noms))
-            s += ("\n\\newcommand{\\paireIdfMax}{%s--%s}\n"
+            s += ("\n\\newcommand{\\paireIdfMax}{%s and %s}\n"
                   "\\newcommand{\\jaccardIdfMax}{%.2f}\n"
                   "\\newcommand{\\jaccardIdfMaxBrut}{%.2f}\n"
-                  "\\newcommand{\\pairePerteIdf}{%s--%s}\n"
+                  "\\newcommand{\\pairePerteIdf}{%s and %s}\n"
                   "\\newcommand{\\pertePartIdf}{%.0f}\n"
                   % (court[tete[0].split("|")[0]].replace("&", "\\&"),
                      court[tete[0].split("|")[1]].replace("&", "\\&"),

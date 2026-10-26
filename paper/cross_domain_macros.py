@@ -25,6 +25,16 @@ def joli(nom):
     return nom.replace("_and_", " \\& ").replace("_", " ")
 
 
+def paire(source, cible):
+    """« source -> cible », avec de vraies espaces autour de la fleche.
+
+    Un tiret collant les deux noms donnait un bloc de quarante caracteres sans
+    point de coupure, qui debordait la justification ; la fleche offre deux
+    endroits ou couper et dit mieux le sens d'une paire source-cible.
+    """
+    return "%s $\\to$ %s" % (joli(source), joli(cible))
+
+
 def main():
     lignes = []
     for p in sorted(glob.glob(os.path.join(DEPOT, "*", "entity_bridge.json"))):
@@ -59,10 +69,10 @@ def main():
         ("nbFroidsCdr", "{:,}".format(lignes[0]["froids"]).replace(",", "\\,")),
         ("cdrRatioMin", "%.2f" % pire["ratio"]),
         ("cdrRatioMax", "%.2f" % meilleure["ratio"]),
-        ("cdrPaireMax", "%s--%s" % (joli(meilleure["source"]), joli(meilleure["cible"]))),
-        ("cdrPaireMin", "%s--%s" % (joli(pire["source"]), joli(pire["cible"]))),
-        ("cdrPaireRecouvrementMax", "%s--%s" % (joli(par_recouvrement["source"]),
-                                                joli(par_recouvrement["cible"]))),
+        ("cdrPaireMax", paire(meilleure["source"], meilleure["cible"])),
+        ("cdrPaireMin", paire(pire["source"], pire["cible"])),
+        ("cdrPaireRecouvrementMax", paire(par_recouvrement["source"],
+                                  par_recouvrement["cible"])),
         ("cdrJaccardRecouvrementMax", "%.1f" % (100 * par_recouvrement.get("jaccard", 0))),
         ("cdrRatioRecouvrementMax", "%.2f" % par_recouvrement["ratio"]),
     ]

@@ -31,6 +31,10 @@ CHIFFRES = os.path.join(ICI, "tables", "numbers.tex")
 CHAINE = [
     ("generate_tables.py", "statistiques par categorie, et le tableau court"),
     ("learned_share.py", "part apprise contre part manuelle, taille des lexiques"),
+    ("interaction_macros.py", "interactions et splits figes"),
+    ("head_to_head_stats.py", "statistiques des deux graphes du face-a-face"),
+    ("relation_vocabulary.py", "vocabulaire des relations"),
+    ("v2_effect.py", "effet des ajouts de normalisation par categorie"),
     ("generate_head_to_head.py", "face-a-face Amazon-KG et tests apparies"),
     ("hub_stats.py", "entites concentrees et distribution des degres"),
     ("full_category_macros.py", "ablation d'initialisation sur categorie entiere"),
