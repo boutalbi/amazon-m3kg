@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 r"""Regenerates every table and macro of the paper, in order.
 
-Eight scripts write into tables/numbers.tex. Each removes its own definitions
+Every script of the chain writes into tables/numbers.tex. Each removes its own definitions
 before appending them again, so the order does not change the result -- except
 for generate_tables.py, which rewrites the file wholesale while keeping the
 lines it does not own, and so must run first. Running them by hand in the wrong
@@ -46,6 +46,7 @@ CHAINE = [
     ("audit_macros.py", "score d'audit recalcule sur les relations publiees"),
     ("pruned_macros.py", "part informative des triplets apres elagage"),
     ("coldstart_macros.py", "cold-start item sur les trois modalites"),
+    ("downstream_macros.py", "ablation en aval et modeles recents sur Video Games"),
 ]
 
 
