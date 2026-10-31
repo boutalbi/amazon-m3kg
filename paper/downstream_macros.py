@@ -6,7 +6,9 @@ Deux questions dans un seul tableau, separees par un filet, parce qu'elles se
 lisent sur les memes items, les memes interactions et les memes splits figes :
 
   1. la normalisation des valeurs change-t-elle ce qu'un modele en tire ?
-     CKE sur les trois bras (raw, keys, m3kg), seul le .kg differant ;
+     CKE sur les quatre bras du tableau de la section 4, seul le .kg differant.
+     Celui qui isole la normalisation est keys contre m3kg-details : memes
+     cles, memes entrees, seules les valeurs changeant ;
   2. des modeles recents en tirent-ils autre chose ? KGIN (2021) et
      MCCLK (2022, contrastif) sur le bras normalise, contre CKE (2016).
 
@@ -27,6 +29,7 @@ import sys
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RESULTATS = r"C:/Users/Bouta/PycharmProjects/M3KG_vs_AmazonKG/results"
+JEUX = r"C:/Users/Bouta/PycharmProjects/M3KG_vs_AmazonKG/datasets"
 TEX = os.path.join(RACINE, "paper", "tables", "downstream.tex")
 CHIFFRES = os.path.join(RACINE, "paper", "tables", "numbers.tex")
 
@@ -60,6 +63,36 @@ def lire(modele, bras):
         if d.get("test_result"):
             out.append((g, d["test_result"], d.get("duration_s")))
     return out
+
+
+def triplets(bras):
+    """Le nombre de triplets du .kg que ce bras a donne au modele.
+
+    Rend (triplets, relations distinctes). Compte dans le fichier plutot que
+    recopie : c'est la seule valeur qui garantisse que le tableau decrit le
+    graphe sur lequel les executions ont tourne, et non celui qu'on croit leur
+    avoir donne.
+    """
+    chemin = os.path.join(JEUX, "%s-%s" % (CATEGORIE, bras),
+                          "%s-%s.kg" % (CATEGORIE, bras))
+    if not os.path.exists(chemin):
+        return None
+    n = 0
+    rels = set()
+    with io.open(chemin, encoding="utf-8") as fh:
+        next(fh, None)                      # l'entete n'est pas un triplet
+        for ligne in fh:
+            if not ligne.strip():
+                continue
+            n += 1
+            parts = ligne.rstrip("\n").split("\t")
+            if len(parts) == 3:
+                rels.add(parts[1])
+    return n, len(rels)
+
+
+def milliers(n):
+    return "{:,}".format(n).replace(",", r"\,")
 
 
 def moyenne_ecart(valeurs):
@@ -97,38 +130,60 @@ def main():
                      "%.1f h" % (d / 3600.0) if d else "duree inconnue"))
 
     # --- tableau -----------------------------------------------------------
+    # Le bloc des modeles recents n'est ecrit que s'il a quelque chose a dire :
+    # trois cellules « --- » dans un article compile valent une faute.
+    avec_modernes = any(tout[(m, b)] for m, b in MODERNES)
+    legende = [
+        r"What a model gets out of the graph on \catAval{}, over the released "
+        r"chronological splits (5-core, per user, 80/10/10, against all "
+        r"non-interacted items), mean and standard deviation over "
+        r"\nbGrainesAval{} seeds. The same products, the same interactions and "
+        r"the same splits throughout; only the \texttt{.kg} differs. "
+        r"\textbf{Triples} is its size and \textbf{Rel.} its number of "
+        r"distinct relations. The rows are the four graphs of "
+        r"Table~\ref{tab:ablation}, so that the two tables read together. The "
+        r"comparison that isolates normalisation is the second row against the "
+        r"third: same \texttt{details} keys, same inputs, values verbatim or "
+        r"normalised, and it is the one set in bold. The fourth row adds what "
+        r"the pipeline reads outside \texttt{details} --- the title, the store "
+        r"and the categories --- and so answers a different question."]
+    if avec_modernes:
+        legende.append(
+            r"Below the rule, two later knowledge-aware models on the released "
+            r"graph.")
+    legende.append(
+        r"Every run uses the same cap of \nbEpoquesAval{} epochs, the same "
+        r"patience, the same embedding size and the same seeds; at "
+        r"\nbGrainesAval{} seeds these are not significance tests and we do "
+        r"not read them as such.")
     t = [r"% GENERE PAR paper/downstream_macros.py -- NE PAS EDITER A LA MAIN",
          r"\begin{table}[tb]", r"\centering",
-         r"\caption{What a model gets out of the graph on Video Games, over "
-         r"the released chronological splits (5-core, per user, 80/10/10, "
-         r"against all non-interacted items), mean and standard deviation over "
-         r"\nbGrainesAval{} seeds. \emph{Top}: the same model on four graphs "
-         r"built over the same products, with the same interactions and the "
-         r"same splits, only the \texttt{.kg} differing. The comparison that "
-         r"isolates normalisation is the second row against the third: same "
-         r"\texttt{details} keys, same inputs, values verbatim or normalised. "
-         r"The fourth row adds what the pipeline reads outside "
-         r"\texttt{details} --- the title, the store and the categories --- "
-         r"and so answers a different question. \emph{Bottom}: two "
-         r"later knowledge-aware models on the released graph. Every run uses "
-         r"the same cap of \nbEpoquesAval{} epochs, the same patience and the "
-         r"same embedding size; at \nbGrainesAval{} seeds these are not "
-         r"significance tests and we do not read them as such.}",
+         r"\caption{%s}" % " ".join(legende),
          r"\label{tab:downstream}", r"\footnotesize",
-         r"\begin{tabular}{llcc}", r"\toprule",
-         r"Model & Graph & " + " & ".join(n for _c, n in METRIQUES) + r" \\",
+         r"\begin{tabular}{llrrcc}", r"\toprule",
+         r"Model & Graph & Triples & Rel. & "
+         + " & ".join(n for _c, n in METRIQUES) + r" \\",
          r"\midrule"]
     for bloc, lignes in (("ablation", ABLATION), ("modernes", MODERNES)):
         if bloc == "modernes":
+            if not avec_modernes:
+                continue
             t.append(r"\midrule")
         for m, b in lignes:
             runs = tout[(m, b)]
-            libelle = LIBELLE_BRAS[b]
-            if b == "m3kg-details":
-                libelle = r"\textbf{%s}" % libelle
-            t.append("%s & %s & %s \\\\" % (
-                ANNEE[m], libelle,
-                " & ".join(cellule(runs, c) for c, _n in METRIQUES)))
+            compte = triplets(b)
+            # Le gras marque le bras qui porte la these, pas le meilleur score,
+            # exactement comme dans le tableau de la section 4.
+            gras = (b == "m3kg-details")
+            cells = []
+            for c, _n in METRIQUES:
+                v = cellule(runs, c)
+                cells.append(r"\textbf{%s}" % v if gras and v != "---" else v)
+            t.append("%s & %s & %s & %s & %s \\\\" % (
+                ANNEE[m], LIBELLE_BRAS[b],
+                milliers(compte[0]) if compte else "---",
+                milliers(compte[1]) if compte else "---",
+                " & ".join(cells)))
     t += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
     os.makedirs(os.path.dirname(TEX), exist_ok=True)
     io.open(TEX, "w", encoding="utf-8").write("\n".join(t) + "\n")
@@ -167,8 +222,38 @@ def main():
     # ne soit pas lu comme s'il contenait celui-ci.
     if r_norm and r_plein:
         macros.append(("avalApportSources", "%+.4f" % (r_plein - r_norm)))
+    # La selection des cles seule. Au dix-milieme pres l'ecart est nul : on
+    # ecrit « 0.0000 » plutot que « -0.0000 », qui ferait lire un sens a du
+    # bruit de signe.
     if r_raw and r_cles:
-        macros.append(("avalEcartCles", "%+.4f" % (r_cles - r_raw)))
+        d = r_cles - r_raw
+        macros.append(("avalEcartCles",
+                       "0.0000" if abs(d) < 5e-5 else "%+.4f" % d))
+    # Les deux extremes de la comparaison qui isole la normalisation. Sans
+    # chevauchement c'est le plus fort enonce possible a trois graines, et il
+    # cesserait d'etre vrai si une graine future rentrait dans l'intervalle :
+    # ces macros se regenerent, la phrase du texte non. A relire si les bornes
+    # se croisent.
+    for prefixe, bras, fonction in (("avalRecallNormMin", "m3kg-details", min),
+                                    ("avalRecallClesMax", "keys", max)):
+        runs = tout[("CKE", bras)]
+        if runs:
+            macros.append((prefixe, "%.4f" % fonction(
+                r[1]["recall@20"] for r in runs)))
+    # Les tailles de graphe. Le constat central est que le bras normalise gagne
+    # en retirant des triplets, ce que les scores seuls ne peuvent pas dire.
+    tailles = {}
+    for nom, bras in (("Brut", "raw"), ("Cles", "keys"),
+                      ("Norm", "m3kg-details"), ("Plein", "m3kg")):
+        compte = triplets(bras)
+        if compte is not None:
+            n, nb_rel = compte
+            tailles[bras] = n
+            macros.append(("avalTriplets" + nom, milliers(n)))
+            macros.append(("avalRelations" + nom, milliers(nb_rel)))
+    if "keys" in tailles and "m3kg-details" in tailles:
+        macros.append(("avalPartRetireeNorm", "%.0f" % (
+            100 * (1 - tailles["m3kg-details"] / float(tailles["keys"])))))
     for m in ("KGIN", "MCCLK"):
         ajoute("avalRecall" + m.title(), m, "m3kg", "recall@20")
         ajoute("avalNdcg" + m.title(), m, "m3kg", "ndcg@20")

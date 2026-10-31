@@ -1,0 +1,17 @@
+% GENERE PAR paper/downstream_macros.py -- NE PAS EDITER A LA MAIN
+\begin{table}[tb]
+\centering
+\caption{What a model gets out of the graph on \catAval{}, over the released chronological splits (5-core, per user, 80/10/10, against all non-interacted items), mean and standard deviation over \nbGrainesAval{} seeds. The same products, the same interactions and the same splits throughout; only the \texttt{.kg} differs. \textbf{Triples} is its size and \textbf{Rel.} its number of distinct relations. The rows are the four graphs of Table~\ref{tab:ablation}, so that the two tables read together. The comparison that isolates normalisation is the second row against the third: same \texttt{details} keys, same inputs, values verbatim or normalised, and it is the one set in bold. The fourth row adds what the pipeline reads outside \texttt{details} --- the title, the store and the categories --- and so answers a different question. Every run uses the same cap of \nbEpoquesAval{} epochs, the same patience, the same embedding size and the same seeds; at \nbGrainesAval{} seeds these are not significance tests and we do not read them as such.}
+\label{tab:downstream}
+\footnotesize
+\begin{tabular}{llrrcc}
+\toprule
+Model & Graph & Triples & Rel. & Recall@20 & NDCG@20 \\
+\midrule
+CKE~\cite{zhang2016collaborative} & every key, verbatim & 292\,321 & 867 & 0.0655\,$\pm$\,0.0008 & 0.0288\,$\pm$\,0.0004 \\
+CKE~\cite{zhang2016collaborative} & our keys, verbatim & 190\,566 & 83 & 0.0654\,$\pm$\,0.0010 & 0.0289\,$\pm$\,0.0007 \\
+CKE~\cite{zhang2016collaborative} & our keys, normalised & 129\,989 & 33 & \textbf{0.0678\,$\pm$\,0.0006} & \textbf{0.0300\,$\pm$\,0.0006} \\
+CKE~\cite{zhang2016collaborative} & full pipeline & 260\,766 & 38 & 0.0690\,$\pm$\,0.0002 & 0.0304\,$\pm$\,0.0001 \\
+\bottomrule
+\end{tabular}
+\end{table}

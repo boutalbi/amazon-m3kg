@@ -53,6 +53,81 @@ protocol is unchanged by that choice, and the released URLs let anyone redo it
 with their own encoder. And this is the narrowest kind of evidence: content
 similarity, not a trained recommender, on one category.
 
+\paragraph{Does the normalisation survive into a model?}
+\label{sec:usage:aval}
+Section~\ref{sec:normalisation} measures normalisation on the graph itself, by how much
+of the catalogue it connects, and a reader is entitled to ask whether a
+recommender notices. We therefore run one model over the four graphs of
+Table~\ref{tab:ablation} on \catAval{} --- the same products, the same
+interactions and the same released splits, the \texttt{.kg} alone differing ---
+so that the rows isolate the treatment of the values rather than a choice of
+keys or of settings. The model is CKE~\cite{zhang2016collaborative}, chosen
+because it reads triples one by one: what reaches it is the vocabulary itself
+rather than a propagation scheme over it. All \nbExecAval{} runs share the cap
+of \nbEpoquesAval{} epochs, the patience, the embedding size and the
+\nbGrainesAval{} seeds of every other run in this paper
+(Table~\ref{tab:downstream}).
+
+\input{tables/downstream}
+
+% Les deux taux cites sont ceux de la section 4, nommes avec leur categorie
+% (\catAblationMax) plutot que supposes etre celle d'ici : les deux macros se
+% regenerent independamment et peuvent cesser de designer la meme categorie.
+Normalising the values is worth \avalEcartNorm{} Recall@20 ---
+\avalRecallCles\,$\pm$\,\avalRecallClesEcart{} verbatim against
+\avalRecallNorm\,$\pm$\,\avalRecallNormEcart{} normalised, \avalEcartNormPct\,\%
+in relative terms --- and \avalEcartNormNdcg{} NDCG@20. We draw no test from
+\nbGrainesAval{} seeds and report instead the strongest statement they support:
+the two sets do not overlap, the lowest normalised seed (\avalRecallNormMin{})
+standing above the highest verbatim one (\avalRecallClesMax{}). The gain is
+modest, and how it is obtained is the part worth keeping. The normalised graph
+holds \avalTripletsNorm{} triples under \avalRelationsNorm{} relations where the
+verbatim one holds \avalTripletsCles{} under \avalRelationsCles{}:
+\avalPartRetireeNorm\,\% of the edges are gone, the relation names are folded
+together with the values, and nothing was added. Folding the variants of one
+value turns edges that each named a single item into edges shared between items
+--- the rise from \ablationAvant\,\% to \ablationApres\,\% of item pairs two
+hops apart that Section~\ref{sec:normalisation} reports on \catAblationMax{} --- and
+what the model reads is the sharing, not the volume.
+
+That figure is a lower bound, for a reason worth stating. A relation enters this
+arm only if every source it draws on is a \texttt{details} key, so the merging
+itself excludes \texttt{hasBrand}, which also reads the store field, while the
+verbatim arm keeps the manufacturer and brand columns as they stand. The
+normalised arm therefore wins while holding strictly less about who makes the
+product.
+
+Two readings the table forbids. Selecting the keys buys nothing by itself: every
+\texttt{details} key verbatim gives \avalRecallBrut{} under
+\avalRelationsBrut{} relations, our keys verbatim \avalRecallCles{} under
+\avalRelationsCles{}, \avalEcartCles{} apart. A vocabulary an order of magnitude
+larger, carrying half again as many triples, changes neither metric, so what
+separates the arms is what is done to the values and not which keys are read.
+And the full pipeline is not a measurement of normalisation: it reaches
+\avalRecallPlein{}, \avalApportSources{} above the normalised arm, because it
+also reads the title, the store and the categories. Quoting the distance from
+our keys verbatim to the full pipeline would credit normalisation with that
+addition as well, which is why the third arm exists.
+
+% <<< LES MODELES RECENTS VONT ICI, quand la file aura rendu les six
+% executions (KGIN puis MCCLK sur le bras normalise, trois graines chacun).
+% Le tableau les ajoute tout seul sous un filet : downstream_macros.py n'ecrit
+% ce bloc que s'il a au moins une execution, et sa legende suit. Restent a
+% ecrire, dans cet ordre :
+%   1. une phrase de protocole : pourquoi deux modeles plus recents sur le
+%      graphe publie -- KGIN~\cite{wang2022kgin}, qui apprend les intentions
+%      derriere les interactions, et MCCLK~\cite{zou2022mcclk}, contrastif ;
+%   2. le constat : \avalRecallKgin et \avalRecallMcclk contre
+%      \avalRecallPlein, et s'il tient dans le bruit a \nbGrainesAval{}
+%      graines, le dire comme pour LightGCN plus haut -- « at three seeds that
+%      is noise, and we report it as noise » ;
+%   3. l'absence declaree : KGAT~\cite{wang2019kgat} demande une bibliotheque
+%      de graphes compilee qui ne se construit pas dans notre environnement,
+%      donc nous avons fait tourner les deux autres plutot que de publier une
+%      configuration non testee. Les quatre bras et les configurations etant
+%      publies, la ligne peut etre remplie par quiconque a l'environnement.
+% Ne rien ecrire ici avant que les chiffres existent. >>>
+
 \paragraph{A whole category, and what the 5-core leaves of the graph.}
 \label{sec:usage:baselines}
 A resource owes a reference point rather than a method, so we fix the narrowest
