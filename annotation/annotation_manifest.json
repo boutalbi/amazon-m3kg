@@ -1,0 +1,45 @@
+{
+ "date": "2026-11-02 12:39",
+ "graine": 13,
+ "lignes_par_strate": 60,
+ "categories": 33,
+ "strates": {
+  "canon": {
+   "population": 502979,
+   "echantillon": 60
+  },
+  "lexiques": {
+   "population": 32582847,
+   "echantillon": 60
+  },
+  "mesures": {
+   "population": 50889615,
+   "echantillon": 60
+  },
+  "personnes": {
+   "population": 6948741,
+   "echantillon": 60
+  },
+  "plural": {
+   "population": 250,
+   "echantillon": 60
+  },
+  "roles": {
+   "population": 26260658,
+   "echantillon": 60
+  },
+  "subsomption": {
+   "population": 169747,
+   "echantillon": 60
+  },
+  "tables": {
+   "population": 51003777,
+   "echantillon": 60
+  },
+  "weaksplit": {
+   "population": 139291,
+   "echantillon": 60
+  }
+ },
+ "total": 540
+}
