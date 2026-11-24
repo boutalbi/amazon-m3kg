@@ -36,3 +36,4 @@ __pycache__/
 # Dossier cree par erreur par une commande qui a ecrit dans ~ litteral.
 ~/
 _md2pdf/
+audit_valeurs/listes/

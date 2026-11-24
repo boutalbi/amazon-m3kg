@@ -1,0 +1,625 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+r"""Audit des valeurs du graphe : par categorie, par relation, le vocabulaire
+reellement produit, et ce qui y cloche.
+
+Le rapport de relecture demande une validation des triplets. Les comptes
+agreges n'y suffisent pas : une relation peut afficher un nombre de triplets
+parfaitement normal et porter un vocabulaire absurde. Ce script sort donc, pour
+chaque couple (categorie, relation), la LISTE des valeurs distinctes -- entiere
+quand le vocabulaire est ferme, echantillonnee sinon -- accompagnee de dix
+mesures qui disent si cette liste a l'allure d'un vocabulaire controle ou d'un
+champ de texte libre deguise.
+
+Le principe : une anomalie se MESURE, elle ne se decrete pas. Chaque drapeau
+ci-dessous est un compte, et le rapport donne toujours les exemples qui l'ont
+declenche, pour qu'on puisse contredire le script en regardant les valeurs.
+
+Les dix mesures, et ce que chacune attrape :
+
+  F1  ouverte        le vocabulaire depasse le seuil de cloture. Ce n'est pas
+                     une faute en soi -- une marque est ouverte par nature --
+                     mais c'est la condition de lecture de tout le reste.
+  F2  explosion      cette relation a ici BEAUCOUP plus de valeurs que dans
+                     les autres categories qui la portent. C'est le signal le
+                     plus fort du lot, parce qu'il se passe de tout jugement
+                     exterieur : la relation est son propre temoin. hasColor a
+                     12 valeurs quelque part et 6 950 ailleurs ; l'un des deux
+                     est faux.
+  F3  hapax          part des valeurs vues UNE seule fois. Un vocabulaire
+                     controle en a peu ; du texte libre en est fait.
+  F4  quasi-id       distincts / triplets proche de 1 : chaque produit a sa
+                     propre valeur, donc ce n'est pas un attribut partage,
+                     donc la relation ne connecte rien.
+  F5  longues        des valeurs de 80 caracteres ne sont pas des attributs,
+                     ce sont des descriptions.
+  F6  separateurs    des virgules, points-virgules ou barres subsistent dans
+                     les valeurs : un decoupage multivalue a ete manque.
+  F7  numeriques     des valeurs purement numeriques dans une relation qui
+                     n'est pas une mesure : une taille ou un poids s'est
+                     egare dans un champ qualitatif.
+  F8  casse          deux valeurs qui ne different que par la casse ou les
+                     accents : la canonicalisation les a laissees passer.
+  F9  artefacts      entites HTML, URL, caracteres de controle, emoji.
+  F10 collisions     la meme valeur sous deux relations de la meme categorie
+                     (« Queen » en couleur et en taille) : au moins une des
+                     deux extractions se trompe.
+
+Sorties, dans audit_valeurs/ :
+
+  SYNTHESE.md            le classement des anomalies, toutes categories
+  <CATEGORIE>.md         une page par categorie : le tableau des relations,
+                         puis pour chacune sa liste de valeurs et ses exemples
+                         fautifs
+  mesures.csv            la meme chose pour une feuille de calcul
+  listes/<CAT>.txt       le vocabulaire complet, pour relire a la main
+
+    python audit_valeurs.py                  toutes les categories
+    python audit_valeurs.py --categorie Books --categorie Gift_Cards
+    python audit_valeurs.py --seuil-ferme 80
+"""
+import argparse
+import csv
+import io
+import json
+import os
+import re
+import sys
+import time
+import unicodedata
+from collections import Counter, defaultdict
+
+RACINE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, RACINE)
+import archive_reader as A                                      # noqa: E402
+
+RAPPORTS = os.path.join(RACINE, "out_final", "reports")
+SORTIE = os.path.join(RACINE, "audit_valeurs")
+ARCHIVES = "archives/zenodo"
+TAXO = "# taxonomie"
+
+# --- seuils ----------------------------------------------------------------
+# Choisis pour etre explicables, pas pour flatter le resultat. Ils sont tous
+# en option de ligne de commande, et le rapport les rappelle en tete.
+SEUIL_FERME = 60        # au-dela, le vocabulaire est dit ouvert
+SEUIL_EXPLOSION = 10.0  # x fois la mediane des autres categories
+SEUIL_HAPAX = 0.50
+SEUIL_QUASI_ID = 0.50
+SEUIL_LONGUE = 80       # caracteres
+PART_LONGUES = 0.01
+PART_SEPARATEURS = 0.01
+PART_NUMERIQUES = 0.05
+CAP_LISTE = 1000        # valeurs ecrites au plus par relation dans listes/
+EXEMPLES = 8            # exemples fautifs montres par drapeau
+
+# Relations dont la valeur EST une mesure : y trouver du numerique est normal.
+MESURE = re.compile(r"(Weight|Volume|Capacity|Size|Range|Count|Age|Load|"
+                    r"Length|Year|Pack|Page|Runtime|Player|Voltage)")
+
+SEPARATEURS = re.compile(r"[;|]|,\s|\s/\s|\s&\s")
+# Artefact propre a Amazon : la fiche tronque une liste de contributeurs et
+# ecrit « & 3 More » a la fin. La valeur gardee est donc incomplete PAR
+# CONSTRUCTION, et aucune normalisation ne la repare.
+TRONCATURE = re.compile(r"&\s*\d+\s*More\b|\band\s+\d+\s+more\b|\.{3}$", re.I)
+NUMERIQUE = re.compile(r"^[\d][\d\s.,/x×-]*(?:\s*[a-zA-Z\"']{1,8})?$")
+URL = re.compile(r"https?://|www\.")
+ENTITE = re.compile(r"&(?:amp|lt|gt|quot|nbsp|#\d+);", re.I)
+CONTROLE = re.compile(r"[\x00-\x08\x0b-\x1f\x7f]")
+
+
+def est_emoji(c):
+    """Vrais emoji seulement. Le bloc 0x2600-0x27BF a ete essaye et retire :
+    il contient l'etoile noire ★, qui appartient legitimement a des noms de
+    groupes japonais comme 恵比寿★マスカッツ. Signaler ceux-la comme
+    artefacts aurait decredibilise les vrais signalements."""
+    o = ord(c)
+    return (0x1F300 <= o <= 0x1FAFF or 0xFE00 <= o <= 0xFE0F
+            or 0x1F1E6 <= o <= 0x1F1FF)
+
+
+def pli(v):
+    """Forme repliee : sans casse, sans accents. Deux valeurs qui donnent la
+    meme forme auraient du etre fusionnees par la canonicalisation."""
+    d = unicodedata.normalize("NFKD", v.casefold())
+    return "".join(c for c in d if not unicodedata.combining(c)).strip()
+
+
+# ---------------------------------------------------------------------------
+def mediane(xs):
+    xs = sorted(xs)
+    n = len(xs)
+    if not n:
+        return 0.0
+    return float(xs[n // 2]) if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2.0
+
+
+def densite(distincts, triplets):
+    r"""Richesse de vocabulaire corrigee du volume.
+
+    Comparer les nombres bruts de valeurs distinctes d'une categorie a l'autre
+    ne mesure que la taille des categories : Digital_Music a forcement moins
+    de marques que Home_and_Kitchen, sans que rien n'aille mal. La premiere
+    version de ce script s'y est laisse prendre et signalait un
+    « effondrement » sur toutes les petites categories.
+
+    On divise donc par la racine du nombre de triplets. C'est la loi de Heaps
+    -- le vocabulaire croit comme n^beta avec beta < 1 -- prise a beta = 0,5 :
+    une approximation, mais qui retire l'essentiel de l'effet de taille et
+    laisse comparables des categories de volumes tres differents."""
+    return distincts / (triplets ** 0.5) if triplets else 0.0
+
+
+def attendus_par_relation():
+    """Pour chaque relation, sa densite de vocabulaire dans chaque categorie
+    qui la porte. Lue des rapports : pas besoin de relire les graphes, et cela
+    donne a chaque relation son propre temoin."""
+    par = defaultdict(dict)
+    for nom in sorted(os.listdir(RAPPORTS)):
+        if not nom.endswith(".report.json"):
+            continue
+        cat = nom[: -len(".report.json")]
+        r = json.load(io.open(os.path.join(RAPPORTS, nom), encoding="utf-8"))
+        for rel, st in (r.get("relations") or {}).items():
+            if isinstance(st, dict) and st.get("triples"):
+                par[rel][cat] = (st.get("distinct_normalized") or 0,
+                                 st["triples"])
+    return par
+
+
+def categories():
+    return sorted(n[: -len(".report.json")]
+                  for n in os.listdir(RAPPORTS) if n.endswith(".report.json"))
+
+
+# ---------------------------------------------------------------------------
+def lis_categorie(cat):
+    """Un seul passage sur le .kg : les valeurs de chaque relation, avec leur
+    frequence. Les aretes de taxonomie sont tenues a part, leur sujet n'etant
+    pas un produit."""
+    par_rel = defaultdict(Counter)
+    taxo = defaultdict(Counter)
+    dans_taxo = False
+    for ligne in A.open_file(cat, ".kg"):
+        if ligne.startswith("# "):
+            if ligne.startswith(TAXO):
+                dans_taxo = True
+            continue
+        p = ligne.rstrip("\n").split("\t")
+        if len(p) != 3:
+            continue
+        (taxo if dans_taxo else par_rel)[p[1]][p[2]] += 1
+    return par_rel, taxo
+
+
+def analyse(cat, rel, valeurs, attendus, seuils):
+    """Les dix mesures pour une relation d'une categorie."""
+    n_trip = sum(valeurs.values())
+    n_dist = len(valeurs)
+    d = {"categorie": cat, "relation": rel, "triplets": n_trip,
+         "distincts": n_dist, "drapeaux": [], "exemples": {}}
+    if not n_dist:
+        return d
+
+    d["ratio"] = n_dist / float(n_trip)
+    hapax = sum(1 for v in valeurs.values() if v == 1)
+    d["hapax"] = hapax / float(n_dist)
+    longueurs = [len(v) for v in valeurs]
+    d["long_max"] = max(longueurs)
+    d["long_med"] = mediane(longueurs)
+    d["top"] = valeurs.most_common(10)
+
+    # F1 ouverte
+    if n_dist > seuils["ferme"]:
+        d["drapeaux"].append("F1 ouverte")
+
+    # F2 explosion : la relation comparee a elle-meme ailleurs, a volume
+    # corrige. On compare des densites, jamais des comptes bruts.
+    d["densite"] = densite(n_dist, n_trip)
+    autres = [densite(dd, nn)
+              for c, (dd, nn) in (attendus.get(rel) or {}).items()
+              if c != cat and nn]
+    if autres:
+        m = mediane(autres)
+        d["densite_ailleurs"] = m
+        d["n_autres_cat"] = len(autres)
+        # equivalent en nombre de valeurs, pour que le tableau reste lisible
+        d["attendu"] = m * (n_trip ** 0.5)
+        if m > 0 and d["densite"] >= m * seuils["explosion"] and n_dist > 50:
+            d["facteur"] = d["densite"] / m
+            d["drapeaux"].append("F2 explosion x%.0f" % d["facteur"])
+
+    # F3 hapax
+    if d["hapax"] >= seuils["hapax"] and n_dist > 20:
+        d["drapeaux"].append("F3 hapax %.0f%%" % (100 * d["hapax"]))
+        d["exemples"]["F3 hapax"] = [v for v, n in valeurs.items()
+                                     if n == 1][:EXEMPLES]
+
+    # F4 quasi-identifiant
+    if d["ratio"] >= seuils["quasi_id"] and n_trip > 100:
+        d["drapeaux"].append("F4 quasi-identifiant %.2f" % d["ratio"])
+
+    # F5 valeurs longues
+    longues = [v for v in valeurs if len(v) > seuils["longue"]]
+    if longues and len(longues) / float(n_dist) >= PART_LONGUES:
+        d["drapeaux"].append("F5 longues %d" % len(longues))
+        d["exemples"]["F5 longues"] = sorted(longues, key=len,
+                                             reverse=True)[:EXEMPLES]
+
+    # F6 separateurs residuels
+    seps = [v for v in valeurs if SEPARATEURS.search(v)]
+    if seps and len(seps) / float(n_dist) >= PART_SEPARATEURS:
+        d["drapeaux"].append("F6 separateurs %d" % len(seps))
+        d["exemples"]["F6 separateurs"] = seps[:EXEMPLES]
+
+    # F7 numeriques hors relation de mesure
+    if not MESURE.search(rel):
+        nums = [v for v in valeurs if NUMERIQUE.match(v)]
+        if nums and len(nums) / float(n_dist) >= PART_NUMERIQUES:
+            d["drapeaux"].append("F7 numeriques %d" % len(nums))
+            d["exemples"]["F7 numeriques"] = nums[:EXEMPLES]
+
+    # F8 doublons de casse ou d'accent
+    plis = defaultdict(list)
+    for v in valeurs:
+        plis[pli(v)].append(v)
+    doublons = [vs for vs in plis.values() if len(vs) > 1]
+    if doublons:
+        d["drapeaux"].append("F8 casse %d" % len(doublons))
+        d["exemples"]["F8 casse"] = [" / ".join(sorted(vs)[:3])
+                                     for vs in doublons[:EXEMPLES]]
+
+    # F9 artefacts
+    arte = [v for v in valeurs
+            if URL.search(v) or ENTITE.search(v) or CONTROLE.search(v)
+            or any(est_emoji(c) for c in v)]
+    if arte:
+        d["drapeaux"].append("F9 artefacts %d" % len(arte))
+        d["exemples"]["F9 artefacts"] = arte[:EXEMPLES]
+
+    # F11 troncature : valeurs incompletes par construction
+    tronq = [v for v in valeurs if TRONCATURE.search(v)]
+    if tronq:
+        d["n_tronq"] = len(tronq)
+        d["trip_tronq"] = sum(valeurs[v] for v in tronq)
+        d["drapeaux"].append("F11 troncature %d" % len(tronq))
+        d["exemples"]["F11 troncature"] = sorted(
+            tronq, key=lambda v: -valeurs[v])[:EXEMPLES]
+
+    # F12 effondrement : beaucoup MOINS de valeurs que la meme relation
+    # ailleurs. Le miroir de F2 : une normalisation trop forte ecrase un
+    # vocabulaire au lieu de le ranger. Exige un volume suffisant, sinon on
+    # ne mesure que la rarete.
+    if d.get("densite_ailleurs") and n_trip >= 1000 and d["densite"] > 0:
+        if d["densite"] * seuils["explosion"] <= d["densite_ailleurs"]:
+            d["facteur_bas"] = d["densite_ailleurs"] / d["densite"]
+            d["drapeaux"].append("F12 effondrement /%.0f" % d["facteur_bas"])
+
+    return d
+
+
+def collisions(par_rel, seuils):
+    """Valeurs portees par plusieurs relations dans la MEME categorie. On
+    ignore les vocabulaires tres ouverts : qu'une marque et un studio portent
+    le meme nom n'a rien d'anormal, alors qu'une couleur qui est aussi une
+    taille l'est."""
+    petites = {r: set(v) for r, v in par_rel.items()
+               if len(v) <= seuils["ferme"] * 20}
+    porteuses = defaultdict(set)
+    for r, vs in petites.items():
+        for v in vs:
+            porteuses[v].add(r)
+    par_paire = defaultdict(list)
+    for v, rs in porteuses.items():
+        if len(rs) > 1:
+            for a in sorted(rs):
+                for b in sorted(rs):
+                    if a < b:
+                        par_paire[(a, b)].append(v)
+    return par_paire
+
+
+# ---------------------------------------------------------------------------
+def ecris_categorie(cat, mesures, par_paire, dossier, seuils, taxo):
+    lignes = ["# %s — vocabulaire des relations" % cat.replace("_", " "), ""]
+    total_dr = sum(1 for m in mesures if m["drapeaux"])
+    lignes += ["%d relations, %d triplets, %d valeurs distinctes au total. "
+               "**%d relation%s porte%s au moins un drapeau.**"
+               % (len(mesures), sum(m["triplets"] for m in mesures),
+                  sum(m["distincts"] for m in mesures), total_dr,
+                  "s" if total_dr > 1 else "", "nt" if total_dr > 1 else ""),
+               ""]
+
+    lignes += ["| relation | triplets | distincts | attendu | hapax |"
+               " ratio | drapeaux |", "|---|---:|---:|---:|---:|---:|---|"]
+    for m in mesures:
+        lignes.append("| `%s` | %s | %s | %s | %s | %s | %s |"
+                      % (m["relation"], f"{m['triplets']:,}".replace(",", " "),
+                         f"{m['distincts']:,}".replace(",", " "),
+                         ("%.0f" % m["attendu"])
+                         if m.get("attendu") else "—",
+                         ("%.0f%%" % (100 * m["hapax"])) if "hapax" in m else "—",
+                         ("%.2f" % m["ratio"]) if "ratio" in m else "—",
+                         ", ".join(m["drapeaux"]) or "—"))
+    lignes.append("")
+
+    if par_paire:
+        lignes += ["## F10 — valeurs partagées entre relations", "",
+                   "La même valeur sous deux relations de cette catégorie. "
+                   "Au moins une des deux extractions se trompe.", "",
+                   "| relations | valeurs en commun | exemples |",
+                   "|---|---:|---|"]
+        for (a, b), vs in sorted(par_paire.items(),
+                                 key=lambda kv: -len(kv[1]))[:25]:
+            lignes.append("| `%s` ↔ `%s` | %d | %s |"
+                          % (a, b, len(vs),
+                             ", ".join("`%s`" % v.replace("|", "\\|")
+                                       for v in sorted(vs)[:6])))
+        lignes.append("")
+
+    lignes += ["## Le vocabulaire, relation par relation", ""]
+    for m in mesures:
+        rel = m["relation"]
+        lignes.append("### `%s` — %s valeurs distinctes"
+                      % (rel, f"{m['distincts']:,}".replace(",", " ")))
+        if m["drapeaux"]:
+            lignes.append("")
+            lignes.append("**Drapeaux : %s**" % ", ".join(m["drapeaux"]))
+        lignes.append("")
+        if m["distincts"] <= seuils["ferme"]:
+            lignes.append("Vocabulaire fermé, donné en entier "
+                          "(valeur ×fréquence) :")
+            lignes.append("")
+            lignes.append("> " + " · ".join(
+                "`%s` ×%d" % (v.replace("`", "'"), n)
+                for v, n in m["valeurs_triees"]))
+        else:
+            lignes.append("Vocabulaire ouvert. Les 10 plus fréquentes :")
+            lignes.append("")
+            lignes.append("> " + " · ".join(
+                "`%s` ×%d" % (v.replace("`", "'"), n) for v, n in m["top"]))
+            lignes.append("")
+            lignes.append("Liste complète : `listes/%s.txt`." % cat)
+        for nom, ex in sorted(m["exemples"].items()):
+            lignes.append("")
+            lignes.append("*%s* — exemples :" % nom)
+            lignes.append("")
+            for e in ex:
+                lignes.append("- `%s`" % e.replace("`", "'")[:160])
+        lignes.append("")
+
+    if taxo:
+        lignes += ["## Arêtes de taxonomie", "",
+                   "Leur sujet est un type de produit, pas un produit.", ""]
+        for rel, c in sorted(taxo.items()):
+            lignes.append("- `%s` : %d arêtes, %d objets distincts"
+                          % (rel, sum(c.values()), len(c)))
+        lignes.append("")
+
+    io.open(os.path.join(dossier, cat + ".md"), "w",
+            encoding="utf-8").write("\n".join(lignes) + "\n")
+
+
+def ecris_listes(cat, par_rel, dossier):
+    d = os.path.join(dossier, "listes")
+    os.makedirs(d, exist_ok=True)
+    out = ["# %s — vocabulaire complet" % cat,
+           "# valeur <TAB> frequence, par relation, par frequence decroissante",
+           "# au plus %d valeurs par relation" % CAP_LISTE, ""]
+    for rel in sorted(par_rel):
+        c = par_rel[rel]
+        out.append("## %s  (%d distinctes)" % (rel, len(c)))
+        for v, n in c.most_common(CAP_LISTE):
+            out.append("%s\t%d" % (v, n))
+        if len(c) > CAP_LISTE:
+            out.append("... (%d valeurs non listees)" % (len(c) - CAP_LISTE))
+        out.append("")
+    io.open(os.path.join(d, cat + ".txt"), "w",
+            encoding="utf-8").write("\n".join(out) + "\n")
+
+
+# ---------------------------------------------------------------------------
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--categorie", action="append", dest="cats")
+    ap.add_argument("--archives", default=ARCHIVES)
+    ap.add_argument("-o", "--out", default=SORTIE)
+    ap.add_argument("--seuil-ferme", type=int, default=SEUIL_FERME)
+    ap.add_argument("--seuil-explosion", type=float, default=SEUIL_EXPLOSION)
+    args = ap.parse_args(argv)
+    seuils = {"ferme": args.seuil_ferme, "explosion": args.seuil_explosion,
+              "hapax": SEUIL_HAPAX, "quasi_id": SEUIL_QUASI_ID,
+              "longue": SEUIL_LONGUE}
+
+    A.set_output_dir(None, archive=args.archives)
+    os.makedirs(args.out, exist_ok=True)
+    attendus = attendus_par_relation()
+    cats = args.cats or categories()
+
+    toutes, toutes_collisions = [], {}
+    t0 = time.time()
+    for i, cat in enumerate(cats, 1):
+        t1 = time.time()
+        par_rel, taxo = lis_categorie(cat)
+        mesures = []
+        for rel in sorted(par_rel, key=lambda r: -sum(par_rel[r].values())):
+            m = analyse(cat, rel, par_rel[rel], attendus, seuils)
+            if m["distincts"] <= seuils["ferme"]:
+                m["valeurs_triees"] = par_rel[rel].most_common()
+            mesures.append(m)
+        paires = collisions(par_rel, seuils)
+        for (a, b), vs in paires.items():
+            if len(vs) >= 2:
+                toutes_collisions[(cat, a, b)] = vs
+        ecris_categorie(cat, mesures, paires, args.out, seuils, taxo)
+        ecris_listes(cat, par_rel, args.out)
+        for m in mesures:
+            m.pop("valeurs_triees", None)
+            m.pop("top", None)
+            m.pop("exemples", None)
+        toutes.extend(mesures)
+        print("[%2d/%d] %-32s %7d relations  %10d triplets  %6.0f s"
+              % (i, len(cats), cat, len(mesures),
+                 sum(m["triplets"] for m in mesures), time.time() - t1),
+              flush=True)
+
+    ecris_synthese(toutes, toutes_collisions, args.out, seuils, t0)
+    ecris_csv(toutes, args.out)
+    print("\ntermine en %.0f s -> %s" % (time.time() - t0, args.out))
+    return 0
+
+
+def ecris_synthese(toutes, cols, dossier, seuils, t0):
+    par_dr = Counter()
+    for m in toutes:
+        for d in m["drapeaux"]:
+            par_dr[d.split()[0]] += 1
+
+    l = ["# Audit des valeurs — synthèse", "",
+         "%d couples (catégorie, relation) examinés sur %d catégories. "
+         "**%d portent au moins un drapeau.**"
+         % (len(toutes), len(set(m["categorie"] for m in toutes)),
+            sum(1 for m in toutes if m["drapeaux"])), "",
+         "Seuils : vocabulaire fermé ≤ %d valeurs · explosion ≥ ×%.0f la "
+         "médiane des autres catégories · hapax ≥ %.0f%% · quasi-identifiant "
+         "≥ %.2f · valeur longue > %d caractères."
+         % (seuils["ferme"], seuils["explosion"], 100 * seuils["hapax"],
+            seuils["quasi_id"], seuils["longue"]), "",
+         "| drapeau | ce qu'il attrape | relations touchées |",
+         "|---|---|---:|"]
+    libelle = {
+        "F1": "vocabulaire ouvert (condition de lecture, pas une faute)",
+        "F2": "beaucoup plus de valeurs que la même relation ailleurs",
+        "F3": "majorité de valeurs vues une seule fois",
+        "F4": "une valeur par produit : la relation ne connecte rien",
+        "F5": "valeurs trop longues pour être des attributs",
+        "F6": "séparateurs résiduels : découpage manqué",
+        "F7": "valeurs numériques dans une relation qualitative",
+        "F8": "doublons de casse ou d'accent : canonicalisation manquée",
+        "F9": "artefacts : URL, entités HTML, emoji, caractères de contrôle",
+        "F11": "valeur tronquée par Amazon (« & 3 More ») : incomplète par "
+               "construction",
+        "F12": "beaucoup moins de valeurs qu'ailleurs : normalisation trop "
+               "forte",
+    }
+    for d in sorted(par_dr, key=lambda x: -par_dr[x]):
+        l.append("| %s | %s | %d |" % (d, libelle.get(d, ""), par_dr[d]))
+    l.append("")
+
+    # --- F2, le signal le plus fort -----------------------------------------
+    explos = sorted([m for m in toutes if m.get("facteur")],
+                    key=lambda m: -m["facteur"])
+    l += ["## Les explosions de vocabulaire (F2)", "",
+          "La relation est son propre témoin : on compare son nombre de "
+          "valeurs ici à la médiane des autres catégories qui la portent. "
+          "C'est le signal qui demande le moins de jugement extérieur.", "",
+          "| catégorie | relation | distincts | attendu | facteur | "
+          "autres drapeaux |", "|---|---|---:|---:|---:|---|"]
+    for m in explos[:40]:
+        l.append("| %s | `%s` | %s | %.0f | **×%.0f** | %s |"
+                 % (m["categorie"], m["relation"],
+                    f"{m['distincts']:,}".replace(",", " "),
+                    m["attendu"], m["facteur"],
+                    ", ".join(x for x in m["drapeaux"]
+                              if not x.startswith(("F1", "F2"))) or "—"))
+    l.append("")
+
+    # --- F11, le defaut qu'aucune normalisation ne repare --------------------
+    tronq = sorted([m for m in toutes if m.get("n_tronq")],
+                   key=lambda m: -m["trip_tronq"])
+    if tronq:
+        l += ["## Les valeurs tronquées par la source (F11)", "",
+              "La fiche Amazon coupe une liste et écrit « & 3 More ». La "
+              "valeur retenue est incomplète **par construction** : aucune "
+              "normalisation ne la répare, il faut la rejeter ou revenir à la "
+              "source. Total : %d triplets sur %d valeurs distinctes."
+              % (sum(m["trip_tronq"] for m in tronq),
+                 sum(m["n_tronq"] for m in tronq)), "",
+              "| catégorie | relation | valeurs | triplets touchés |",
+              "|---|---|---:|---:|"]
+        for m in tronq[:25]:
+            l.append("| %s | `%s` | %s | %s |"
+                     % (m["categorie"], m["relation"],
+                        f"{m['n_tronq']:,}".replace(",", " "),
+                        f"{m['trip_tronq']:,}".replace(",", " ")))
+        l.append("")
+
+    # --- F12, le miroir de F2 -----------------------------------------------
+    effond = sorted([m for m in toutes if m.get("facteur_bas")],
+                    key=lambda m: -m["facteur_bas"])
+    if effond:
+        l += ["## Les effondrements de vocabulaire (F12)", "",
+              "Le miroir de F2 : beaucoup **moins** de valeurs que la même "
+              "relation ailleurs, sur un volume suffisant pour que ce ne soit "
+              "pas de la rareté. Attention à la lecture : pour "
+              "`hasMainCategory`, une seule valeur par catégorie est le "
+              "comportement attendu, pas un défaut.", "",
+              "| catégorie | relation | triplets | distincts | médiane "
+              "ailleurs | facteur |", "|---|---|---:|---:|---:|---:|"]
+        for m in effond[:25]:
+            l.append("| %s | `%s` | %s | %d | %.0f | **/%.0f** |"
+                     % (m["categorie"], m["relation"],
+                        f"{m['triplets']:,}".replace(",", " "),
+                        m["distincts"], m["attendu"],
+                        m["facteur_bas"]))
+        l.append("")
+
+    # --- relations les plus chargees en drapeaux -----------------------------
+    charges = sorted(toutes, key=lambda m: (-len(m["drapeaux"]),
+                                            -m["distincts"]))
+    l += ["## Les relations les plus suspectes, tous drapeaux confondus", "",
+          "| catégorie | relation | distincts | hapax | ratio | drapeaux |",
+          "|---|---|---:|---:|---:|---|"]
+    for m in charges[:40]:
+        if len(m["drapeaux"]) < 2:
+            break
+        l.append("| %s | `%s` | %s | %.0f%% | %.2f | %s |"
+                 % (m["categorie"], m["relation"],
+                    f"{m['distincts']:,}".replace(",", " "),
+                    100 * m.get("hapax", 0), m.get("ratio", 0),
+                    ", ".join(m["drapeaux"])))
+    l.append("")
+
+    # --- collisions ----------------------------------------------------------
+    l += ["## F10 — la même valeur sous deux relations", "",
+          "Au moins une des deux extractions se trompe. Les 30 paires qui "
+          "partagent le plus de valeurs.", "",
+          "| catégorie | relations | communes | exemples |",
+          "|---|---|---:|---|"]
+    for (cat, a, b), vs in sorted(cols.items(), key=lambda kv: -len(kv[1]))[:30]:
+        l.append("| %s | `%s` ↔ `%s` | %d | %s |"
+                 % (cat, a, b, len(vs),
+                    ", ".join("`%s`" % v.replace("|", "\\|")
+                              for v in sorted(vs)[:5])))
+    l += ["", "---", "",
+          "Détail par catégorie : un fichier `<CATEGORIE>.md` par catégorie. "
+          "Vocabulaires complets : `listes/<CATEGORIE>.txt`. "
+          "Mesures brutes : `mesures.csv`.", ""]
+    io.open(os.path.join(dossier, "SYNTHESE.md"), "w",
+            encoding="utf-8").write("\n".join(l) + "\n")
+
+
+def ecris_csv(toutes, dossier):
+    chemin = os.path.join(dossier, "mesures.csv")
+    with io.open(chemin, "w", encoding="utf-8-sig", newline="") as fh:
+        w = csv.writer(fh, delimiter=";")
+        w.writerow(["categorie", "relation", "triplets", "distincts",
+                    "attendu", "densite", "densite_ailleurs", "facteur_haut", "facteur_bas",
+                    "hapax", "ratio", "long_max", "long_med",
+                    "valeurs_tronquees", "triplets_tronques", "drapeaux"])
+        for m in toutes:
+            w.writerow([m["categorie"], m["relation"], m["triplets"],
+                        m["distincts"],
+                        "%.0f" % m.get("attendu", 0),
+                        "%.4f" % m.get("densite", 0),
+                        "%.4f" % m.get("densite_ailleurs", 0),
+                        "%.1f" % m.get("facteur", 0),
+                        "%.1f" % m.get("facteur_bas", 0),
+                        "%.4f" % m.get("hapax", 0),
+                        "%.4f" % m.get("ratio", 0),
+                        m.get("long_max", 0), "%.0f" % m.get("long_med", 0),
+                        m.get("n_tronq", 0), m.get("trip_tronq", 0),
+                        "|".join(m["drapeaux"])])
+
+
+if __name__ == "__main__":
+    sys.exit(main())
