@@ -4,9 +4,9 @@
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 1 517 794 | 1 745 | 541 | 5% | 0.00 | F1 ouverte |
+| `hasCategory` | 1 517 794 | 1 745 | 523 | 5% | 0.00 | F1 ouverte |
 | `hasMainCategory` | 407 153 | 34 | 23 | 0% | 0.00 | F6 separateurs 12 |
-| `hasBrand` | 363 177 | 20 846 | 18351 | 0% | 0.06 | F1 ouverte, F6 separateurs 367, F9 artefacts 2 |
+| `hasBrand` | 363 177 | 20 846 | 18349 | 0% | 0.06 | F1 ouverte, F6 separateurs 367, F9 artefacts 2 |
 | `hasMaterial` | 231 751 | 3 833 | 2703 | 64% | 0.02 | F1 ouverte, F3 hapax 64%, F7 numeriques 520, F9 artefacts 1 |
 | `hasPriceRange` | 222 895 | 6 | 6 | 0% | 0.00 | — |
 | `hasWeightCategory` | 175 784 | 15 | 16 | 0% | 0.00 | — |
@@ -64,16 +64,16 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasConnectorType` ↔ `hasStyle` | 17 | `Adapter`, `Bullet`, `Cap`, `Compression`, `Coupling`, `Cross` |
 | `hasIncludedComponent` ↔ `hasStyle` | 16 | `100-Pack`, `Black`, `Bulb`, `Coupling`, `Hook`, `Knob` |
 | `hasFinish` ↔ `hasMetalType` | 15 | `Alloy Steel`, `Aluminum`, `Brass`, `Bronze`, `Carbon Steel`, `Cast Iron` |
-| `hasIncludedComponent` ↔ `hasSpecialFeature` | 14 | `Bag`, `Black`, `Casters`, `Door`, `Electrical`, `HEPA Filter` |
 | `hasFastenerType` ↔ `hasHeadStyle` | 14 | `Button`, `Countersunk`, `Flange`, `Flat`, `Hex`, `Knurled` |
+| `hasIncludedComponent` ↔ `hasSpecialFeature` | 14 | `Bag`, `Black`, `Casters`, `Door`, `Electrical`, `HEPA Filter` |
 | `hasColor` ↔ `hasCompatibleMaterial` | 13 | `Aluminum`, `Brass`, `Carbon Steel`, `Ceramic`, `Glass`, `Iron` |
 | `hasColor` ↔ `hasMetalType` | 10 | `Aluminum`, `Brass`, `Carbon Steel`, `Iron`, `Metal`, `Nickel` |
 | `hasFinish` ↔ `hasItemForm` | 10 | `304 Stainless Steel`, `Aluminum`, `Ball`, `Copper`, `Oil`, `Plastic` |
 | `hasFastenerType` ↔ `hasIncludedComponent` | 10 | `Bolt`, `Carriage Bolt`, `Coupling`, `Deck Screws`, `Flat Washer`, `Hook` |
 | `hasMountingType` ↔ `hasSpecialFeature` | 10 | `Adhesive`, `Countertop`, `Deck`, `Door`, `Floor`, `Holder` |
-| `hasCompatibleMaterial` ↔ `hasMetalType` | 9 | `Alloy Steel`, `Aluminum`, `Brass`, `Carbon Steel`, `Copper`, `Iron` |
 | `hasDriveSystem` ↔ `hasHeadStyle` | 9 | `Hex`, `Hex Socket`, `Phillips`, `Slotted`, `Square`, `Star` |
-| `hasClosureType` ↔ `hasStyle` | 9 | `Adjustable`, `Cap`, `Elastic`, `Hook`, `Lid`, `Locking` |
+| `hasCompatibleMaterial` ↔ `hasMetalType` | 9 | `Alloy Steel`, `Aluminum`, `Brass`, `Carbon Steel`, `Copper`, `Iron` |
+| `hasClosureType` ↔ `hasFastenerType` | 9 | `Buckle`, `Button`, `Cap`, `Hook`, `Hook and Loop`, `Magnetic` |
 
 ## Le vocabulaire, relation par relation
 

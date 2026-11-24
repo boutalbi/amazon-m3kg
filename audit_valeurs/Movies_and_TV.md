@@ -4,9 +4,9 @@
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 987 520 | 823 | 436 | 6% | 0.00 | F1 ouverte |
+| `hasCategory` | 987 520 | 823 | 422 | 6% | 0.00 | F1 ouverte |
 | `hasActor` | 876 406 | 192 908 | — | 60% | 0.22 | F1 ouverte, F3 hapax 60%, F8 casse 1079 |
-| `hasMainCategory` | 383 346 | 29 | 23 | 10% | 0.00 | F6 separateurs 11 |
+| `hasMainCategory` | 383 346 | 29 | 22 | 10% | 0.00 | F6 separateurs 11 |
 | `hasLanguage` | 306 669 | 174 | 409 | 20% | 0.00 | F1 ouverte |
 | `hasRuntimeCategory` | 272 606 | 5 | — | 0% | 0.00 | — |
 | `hasDirector` | 230 993 | 57 508 | — | 57% | 0.25 | F1 ouverte, F3 hapax 57%, F9 artefacts 1, F11 troncature 1 |

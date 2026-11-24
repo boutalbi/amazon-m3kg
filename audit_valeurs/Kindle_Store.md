@@ -4,16 +4,16 @@
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 3 364 673 | 114 | 819 | 11% | 0.00 | F1 ouverte |
-| `hasAuthor` | 1 307 051 | 501 205 | 1067304 | 67% | 0.38 | F1 ouverte, F3 hapax 67%, F9 artefacts 1, F11 troncature 58 |
+| `hasCategory` | 3 364 673 | 114 | 806 | 11% | 0.00 | F1 ouverte |
+| `hasAuthor` | 1 307 051 | 501 205 | 792243 | 67% | 0.38 | F1 ouverte, F3 hapax 67%, F9 artefacts 1, F11 troncature 58 |
 | `hasMainCategory` | 1 158 151 | 3 | 40 | 0% | 0.00 | F12 effondrement /13 |
 | `hasLanguage` | 1 126 513 | 37 | 784 | 16% | 0.00 | F12 effondrement /21 |
-| `hasPublicationYear` | 1 126 096 | 158 | 413 | 20% | 0.00 | F1 ouverte |
+| `hasPublicationYear` | 1 126 096 | 158 | 240 | 20% | 0.00 | F1 ouverte |
 | `hasPageRange` | 1 109 864 | 5 | 3 | 0% | 0.00 | — |
 | `hasTextToSpeech` | 1 081 275 | 1 | — | 0% | 0.00 | — |
 | `hasFormat` | 1 015 783 | 2 | 8 | 50% | 0.00 | — |
 | `hasWordWise` | 980 065 | 1 | — | 0% | 0.00 | — |
-| `hasPublisher` | 726 790 | 132 436 | 144298 | 66% | 0.18 | F1 ouverte, F3 hapax 66%, F6 separateurs 10185, F9 artefacts 549, F11 troncature 8 |
+| `hasPublisher` | 726 790 | 132 436 | 107354 | 66% | 0.18 | F1 ouverte, F3 hapax 66%, F6 separateurs 10185, F9 artefacts 549, F11 troncature 8 |
 | `hasDeviceUsage` | 478 847 | 5 | — | 0% | 0.00 | F6 separateurs 4 |
 | `hasXRay` | 157 906 | 1 | — | 0% | 0.00 | — |
 | `hasEdition` | 25 420 | 53 | 114 | 0% | 0.00 | F6 separateurs 51 |

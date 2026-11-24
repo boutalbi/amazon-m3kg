@@ -4,9 +4,9 @@
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 5 576 077 | 1 089 | 1037 | 18% | 0.00 | F1 ouverte |
-| `hasBrand` | 1 429 538 | 54 723 | 36408 | 0% | 0.04 | F1 ouverte, F9 artefacts 5 |
-| `hasMainCategory` | 1 336 770 | 41 | 43 | 0% | 0.00 | F6 separateurs 13 |
+| `hasCategory` | 5 576 077 | 1 089 | 1002 | 18% | 0.00 | F1 ouverte |
+| `hasBrand` | 1 429 538 | 54 723 | 36404 | 0% | 0.04 | F1 ouverte, F9 artefacts 5 |
+| `hasMainCategory` | 1 336 770 | 41 | 42 | 0% | 0.00 | F6 separateurs 13 |
 | `hasWeightCategory` | 1 079 431 | 15 | 39 | 0% | 0.00 | — |
 | `hasTargetAudience` | 1 019 423 | 12 | 35 | 0% | 0.00 | — |
 | `hasColor` | 841 023 | 3 118 | 1337 | 0% | 0.00 | F1 ouverte, F7 numeriques 246 |
@@ -70,9 +70,9 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasClosureType` ↔ `hasMountingType` | 9 | `Automatic`, `Clip`, `Foldable`, `Hook`, `Hook and Loop`, `Push Button` |
 | `hasItemForm` ↔ `hasShape` | 9 | `Bottle`, `Box`, `Bulb`, `Cone`, `Cube`, `Pen` |
 | `hasBikeType` ↔ `hasVehicleType` | 9 | `BMX Bike`, `Bicycle`, `Cyclocross Bike`, `Downhill Bike`, `Fat Bike`, `Mountain Bike` |
-| `hasFishingTechnique` ↔ `hasTargetSpecies` | 8 | `All`, `Bass`, `Crappie`, `Fishing`, `Fly`, `Lure` |
 | `hasCategory` ↔ `hasRoomType` | 8 | `Camping`, `Game Room`, `Garden`, `Home`, `Home Gym`, `Kitchen` |
 | `hasSeason` ↔ `hasSportType` | 8 | `Any`, `Camping`, `MLB`, `NASCAR`, `NBA`, `NCAA` |
+| `hasFishingTechnique` ↔ `hasTargetSpecies` | 8 | `All`, `Bass`, `Crappie`, `Fishing`, `Fly`, `Lure` |
 | `hasLeague` ↔ `hasSeason` | 8 | `MLB`, `MLS`, `NASCAR`, `NBA`, `NCAA`, `NFL` |
 | `hasFishingTechnique` ↔ `hasSportType` | 7 | `All`, `Bass`, `Boating`, `Fishing`, `Freshwater Fishing`, `Ice Fishing` |
 | `hasShape` ↔ `hasTargetSpecies` | 7 | `Bear`, `Bullet`, `Dog`, `Egg`, `Fish`, `Hat` |
@@ -80,9 +80,9 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasMountingType` ↔ `hasRoomType` | 6 | `Camping`, `Deck`, `Outdoor`, `Rear`, `Window`, `Windshield` |
 | `hasLeague` ↔ `hasSportType` | 6 | `MLB`, `NASCAR`, `NBA`, `NCAA`, `NFL`, `NHL` |
 | `hasItemForm` ↔ `hasMountingType` | 6 | `Instant`, `Pole`, `Stick`, `Sticks`, `Swivel`, `Tape` |
-| `hasCategory` ↔ `hasFishingTechnique` | 5 | `Boating`, `Fishing`, `Ice Fishing`, `Maintenance`, `Safety` |
 | `hasCategory` ↔ `hasClosureType` | 5 | `Belts`, `Cord`, `Rope`, `Straps`, `Ties` |
 | `hasSkillLevel` ↔ `hasSportType` | 5 | `Any`, `Archery`, `Cycling`, `Recreational`, `Snow Skiing` |
+| `hasCategory` ↔ `hasFishingTechnique` | 5 | `Boating`, `Fishing`, `Ice Fishing`, `Maintenance`, `Safety` |
 | `hasMountingType` ↔ `hasSportType` | 5 | `Bumper`, `Camping`, `Cycling`, `Portable`, `Window` |
 
 ## Le vocabulaire, relation par relation

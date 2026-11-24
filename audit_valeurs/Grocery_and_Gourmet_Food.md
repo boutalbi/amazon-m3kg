@@ -4,9 +4,9 @@
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 2 230 597 | 996 | 656 | 13% | 0.00 | F1 ouverte |
+| `hasCategory` | 2 230 597 | 996 | 634 | 13% | 0.00 | F1 ouverte |
 | `hasMainCategory` | 595 161 | 35 | 28 | 6% | 0.00 | F6 separateurs 12 |
-| `hasBrand` | 523 083 | 26 252 | 22024 | 0% | 0.05 | F1 ouverte, F6 separateurs 866, F8 casse 1, F9 artefacts 2 |
+| `hasBrand` | 523 083 | 26 252 | 22021 | 0% | 0.05 | F1 ouverte, F6 separateurs 866, F8 casse 1, F9 artefacts 2 |
 | `hasPriceRange` | 224 291 | 6 | 6 | 0% | 0.00 | — |
 | `hasPackSize` | 185 676 | 5 | 8 | 0% | 0.00 | — |
 | `hasVolumeCategory` | 166 850 | 15 | 13 | 0% | 0.00 | — |
@@ -55,10 +55,10 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasSpecialFeature` ↔ `hasStyle` | 14 | `Adjustable`, `Baking`, `Candy`, `Celebration`, `Food`, `Garden` |
 | `hasCategory` ↔ `hasSpecialFeature` | 13 | `Baking`, `Candy`, `Cookies`, `Cooking`, `Food`, `Fresh Flowers` |
 | `hasAllergenInformation` ↔ `hasMaterial` | 10 | `Dairy`, `Dairy Free`, `Egg Free`, `Gluten`, `Gluten Free`, `Lactose Free` |
-| `hasCategory` ↔ `hasStyle` | 9 | `Asian`, `Baking`, `Basketball`, `Candy`, `Food`, `Fruit` |
 | `hasCategory` ↔ `hasTeaVariety` | 9 | `Black`, `Chai`, `Fennel`, `Green`, `Jasmine`, `Lemon Grass` |
-| `hasAllergenInformation` ↔ `hasSpecialty` | 9 | `Dairy`, `Dairy Free`, `Egg Free`, `Gluten Free`, `Lactose Free`, `Nut Free` |
+| `hasCategory` ↔ `hasStyle` | 9 | `Asian`, `Baking`, `Basketball`, `Candy`, `Food`, `Fruit` |
 | `hasColor` ↔ `hasMaterial` | 9 | `Black`, `Cherry`, `Gold`, `Jade`, `Natural`, `Silver` |
+| `hasAllergenInformation` ↔ `hasSpecialty` | 9 | `Dairy`, `Dairy Free`, `Egg Free`, `Gluten Free`, `Lactose Free`, `Nut Free` |
 | `hasCategory` ↔ `hasPackaging` | 8 | `Bagels`, `Baguette`, `Bakery`, `Canned`, `Pasta`, `Pods` |
 | `hasMaterial` ↔ `hasPackaging` | 7 | `Bag`, `Carton`, `Glass`, `Packaging`, `Plastic`, `Resealable Bag` |
 | `hasAllergenInformation` ↔ `hasCategory` | 6 | `Dairy`, `Eggs`, `Fish`, `Gluten Free`, `Milk`, `Non-GMO` |
@@ -71,7 +71,7 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasMaterial` ↔ `hasStyle` | 2 | `Food`, `Rose` |
 | `hasAllergenInformation` ↔ `hasSpecialFeature` | 2 | `Gluten`, `Gluten Free` |
 | `hasCaffeineContent` ↔ `hasSpecialty` | 2 | `Caffeine Free`, `Decaffeinated` |
-| `hasColor` ↔ `hasSpecialty` | 2 | `Caramel`, `Natural` |
+| `hasColor` ↔ `hasFinish` | 2 | `Gold`, `Natural` |
 
 ## Le vocabulaire, relation par relation
 

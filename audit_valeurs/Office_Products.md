@@ -4,9 +4,9 @@
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 2 932 684 | 356 | 765 | 11% | 0.00 | F1 ouverte |
+| `hasCategory` | 2 932 684 | 356 | 752 | 11% | 0.00 | F1 ouverte |
 | `hasMainCategory` | 683 222 | 37 | 30 | 3% | 0.00 | F6 separateurs 12 |
-| `hasBrand` | 613 156 | 29 951 | 23845 | 0% | 0.05 | F1 ouverte, F6 separateurs 375 |
+| `hasBrand` | 613 156 | 29 951 | 23842 | 0% | 0.05 | F1 ouverte, F6 separateurs 375 |
 | `hasWeightCategory` | 590 147 | 15 | 29 | 0% | 0.00 | — |
 | `hasMaterial` | 423 677 | 6 459 | 3654 | 70% | 0.02 | F1 ouverte, F3 hapax 70%, F7 numeriques 1956, F9 artefacts 2 |
 | `hasColor` | 393 414 | 1 713 | 915 | 0% | 0.00 | F1 ouverte, F7 numeriques 217 |
@@ -71,8 +71,8 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasCoverMaterial` ↔ `hasSpecialFeature` | 11 | `Fabric`, `Flexible`, `Glass`, `Hard Cover`, `Hardcover`, `Leather` |
 | `hasCompatibleDevice` ↔ `hasSpecialFeature` | 11 | `Camera`, `Desktop`, `Laptop`, `Phone`, `Printer`, `Scanner` |
 | `hasBinding` ↔ `hasStyle` | 9 | `Hardcover`, `Home`, `Jewelry`, `Journal`, `Notebook`, `Spiral-bound` |
-| `hasMountingType` ↔ `hasSpecialFeature` | 9 | `Desk`, `Door`, `Foldable`, `Freestanding`, `Magnetic`, `Portable` |
 | `hasFinish` ↔ `hasPaperFinish` | 9 | `Coated`, `Embossed`, `Glossy`, `Matte`, `Metallic`, `Satin` |
+| `hasMountingType` ↔ `hasSpecialFeature` | 9 | `Desk`, `Door`, `Foldable`, `Freestanding`, `Magnetic`, `Portable` |
 
 ## Le vocabulaire, relation par relation
 

@@ -4,7 +4,7 @@
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 316 215 | 165 | 251 | 14% | 0.00 | F1 ouverte |
+| `hasCategory` | 316 215 | 165 | 247 | 14% | 0.00 | F1 ouverte |
 | `hasReleaseYear` | 129 200 | 53 | 46 | 11% | 0.00 | — |
 | `hasMainCategory` | 126 076 | 34 | 13 | 6% | 0.00 | F6 separateurs 12 |
 | `hasBrand` | 116 103 | 5 394 | 11787 | 0% | 0.05 | F1 ouverte, F6 separateurs 63 |
@@ -21,7 +21,7 @@
 | `hasMaterial` | 11 440 | 221 | 603 | 59% | 0.02 | F1 ouverte, F3 hapax 59%, F9 artefacts 1 |
 | `hasCountryOfOrigin` | 8 308 | 15 | 23 | 0% | 0.00 | F6 separateurs 1 |
 | `hasTargetAudience` | 7 176 | 12 | 3 | 0% | 0.00 | — |
-| `hasLanguage` | 6 967 | 142 | 54 | 65% | 0.02 | F1 ouverte, F3 hapax 65%, F5 longues 16, F6 separateurs 119 |
+| `hasLanguage` | 6 967 | 142 | 43 | 65% | 0.02 | F1 ouverte, F3 hapax 65%, F5 longues 16, F6 separateurs 119 |
 | `hasStyle` | 6 897 | 121 | 181 | 1% | 0.02 | F1 ouverte |
 | `hasPackSize` | 6 505 | 5 | 1 | 0% | 0.00 | — |
 | `hasFormFactor` | 6 075 | 22 | 39 | 0% | 0.00 | F6 separateurs 1 |
@@ -61,8 +61,8 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasCategory` ↔ `hasSpecialFeature` | 4 | `Games`, `Mac`, `Storage`, `Xbox` |
 | `hasColor` ↔ `hasSpecialFeature` | 4 | `Backlit`, `Game`, `Wireless`, `Xbox` |
 | `hasItemType` ↔ `hasPlatform` | 4 | `Camera`, `Console`, `PlayStation`, `Video Game` |
-| `hasColor` ↔ `hasMaterial` | 4 | `Black`, `Gold`, `Red`, `Silver` |
 | `hasColor` ↔ `hasFinish` | 4 | `Black`, `Green`, `Metallic`, `Silver` |
+| `hasColor` ↔ `hasMaterial` | 4 | `Black`, `Gold`, `Red`, `Silver` |
 | `hasColor` ↔ `hasPlatform` | 3 | `Keyboard`, `Switch`, `Xbox` |
 | `hasItemType` ↔ `hasStyle` | 3 | `Game`, `Sports`, `Video Game` |
 | `hasAgeRange` ↔ `hasTargetAudience` | 3 | `Adult`, `Teen`, `Toddler` |
@@ -73,7 +73,7 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasPlatform` ↔ `hasStyle` | 2 | `Keyboard`, `Video Game` |
 | `hasIncludedComponent` ↔ `hasPlatform` | 2 | `Controller`, `Keyboard` |
 | `hasMaterial` ↔ `hasStyle` | 2 | `Black`, `Military` |
-| `hasItemForm` ↔ `hasPlatform` | 2 | `Nintendo`, `Tablet` |
+| `hasControlType` ↔ `hasPlatform` | 2 | `Remote`, `Windows` |
 
 ## Le vocabulaire, relation par relation
 

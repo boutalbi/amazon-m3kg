@@ -4,8 +4,8 @@
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 757 333 | 387 | 384 | 3% | 0.00 | F1 ouverte |
-| `hasMainCategory` | 210 074 | 34 | 17 | 0% | 0.00 | F6 separateurs 12 |
+| `hasCategory` | 757 333 | 387 | 369 | 3% | 0.00 | F1 ouverte |
+| `hasMainCategory` | 210 074 | 34 | 16 | 0% | 0.00 | F6 separateurs 12 |
 | `hasBrand` | 187 415 | 7 915 | 14975 | 0% | 0.04 | F1 ouverte |
 | `hasWeightCategory` | 176 669 | 15 | 16 | 0% | 0.00 | — |
 | `hasVolumeCategory` | 110 039 | 15 | 11 | 0% | 0.00 | — |
@@ -63,8 +63,8 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasCompatibleDevice` ↔ `hasSpecialFeature` | 14 | `Amplifier`, `Camera`, `Electric`, `Guitar`, `Home Theater`, `Keyboard` |
 | `hasFinish` ↔ `hasStringMaterial` | 13 | `Alloy`, `Brass`, `Bronze`, `Chrome`, `Copper`, `Gold` |
 | `hasCategory` ↔ `hasSpecialFeature` | 12 | `Brass`, `Digital`, `Guitar`, `Karaoke`, `Keyboards`, `Live Sound` |
-| `hasFinish` ↔ `hasFretboardMaterial` | 10 | `Alloy`, `Aluminum`, `Brass`, `Mahogany`, `Metal`, `Oak` |
 | `hasItemForm` ↔ `hasStyle` | 10 | `1 Pack`, `3 Pack`, `Bag`, `Bar`, `Box`, `Digital` |
+| `hasFinish` ↔ `hasFretboardMaterial` | 10 | `Alloy`, `Aluminum`, `Brass`, `Mahogany`, `Metal`, `Oak` |
 | `hasCategory` ↔ `hasStyle` | 9 | `Acoustic`, `Brass`, `Cases`, `Classical`, `Delay`, `Digital` |
 | `hasColor` ↔ `hasSpecialFeature` | 9 | `1-pack`, `Brass`, `Clear`, `Colorful`, `Electric`, `Guitar` |
 | `hasFretboardMaterial` ↔ `hasStringMaterial` | 9 | `All`, `Alloy`, `Brass`, `Carbon`, `Metal`, `Nylon` |
@@ -74,7 +74,7 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasConnectorType` ↔ `hasSpecialFeature` | 8 | `3.5mm Jack`, `Bluetooth`, `Plug and Play`, `RCA`, `Stereo`, `USB` |
 | `hasFinish` ↔ `hasStyle` | 7 | `Antique`, `Black`, `Brass`, `Gold`, `Rustic`, `Silver` |
 | `hasColor` ↔ `hasIncludedComponent` | 7 | `Black`, `Cable`, `Case`, `Microphone`, `Pop Filter`, `Power Supply` |
-| `hasCompatibleDevice` ↔ `hasIncludedComponent` | 6 | `Adapter`, `Amplifier`, `Headphone`, `Microphone`, `Microphones`, `Speaker` |
+| `hasColor` ↔ `hasCompatibleDevice` | 6 | `Bass`, `Electric`, `Guitar`, `Microphone`, `Ukulele`, `Violin` |
 
 ## Le vocabulaire, relation par relation
 

@@ -4,9 +4,9 @@
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 5 243 249 | 950 | 1023 | 8% | 0.00 | F1 ouverte |
-| `hasMainCategory` | 1 441 464 | 37 | 45 | 3% | 0.00 | F6 separateurs 12 |
-| `hasBrand` | 1 316 820 | 63 521 | 34943 | 0% | 0.05 | F1 ouverte, F6 separateurs 636, F9 artefacts 1 |
+| `hasCategory` | 5 243 249 | 950 | 1006 | 8% | 0.00 | F1 ouverte |
+| `hasMainCategory` | 1 441 464 | 37 | 44 | 3% | 0.00 | F6 separateurs 12 |
+| `hasBrand` | 1 316 820 | 63 521 | 34939 | 0% | 0.05 | F1 ouverte, F6 separateurs 636, F9 artefacts 1 |
 | `hasWeightCategory` | 1 189 076 | 15 | 41 | 0% | 0.00 | — |
 | `hasMaterial` | 1 069 490 | 10 155 | 5806 | 65% | 0.01 | F1 ouverte, F3 hapax 65%, F7 numeriques 832, F9 artefacts 23 |
 | `hasColor` | 833 350 | 2 772 | 1331 | 0% | 0.00 | F1 ouverte, F7 numeriques 349 |
@@ -70,8 +70,8 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasFinish` ↔ `hasPowerSource` | 11 | `Bulb`, `Charcoal`, `Hand`, `Led`, `Natural`, `Non` |
 | `hasPowerSource` ↔ `hasSwitchType` | 11 | `Cord`, `Flush`, `Found in Image`, `Hard Wire`, `Hard-wired`, `Hardwire` |
 | `hasLightSourceType` ↔ `hasSwitchType` | 11 | `Candelabra`, `Chandelier`, `Dimmable`, `E26`, `Hardwired`, `Pendant` |
-| `hasLightSourceType` ↔ `hasPlugFormat` | 10 | `Ac`, `DC`, `E12`, `E14`, `E26`, `Hardwired` |
 | `hasClosureType` ↔ `hasSwitchType` | 10 | `Button`, `Clip`, `Clip On`, `Foldable`, `Hook`, `Knob` |
+| `hasLightSourceType` ↔ `hasPlugFormat` | 10 | `Ac`, `DC`, `E12`, `E14`, `E26`, `Hardwired` |
 | `hasFinish` ↔ `hasLightSourceType` | 9 | `Bulb`, `E12`, `Edison Bulb`, `Laser`, `Lighting`, `Night Light` |
 | `hasMountingType` ↔ `hasRoomType` | 9 | `Bedroom`, `Corner`, `Deck`, `Door`, `Home`, `Kitchen` |
 | `hasHandleMaterial` ↔ `hasItemForm` | 9 | `Acrylic`, `Aluminum`, `Ceramic`, `Crystal`, `Foam`, `Metal` |

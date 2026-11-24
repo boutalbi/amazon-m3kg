@@ -11,11 +11,11 @@
 | `hasMinimumOS` | 68 674 | 32 | — | 0% | 0.00 | — |
 | `hasSize` | 67 556 | 6 624 | 9988 | 61% | 0.10 | F1 ouverte, F3 hapax 61% |
 | `hasBrand` | 60 488 | 5 836 | 8507 | 0% | 0.10 | F1 ouverte, F6 separateurs 305, F9 artefacts 4 |
-| `hasCategory` | 48 871 | 293 | 97 | 8% | 0.01 | F1 ouverte |
+| `hasCategory` | 48 871 | 293 | 94 | 8% | 0.01 | F1 ouverte |
 | `hasDeveloper` | 42 947 | 5 001 | — | 0% | 0.12 | F1 ouverte, F6 separateurs 243, F9 artefacts 4 |
 | `hasTargetAudience` | 5 432 | 12 | 3 | 0% | 0.00 | — |
 | `hasVolumeCategory` | 4 362 | 15 | 2 | 0% | 0.00 | — |
-| `hasLanguage` | 3 710 | 45 | 39 | 56% | 0.01 | F3 hapax 56%, F6 separateurs 34 |
+| `hasLanguage` | 3 710 | 45 | 31 | 56% | 0.01 | F3 hapax 56%, F6 separateurs 34 |
 | `hasAvailabilityStatus` | 3 337 | 1 | 1 | 0% | 0.00 | — |
 | `hasAgeRange` | 1 519 | 8 | 2 | 0% | 0.01 | — |
 | `hasWeightCategory` | 645 | 13 | 1 | 8% | 0.02 | — |

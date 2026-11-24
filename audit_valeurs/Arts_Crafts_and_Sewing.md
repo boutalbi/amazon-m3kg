@@ -4,9 +4,9 @@
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 2 663 292 | 601 | 729 | 3% | 0.00 | F1 ouverte |
-| `hasMainCategory` | 720 785 | 38 | 31 | 5% | 0.00 | F6 separateurs 13 |
-| `hasBrand` | 707 137 | 30 333 | 25607 | 0% | 0.04 | F1 ouverte, F6 separateurs 401, F9 artefacts 4 |
+| `hasCategory` | 2 663 292 | 601 | 717 | 3% | 0.00 | F1 ouverte |
+| `hasMainCategory` | 720 785 | 38 | 30 | 5% | 0.00 | F6 separateurs 13 |
+| `hasBrand` | 707 137 | 30 333 | 25604 | 0% | 0.04 | F1 ouverte, F6 separateurs 401, F9 artefacts 4 |
 | `hasWeightCategory` | 607 428 | 15 | 29 | 0% | 0.00 | — |
 | `hasMaterial` | 480 381 | 4 994 | 3891 | 62% | 0.01 | F1 ouverte, F3 hapax 62%, F7 numeriques 526, F9 artefacts 2 |
 | `hasPriceRange` | 374 130 | 6 | 8 | 0% | 0.00 | — |
@@ -62,8 +62,8 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasIncludedComponent` ↔ `hasPowerSource` | 3 | `Adapter`, `Cord`, `Manual` |
 | `hasClosureType` ↔ `hasMountingType` | 3 | `Cap`, `Hook`, `Hook and Loop` |
 | `hasIncludedComponent` ↔ `hasMountingType` | 2 | `Hook`, `Sewing` |
-| `hasPowerSource` ↔ `hasSpecialFeature` | 2 | `Cordless`, `Manual` |
 | `hasClosureType` ↔ `hasSpecialFeature` | 2 | `Magnetic`, `Retractable` |
+| `hasPowerSource` ↔ `hasSpecialFeature` | 2 | `Cordless`, `Manual` |
 | `hasMainCategory` ↔ `hasSpecialFeature` | 1 | `Handmade` |
 | `hasMainCategory` ↔ `hasTargetAudience` | 1 | `Baby` |
 

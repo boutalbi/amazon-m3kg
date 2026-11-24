@@ -53,15 +53,15 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasItemForm` ↔ `hasStyle` | 9 | `Bow`, `Butterfly`, `Comb`, `Glove`, `Leaf`, `Oval` |
 | `hasItemForm` ↔ `hasSkinType` | 8 | `Hair Removal Cream`, `Loose`, `Oil`, `Shampoo`, `Straight`, `Volume` |
 | `hasFinish` ↔ `hasItemForm` | 7 | `Cream`, `Creme`, `Glossy`, `Lustre`, `Matte`, `Oil` |
-| `hasScent` ↔ `hasSpecialFeature` | 7 | `Clean`, `Exfoliating`, `Hydrating`, `Moisturizing`, `Natural`, `Peel Off` |
 | `hasFinish` ↔ `hasMaterial` | 7 | `Glitter`, `Matte`, `Natural`, `Opaque`, `Pearl`, `Shimmery` |
+| `hasScent` ↔ `hasSpecialFeature` | 7 | `Clean`, `Exfoliating`, `Hydrating`, `Moisturizing`, `Natural`, `Peel Off` |
 | `hasColor` ↔ `hasMaterial` | 7 | `Amber`, `Black`, `Gold`, `Natural`, `Pink`, `Silver` |
 | `hasColor` ↔ `hasScent` | 7 | `Amber`, `Black`, `Blue`, `Natural`, `Orange`, `Pink` |
 | `hasColor` ↔ `hasSkinType` | 5 | `Deep`, `Fair`, `Grey`, `Light`, `Natural` |
 | `hasColor` ↔ `hasStyle` | 5 | `3 Bundle`, `Closure`, `Colorful`, `Natural`, `Silver` |
 | `hasScent` ↔ `hasStyle` | 5 | `Almond`, `Floral`, `Flower`, `Natural`, `Rustic` |
-| `hasItemForm` ↔ `hasScent` | 4 | `Hydrating`, `Mask`, `Milk`, `Sheet` |
 | `hasFinish` ↔ `hasSpecialFeature` | 4 | `Glitter`, `Matte`, `Natural`, `Radiant` |
+| `hasItemForm` ↔ `hasScent` | 4 | `Hydrating`, `Mask`, `Milk`, `Sheet` |
 | `hasFinish` ↔ `hasSkinType` | 3 | `Natural`, `Oil`, `Textured` |
 | `hasAgeRange` ↔ `hasTargetAudience` | 3 | `Adult`, `Teen`, `Toddler` |
 | `hasSkinType` ↔ `hasTargetAudience` | 3 | `Adult`, `Baby`, `Kids` |

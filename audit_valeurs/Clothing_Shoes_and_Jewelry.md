@@ -4,11 +4,11 @@
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 24 020 661 | 3 308 | 2153 | 34% | 0.00 | F1 ouverte |
+| `hasCategory` | 24 020 661 | 3 308 | 2079 | 34% | 0.00 | F1 ouverte |
 | `hasTargetAudience` | 8 319 992 | 12 | 101 | 0% | 0.00 | — |
-| `hasBrand` | 6 974 003 | 117 180 | 80416 | 0% | 0.02 | F1 ouverte, F6 separateurs 1381, F9 artefacts 10 |
+| `hasBrand` | 6 974 003 | 117 180 | 80407 | 0% | 0.02 | F1 ouverte, F6 separateurs 1381, F9 artefacts 10 |
 | `hasProductType` | 6 395 544 | 56 | 162 | 0% | 0.00 | — |
-| `hasMainCategory` | 6 278 021 | 39 | 93 | 8% | 0.00 | F6 separateurs 12 |
+| `hasMainCategory` | 6 278 021 | 39 | 92 | 8% | 0.00 | F6 separateurs 12 |
 | `hasProductSubtype` | 3 859 071 | 131 | 385 | 0% | 0.00 | F1 ouverte |
 | `hasColor` | 3 279 157 | 49 | 2818 | 0% | 0.00 | F12 effondrement /58 |
 | `hasMaterial` | 2 677 598 | 63 | 9223 | 0% | 0.00 | F1 ouverte, F12 effondrement /146 |
@@ -55,15 +55,15 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasIncludedComponent` ↔ `hasProductSubtype` | 7 | `Bracelet`, `Clutch`, `Messenger Bag`, `Necklace`, `Pendant`, `Shoulder Bag` |
 | `hasIncludedComponent` ↔ `hasItemForm` | 6 | `Bag`, `Box`, `Glove`, `Mask`, `Pants`, `Sticker` |
 | `hasProductType` ↔ `hasSpecialFeature` | 5 | `Hoodie`, `Jewelry`, `Keychain`, `Wallet`, `Watch` |
-| `hasFinish` ↔ `hasItemForm` | 5 | `Adhesive`, `Oil`, `Powder`, `Rubber`, `Wax` |
 | `hasMaterial` ↔ `hasSpecialFeature` | 5 | `Crystal`, `Faux Fur`, `Genuine Leather`, `Leather`, `Stainless Steel` |
+| `hasFinish` ↔ `hasItemForm` | 5 | `Adhesive`, `Oil`, `Powder`, `Rubber`, `Wax` |
 | `hasSpecialFeature` ↔ `hasTargetAudience` | 4 | `Girls`, `Men`, `Unisex`, `Women` |
 | `hasItemForm` ↔ `hasProductSubtype` | 4 | `Earring`, `Loafer`, `Ring`, `Sandal` |
 | `hasClosureType` ↔ `hasItemForm` | 4 | `Band`, `Elastic`, `Lobster Clasp`, `Ring` |
 | `hasReusability` ↔ `hasSpecialFeature` | 4 | `Rechargeable`, `Recycled`, `Reusable`, `Zipper` |
 | `hasAgeRange` ↔ `hasTargetAudience` | 3 | `Adult`, `Teen`, `Toddler` |
-| `hasClosureType` ↔ `hasProductType` | 3 | `Belt`, `Keychain`, `Tie` |
 | `hasItemForm` ↔ `hasProductType` | 3 | `Bag`, `Mask`, `Pants` |
+| `hasClosureType` ↔ `hasProductType` | 3 | `Belt`, `Keychain`, `Tie` |
 | `hasFinish` ↔ `hasIncludedComponent` | 3 | `Black`, `Ceramic`, `Handbag` |
 | `hasItemForm` ↔ `hasMaterial` | 3 | `Crystal`, `Pearl`, `Rubber` |
 | `hasClosureType` ↔ `hasMountingType` | 3 | `Clip`, `Hook`, `Hook and Loop` |

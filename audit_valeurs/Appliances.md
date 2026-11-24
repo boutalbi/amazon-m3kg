@@ -4,7 +4,7 @@
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 312 273 | 100 | 250 | 8% | 0.00 | F1 ouverte |
+| `hasCategory` | 312 273 | 100 | 245 | 8% | 0.00 | F1 ouverte |
 | `hasMainCategory` | 89 639 | 30 | 11 | 13% | 0.00 | F6 separateurs 12 |
 | `hasBrand` | 80 701 | 3 280 | 9827 | 0% | 0.04 | F1 ouverte |
 | `hasWeightCategory` | 71 155 | 15 | 10 | 0% | 0.00 | — |
@@ -65,12 +65,12 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasFormFactor` ↔ `hasIncludedComponent` | 4 | `Adapter`, `Case`, `Cover`, `Dishwasher` |
 | `hasControlType` ↔ `hasSpecialFeature` | 4 | `Full Console`, `Remote Control`, `Touch`, `Touch Control` |
 | `hasCategory` ↔ `hasIncludedComponent` | 3 | `Accessories`, `Filters`, `Handles` |
-| `hasFinish` ↔ `hasSpecialFeature` | 3 | `Magnetic`, `Non Stick`, `Stainless Steel` |
-| `hasItemForm` ↔ `hasMaterial` | 3 | `Gel`, `Plastic`, `Pods` |
 | `hasFuelType` ↔ `hasMaterial` | 3 | `Charcoal`, `Propane`, `Wood` |
+| `hasItemForm` ↔ `hasMaterial` | 3 | `Gel`, `Plastic`, `Pods` |
+| `hasFinish` ↔ `hasSpecialFeature` | 3 | `Magnetic`, `Non Stick`, `Stainless Steel` |
 | `hasCompatibleDevice` ↔ `hasIncludedComponent` | 3 | `Dryer`, `Range Hood`, `Refrigerator` |
-| `hasControlType` ↔ `hasIncludedComponent` | 3 | `Knob`, `Remote`, `Remote Control` |
 | `hasFormFactor` ↔ `hasStyle` | 3 | `Compact`, `Handheld`, `Top Load` |
+| `hasControlType` ↔ `hasIncludedComponent` | 3 | `Knob`, `Remote`, `Remote Control` |
 
 ## Le vocabulaire, relation par relation
 

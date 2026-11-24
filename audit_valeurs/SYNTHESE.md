@@ -4,6 +4,8 @@
 
 Seuils : vocabulaire fermé ≤ 60 valeurs · explosion ≥ ×10 la médiane des autres catégories · hapax ≥ 50% · quasi-identifiant ≥ 0.50 · valeur longue > 80 caractères.
 
+Référence des densités (colonne **attendu**, drapeaux F2 et F12) : comptes releves dans les .kg (passe precedente : mesures_passe1.csv).
+
 | drapeau | ce qu'il attrape | relations touchées |
 |---|---|---:|
 | F1 | vocabulaire ouvert (condition de lecture, pas une faute) | 391 |
@@ -56,7 +58,7 @@ Le miroir de F2 : beaucoup **moins** de valeurs que la même relation ailleurs, 
 | Amazon_Fashion | `hasMaterial` | 355 017 | 63 | 3358 | **/53** |
 | Clothing_Shoes_and_Jewelry | `hasSize` | 2 008 423 | 1145 | 54461 | **/48** |
 | Amazon_Fashion | `hasSize` | 459 319 | 757 | 26044 | **/34** |
-| Amazon_Fashion | `hasMainCategory` | 826 006 | 1 | 34 | **/34** |
+| Amazon_Fashion | `hasMainCategory` | 826 006 | 1 | 33 | **/33** |
 | Amazon_Fashion | `hasColor` | 660 815 | 49 | 1265 | **/26** |
 | Automotive | `hasFitType` | 166 809 | 69 | 1558 | **/23** |
 | Kindle_Store | `hasLanguage` | 1 126 513 | 37 | 784 | **/21** |

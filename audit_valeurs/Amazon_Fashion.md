@@ -4,10 +4,10 @@
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasMainCategory` | 826 006 | 1 | 34 | 0% | 0.00 | F12 effondrement /34 |
+| `hasMainCategory` | 826 006 | 1 | 33 | 0% | 0.00 | F12 effondrement /33 |
 | `hasTargetAudience` | 778 413 | 12 | 31 | 0% | 0.00 | — |
 | `hasProductType` | 759 856 | 56 | 19 | 0% | 0.00 | — |
-| `hasBrand` | 734 622 | 35 519 | 26100 | 0% | 0.05 | F1 ouverte, F9 artefacts 4 |
+| `hasBrand` | 734 622 | 35 519 | 26097 | 0% | 0.05 | F1 ouverte, F9 artefacts 4 |
 | `hasColor` | 660 815 | 49 | 1265 | 0% | 0.00 | F12 effondrement /26 |
 | `hasSize` | 459 319 | 757 | 26044 | 29% | 0.00 | F1 ouverte, F12 effondrement /34 |
 | `hasProductSubtype` | 446 213 | 131 | 45 | 0% | 0.00 | F1 ouverte |
@@ -52,8 +52,8 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasMaterial` ↔ `hasStyle` | 5 | `Brass`, `Cotton`, `Diamond`, `Gold Plated`, `Rhinestone` |
 | `hasClosureType` ↔ `hasSpecialFeature` | 5 | `Adjustable`, `Bifold`, `Elastic`, `Elastic Band`, `Magnetic` |
 | `hasAgeRange` ↔ `hasTargetAudience` | 3 | `Adult`, `Teen`, `Toddler` |
-| `hasProductType` ↔ `hasStyle` | 3 | `Backpack`, `Hoodie`, `Top` |
 | `hasFitType` ↔ `hasProductType` | 3 | `Belt`, `Keychain`, `Tie` |
+| `hasProductType` ↔ `hasStyle` | 3 | `Backpack`, `Hoodie`, `Top` |
 | `hasClosureType` ↔ `hasStyle` | 3 | `Adjustable`, `Fitted`, `Snap` |
 | `hasColor` ↔ `hasMaterial` | 2 | `Copper`, `Turquoise` |
 | `hasItemForm` ↔ `hasProductType` | 2 | `Bag`, `Mask` |
@@ -72,7 +72,7 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 
 ### `hasMainCategory` — 1 valeurs distinctes
 
-**Drapeaux : F12 effondrement /34**
+**Drapeaux : F12 effondrement /33**
 
 Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 

@@ -1,5 +1,5 @@
 ﻿categorie;relation;triplets;distincts;attendu;densite;densite_ailleurs;facteur_haut;facteur_bas;hapax;ratio;long_max;long_med;valeurs_tronquees;triplets_tronques;drapeaux
-All_Beauty;hasMainCategory;112566;2;12;0.0060;0.0372;0.0;0.0;0.0000;0.0000;14;12;0;0;
+All_Beauty;hasMainCategory;112566;2;12;0.0060;0.0367;0.0;0.0;0.0000;0.0000;14;12;0;0;
 All_Beauty;hasBrand;74074;7472;9414;27.4539;34.5910;0.0;0.0;0.0000;0.1009;46;8;0;0;F1 ouverte|F6 separateurs 83
 All_Beauty;hasSkinType;45771;456;250;2.1314;1.1668;0.0;0.0;0.6031;0.0100;68;11;0;0;F1 ouverte|F3 hapax 60%
 All_Beauty;hasTargetAudience;44212;12;7;0.0571;0.0342;0.0;0.0;0.0000;0.0003;7;4;0;0;
@@ -29,10 +29,10 @@ All_Beauty;hasPopularity;47;3;0;0.4376;0.0000;0.0;0.0;0.3333;0.0638;16;11;0;0;
 All_Beauty;hasLoadCategory;11;7;1;2.1106;0.2015;0.0;0.0;0.4286;0.6364;17;16;0;0;
 All_Beauty;hasBatteryRequirement;8;1;0;0.3536;0.0382;0.0;0.0;0.0000;0.1250;18;18;0;0;
 All_Beauty;hasBladeLengthCategory;2;2;1;1.4142;0.7636;0.0;0.0;1.0000;1.0000;17;16;0;0;
-Amazon_Fashion;hasMainCategory;826006;1;34;0.0011;0.0372;0.0;33.8;0.0000;0.0000;14;14;0;0;F12 effondrement /34
+Amazon_Fashion;hasMainCategory;826006;1;33;0.0011;0.0367;0.0;33.4;0.0000;0.0000;14;14;0;0;F12 effondrement /33
 Amazon_Fashion;hasTargetAudience;778413;12;31;0.0136;0.0350;0.0;0.0;0.0000;0.0000;7;4;0;0;
 Amazon_Fashion;hasProductType;759856;56;19;0.0642;0.0221;0.0;0.0;0.0000;0.0001;14;6;0;0;
-Amazon_Fashion;hasBrand;734622;35519;26100;41.4409;30.4511;0.0;0.0;0.0000;0.0484;50;8;0;0;F1 ouverte|F9 artefacts 4
+Amazon_Fashion;hasBrand;734622;35519;26097;41.4409;30.4474;0.0;0.0;0.0000;0.0484;50;8;0;0;F1 ouverte|F9 artefacts 4
 Amazon_Fashion;hasColor;660815;49;1265;0.0603;1.5562;0.0;25.8;0.0000;0.0001;11;5;0;0;F12 effondrement /26
 Amazon_Fashion;hasSize;459319;757;26044;1.1170;38.4287;0.0;34.4;0.2906;0.0016;10;7;0;0;F1 ouverte|F12 effondrement /34
 Amazon_Fashion;hasProductSubtype;446213;131;45;0.1961;0.0667;0.0;0.0;0.0000;0.0003;18;10;0;0;F1 ouverte
@@ -60,8 +60,8 @@ Amazon_Fashion;hasLoadCategory;23;9;1;1.8766;0.2015;0.0;0.0;0.2222;0.3913;17;15;
 Amazon_Fashion;hasBatteryInclusion;6;1;0;0.4082;0.0526;0.0;0.0;0.0000;0.1667;18;18;0;0;
 Amazon_Fashion;hasBatteryRequirement;6;1;0;0.4082;0.0382;0.0;0.0;0.0000;0.1667;18;18;0;0;
 Amazon_Fashion;hasBladeLengthCategory;2;2;1;1.4142;0.7636;0.0;0.0;1.0000;1.0000;15;12;0;0;
-Appliances;hasCategory;312273;100;250;0.1790;0.4467;0.0;0.0;0.0800;0.0003;39;13;0;0;F1 ouverte
-Appliances;hasMainCategory;89639;30;11;0.1002;0.0366;0.0;0.0;0.1333;0.0003;28;14;0;0;F6 separateurs 12
+Appliances;hasCategory;312273;100;245;0.1790;0.4392;0.0;0.0;0.0800;0.0003;39;13;0;0;F1 ouverte
+Appliances;hasMainCategory;89639;30;11;0.1002;0.0357;0.0;0.0;0.1333;0.0003;28;14;0;0;F6 separateurs 12
 Appliances;hasBrand;80701;3280;9827;11.5461;34.5910;0.0;0.0;0.0000;0.0406;44;7;0;0;F1 ouverte
 Appliances;hasWeightCategory;71155;15;10;0.0562;0.0362;0.0;0.0;0.0000;0.0002;16;14;0;0;
 Appliances;hasPriceRange;46724;6;3;0.0278;0.0120;0.0;0.0;0.0000;0.0001;7;5;0;0;
@@ -95,9 +95,9 @@ Appliances;hasBatteryRequirement;146;1;0;0.0828;0.0382;0.0;0.0;0.0000;0.0068;18;
 Appliances;hasAvailabilityStatus;99;1;0;0.1005;0.0173;0.0;0.0;0.0000;0.0101;12;12;0;0;
 Appliances;hasLoadCategory;74;12;2;1.3950;0.2015;0.0;0.0;0.1667;0.1622;17;15;0;0;
 Appliances;hasBladeLengthCategory;13;6;3;1.6641;0.7636;0.0;0.0;0.3333;0.4615;17;12;0;0;
-Arts_Crafts_and_Sewing;hasCategory;2663292;601;729;0.3683;0.4467;0.0;0.0;0.0300;0.0002;35;11;0;0;F1 ouverte
-Arts_Crafts_and_Sewing;hasMainCategory;720785;38;31;0.0448;0.0366;0.0;0.0;0.0526;0.0001;28;14;0;0;F6 separateurs 13
-Arts_Crafts_and_Sewing;hasBrand;707137;30333;25607;36.0714;30.4511;0.0;0.0;0.0000;0.0429;50;8;0;0;F1 ouverte|F6 separateurs 401|F9 artefacts 4
+Arts_Crafts_and_Sewing;hasCategory;2663292;601;717;0.3683;0.4392;0.0;0.0;0.0300;0.0002;35;11;0;0;F1 ouverte
+Arts_Crafts_and_Sewing;hasMainCategory;720785;38;30;0.0448;0.0357;0.0;0.0;0.0526;0.0001;28;14;0;0;F6 separateurs 13
+Arts_Crafts_and_Sewing;hasBrand;707137;30333;25604;36.0714;30.4474;0.0;0.0;0.0000;0.0429;50;8;0;0;F1 ouverte|F6 separateurs 401|F9 artefacts 4
 Arts_Crafts_and_Sewing;hasWeightCategory;607428;15;29;0.0192;0.0375;0.0;0.0;0.0000;0.0000;16;14;0;0;
 Arts_Crafts_and_Sewing;hasMaterial;480381;4994;3891;7.2054;5.6143;0.0;0.0;0.6167;0.0104;30;11;0;0;F1 ouverte|F3 hapax 62%|F7 numeriques 526|F9 artefacts 2
 Arts_Crafts_and_Sewing;hasPriceRange;374130;6;8;0.0098;0.0127;0.0;0.0;0.0000;0.0000;7;5;0;0;
@@ -125,8 +125,8 @@ Arts_Crafts_and_Sewing;hasBladeLengthCategory;999;8;29;0.2531;0.9193;0.0;0.0;0.0
 Arts_Crafts_and_Sewing;hasBatteryRequirement;684;1;1;0.0382;0.0481;0.0;0.0;0.0000;0.0015;18;18;0;0;
 Arts_Crafts_and_Sewing;hasLoadCategory;294;12;3;0.6999;0.2015;0.0;0.0;0.0000;0.0408;17;15;0;0;
 Arts_Crafts_and_Sewing;hasBatteryInclusion;234;1;1;0.0654;0.0526;0.0;0.0;0.0000;0.0043;18;18;0;0;
-Automotive;hasCategory;7112318;1086;1191;0.4072;0.4467;0.0;0.0;0.0424;0.0002;58;13;0;0;F1 ouverte
-Automotive;hasMainCategory;1968713;37;52;0.0264;0.0372;0.0;0.0;0.0270;0.0000;28;14;0;0;F6 separateurs 12
+Automotive;hasCategory;7112318;1086;1171;0.4072;0.4392;0.0;0.0;0.0424;0.0002;58;13;0;0;F1 ouverte
+Automotive;hasMainCategory;1968713;37;52;0.0264;0.0367;0.0;0.0;0.0270;0.0000;28;14;0;0;F6 separateurs 12
 Automotive;hasBrand;1913033;36891;47844;26.6722;34.5910;0.0;0.0;0.0000;0.0193;50;8;0;0;F1 ouverte|F9 artefacts 2
 Automotive;hasWeightCategory;1561095;15;47;0.0120;0.0375;0.0;0.0;0.0000;0.0000;16;14;0;0;
 Automotive;hasPriceRange;1131903;6;13;0.0056;0.0127;0.0;0.0;0.0000;0.0000;7;5;0;0;
@@ -157,9 +157,9 @@ Automotive;hasCareInstruction;10480;19;24;0.1856;0.2313;0.0;0.0;0.0000;0.0018;20
 Automotive;hasBatteryInclusion;1034;1;2;0.0311;0.0564;0.0;0.0;0.0000;0.0010;18;18;0;0;
 Automotive;hasBatteryRequirement;855;1;1;0.0342;0.0481;0.0;0.0;0.0000;0.0012;18;18;0;0;
 Automotive;hasBladeLengthCategory;91;8;8;0.8386;0.8443;0.0;0.0;0.0000;0.0879;17;12;0;0;
-Baby_Products;hasCategory;649851;396;354;0.4912;0.4392;0.0;0.0;0.1086;0.0006;67;11;0;0;F1 ouverte
+Baby_Products;hasCategory;649851;396;342;0.4912;0.4243;0.0;0.0;0.1086;0.0006;67;11;0;0;F1 ouverte
 Baby_Products;hasTargetAudience;238426;12;17;0.0246;0.0350;0.0;0.0;0.0000;0.0001;7;4;0;0;
-Baby_Products;hasMainCategory;199808;33;16;0.0738;0.0366;0.0;0.0;0.1212;0.0002;28;14;0;0;F6 separateurs 11
+Baby_Products;hasMainCategory;199808;33;16;0.0738;0.0357;0.0;0.0;0.1212;0.0002;28;14;0;0;F6 separateurs 11
 Baby_Products;hasBrand;174611;11755;14454;28.1311;34.5910;0.0;0.0;0.0000;0.0673;46;8;0;0;F1 ouverte|F6 separateurs 209
 Baby_Products;hasWeightCategory;171918;15;16;0.0362;0.0375;0.0;0.0;0.0000;0.0001;16;14;0;0;
 Baby_Products;hasMaterial;145920;2150;2148;5.6283;5.6223;0.0;0.0;0.6140;0.0147;30;11;0;0;F1 ouverte|F3 hapax 61%|F9 artefacts 2
@@ -188,9 +188,9 @@ Baby_Products;hasBatteryRequirement;2670;1;2;0.0194;0.0481;0.0;0.0;0.0000;0.0004
 Baby_Products;hasAvailabilityStatus;1083;1;1;0.0304;0.0173;0.0;0.0;0.0000;0.0009;12;12;0;0;
 Baby_Products;hasBatteryInclusion;359;1;1;0.0528;0.0562;0.0;0.0;0.0000;0.0028;18;18;0;0;
 Baby_Products;hasBladeLengthCategory;35;6;5;1.0142;0.7636;0.0;0.0;0.0000;0.1714;17;13;0;0;
-Beauty_and_Personal_Care;hasCategory;3793249;452;870;0.2321;0.4467;0.0;0.0;0.1637;0.0001;58;13;0;0;F1 ouverte
-Beauty_and_Personal_Care;hasMainCategory;925854;36;35;0.0374;0.0366;0.0;0.0;0.0833;0.0000;28;14;0;0;F6 separateurs 13
-Beauty_and_Personal_Care;hasBrand;912847;45093;29094;47.1965;30.4511;0.0;0.0;0.0000;0.0494;50;8;0;0;F1 ouverte|F6 separateurs 645|F9 artefacts 4
+Beauty_and_Personal_Care;hasCategory;3793249;452;855;0.2321;0.4392;0.0;0.0;0.1637;0.0001;58;13;0;0;F1 ouverte
+Beauty_and_Personal_Care;hasMainCategory;925854;36;34;0.0374;0.0357;0.0;0.0;0.0833;0.0000;28;14;0;0;F6 separateurs 13
+Beauty_and_Personal_Care;hasBrand;912847;45093;29090;47.1965;30.4474;0.0;0.0;0.0000;0.0494;50;8;0;0;F1 ouverte|F6 separateurs 645|F9 artefacts 4
 Beauty_and_Personal_Care;hasItemForm;420024;2179;1477;3.3622;2.2795;0.0;0.0;0.6044;0.0052;30;10;0;0;F1 ouverte|F3 hapax 60%|F6 separateurs 91|F8 casse 1
 Beauty_and_Personal_Care;hasSkinType;417412;3765;754;5.8275;1.1668;0.0;0.0;0.6417;0.0090;517;16;0;0;F1 ouverte|F3 hapax 64%|F6 separateurs 51|F9 artefacts 2
 Beauty_and_Personal_Care;hasMaterial;412327;4363;3605;6.7946;5.6143;0.0;0.0;0.6019;0.0106;30;12;0;0;F1 ouverte|F3 hapax 60%|F9 artefacts 2
@@ -203,7 +203,7 @@ Beauty_and_Personal_Care;hasColor;262937;1790;748;3.4908;1.4584;0.0;0.0;0.0006;0
 Beauty_and_Personal_Care;hasAgeRange;200150;8;25;0.0179;0.0553;0.0;0.0;0.0000;0.0000;10;7;0;0;
 Beauty_and_Personal_Care;hasStyle;155424;881;766;2.2347;1.9423;0.0;0.0;0.0057;0.0057;30;7;0;0;F1 ouverte|F7 numeriques 47
 Beauty_and_Personal_Care;hasWeightCategory;145125;15;14;0.0394;0.0362;0.0;0.0;0.0000;0.0001;16;14;0;0;
-Beauty_and_Personal_Care;hasScent;135401;3956;1178;10.7509;3.2018;0.0;0.0;0.0000;0.0292;30;14;0;0;F1 ouverte|F6 separateurs 707|F9 artefacts 1
+Beauty_and_Personal_Care;hasScent;135401;3956;1178;10.7509;3.2009;0.0;0.0;0.0000;0.0292;30;14;0;0;F1 ouverte|F6 separateurs 707|F9 artefacts 1
 Beauty_and_Personal_Care;hasCapacityCategory;103033;10;42;0.0312;0.1311;0.0;0.0;0.0000;0.0001;18;14;0;0;
 Beauty_and_Personal_Care;hasFinish;100018;122;252;0.3858;0.7963;0.0;0.0;0.0082;0.0012;20;7;0;0;F1 ouverte
 Beauty_and_Personal_Care;hasCountryOfOrigin;62338;75;57;0.3004;0.2286;0.0;0.0;0.0000;0.0012;36;7;0;0;F1 ouverte|F6 separateurs 1
@@ -219,19 +219,19 @@ Beauty_and_Personal_Care;hasBatteryRequirement;432;1;1;0.0481;0.0382;0.0;0.0;0.0
 Beauty_and_Personal_Care;hasBladeLengthCategory;230;8;14;0.5275;0.9193;0.0;0.0;0.1250;0.0348;17;12;0;0;
 Beauty_and_Personal_Care;hasBatteryInclusion;107;1;1;0.0967;0.0526;0.0;0.0;0.0000;0.0093;18;18;0;0;
 Books;hasCategory;8069536;998;1248;0.3513;0.4392;0.0;0.0;0.2074;0.0001;48;11;0;0;F1 ouverte
-Books;hasAuthor;3586991;1312433;1125628;692.9661;594.3329;0.0;0.0;0.6494;0.3659;82;14;7;7;F1 ouverte|F3 hapax 65%|F8 casse 21|F9 artefacts 3|F11 troncature 7
-Books;hasMainCategory;3045378;23;65;0.0132;0.0372;0.0;0.0;0.0870;0.0000;25;14;0;0;F6 separateurs 9
+Books;hasAuthor;3586991;1312433;830299;692.9661;438.3986;0.0;0.0;0.6494;0.3659;82;14;7;7;F1 ouverte|F3 hapax 65%|F8 casse 21|F9 artefacts 3|F11 troncature 7
+Books;hasMainCategory;3045378;23;64;0.0132;0.0367;0.0;0.0;0.0870;0.0000;25;14;0;0;F6 separateurs 9
 Books;hasLanguage;2820179;865;1241;0.5151;0.7388;0.0;0.0;0.5017;0.0003;305;19;0;0;F1 ouverte|F3 hapax 50%|F5 longues 27|F6 separateurs 673
-Books;hasPublisher;2761959;209278;338093;125.9259;203.4357;0.0;0.0;0.6634;0.0758;60;17;9;13;F1 ouverte|F3 hapax 66%|F6 separateurs 20144|F8 casse 1|F9 artefacts 189|F11 troncature 9
+Books;hasPublisher;2761959;209278;258173;125.9259;155.3465;0.0;0.0;0.6634;0.0758;60;17;9;13;F1 ouverte|F3 hapax 66%|F6 separateurs 20144|F8 casse 1|F9 artefacts 189|F11 troncature 9
 Books;hasPageRange;2484189;5;7;0.0032;0.0047;0.0;0.0;0.0000;0.0000;7;6;0;0;
 Books;hasFormat;2410169;13;3;0.0084;0.0020;0.0;0.0;0.0000;0.0000;21;9;0;0;
 Books;hasReadingAge;338467;263;0;0.4521;0.0000;0.0;0.0;0.0000;0.0008;30;13;0;0;F1 ouverte|F6 separateurs 95
 Books;hasGradeLevel;240193;128;0;0.2612;0.0000;0.0;0.0;0.0000;0.0005;24;6;0;0;F1 ouverte|F7 numeriques 87
 Books;hasEdition;202691;322;150;0.7152;0.3324;0.0;0.0;0.0000;0.0016;30;15;0;0;F1 ouverte|F6 separateurs 42
-Books;hasPublicationYear;188303;98;68;0.2258;0.1574;0.0;0.0;0.2755;0.0005;4;4;0;0;F1 ouverte
-CDs_and_Vinyl;hasCategory;1608317;550;567;0.4337;0.4467;0.0;0.0;0.0145;0.0003;59;10;0;0;F1 ouverte
-CDs_and_Vinyl;hasMainCategory;700361;28;31;0.0335;0.0372;0.0;0.0;0.1071;0.0000;25;13;0;0;F6 separateurs 10
-CDs_and_Vinyl;hasArtist;635219;208982;106946;262.2087;134.1852;0.0;0.0;0.6912;0.3290;83;15;19247;21538;F1 ouverte|F3 hapax 69%|F6 separateurs 54350|F8 casse 27|F11 troncature 19247
+Books;hasPublicationYear;188303;98;65;0.2258;0.1489;0.0;0.0;0.2755;0.0005;4;4;0;0;F1 ouverte
+CDs_and_Vinyl;hasCategory;1608317;550;545;0.4337;0.4298;0.0;0.0;0.0145;0.0003;59;10;0;0;F1 ouverte
+CDs_and_Vinyl;hasMainCategory;700361;28;31;0.0335;0.0367;0.0;0.0;0.1071;0.0000;25;13;0;0;F6 separateurs 10
+CDs_and_Vinyl;hasArtist;635219;208982;106854;262.2087;134.0691;0.0;0.0;0.6912;0.3290;83;15;19247;21538;F1 ouverte|F3 hapax 69%|F6 separateurs 54350|F8 casse 27|F11 troncature 19247
 CDs_and_Vinyl;hasBrand;616303;16331;27156;20.8025;34.5910;0.0;0.0;0.0002;0.0265;50;12;0;0;F1 ouverte|F6 separateurs 411|F9 artefacts 3
 CDs_and_Vinyl;hasRecordLabel;591654;13416;6876;17.4417;8.9395;0.0;0.0;0.0000;0.0227;49;13;0;0;F1 ouverte|F6 separateurs 315|F9 artefacts 2
 CDs_and_Vinyl;hasPriceRange;552059;6;9;0.0081;0.0127;0.0;0.0;0.0000;0.0000;7;5;0;0;
@@ -258,9 +258,9 @@ CDs_and_Vinyl;hasCapacityCategory;12;5;0;1.4434;0.1116;0.0;0.0;0.6000;0.4167;16;
 CDs_and_Vinyl;hasClosureType;5;1;1;0.4472;0.4880;0.0;0.0;0.0000;0.2000;6;6;0;0;
 CDs_and_Vinyl;hasLoadCategory;2;2;0;1.4142;0.2015;0.0;0.0;1.0000;1.0000;17;16;0;0;
 CDs_and_Vinyl;hasBatteryInclusion;1;1;0;1.0000;0.0526;0.0;0.0;1.0000;1.0000;18;18;0;0;
-Cell_Phones_and_Accessories;hasCategory;3621769;171;850;0.0899;0.4467;0.0;0.0;0.1345;0.0000;62;15;0;0;F1 ouverte
+Cell_Phones_and_Accessories;hasCategory;3621769;171;836;0.0899;0.4392;0.0;0.0;0.1345;0.0000;62;15;0;0;F1 ouverte
 Cell_Phones_and_Accessories;hasBrand;1181472;33095;37599;30.4474;34.5910;0.0;0.0;0.0003;0.0280;50;7;0;0;F1 ouverte
-Cell_Phones_and_Accessories;hasMainCategory;1173632;39;40;0.0360;0.0369;0.0;0.0;0.0769;0.0000;28;14;0;0;F6 separateurs 13
+Cell_Phones_and_Accessories;hasMainCategory;1173632;39;39;0.0360;0.0364;0.0;0.0;0.0769;0.0000;28;14;0;0;F6 separateurs 13
 Cell_Phones_and_Accessories;hasSpecialFeature;1133892;5674;3010;5.3285;2.8265;0.0;0.0;0.0541;0.0050;40;17;1;3;F1 ouverte|F6 separateurs 130|F9 artefacts 24|F11 troncature 1
 Cell_Phones_and_Accessories;hasCompatibility;1066334;54880;45559;53.1456;44.1195;0.0;0.0;0.5378;0.0515;40;19;0;0;F1 ouverte|F3 hapax 54%|F9 artefacts 64
 Cell_Phones_and_Accessories;hasWeightCategory;1062318;15;39;0.0146;0.0375;0.0;0.0;0.0000;0.0000;16;14;0;0;
@@ -290,11 +290,11 @@ Cell_Phones_and_Accessories;hasClosureType;984;17;15;0.5419;0.4717;0.0;0.0;0.000
 Cell_Phones_and_Accessories;hasCareInstruction;557;9;5;0.3813;0.2282;0.0;0.0;0.0000;0.0162;19;14;0;0;
 Cell_Phones_and_Accessories;hasCapacityCategory;323;10;2;0.5564;0.1116;0.0;0.0;0.0000;0.0310;18;14;0;0;
 Cell_Phones_and_Accessories;hasBladeLengthCategory;12;5;3;1.4434;0.7636;0.0;0.0;0.2000;0.4167;17;14;0;0;
-Clothing_Shoes_and_Jewelry;hasCategory;24020661;3308;2153;0.6750;0.4392;0.0;0.0;0.3386;0.0001;75;22;0;0;F1 ouverte
+Clothing_Shoes_and_Jewelry;hasCategory;24020661;3308;2079;0.6750;0.4243;0.0;0.0;0.3386;0.0001;75;22;0;0;F1 ouverte
 Clothing_Shoes_and_Jewelry;hasTargetAudience;8319992;12;101;0.0042;0.0350;0.0;0.0;0.0000;0.0000;7;4;0;0;
-Clothing_Shoes_and_Jewelry;hasBrand;6974003;117180;80416;44.3723;30.4511;0.0;0.0;0.0000;0.0168;50;8;0;0;F1 ouverte|F6 separateurs 1381|F9 artefacts 10
+Clothing_Shoes_and_Jewelry;hasBrand;6974003;117180;80407;44.3723;30.4474;0.0;0.0;0.0000;0.0168;50;8;0;0;F1 ouverte|F6 separateurs 1381|F9 artefacts 10
 Clothing_Shoes_and_Jewelry;hasProductType;6395544;56;162;0.0221;0.0642;0.0;0.0;0.0000;0.0000;14;6;0;0;
-Clothing_Shoes_and_Jewelry;hasMainCategory;6278021;39;93;0.0156;0.0372;0.0;0.0;0.0769;0.0000;28;14;0;0;F6 separateurs 12
+Clothing_Shoes_and_Jewelry;hasMainCategory;6278021;39;92;0.0156;0.0367;0.0;0.0;0.0769;0.0000;28;14;0;0;F6 separateurs 12
 Clothing_Shoes_and_Jewelry;hasProductSubtype;3859071;131;385;0.0667;0.1961;0.0;0.0;0.0000;0.0000;18;10;0;0;F1 ouverte
 Clothing_Shoes_and_Jewelry;hasColor;3279157;49;2818;0.0271;1.5562;0.0;57.5;0.0000;0.0000;11;5;0;0;F12 effondrement /58
 Clothing_Shoes_and_Jewelry;hasMaterial;2677598;63;9223;0.0385;5.6364;0.0;146.4;0.0000;0.0000;15;7;0;0;F1 ouverte|F12 effondrement /146
@@ -322,8 +322,8 @@ Clothing_Shoes_and_Jewelry;hasPowerSource;785;9;7;0.3212;0.2667;0.0;0.0;0.0000;0
 Clothing_Shoes_and_Jewelry;hasBatteryRequirement;302;1;1;0.0575;0.0382;0.0;0.0;0.0000;0.0033;18;18;0;0;
 Clothing_Shoes_and_Jewelry;hasBatteryInclusion;191;1;1;0.0724;0.0526;0.0;0.0;0.0000;0.0052;18;18;0;0;
 Clothing_Shoes_and_Jewelry;hasBladeLengthCategory;157;7;12;0.5587;0.9193;0.0;0.0;0.1429;0.0446;17;11;0;0;
-Digital_Music;hasMainCategory;70463;1;10;0.0038;0.0372;0.0;0.0;0.0000;0.0000;13;13;0;0;
-Digital_Music;hasArtist;50141;30021;58754;134.0691;262.3869;0.0;0.0;0.8200;0.5987;83;14;1459;1492;F1 ouverte|F3 hapax 82%|F4 quasi-identifiant 0.60|F6 separateurs 5181|F11 troncature 1459
+Digital_Music;hasMainCategory;70463;1;10;0.0038;0.0367;0.0;0.0;0.0000;0.0000;13;13;0;0;
+Digital_Music;hasArtist;50141;30021;58714;134.0691;262.2087;0.0;0.0;0.8200;0.5987;83;14;1459;1492;F1 ouverte|F3 hapax 82%|F4 quasi-identifiant 0.60|F6 separateurs 5181|F11 troncature 1459
 Digital_Music;hasPriceRange;40088;6;2;0.0300;0.0120;0.0;0.0;0.0000;0.0001;7;5;0;0;
 Digital_Music;hasBrand;27606;2384;5747;14.3484;34.5910;0.0;0.0;0.0000;0.0864;49;11;0;0;F1 ouverte|F6 separateurs 42
 Digital_Music;hasRecordLabel;20151;1269;2476;8.9395;17.4417;0.0;0.0;0.0000;0.0630;49;10;0;0;F1 ouverte|F6 separateurs 18
@@ -342,15 +342,15 @@ Digital_Music;hasAvailabilityStatus;124;1;0;0.0898;0.0173;0.0;0.0;0.0000;0.0081;
 Digital_Music;hasAgeRange;42;8;0;1.2344;0.0514;0.0;0.0;0.1250;0.1905;10;7;0;0;
 Digital_Music;hasItemForm;30;15;12;2.7386;2.2795;0.0;0.0;0.6667;0.5000;20;6;0;0;F6 separateurs 5
 Digital_Music;hasSpecialFeature;15;2;11;0.5164;2.9281;0.0;0.0;0.0000;0.1333;11;6;0;0;
-Digital_Music;hasCategory;13;8;2;2.2188;0.4392;0.0;0.0;0.6250;0.6154;19;11;0;0;
+Digital_Music;hasCategory;13;8;2;2.2188;0.4243;0.0;0.0;0.6250;0.6154;19;11;0;0;
 Digital_Music;hasCapacityCategory;2;2;0;1.4142;0.1116;0.0;0.0;1.0000;1.0000;18;14;0;0;
 Digital_Music;hasBatteryRequirement;1;1;0;1.0000;0.0382;0.0;0.0;1.0000;1.0000;18;18;0;0;
-Electronics;hasCategory;6187761;817;1111;0.3284;0.4467;0.0;0.0;0.1530;0.0001;67;16;0;0;F1 ouverte
-Electronics;hasMainCategory;1503103;41;46;0.0334;0.0372;0.0;0.0;0.0488;0.0000;28;14;0;0;F6 separateurs 13
-Electronics;hasBrand;1486275;51771;37124;42.4656;30.4511;0.0;0.0;0.0000;0.0348;50;7;0;0;F1 ouverte
+Electronics;hasCategory;6187761;817;1093;0.3284;0.4392;0.0;0.0;0.1530;0.0001;67;16;0;0;F1 ouverte
+Electronics;hasMainCategory;1503103;41;45;0.0334;0.0367;0.0;0.0;0.0488;0.0000;28;14;0;0;F6 separateurs 13
+Electronics;hasBrand;1486275;51771;37119;42.4656;30.4474;0.0;0.0;0.0000;0.0348;50;7;0;0;F1 ouverte
 Electronics;hasWeightCategory;1320613;15;43;0.0131;0.0375;0.0;0.0;0.0000;0.0000;16;14;0;0;
 Electronics;hasVolumeCategory;767674;15;32;0.0171;0.0367;0.0;0.0;0.0000;0.0000;16;14;0;0;
-Electronics;hasCompatibility;708710;37142;44746;44.1195;53.1524;0.0;0.0;0.6888;0.0524;40;17;1;1;F1 ouverte|F3 hapax 69%|F6 separateurs 423|F9 artefacts 16|F11 troncature 1
+Electronics;hasCompatibility;708710;37142;44741;44.1195;53.1456;0.0;0.0;0.6888;0.0524;40;17;1;1;F1 ouverte|F3 hapax 69%|F6 separateurs 423|F9 artefacts 16|F11 troncature 1
 Electronics;hasSpecialFeature;678643;5582;2328;6.7759;2.8265;0.0;0.0;0.0699;0.0082;40;14;0;0;F1 ouverte|F6 separateurs 68|F9 artefacts 16
 Electronics;hasColor;612484;1832;1141;2.3409;1.4584;0.0;0.0;0.0016;0.0030;29;8;0;0;F1 ouverte|F7 numeriques 255
 Electronics;hasPriceRange;526343;6;9;0.0083;0.0127;0.0;0.0;0.0000;0.0000;7;5;0;0;
@@ -382,8 +382,8 @@ Electronics;hasLoadCategory;8017;12;26;0.1340;0.2947;0.0;0.0;0.0000;0.0015;17;15
 Electronics;hasBatteryRequirement;6072;1;4;0.0128;0.0481;0.0;0.0;0.0000;0.0002;18;18;0;0;
 Electronics;hasCapacityCategory;5819;10;9;0.1311;0.1116;0.0;0.0;0.0000;0.0017;18;14;0;0;
 Electronics;hasBladeLengthCategory;135;8;11;0.6885;0.9193;0.0;0.0;0.0000;0.0593;17;12;0;0;
-Gift_Cards;hasCategory;2532;64;22;1.2719;0.4392;0.0;0.0;0.0781;0.0253;47;10;0;0;F1 ouverte
-Gift_Cards;hasMainCategory;966;13;1;0.4183;0.0366;0.0;0.0;0.3846;0.0135;22;12;0;0;F6 separateurs 4
+Gift_Cards;hasCategory;2532;64;21;1.2719;0.4243;0.0;0.0;0.0781;0.0253;47;10;0;0;F1 ouverte
+Gift_Cards;hasMainCategory;966;13;1;0.4183;0.0357;0.0;0.0;0.3846;0.0135;22;12;0;0;F6 separateurs 4
 Gift_Cards;hasBrand;661;50;889;1.9448;34.5910;0.0;0.0;0.0000;0.0756;24;10;0;0;
 Gift_Cards;hasPriceRange;380;6;0;0.3078;0.0120;0.0;0.0;0.0000;0.0158;7;5;0;0;
 Gift_Cards;hasVolumeCategory;47;11;0;1.6045;0.0322;0.0;0.0;0.2727;0.2340;16;14;0;0;
@@ -398,9 +398,9 @@ Gift_Cards;hasSize;4;4;77;2.0000;38.4287;0.0;0.0;1.0000;1.0000;13;10;0;0;
 Gift_Cards;hasAgeRange;3;3;0;1.7321;0.0514;0.0;0.0;1.0000;1.0000;7;6;0;0;
 Gift_Cards;hasAvailabilityStatus;1;1;0;1.0000;0.0173;0.0;0.0;1.0000;1.0000;12;12;0;0;
 Gift_Cards;hasCapacityCategory;1;1;0;1.0000;0.1116;0.0;0.0;1.0000;1.0000;16;16;0;0;
-Grocery_and_Gourmet_Food;hasCategory;2230597;996;656;0.6669;0.4392;0.0;0.0;0.1325;0.0004;56;11;0;0;F1 ouverte
-Grocery_and_Gourmet_Food;hasMainCategory;595161;35;28;0.0454;0.0366;0.0;0.0;0.0571;0.0001;28;14;0;0;F6 separateurs 12
-Grocery_and_Gourmet_Food;hasBrand;523083;26252;22024;36.2975;30.4511;0.0;0.0;0.0001;0.0502;50;11;0;0;F1 ouverte|F6 separateurs 866|F8 casse 1|F9 artefacts 2
+Grocery_and_Gourmet_Food;hasCategory;2230597;996;634;0.6669;0.4243;0.0;0.0;0.1325;0.0004;56;11;0;0;F1 ouverte
+Grocery_and_Gourmet_Food;hasMainCategory;595161;35;28;0.0454;0.0357;0.0;0.0;0.0571;0.0001;28;14;0;0;F6 separateurs 12
+Grocery_and_Gourmet_Food;hasBrand;523083;26252;22021;36.2975;30.4474;0.0;0.0;0.0001;0.0502;50;11;0;0;F1 ouverte|F6 separateurs 866|F8 casse 1|F9 artefacts 2
 Grocery_and_Gourmet_Food;hasPriceRange;224291;6;6;0.0127;0.0120;0.0;0.0;0.0000;0.0000;7;5;0;0;
 Grocery_and_Gourmet_Food;hasPackSize;185676;5;8;0.0116;0.0175;0.0;0.0;0.0000;0.0000;10;8;0;0;
 Grocery_and_Gourmet_Food;hasVolumeCategory;166850;15;13;0.0367;0.0322;0.0;0.0;0.0000;0.0001;16;14;0;0;
@@ -434,8 +434,8 @@ Grocery_and_Gourmet_Food;hasBatteryRequirement;8;1;0;0.3536;0.0382;0.0;0.0;0.000
 Grocery_and_Gourmet_Food;hasLoadCategory;7;5;1;1.8898;0.2015;0.0;0.0;0.6000;0.7143;16;15;0;0;
 Grocery_and_Gourmet_Food;hasBatteryInclusion;6;1;0;0.4082;0.0526;0.0;0.0;0.0000;0.1667;18;18;0;0;
 Grocery_and_Gourmet_Food;hasBladeLengthCategory;1;1;1;1.0000;0.7636;0.0;0.0;1.0000;1.0000;15;15;0;0;
-Handmade_Products;hasCategory;608169;389;343;0.4988;0.4392;0.0;0.0;0.0617;0.0006;43;9;0;0;F1 ouverte
-Handmade_Products;hasMainCategory;164791;10;15;0.0246;0.0372;0.0;0.0;0.2000;0.0001;22;14;0;0;F6 separateurs 2
+Handmade_Products;hasCategory;608169;389;331;0.4988;0.4243;0.0;0.0;0.0617;0.0006;43;9;0;0;F1 ouverte
+Handmade_Products;hasMainCategory;164791;10;15;0.0246;0.0367;0.0;0.0;0.2000;0.0001;22;14;0;0;F6 separateurs 2
 Handmade_Products;hasTargetAudience;117547;12;12;0.0350;0.0342;0.0;0.0;0.0000;0.0001;7;4;0;0;
 Handmade_Products;hasBrand;113037;5926;11630;17.6259;34.5910;0.0;0.0;0.0000;0.0524;49;15;0;0;F1 ouverte|F6 separateurs 196
 Handmade_Products;hasPriceRange;97640;6;4;0.0192;0.0120;0.0;0.0;0.0000;0.0001;7;5;0;0;
@@ -453,9 +453,9 @@ Handmade_Products;hasItemForm;4;4;5;2.0000;2.3346;0.0;0.0;1.0000;1.0000;19;6;0;0
 Handmade_Products;hasReusability;2;1;0;0.7071;0.1341;0.0;0.0;0.0000;0.5000;10;10;0;0;
 Handmade_Products;hasCapacityCategory;1;1;0;1.0000;0.1116;0.0;0.0;1.0000;1.0000;10;10;0;0;
 Handmade_Products;hasAvailabilityStatus;1;1;0;1.0000;0.0173;0.0;0.0;1.0000;1.0000;12;12;0;0;
-Health_and_Household;hasCategory;2914023;766;750;0.4487;0.4392;0.0;0.0;0.0744;0.0003;88;12;0;0;F1 ouverte
-Health_and_Household;hasMainCategory;727441;39;31;0.0457;0.0366;0.0;0.0;0.0256;0.0001;28;14;0;0;F6 separateurs 13
-Health_and_Household;hasBrand;669981;42736;24925;52.2111;30.4511;0.0;0.0;0.0000;0.0638;50;8;0;0;F1 ouverte|F6 separateurs 571|F9 artefacts 1
+Health_and_Household;hasCategory;2914023;766;724;0.4487;0.4243;0.0;0.0;0.0744;0.0003;88;12;0;0;F1 ouverte
+Health_and_Household;hasMainCategory;727441;39;30;0.0457;0.0357;0.0;0.0;0.0256;0.0001;28;14;0;0;F6 separateurs 13
+Health_and_Household;hasBrand;669981;42736;24922;52.2111;30.4474;0.0;0.0;0.0000;0.0638;50;8;0;0;F1 ouverte|F6 separateurs 571|F9 artefacts 1
 Health_and_Household;hasPriceRange;331102;6;7;0.0104;0.0127;0.0;0.0;0.0000;0.0000;7;5;0;0;
 Health_and_Household;hasSpecialFeature;327454;2837;1617;4.9577;2.8265;0.0;0.0;0.0162;0.0087;40;11;0;0;F1 ouverte|F9 artefacts 1
 Health_and_Household;hasMaterial;311123;5118;3132;9.1756;5.6143;0.0;0.0;0.6340;0.0165;30;12;0;0;F1 ouverte|F3 hapax 63%|F9 artefacts 4
@@ -468,7 +468,7 @@ Health_and_Household;hasDosageForm;199289;550;472;1.2320;1.0567;0.0;0.0;0.0000;0
 Health_and_Household;hasColor;188914;694;634;1.5967;1.4584;0.0;0.0;0.0000;0.0037;25;7;0;0;F1 ouverte|F7 numeriques 40
 Health_and_Household;hasAgeRange;159633;8;22;0.0200;0.0553;0.0;0.0;0.0000;0.0001;10;7;0;0;
 Health_and_Household;hasStyle;117349;881;665;2.5718;1.9423;0.0;0.0;0.0057;0.0075;29;7;0;0;F1 ouverte|F7 numeriques 50
-Health_and_Household;hasScent;106207;2500;1043;7.6712;3.2018;0.0;0.0;0.0000;0.0235;30;12;0;0;F1 ouverte|F6 separateurs 193
+Health_and_Household;hasScent;106207;2500;1043;7.6712;3.2009;0.0;0.0;0.0000;0.0235;30;12;0;0;F1 ouverte|F6 separateurs 193
 Health_and_Household;hasUse;78245;492;391;1.7589;1.3989;0.0;0.0;0.0061;0.0063;469;11;0;0;F1 ouverte|F5 longues 7|F6 separateurs 32
 Health_and_Household;hasFlavor;69596;768;400;2.9112;1.5156;0.0;0.0;0.0130;0.0110;29;11;0;0;F1 ouverte|F6 separateurs 12
 Health_and_Household;hasCountryOfOrigin;62504;72;57;0.2880;0.2286;0.0;0.0;0.0000;0.0012;20;7;0;0;F1 ouverte|F6 separateurs 1
@@ -481,7 +481,7 @@ Health_and_Household;hasCareInstruction;23574;26;36;0.1693;0.2313;0.0;0.0;0.0385
 Health_and_Household;hasIncludedComponent;16108;139;108;1.0952;0.8536;0.0;0.0;0.0000;0.0086;26;8;0;0;F1 ouverte
 Health_and_Household;hasClosureType;15078;76;58;0.6189;0.4717;0.0;0.0;0.0000;0.0050;29;8;0;0;F1 ouverte
 Health_and_Household;hasReusability;12997;64;15;0.5614;0.1341;0.0;0.0;0.4062;0.0049;43;19;0;0;F1 ouverte|F6 separateurs 4
-Health_and_Household;hasSkinType;8369;94;195;1.0275;2.1321;0.0;0.0;0.6277;0.0112;53;8;0;0;F1 ouverte|F3 hapax 63%|F6 separateurs 2
+Health_and_Household;hasSkinType;8369;94;195;1.0275;2.1314;0.0;0.0;0.6277;0.0112;53;8;0;0;F1 ouverte|F3 hapax 63%|F6 separateurs 2
 Health_and_Household;hasFinish;5972;79;59;1.0223;0.7625;0.0;0.0;0.0000;0.0132;19;7;0;0;F1 ouverte|F6 separateurs 1
 Health_and_Household;hasAvailabilityStatus;5130;1;1;0.0140;0.0192;0.0;0.0;0.0000;0.0002;12;12;0;0;
 Health_and_Household;hasLoadCategory;3885;12;18;0.1925;0.2947;0.0;0.0;0.0000;0.0031;17;15;0;0;
@@ -489,7 +489,7 @@ Health_and_Household;hasMountingType;2702;45;32;0.8657;0.6096;0.0;0.0;0.0000;0.0
 Health_and_Household;hasBatteryRequirement;1134;1;2;0.0297;0.0481;0.0;0.0;0.0000;0.0009;18;18;0;0;
 Health_and_Household;hasBatteryInclusion;634;1;1;0.0397;0.0564;0.0;0.0;0.0000;0.0016;18;18;0;0;
 Health_and_Household;hasBladeLengthCategory;171;8;12;0.6118;0.9193;0.0;0.0;0.1250;0.0468;17;12;0;0;
-Health_and_Personal_Care;hasMainCategory;60264;1;9;0.0041;0.0372;0.0;0.0;0.0000;0.0000;22;22;0;0;F6 separateurs 1
+Health_and_Personal_Care;hasMainCategory;60264;1;9;0.0041;0.0367;0.0;0.0;0.0000;0.0000;22;22;0;0;F6 separateurs 1
 Health_and_Personal_Care;hasBrand;28411;4327;5831;25.6711;34.5910;0.0;0.0;0.0000;0.1523;45;8;0;0;F1 ouverte|F6 separateurs 53
 Health_and_Personal_Care;hasTargetAudience;19852;12;5;0.0852;0.0342;0.0;0.0;0.0000;0.0006;7;4;0;0;
 Health_and_Personal_Care;hasPackSize;19149;5;2;0.0361;0.0167;0.0;0.0;0.0000;0.0003;10;8;0;0;
@@ -505,7 +505,7 @@ Health_and_Personal_Care;hasStyle;5233;113;158;1.5621;2.1806;0.0;0.0;0.0000;0.02
 Health_and_Personal_Care;hasColor;3929;20;98;0.3191;1.5562;0.0;0.0;0.0000;0.0051;15;5;0;0;
 Health_and_Personal_Care;hasScent;3831;166;475;2.6820;7.6712;0.0;0.0;0.0000;0.0433;24;9;0;0;F1 ouverte|F6 separateurs 12
 Health_and_Personal_Care;hasPowerSource;3088;8;15;0.1440;0.2749;0.0;0.0;0.0000;0.0026;15;10;0;0;
-Health_and_Personal_Care;hasSkinType;2557;59;108;1.1668;2.1321;0.0;0.0;0.4576;0.0231;43;8;0;0;
+Health_and_Personal_Care;hasSkinType;2557;59;108;1.1668;2.1314;0.0;0.0;0.4576;0.0231;43;8;0;0;
 Health_and_Personal_Care;hasUse;2433;69;87;1.3989;1.7589;0.0;0.0;0.0000;0.0284;52;9;0;0;F1 ouverte
 Health_and_Personal_Care;hasPackaging;2430;23;29;0.4666;0.5872;0.0;0.0;0.0000;0.0095;25;7;0;0;F6 separateurs 3
 Health_and_Personal_Care;hasFlavor;2141;58;135;1.2535;2.9112;0.0;0.0;0.0000;0.0271;19;8;0;0;
@@ -524,9 +524,9 @@ Health_and_Personal_Care;hasLoadCategory;103;11;2;1.0839;0.2015;0.0;0.0;0.0909;0
 Health_and_Personal_Care;hasBatteryRequirement;58;1;0;0.1313;0.0382;0.0;0.0;0.0000;0.0172;18;18;0;0;
 Health_and_Personal_Care;hasBladeLengthCategory;8;3;2;1.0607;0.7636;0.0;0.0;0.6667;0.3750;15;14;0;0;
 Health_and_Personal_Care;hasBatteryInclusion;7;1;0;0.3780;0.0526;0.0;0.0;0.0000;0.1429;18;18;0;0;
-Home_and_Kitchen;hasCategory;13199202;1490;1623;0.4101;0.4467;0.0;0.0;0.2000;0.0001;80;14;0;0;F1 ouverte
-Home_and_Kitchen;hasBrand;3380935;139312;55991;75.7653;30.4511;0.0;0.0;0.0000;0.0412;50;7;0;0;F1 ouverte|F9 artefacts 4
-Home_and_Kitchen;hasMainCategory;3371815;38;68;0.0207;0.0372;0.0;0.0;0.0263;0.0000;28;14;0;0;F6 separateurs 12
+Home_and_Kitchen;hasCategory;13199202;1490;1596;0.4101;0.4392;0.0;0.0;0.2000;0.0001;80;14;0;0;F1 ouverte
+Home_and_Kitchen;hasBrand;3380935;139312;55985;75.7653;30.4474;0.0;0.0;0.0000;0.0412;50;7;0;0;F1 ouverte|F9 artefacts 4
+Home_and_Kitchen;hasMainCategory;3371815;38;67;0.0207;0.0367;0.0;0.0;0.0263;0.0000;28;14;0;0;F6 separateurs 12
 Home_and_Kitchen;hasWeightCategory;3077287;15;66;0.0086;0.0375;0.0;0.0;0.0000;0.0000;16;14;0;0;
 Home_and_Kitchen;hasMaterial;2690293;18519;9209;11.2906;5.6143;0.0;0.0;0.6430;0.0069;30;13;0;0;F1 ouverte|F3 hapax 64%|F9 artefacts 19
 Home_and_Kitchen;hasStyle;2281594;5427;2934;3.5929;1.9423;0.0;0.0;0.0052;0.0024;30;9;0;0;F1 ouverte|F6 separateurs 60|F7 numeriques 301
@@ -561,9 +561,9 @@ Home_and_Kitchen;hasBatteryRequirement;22158;1;7;0.0067;0.0481;0.0;0.0;0.0000;0.
 Home_and_Kitchen;hasAvailabilityStatus;15310;1;2;0.0081;0.0192;0.0;0.0;0.0000;0.0001;12;12;0;0;
 Home_and_Kitchen;hasBladeLengthCategory;12573;8;103;0.0713;0.9193;0.0;12.9;0.0000;0.0006;17;12;0;0;F12 effondrement /13
 Home_and_Kitchen;hasBatteryInclusion;7002;1;5;0.0120;0.0564;0.0;0.0;0.0000;0.0001;18;18;0;0;
-Industrial_and_Scientific;hasCategory;1517794;1745;541;1.4164;0.4392;0.0;0.0;0.0453;0.0011;43;13;0;0;F1 ouverte
-Industrial_and_Scientific;hasMainCategory;407153;34;23;0.0533;0.0366;0.0;0.0;0.0000;0.0001;28;14;0;0;F6 separateurs 12
-Industrial_and_Scientific;hasBrand;363177;20846;18351;34.5910;30.4511;0.0;0.0;0.0000;0.0574;50;8;0;0;F1 ouverte|F6 separateurs 367|F9 artefacts 2
+Industrial_and_Scientific;hasCategory;1517794;1745;523;1.4164;0.4243;0.0;0.0;0.0453;0.0011;43;13;0;0;F1 ouverte
+Industrial_and_Scientific;hasMainCategory;407153;34;23;0.0533;0.0357;0.0;0.0;0.0000;0.0001;28;14;0;0;F6 separateurs 12
+Industrial_and_Scientific;hasBrand;363177;20846;18349;34.5910;30.4474;0.0;0.0;0.0000;0.0574;50;8;0;0;F1 ouverte|F6 separateurs 367|F9 artefacts 2
 Industrial_and_Scientific;hasMaterial;231751;3833;2703;7.9621;5.6143;0.0;0.0;0.6374;0.0165;30;10;0;0;F1 ouverte|F3 hapax 64%|F7 numeriques 520|F9 artefacts 1
 Industrial_and_Scientific;hasPriceRange;222895;6;6;0.0127;0.0120;0.0;0.0;0.0000;0.0000;7;5;0;0;
 Industrial_and_Scientific;hasWeightCategory;175784;15;16;0.0358;0.0375;0.0;0.0;0.0000;0.0001;16;14;0;0;
@@ -599,30 +599,30 @@ Industrial_and_Scientific;hasBatteryInclusion;1117;1;2;0.0299;0.0564;0.0;0.0;0.0
 Industrial_and_Scientific;hasBatteryRequirement;1056;1;2;0.0308;0.0481;0.0;0.0;0.0000;0.0009;18;18;0;0;
 Industrial_and_Scientific;hasAvailabilityStatus;781;1;0;0.0358;0.0173;0.0;0.0;0.0000;0.0013;12;12;0;0;
 Industrial_and_Scientific;hasBladeLengthCategory;570;8;22;0.3351;0.9193;0.0;0.0;0.0000;0.0140;17;12;0;0;
-Kindle_Store;hasCategory;3364673;114;819;0.0621;0.4467;0.0;0.0;0.1140;0.0000;34;9;0;0;F1 ouverte
-Kindle_Store;hasAuthor;1307051;501205;1067304;438.3986;933.5593;0.0;0.0;0.6663;0.3835;80;14;58;67;F1 ouverte|F3 hapax 67%|F9 artefacts 1|F11 troncature 58
-Kindle_Store;hasMainCategory;1158151;3;40;0.0028;0.0372;0.0;13.3;0.0000;0.0000;22;12;0;0;F12 effondrement /13
+Kindle_Store;hasCategory;3364673;114;806;0.0621;0.4392;0.0;0.0;0.1140;0.0000;34;9;0;0;F1 ouverte
+Kindle_Store;hasAuthor;1307051;501205;792243;438.3986;692.9661;0.0;0.0;0.6663;0.3835;80;14;58;67;F1 ouverte|F3 hapax 67%|F9 artefacts 1|F11 troncature 58
+Kindle_Store;hasMainCategory;1158151;3;40;0.0028;0.0367;0.0;13.2;0.0000;0.0000;22;12;0;0;F12 effondrement /13
 Kindle_Store;hasLanguage;1126513;37;784;0.0349;0.7388;0.0;21.2;0.1622;0.0000;17;7;0;0;F12 effondrement /21
-Kindle_Store;hasPublicationYear;1126096;158;413;0.1489;0.3895;0.0;0.0;0.1962;0.0001;4;4;0;0;F1 ouverte
+Kindle_Store;hasPublicationYear;1126096;158;240;0.1489;0.2258;0.0;0.0;0.1962;0.0001;4;4;0;0;F1 ouverte
 Kindle_Store;hasPageRange;1109864;5;3;0.0047;0.0032;0.0;0.0;0.0000;0.0000;7;6;0;0;
 Kindle_Store;hasTextToSpeech;1081275;1;0;0.0010;0.0000;0.0;0.0;0.0000;0.0000;14;14;0;0;
 Kindle_Store;hasFormat;1015783;2;8;0.0020;0.0084;0.0;0.0;0.5000;0.0000;14;10;0;0;
 Kindle_Store;hasWordWise;980065;1;0;0.0010;0.0000;0.0;0.0;0.0000;0.0000;9;9;0;0;
-Kindle_Store;hasPublisher;726790;132436;144298;155.3465;169.2602;0.0;0.0;0.6564;0.1822;60;17;8;25;F1 ouverte|F3 hapax 66%|F6 separateurs 10185|F9 artefacts 549|F11 troncature 8
+Kindle_Store;hasPublisher;726790;132436;107354;155.3465;125.9259;0.0;0.0;0.6564;0.1822;60;17;8;25;F1 ouverte|F3 hapax 66%|F6 separateurs 10185|F9 artefacts 549|F11 troncature 8
 Kindle_Store;hasDeviceUsage;478847;5;0;0.0072;0.0000;0.0;0.0;0.0000;0.0000;50;50;0;0;F6 separateurs 4
 Kindle_Store;hasXRay;157906;1;0;0.0025;0.0000;0.0;0.0;0.0000;0.0000;5;5;0;0;
 Kindle_Store;hasEdition;25420;53;114;0.3324;0.7152;0.0;0.0;0.0000;0.0021;30;27;0;0;F6 separateurs 51
-Magazine_Subscriptions;hasCategory;10079;170;44;1.6933;0.4392;0.0;0.0;0.0824;0.0169;23;8;0;0;F1 ouverte
-Magazine_Subscriptions;hasMainCategory;3390;2;2;0.0344;0.0372;0.0;0.0;0.5000;0.0006;22;14;0;0;
+Magazine_Subscriptions;hasCategory;10079;170;43;1.6933;0.4243;0.0;0.0;0.0824;0.0169;23;8;0;0;F1 ouverte
+Magazine_Subscriptions;hasMainCategory;3390;2;2;0.0344;0.0367;0.0;0.0;0.5000;0.0006;22;14;0;0;
 Magazine_Subscriptions;hasBrand;1971;183;1536;4.1220;34.5910;0.0;0.0;0.0000;0.0928;42;20;0;0;F1 ouverte|F6 separateurs 23
 Magazine_Subscriptions;hasTargetAudience;105;7;0;0.6831;0.0342;0.0;0.0;0.0000;0.0667;5;4;0;0;
 Magazine_Subscriptions;hasWeightCategory;7;4;0;1.5119;0.0362;0.0;0.0;0.7500;0.5714;16;12;0;0;
 Magazine_Subscriptions;hasVolumeCategory;5;4;0;1.7889;0.0322;0.0;0.0;0.7500;0.8000;16;14;0;0;
 Magazine_Subscriptions;hasAvailabilityStatus;1;1;0;1.0000;0.0173;0.0;0.0;1.0000;1.0000;12;12;0;0;
 Magazine_Subscriptions;hasItemForm;1;1;2;1.0000;2.3346;0.0;0.0;1.0000;1.0000;28;28;0;0;F6 separateurs 1
-Movies_and_TV;hasCategory;987520;823;436;0.8282;0.4392;0.0;0.0;0.0644;0.0008;38;9;0;0;F1 ouverte
+Movies_and_TV;hasCategory;987520;823;422;0.8282;0.4243;0.0;0.0;0.0644;0.0008;38;9;0;0;F1 ouverte
 Movies_and_TV;hasActor;876406;192908;0;206.0618;0.0000;0.0;0.0;0.6000;0.2201;80;13;0;0;F1 ouverte|F3 hapax 60%|F8 casse 1079
-Movies_and_TV;hasMainCategory;383346;29;23;0.0468;0.0366;0.0;0.0;0.1034;0.0001;25;13;0;0;F6 separateurs 11
+Movies_and_TV;hasMainCategory;383346;29;22;0.0468;0.0357;0.0;0.0;0.1034;0.0001;25;13;0;0;F6 separateurs 11
 Movies_and_TV;hasLanguage;306669;174;409;0.3142;0.7388;0.0;0.0;0.1954;0.0006;46;7;0;0;F1 ouverte
 Movies_and_TV;hasRuntimeCategory;272606;5;0;0.0096;0.0000;0.0;0.0;0.0000;0.0000;20;13;0;0;
 Movies_and_TV;hasDirector;230993;57508;0;119.6544;0.0000;0.0;0.0;0.5668;0.2490;80;13;1;2;F1 ouverte|F3 hapax 57%|F9 artefacts 1|F11 troncature 1
@@ -633,8 +633,8 @@ Movies_and_TV;hasContributor;169747;76238;0;185.0421;0.0000;0.0;0.0;0.6620;0.449
 Movies_and_TV;hasProducer;158239;61635;0;154.9425;0.0000;0.0;0.0;0.6563;0.3895;82;14;0;0;F1 ouverte|F3 hapax 66%|F6 separateurs 1381
 Movies_and_TV;hasAudioFormat;126975;159;0;0.4462;0.0000;0.0;0.0;0.2013;0.0013;37;12;0;0;F1 ouverte
 Movies_and_TV;hasWriter;103701;32161;0;99.8707;0.0000;0.0;0.0;0.5407;0.3101;79;13;0;0;F1 ouverte|F3 hapax 54%|F9 artefacts 1
-Musical_Instruments;hasCategory;757333;387;384;0.4447;0.4412;0.0;0.0;0.0258;0.0005;52;12;0;0;F1 ouverte
-Musical_Instruments;hasMainCategory;210074;34;17;0.0742;0.0366;0.0;0.0;0.0000;0.0002;28;14;0;0;F6 separateurs 12
+Musical_Instruments;hasCategory;757333;387;369;0.4447;0.4243;0.0;0.0;0.0258;0.0005;52;12;0;0;F1 ouverte
+Musical_Instruments;hasMainCategory;210074;34;16;0.0742;0.0357;0.0;0.0;0.0000;0.0002;28;14;0;0;F6 separateurs 12
 Musical_Instruments;hasBrand;187415;7915;14975;18.2831;34.5910;0.0;0.0;0.0000;0.0422;46;8;0;0;F1 ouverte
 Musical_Instruments;hasWeightCategory;176669;15;16;0.0357;0.0375;0.0;0.0;0.0000;0.0001;16;14;0;0;
 Musical_Instruments;hasVolumeCategory;110039;15;11;0.0452;0.0322;0.0;0.0;0.0000;0.0001;16;14;0;0;
@@ -672,9 +672,9 @@ Musical_Instruments;hasBatteryInclusion;363;1;1;0.0525;0.0564;0.0;0.0;0.0000;0.0
 Musical_Instruments;hasCapacityCategory;345;10;2;0.5384;0.1116;0.0;0.0;0.0000;0.0290;18;14;0;0;
 Musical_Instruments;hasBatteryRequirement;219;1;1;0.0676;0.0382;0.0;0.0;0.0000;0.0046;18;18;0;0;
 Musical_Instruments;hasBladeLengthCategory;11;5;3;1.5076;0.7636;0.0;0.0;0.4000;0.4545;17;14;0;0;
-Office_Products;hasCategory;2932684;356;765;0.2079;0.4467;0.0;0.0;0.1067;0.0001;67;14;0;0;F1 ouverte
-Office_Products;hasMainCategory;683222;37;30;0.0448;0.0366;0.0;0.0;0.0270;0.0001;28;14;0;0;F6 separateurs 12
-Office_Products;hasBrand;613156;29951;23845;38.2495;30.4511;0.0;0.0;0.0011;0.0488;50;8;0;0;F1 ouverte|F6 separateurs 375
+Office_Products;hasCategory;2932684;356;752;0.2079;0.4392;0.0;0.0;0.1067;0.0001;67;14;0;0;F1 ouverte
+Office_Products;hasMainCategory;683222;37;30;0.0448;0.0357;0.0;0.0;0.0270;0.0001;28;14;0;0;F6 separateurs 12
+Office_Products;hasBrand;613156;29951;23842;38.2495;30.4474;0.0;0.0;0.0011;0.0488;50;8;0;0;F1 ouverte|F6 separateurs 375
 Office_Products;hasWeightCategory;590147;15;29;0.0195;0.0375;0.0;0.0;0.0000;0.0000;16;14;0;0;
 Office_Products;hasMaterial;423677;6459;3654;9.9231;5.6143;0.0;0.0;0.7034;0.0152;30;9;0;0;F1 ouverte|F3 hapax 70%|F7 numeriques 1956|F9 artefacts 2
 Office_Products;hasColor;393414;1713;915;2.7311;1.4584;0.0;0.0;0.0023;0.0044;30;8;0;0;F1 ouverte|F7 numeriques 217
@@ -709,9 +709,9 @@ Office_Products;hasCapacityCategory;3446;10;7;0.1704;0.1116;0.0;0.0;0.0000;0.002
 Office_Products;hasBatteryInclusion;278;1;1;0.0600;0.0526;0.0;0.0;0.0000;0.0036;18;18;0;0;
 Office_Products;hasBatteryRequirement;276;1;1;0.0602;0.0382;0.0;0.0;0.0000;0.0036;18;18;0;0;
 Office_Products;hasBladeLengthCategory;35;8;5;1.3522;0.7636;0.0;0.0;0.2500;0.2286;17;12;0;0;
-Patio_Lawn_and_Garden;hasCategory;3287820;689;810;0.3800;0.4467;0.0;0.0;0.1611;0.0002;58;13;0;0;F1 ouverte
-Patio_Lawn_and_Garden;hasMainCategory;781946;34;32;0.0384;0.0366;0.0;0.0;0.0000;0.0000;28;14;0;0;F6 separateurs 12
-Patio_Lawn_and_Garden;hasBrand;736820;39542;26139;46.0657;30.4511;0.0;0.0;0.0000;0.0537;50;8;0;0;F1 ouverte|F6 separateurs 454|F9 artefacts 6
+Patio_Lawn_and_Garden;hasCategory;3287820;689;796;0.3800;0.4392;0.0;0.0;0.1611;0.0002;58;13;0;0;F1 ouverte
+Patio_Lawn_and_Garden;hasMainCategory;781946;34;32;0.0384;0.0357;0.0;0.0;0.0000;0.0000;28;14;0;0;F6 separateurs 12
+Patio_Lawn_and_Garden;hasBrand;736820;39542;26136;46.0657;30.4474;0.0;0.0;0.0000;0.0537;50;8;0;0;F1 ouverte|F6 separateurs 454|F9 artefacts 6
 Patio_Lawn_and_Garden;hasWeightCategory;640922;15;30;0.0187;0.0375;0.0;0.0;0.0000;0.0000;16;14;0;0;
 Patio_Lawn_and_Garden;hasMaterial;480740;4661;3893;6.7224;5.6143;0.0;0.0;0.6494;0.0097;30;11;0;0;F1 ouverte|F3 hapax 65%|F7 numeriques 234|F9 artefacts 4
 Patio_Lawn_and_Garden;hasPriceRange;367786;6;8;0.0099;0.0127;0.0;0.0;0.0000;0.0000;7;5;0;0;
@@ -750,9 +750,9 @@ Patio_Lawn_and_Garden;hasBatteryRequirement;3984;1;3;0.0158;0.0481;0.0;0.0;0.000
 Patio_Lawn_and_Garden;hasBatteryInclusion;2552;1;3;0.0198;0.0564;0.0;0.0;0.0000;0.0004;18;18;0;0;
 Patio_Lawn_and_Garden;hasBladeLengthCategory;2498;8;46;0.1601;0.9193;0.0;0.0;0.0000;0.0032;17;12;0;0;
 Patio_Lawn_and_Garden;hasAvailabilityStatus;2265;1;1;0.0210;0.0173;0.0;0.0;0.0000;0.0004;12;12;0;0;
-Pet_Supplies;hasCategory;1620935;520;569;0.4084;0.4467;0.0;0.0;0.1135;0.0003;50;12;0;0;F1 ouverte
-Pet_Supplies;hasMainCategory;461884;36;25;0.0530;0.0366;0.0;0.0;0.0556;0.0001;28;14;0;0;F6 separateurs 12
-Pet_Supplies;hasBrand;428427;25293;19932;38.6422;30.4511;0.0;0.0;0.0000;0.0590;50;8;0;0;F1 ouverte|F6 separateurs 446
+Pet_Supplies;hasCategory;1620935;520;559;0.4084;0.4392;0.0;0.0;0.1135;0.0003;50;12;0;0;F1 ouverte
+Pet_Supplies;hasMainCategory;461884;36;24;0.0530;0.0357;0.0;0.0;0.0556;0.0001;28;14;0;0;F6 separateurs 12
+Pet_Supplies;hasBrand;428427;25293;19929;38.6422;30.4474;0.0;0.0;0.0000;0.0590;50;8;0;0;F1 ouverte|F6 separateurs 446
 Pet_Supplies;hasTargetAudience;248455;12;17;0.0241;0.0350;0.0;0.0;0.0000;0.0000;7;4;0;0;
 Pet_Supplies;hasMaterial;229839;2706;2692;5.6444;5.6143;0.0;0.0;0.5972;0.0118;30;12;0;0;F1 ouverte|F3 hapax 60%|F9 artefacts 7
 Pet_Supplies;hasVolumeCategory;216846;15;17;0.0322;0.0367;0.0;0.0;0.0000;0.0001;16;14;0;0;
@@ -783,17 +783,17 @@ Pet_Supplies;hasBatteryRequirement;328;1;1;0.0552;0.0382;0.0;0.0;0.0000;0.0030;1
 Pet_Supplies;hasBatteryInclusion;198;1;1;0.0711;0.0526;0.0;0.0;0.0000;0.0051;18;18;0;0;
 Pet_Supplies;hasBladeLengthCategory;36;7;5;1.1667;0.7636;0.0;0.0;0.1429;0.1944;17;11;0;0;
 Software;hasApplicationPermission;257136;165;0;0.3254;0.0000;0.0;0.0;0.0545;0.0006;40;22;0;0;F1 ouverte|F6 separateurs 2
-Software;hasMainCategory;87478;8;11;0.0270;0.0372;0.0;0.0;0.3750;0.0001;20;11;0;0;F6 separateurs 2
+Software;hasMainCategory;87478;8;11;0.0270;0.0367;0.0;0.0;0.3750;0.0001;20;11;0;0;F6 separateurs 2
 Software;hasPriceRange;70982;6;3;0.0225;0.0120;0.0;0.0;0.0000;0.0001;7;5;0;0;
 Software;hasReleaseYear;68935;20;43;0.0762;0.1643;0.0;0.0;0.0500;0.0003;4;4;0;0;
 Software;hasMinimumOS;68674;32;0;0.1221;0.0000;0.0;0.0;0.0000;0.0005;37;11;0;0;
 Software;hasSize;67556;6624;9988;25.4852;38.4287;0.0;0.0;0.6123;0.0981;14;7;0;0;F1 ouverte|F3 hapax 61%
 Software;hasBrand;60488;5836;8507;23.7291;34.5910;0.0;0.0;0.0000;0.0965;49;12;0;0;F1 ouverte|F6 separateurs 305|F9 artefacts 4
-Software;hasCategory;48871;293;97;1.3254;0.4392;0.0;0.0;0.0785;0.0060;60;11;0;0;F1 ouverte
+Software;hasCategory;48871;293;94;1.3254;0.4243;0.0;0.0;0.0785;0.0060;60;11;0;0;F1 ouverte
 Software;hasDeveloper;42947;5001;0;24.1318;0.0000;0.0;0.0;0.0000;0.1164;49;12;0;0;F1 ouverte|F6 separateurs 243|F9 artefacts 4
 Software;hasTargetAudience;5432;12;3;0.1628;0.0342;0.0;0.0;0.0000;0.0022;7;4;0;0;
 Software;hasVolumeCategory;4362;15;2;0.2271;0.0322;0.0;0.0;0.0000;0.0034;16;14;0;0;
-Software;hasLanguage;3710;45;39;0.7388;0.6437;0.0;0.0;0.5556;0.0121;68;16;0;0;F3 hapax 56%|F6 separateurs 34
+Software;hasLanguage;3710;45;31;0.7388;0.5151;0.0;0.0;0.5556;0.0121;68;16;0;0;F3 hapax 56%|F6 separateurs 34
 Software;hasAvailabilityStatus;3337;1;1;0.0173;0.0192;0.0;0.0;0.0000;0.0003;12;12;0;0;
 Software;hasAgeRange;1519;8;2;0.2053;0.0514;0.0;0.0;0.0000;0.0053;10;7;0;0;
 Software;hasWeightCategory;645;13;1;0.5119;0.0362;0.0;0.0;0.0769;0.0202;16;14;0;0;
@@ -802,9 +802,9 @@ Software;hasMaterial;8;7;16;2.4749;5.6364;0.0;0.0;0.8571;0.8750;14;6;0;0;
 Software;hasPackSize;7;1;0;0.3780;0.0167;0.0;0.0;0.0000;0.1429;6;6;0;0;
 Software;hasItemForm;4;1;5;0.5000;2.3346;0.0;0.0;0.0000;0.2500;6;6;0;0;
 Software;hasReusability;1;1;0;1.0000;0.1341;0.0;0.0;1.0000;1.0000;10;10;0;0;
-Sports_and_Outdoors;hasCategory;5576077;1089;1037;0.4612;0.4392;0.0;0.0;0.1846;0.0002;62;14;0;0;F1 ouverte
-Sports_and_Outdoors;hasBrand;1429538;54723;36408;45.7691;30.4511;0.0;0.0;0.0000;0.0383;50;8;0;0;F1 ouverte|F9 artefacts 5
-Sports_and_Outdoors;hasMainCategory;1336770;41;43;0.0355;0.0372;0.0;0.0;0.0000;0.0000;28;14;0;0;F6 separateurs 13
+Sports_and_Outdoors;hasCategory;5576077;1089;1002;0.4612;0.4243;0.0;0.0;0.1846;0.0002;62;14;0;0;F1 ouverte
+Sports_and_Outdoors;hasBrand;1429538;54723;36404;45.7691;30.4474;0.0;0.0;0.0000;0.0383;50;8;0;0;F1 ouverte|F9 artefacts 5
+Sports_and_Outdoors;hasMainCategory;1336770;41;42;0.0355;0.0367;0.0;0.0;0.0000;0.0000;28;14;0;0;F6 separateurs 13
 Sports_and_Outdoors;hasWeightCategory;1079431;15;39;0.0144;0.0375;0.0;0.0;0.0000;0.0000;16;14;0;0;
 Sports_and_Outdoors;hasTargetAudience;1019423;12;35;0.0119;0.0350;0.0;0.0;0.0000;0.0000;7;4;0;0;
 Sports_and_Outdoors;hasColor;841023;3118;1337;3.3999;1.4584;0.0;0.0;0.0019;0.0037;30;8;0;0;F1 ouverte|F7 numeriques 246
@@ -850,7 +850,7 @@ Sports_and_Outdoors;hasUsage;3347;407;0;7.0350;0.0000;0.0;0.0;0.7592;0.1216;891;
 Sports_and_Outdoors;hasBatteryInclusion;2443;1;3;0.0202;0.0564;0.0;0.0;0.0000;0.0004;18;18;0;0;
 Sports_and_Outdoors;hasBatteryRequirement;2027;1;2;0.0222;0.0481;0.0;0.0;0.0000;0.0005;18;18;0;0;
 Sports_and_Outdoors;hasUvProtection;87;2;0;0.2144;0.0000;0.0;0.0;0.0000;0.0230;3;2;0;0;
-Subscription_Boxes;hasMainCategory;640;1;1;0.0395;0.0366;0.0;0.0;0.0000;0.0016;18;18;0;0;
+Subscription_Boxes;hasMainCategory;640;1;1;0.0395;0.0357;0.0;0.0;0.0000;0.0016;18;18;0;0;
 Subscription_Boxes;hasBrand;269;41;567;2.4998;34.5910;0.0;0.0;0.0000;0.1524;46;11;0;0;F6 separateurs 1
 Subscription_Boxes;hasTargetAudience;193;11;0;0.7918;0.0342;0.0;0.0;0.1818;0.0570;7;4;0;0;
 Subscription_Boxes;hasPackSize;26;3;0;0.5883;0.0167;0.0;0.0;0.0000;0.1154;10;8;0;0;
@@ -862,9 +862,9 @@ Subscription_Boxes;hasVolumeCategory;5;1;0;0.4472;0.0322;0.0;0.0;0.0000;0.2000;1
 Subscription_Boxes;hasItemForm;4;3;5;1.5000;2.3346;0.0;0.0;0.6667;0.7500;6;5;0;0;
 Subscription_Boxes;hasCapacityCategory;2;2;0;1.4142;0.1116;0.0;0.0;1.0000;1.0000;16;14;0;0;
 Subscription_Boxes;hasAgeRange;2;1;0;0.7071;0.0514;0.0;0.0;0.0000;0.5000;10;10;0;0;
-Tools_and_Home_Improvement;hasCategory;5243249;950;1023;0.4149;0.4467;0.0;0.0;0.0758;0.0002;45;12;0;0;F1 ouverte
-Tools_and_Home_Improvement;hasMainCategory;1441464;37;45;0.0308;0.0372;0.0;0.0;0.0270;0.0000;28;14;0;0;F6 separateurs 12
-Tools_and_Home_Improvement;hasBrand;1316820;63521;34943;55.3547;30.4511;0.0;0.0;0.0000;0.0482;50;7;0;0;F1 ouverte|F6 separateurs 636|F9 artefacts 1
+Tools_and_Home_Improvement;hasCategory;5243249;950;1006;0.4149;0.4392;0.0;0.0;0.0758;0.0002;45;12;0;0;F1 ouverte
+Tools_and_Home_Improvement;hasMainCategory;1441464;37;44;0.0308;0.0367;0.0;0.0;0.0270;0.0000;28;14;0;0;F6 separateurs 12
+Tools_and_Home_Improvement;hasBrand;1316820;63521;34939;55.3547;30.4474;0.0;0.0;0.0000;0.0482;50;7;0;0;F1 ouverte|F6 separateurs 636|F9 artefacts 1
 Tools_and_Home_Improvement;hasWeightCategory;1189076;15;41;0.0138;0.0375;0.0;0.0;0.0000;0.0000;16;14;0;0;
 Tools_and_Home_Improvement;hasMaterial;1069490;10155;5806;9.8195;5.6143;0.0;0.0;0.6484;0.0095;30;12;0;0;F1 ouverte|F3 hapax 65%|F7 numeriques 832|F9 artefacts 23
 Tools_and_Home_Improvement;hasColor;833350;2772;1331;3.0365;1.4584;0.0;0.0;0.0011;0.0033;30;10;0;0;F1 ouverte|F7 numeriques 349
@@ -902,9 +902,9 @@ Tools_and_Home_Improvement;hasCapacityCategory;18537;10;18;0.0734;0.1311;0.0;0.0
 Tools_and_Home_Improvement;hasLoadCategory;17649;12;39;0.0903;0.2947;0.0;0.0;0.0000;0.0007;17;15;0;0;
 Tools_and_Home_Improvement;hasAvailabilityStatus;12364;1;2;0.0090;0.0192;0.0;0.0;0.0000;0.0001;12;12;0;0;
 Tools_and_Home_Improvement;hasBladeLengthCategory;11694;8;99;0.0740;0.9193;0.0;12.4;0.0000;0.0007;17;12;0;0;F12 effondrement /12
-Toys_and_Games;hasCategory;2622490;839;711;0.5181;0.4392;0.0;0.0;0.1514;0.0003;42;12;0;0;F1 ouverte
-Toys_and_Games;hasMainCategory;868914;38;34;0.0408;0.0366;0.0;0.0;0.0526;0.0000;28;14;0;0;F6 separateurs 13
-Toys_and_Games;hasBrand;795909;34066;27167;38.1847;30.4511;0.0;0.0;0.0000;0.0428;50;8;0;0;F1 ouverte|F6 separateurs 526|F8 casse 1|F9 artefacts 4
+Toys_and_Games;hasCategory;2622490;839;687;0.5181;0.4243;0.0;0.0;0.1514;0.0003;42;12;0;0;F1 ouverte
+Toys_and_Games;hasMainCategory;868914;38;33;0.0408;0.0357;0.0;0.0;0.0526;0.0000;28;14;0;0;F6 separateurs 13
+Toys_and_Games;hasBrand;795909;34066;27163;38.1847;30.4474;0.0;0.0;0.0000;0.0428;50;8;0;0;F1 ouverte|F6 separateurs 526|F8 casse 1|F9 artefacts 4
 Toys_and_Games;hasWeightCategory;769455;15;33;0.0171;0.0375;0.0;0.0;0.0000;0.0000;16;14;0;0;
 Toys_and_Games;hasAgeRange;611557;8;43;0.0102;0.0553;0.0;0.0;0.0000;0.0000;10;7;0;0;
 Toys_and_Games;hasVolumeCategory;492350;15;26;0.0214;0.0367;0.0;0.0;0.0000;0.0000;16;14;0;0;
@@ -924,7 +924,7 @@ Toys_and_Games;hasIncludedComponent;34386;214;158;1.1540;0.8536;0.0;0.0;0.0000;0
 Toys_and_Games;hasPlayerCount;25706;5;0;0.0312;0.0000;0.0;0.0;0.0000;0.0002;11;10;0;0;
 Toys_and_Games;hasPuzzleType;23841;12;0;0.0777;0.0000;0.0;0.0;0.0000;0.0005;24;8;0;0;
 Toys_and_Games;hasSafetyWarning;20428;6;0;0.0420;0.0000;0.0;0.0;0.0000;0.0003;36;24;0;0;
-Toys_and_Games;hasLanguage;17608;319;85;2.4040;0.6437;0.0;0.0;0.6301;0.0181;92;35;0;0;F1 ouverte|F3 hapax 63%|F6 separateurs 284
+Toys_and_Games;hasLanguage;17608;319;68;2.4040;0.5151;0.0;0.0;0.6301;0.0181;92;35;0;0;F1 ouverte|F3 hapax 63%|F6 separateurs 284
 Toys_and_Games;hasAvailabilityStatus;16388;1;2;0.0078;0.0192;0.0;0.0;0.0000;0.0001;12;12;0;0;
 Toys_and_Games;hasEducationalObjective;15869;74;0;0.5874;0.0000;0.0;0.0;0.0135;0.0047;30;13;0;0;F1 ouverte|F6 separateurs 4
 Toys_and_Games;hasReusability;14581;13;19;0.1077;0.1553;0.0;0.0;0.6923;0.0009;24;9;0;0;
@@ -939,9 +939,9 @@ Toys_and_Games;hasCapacityCategory;3175;10;6;0.1775;0.1116;0.0;0.0;0.0000;0.0031
 Toys_and_Games;hasBatteryInclusion;3094;1;3;0.0180;0.0564;0.0;0.0;0.0000;0.0003;18;18;0;0;
 Toys_and_Games;hasBatteryRequirement;1844;1;2;0.0233;0.0481;0.0;0.0;0.0000;0.0005;18;18;0;0;
 Toys_and_Games;hasBladeLengthCategory;123;7;10;0.6312;0.9193;0.0;0.0;0.0000;0.0569;17;14;0;0;
-Video_Games;hasCategory;316215;165;251;0.2934;0.4467;0.0;0.0;0.1394;0.0005;67;13;0;0;F1 ouverte
+Video_Games;hasCategory;316215;165;247;0.2934;0.4392;0.0;0.0;0.1394;0.0005;67;13;0;0;F1 ouverte
 Video_Games;hasReleaseYear;129200;53;46;0.1474;0.1287;0.0;0.0;0.1132;0.0004;4;4;0;0;
-Video_Games;hasMainCategory;126076;34;13;0.0958;0.0366;0.0;0.0;0.0588;0.0003;28;14;0;0;F6 separateurs 12
+Video_Games;hasMainCategory;126076;34;13;0.0958;0.0357;0.0;0.0;0.0588;0.0003;28;14;0;0;F6 separateurs 12
 Video_Games;hasBrand;116103;5394;11787;15.8303;34.5910;0.0;0.0;0.0000;0.0465;50;7;0;0;F1 ouverte|F6 separateurs 63
 Video_Games;hasWeightCategory;110298;15;12;0.0452;0.0362;0.0;0.0;0.0000;0.0001;16;14;0;0;
 Video_Games;hasItemType;75362;46;0;0.1676;0.0000;0.0;0.0;0.0000;0.0006;24;10;0;0;F6 separateurs 1
@@ -956,7 +956,7 @@ Video_Games;hasAvailabilityStatus;11824;1;2;0.0092;0.0192;0.0;0.0;0.0000;0.0001;
 Video_Games;hasMaterial;11440;221;603;2.0662;5.6364;0.0;0.0;0.5882;0.0193;28;7;0;0;F1 ouverte|F3 hapax 59%|F9 artefacts 1
 Video_Games;hasCountryOfOrigin;8308;15;23;0.1646;0.2550;0.0;0.0;0.0000;0.0018;18;7;0;0;F6 separateurs 1
 Video_Games;hasTargetAudience;7176;12;3;0.1417;0.0342;0.0;0.0;0.0000;0.0017;7;4;0;0;
-Video_Games;hasLanguage;6967;142;54;1.7012;0.6437;0.0;0.0;0.6549;0.0204;183;32;0;0;F1 ouverte|F3 hapax 65%|F5 longues 16|F6 separateurs 119
+Video_Games;hasLanguage;6967;142;43;1.7012;0.5151;0.0;0.0;0.6549;0.0204;183;32;0;0;F1 ouverte|F3 hapax 65%|F5 longues 16|F6 separateurs 119
 Video_Games;hasStyle;6897;121;181;1.4570;2.1806;0.0;0.0;0.0083;0.0175;26;7;0;0;F1 ouverte
 Video_Games;hasPackSize;6505;5;1;0.0620;0.0167;0.0;0.0;0.0000;0.0008;10;8;0;0;
 Video_Games;hasFormFactor;6075;22;39;0.2823;0.4948;0.0;0.0;0.0000;0.0036;14;6;0;0;F6 separateurs 1
