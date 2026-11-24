@@ -4,9 +4,9 @@
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 3 287 820 | 689 | 810 | 16% | 0.00 | F1 ouverte |
+| `hasCategory` | 3 287 820 | 689 | 796 | 16% | 0.00 | F1 ouverte |
 | `hasMainCategory` | 781 946 | 34 | 32 | 0% | 0.00 | F6 separateurs 12 |
-| `hasBrand` | 736 820 | 39 542 | 26139 | 0% | 0.05 | F1 ouverte, F6 separateurs 454, F9 artefacts 6 |
+| `hasBrand` | 736 820 | 39 542 | 26136 | 0% | 0.05 | F1 ouverte, F6 separateurs 454, F9 artefacts 6 |
 | `hasWeightCategory` | 640 922 | 15 | 30 | 0% | 0.00 | — |
 | `hasMaterial` | 480 740 | 4 661 | 3893 | 65% | 0.01 | F1 ouverte, F3 hapax 65%, F7 numeriques 234, F9 artefacts 4 |
 | `hasPriceRange` | 367 786 | 6 | 8 | 0% | 0.00 | — |
@@ -63,8 +63,8 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasFinish` ↔ `hasItemForm` | 9 | `Copper`, `Cream`, `Crystal`, `Oil`, `Plastic`, `Powder` |
 | `hasFrameMaterial` ↔ `hasPlantType` | 9 | `Acacia`, `Bamboo`, `Birch`, `Cedar`, `Cotton`, `Cypress` |
 | `hasFinish` ↔ `hasIncludedComponent` | 8 | `Black`, `Chair`, `Mesh`, `Metal`, `Polyresin`, `Resin` |
-| `hasCategory` ↔ `hasMountingType` | 7 | `Freestanding`, `Garden`, `Garden Decor`, `Statues`, `Tabletop`, `Trees` |
 | `hasCategory` ↔ `hasItemForm` | 7 | `Baits`, `Chemicals`, `Copper`, `Plugs`, `Seeds`, `Sprays` |
+| `hasCategory` ↔ `hasMountingType` | 7 | `Freestanding`, `Garden`, `Garden Decor`, `Statues`, `Tabletop`, `Trees` |
 | `hasItemForm` ↔ `hasMountingType` | 7 | `Box`, `Clip`, `Ground`, `Plug`, `Spray`, `Stick` |
 | `hasClosureType` ↔ `hasIncludedComponent` | 7 | `Cord`, `Hook`, `Lid`, `Lock`, `Rope`, `Screw` |
 | `hasMountingType` ↔ `hasRoomType` | 6 | `Deck`, `Garden`, `Indoor`, `Outdoor`, `Portable`, `Yard` |

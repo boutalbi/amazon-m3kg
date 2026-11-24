@@ -4,9 +4,9 @@
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 2 914 023 | 766 | 750 | 7% | 0.00 | F1 ouverte |
-| `hasMainCategory` | 727 441 | 39 | 31 | 3% | 0.00 | F6 separateurs 13 |
-| `hasBrand` | 669 981 | 42 736 | 24925 | 0% | 0.06 | F1 ouverte, F6 separateurs 571, F9 artefacts 1 |
+| `hasCategory` | 2 914 023 | 766 | 724 | 7% | 0.00 | F1 ouverte |
+| `hasMainCategory` | 727 441 | 39 | 30 | 3% | 0.00 | F6 separateurs 13 |
+| `hasBrand` | 669 981 | 42 736 | 24922 | 0% | 0.06 | F1 ouverte, F6 separateurs 571, F9 artefacts 1 |
 | `hasPriceRange` | 331 102 | 6 | 7 | 0% | 0.00 | — |
 | `hasSpecialFeature` | 327 454 | 2 837 | 1617 | 2% | 0.01 | F1 ouverte, F9 artefacts 1 |
 | `hasMaterial` | 311 123 | 5 118 | 3132 | 63% | 0.02 | F1 ouverte, F3 hapax 63%, F9 artefacts 4 |
@@ -71,7 +71,7 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasColor` ↔ `hasSkinType` | 9 | `All`, `Color`, `Dark`, `Deep`, `Fair`, `Light` |
 | `hasSkinType` ↔ `hasStyle` | 8 | `All`, `Any`, `Fair`, `Fine`, `Light`, `Medium` |
 | `hasColor` ↔ `hasIncludedComponent` | 8 | `Black`, `Brush`, `Case`, `Forks`, `Kit`, `Spoon` |
-| `hasCategory` ↔ `hasColor` | 7 | `Aromatherapy`, `Candy`, `Chamomile`, `Cinnamon`, `Corn`, `Natural` |
+| `hasFlavor` ↔ `hasSpecialty` | 7 | `Aloe Vera`, `Herbal`, `Natural`, `No Artificial Sweeteners`, `Organic`, `Vegan` |
 
 ## Le vocabulaire, relation par relation
 

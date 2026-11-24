@@ -4,9 +4,9 @@
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 3 621 769 | 171 | 850 | 13% | 0.00 | F1 ouverte |
+| `hasCategory` | 3 621 769 | 171 | 836 | 13% | 0.00 | F1 ouverte |
 | `hasBrand` | 1 181 472 | 33 095 | 37599 | 0% | 0.03 | F1 ouverte |
-| `hasMainCategory` | 1 173 632 | 39 | 40 | 8% | 0.00 | F6 separateurs 13 |
+| `hasMainCategory` | 1 173 632 | 39 | 39 | 8% | 0.00 | F6 separateurs 13 |
 | `hasSpecialFeature` | 1 133 892 | 5 674 | 3010 | 5% | 0.01 | F1 ouverte, F6 separateurs 130, F9 artefacts 24, F11 troncature 1 |
 | `hasCompatibility` | 1 066 334 | 54 880 | 45559 | 54% | 0.05 | F1 ouverte, F3 hapax 54%, F9 artefacts 64 |
 | `hasWeightCategory` | 1 062 318 | 15 | 39 | 0% | 0.00 | — |
@@ -46,15 +46,15 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasConnectivity` ↔ `hasIncludedComponent` | 11 | `Adapter`, `Cable`, `Car Charger`, `Charging Cable`, `Phone`, `Power Cord` |
 | `hasFinish` ↔ `hasStyle` | 10 | `Antique`, `Black`, `Blue`, `Clear`, `Glossy`, `Magnetic` |
 | `hasConnectivity` ↔ `hasMountingType` | 9 | `Car Charger`, `Magnet`, `Magnetic`, `Phones`, `Plug`, `Plug In` |
-| `hasConnectivity` ↔ `hasStyle` | 7 | `Apple`, `Cable`, `Custom`, `IPhone`, `Magnetic`, `Phone` |
 | `hasConnectivity` ↔ `hasOperatingSystem` | 7 | `Apple`, `Hotspot`, `IOS`, `IPhone`, `Magsafe Car Charger`, `Not` |
+| `hasConnectivity` ↔ `hasStyle` | 7 | `Apple`, `Cable`, `Custom`, `IPhone`, `Magnetic`, `Phone` |
 | `hasOperatingSystem` ↔ `hasStyle` | 5 | `Apple`, `IPhone`, `IPhone 8`, `Sparkle`, `Universal` |
 | `hasIncludedComponent` ↔ `hasStyle` | 4 | `Battery`, `Cable`, `Holster`, `Phone` |
 | `hasItemForm` ↔ `hasStyle` | 4 | `Leaves`, `Pouch`, `Solid`, `Strip` |
 | `hasIncludedComponent` ↔ `hasOperatingSystem` | 4 | `Case`, `Cell Phone Case`, `Phone Case`, `Screen Protector` |
 | `hasAgeRange` ↔ `hasTargetAudience` | 3 | `Adult`, `Teen`, `Toddler` |
-| `hasMountingType` ↔ `hasStyle` | 3 | `Car`, `Magnetic`, `Portable` |
 | `hasClosureType` ↔ `hasMountingType` | 3 | `Clip`, `Hook`, `Magnetic` |
+| `hasMountingType` ↔ `hasStyle` | 3 | `Car`, `Magnetic`, `Portable` |
 | `hasItemForm` ↔ `hasMountingType` | 3 | `Clip`, `Stick`, `Tripod` |
 | `hasMainCategory` ↔ `hasStyle` | 2 | `Baby`, `Video Games` |
 | `hasCategory` ↔ `hasIncludedComponent` | 2 | `Cases`, `Sleeves` |

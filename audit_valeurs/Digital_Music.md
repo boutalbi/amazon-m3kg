@@ -5,7 +5,7 @@
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
 | `hasMainCategory` | 70 463 | 1 | 10 | 0% | 0.00 | — |
-| `hasArtist` | 50 141 | 30 021 | 58754 | 82% | 0.60 | F1 ouverte, F3 hapax 82%, F4 quasi-identifiant 0.60, F6 separateurs 5181, F11 troncature 1459 |
+| `hasArtist` | 50 141 | 30 021 | 58714 | 82% | 0.60 | F1 ouverte, F3 hapax 82%, F4 quasi-identifiant 0.60, F6 separateurs 5181, F11 troncature 1459 |
 | `hasPriceRange` | 40 088 | 6 | 2 | 0% | 0.00 | — |
 | `hasBrand` | 27 606 | 2 384 | 5747 | 0% | 0.09 | F1 ouverte, F6 separateurs 42 |
 | `hasRecordLabel` | 20 151 | 1 269 | 2476 | 0% | 0.06 | F1 ouverte, F6 separateurs 18 |
@@ -37,10 +37,10 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasAgeRange` ↔ `hasTargetAudience` | 3 | `Adult`, `Teen`, `Toddler` |
 | `hasItemForm` ↔ `hasReleaseType` | 2 | `Box Set`, `Import` |
 | `hasCategory` ↔ `hasGenre` | 2 | `Country`, `Rock` |
-| `hasPackSize` ↔ `hasReleaseType` | 1 | `Single` |
 | `hasGenre` ↔ `hasReleaseType` | 1 | `Soundtrack` |
-| `hasMediaFormat` ↔ `hasSpecialFeature` | 1 | `CD` |
+| `hasPackSize` ↔ `hasReleaseType` | 1 | `Single` |
 | `hasItemForm` ↔ `hasMediaFormat` | 1 | `DVD` |
+| `hasMediaFormat` ↔ `hasSpecialFeature` | 1 | `CD` |
 
 ## Le vocabulaire, relation par relation
 

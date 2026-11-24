@@ -4,9 +4,9 @@
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 2 622 490 | 839 | 711 | 15% | 0.00 | F1 ouverte |
-| `hasMainCategory` | 868 914 | 38 | 34 | 5% | 0.00 | F6 separateurs 13 |
-| `hasBrand` | 795 909 | 34 066 | 27167 | 0% | 0.04 | F1 ouverte, F6 separateurs 526, F8 casse 1, F9 artefacts 4 |
+| `hasCategory` | 2 622 490 | 839 | 687 | 15% | 0.00 | F1 ouverte |
+| `hasMainCategory` | 868 914 | 38 | 33 | 5% | 0.00 | F6 separateurs 13 |
+| `hasBrand` | 795 909 | 34 066 | 27163 | 0% | 0.04 | F1 ouverte, F6 separateurs 526, F8 casse 1, F9 artefacts 4 |
 | `hasWeightCategory` | 769 455 | 15 | 33 | 0% | 0.00 | — |
 | `hasAgeRange` | 611 557 | 8 | 43 | 0% | 0.00 | — |
 | `hasVolumeCategory` | 492 350 | 15 | 26 | 0% | 0.00 | — |
@@ -26,7 +26,7 @@
 | `hasPlayerCount` | 25 706 | 5 | — | 0% | 0.00 | — |
 | `hasPuzzleType` | 23 841 | 12 | — | 0% | 0.00 | — |
 | `hasSafetyWarning` | 20 428 | 6 | — | 0% | 0.00 | — |
-| `hasLanguage` | 17 608 | 319 | 85 | 63% | 0.02 | F1 ouverte, F3 hapax 63%, F6 separateurs 284 |
+| `hasLanguage` | 17 608 | 319 | 68 | 63% | 0.02 | F1 ouverte, F3 hapax 63%, F6 separateurs 284 |
 | `hasAvailabilityStatus` | 16 388 | 1 | 2 | 0% | 0.00 | — |
 | `hasEducationalObjective` | 15 869 | 74 | — | 1% | 0.00 | F1 ouverte, F6 separateurs 4 |
 | `hasReusability` | 14 581 | 13 | 19 | 69% | 0.00 | — |

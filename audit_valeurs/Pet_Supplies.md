@@ -4,9 +4,9 @@
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 1 620 935 | 520 | 569 | 11% | 0.00 | F1 ouverte |
-| `hasMainCategory` | 461 884 | 36 | 25 | 6% | 0.00 | F6 separateurs 12 |
-| `hasBrand` | 428 427 | 25 293 | 19932 | 0% | 0.06 | F1 ouverte, F6 separateurs 446 |
+| `hasCategory` | 1 620 935 | 520 | 559 | 11% | 0.00 | F1 ouverte |
+| `hasMainCategory` | 461 884 | 36 | 24 | 6% | 0.00 | F6 separateurs 12 |
+| `hasBrand` | 428 427 | 25 293 | 19929 | 0% | 0.06 | F1 ouverte, F6 separateurs 446 |
 | `hasTargetAudience` | 248 455 | 12 | 17 | 0% | 0.00 | — |
 | `hasMaterial` | 229 839 | 2 706 | 2692 | 60% | 0.01 | F1 ouverte, F3 hapax 60%, F9 artefacts 7 |
 | `hasVolumeCategory` | 216 846 | 15 | 17 | 0% | 0.00 | — |

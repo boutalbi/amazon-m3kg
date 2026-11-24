@@ -5,16 +5,16 @@
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
 | `hasCategory` | 8 069 536 | 998 | 1248 | 21% | 0.00 | F1 ouverte |
-| `hasAuthor` | 3 586 991 | 1 312 433 | 1125628 | 65% | 0.37 | F1 ouverte, F3 hapax 65%, F8 casse 21, F9 artefacts 3, F11 troncature 7 |
-| `hasMainCategory` | 3 045 378 | 23 | 65 | 9% | 0.00 | F6 separateurs 9 |
+| `hasAuthor` | 3 586 991 | 1 312 433 | 830299 | 65% | 0.37 | F1 ouverte, F3 hapax 65%, F8 casse 21, F9 artefacts 3, F11 troncature 7 |
+| `hasMainCategory` | 3 045 378 | 23 | 64 | 9% | 0.00 | F6 separateurs 9 |
 | `hasLanguage` | 2 820 179 | 865 | 1241 | 50% | 0.00 | F1 ouverte, F3 hapax 50%, F5 longues 27, F6 separateurs 673 |
-| `hasPublisher` | 2 761 959 | 209 278 | 338093 | 66% | 0.08 | F1 ouverte, F3 hapax 66%, F6 separateurs 20144, F8 casse 1, F9 artefacts 189, F11 troncature 9 |
+| `hasPublisher` | 2 761 959 | 209 278 | 258173 | 66% | 0.08 | F1 ouverte, F3 hapax 66%, F6 separateurs 20144, F8 casse 1, F9 artefacts 189, F11 troncature 9 |
 | `hasPageRange` | 2 484 189 | 5 | 7 | 0% | 0.00 | — |
 | `hasFormat` | 2 410 169 | 13 | 3 | 0% | 0.00 | — |
 | `hasReadingAge` | 338 467 | 263 | — | 0% | 0.00 | F1 ouverte, F6 separateurs 95 |
 | `hasGradeLevel` | 240 193 | 128 | — | 0% | 0.00 | F1 ouverte, F7 numeriques 87 |
 | `hasEdition` | 202 691 | 322 | 150 | 0% | 0.00 | F1 ouverte, F6 separateurs 42 |
-| `hasPublicationYear` | 188 303 | 98 | 68 | 28% | 0.00 | F1 ouverte |
+| `hasPublicationYear` | 188 303 | 98 | 65 | 28% | 0.00 | F1 ouverte |
 
 ## F10 — valeurs partagées entre relations
 

@@ -4,7 +4,7 @@
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 649 851 | 396 | 354 | 11% | 0.00 | F1 ouverte |
+| `hasCategory` | 649 851 | 396 | 342 | 11% | 0.00 | F1 ouverte |
 | `hasTargetAudience` | 238 426 | 12 | 17 | 0% | 0.00 | — |
 | `hasMainCategory` | 199 808 | 33 | 16 | 12% | 0.00 | F6 separateurs 11 |
 | `hasBrand` | 174 611 | 11 755 | 14454 | 0% | 0.07 | F1 ouverte, F6 separateurs 209 |

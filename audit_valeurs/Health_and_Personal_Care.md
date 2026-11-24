@@ -59,16 +59,16 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasItemForm` ↔ `hasStyle` | 7 | `Elastic`, `Gauze`, `Glove`, `Pad`, `Solid`, `Traditional` |
 | `hasMaterial` ↔ `hasStyle` | 6 | `Compact`, `Disposable`, `Elastic`, `Gauze`, `Lightweight`, `Transparent` |
 | `hasDosageForm` ↔ `hasStyle` | 6 | `Elastic`, `Gauze`, `Glove`, `Pad`, `Solid`, `Wrap` |
-| `hasReusability` ↔ `hasSpecialFeature` | 4 | `Rechargeable`, `Recycled`, `Resealable`, `Reusable` |
 | `hasItemForm` ↔ `hasSpecialFeature` | 4 | `Resealable`, `Shaver`, `Softening`, `Trash Bag` |
+| `hasReusability` ↔ `hasSpecialFeature` | 4 | `Rechargeable`, `Recycled`, `Resealable`, `Reusable` |
 | `hasItemForm` ↔ `hasScent` | 4 | `Creamy`, `Gummy`, `Salt`, `Tea` |
 | `hasAgeRange` ↔ `hasTargetAudience` | 3 | `Adult`, `Teen`, `Toddler` |
-| `hasScent` ↔ `hasSpecialFeature` | 3 | `Clean`, `Natural`, `Scented` |
-| `hasSkinType` ↔ `hasSpecialFeature` | 3 | `Adjustable`, `Dryness`, `Thin` |
-| `hasSkinType` ↔ `hasStyle` | 3 | `Adjustable`, `Flat`, `Straight` |
 | `hasMaterial` ↔ `hasReusability` | 3 | `Recycled`, `Resealable`, `Reusable` |
+| `hasSkinType` ↔ `hasSpecialFeature` | 3 | `Adjustable`, `Dryness`, `Thin` |
+| `hasScent` ↔ `hasSpecialFeature` | 3 | `Clean`, `Natural`, `Scented` |
 | `hasColor` ↔ `hasMaterial` | 3 | `Gold`, `Natural`, `Silver` |
 | `hasColor` ↔ `hasScent` | 3 | `Green`, `Natural`, `Orange` |
+| `hasSkinType` ↔ `hasStyle` | 3 | `Adjustable`, `Flat`, `Straight` |
 | `hasDosageForm` ↔ `hasPackaging` | 3 | `Bag`, `Bottle`, `Box` |
 | `hasDosageForm` ↔ `hasScent` | 3 | `Creamy`, `Gummy`, `Salt` |
 

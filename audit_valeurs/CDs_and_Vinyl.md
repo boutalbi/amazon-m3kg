@@ -4,9 +4,9 @@
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 1 608 317 | 550 | 567 | 1% | 0.00 | F1 ouverte |
+| `hasCategory` | 1 608 317 | 550 | 545 | 1% | 0.00 | F1 ouverte |
 | `hasMainCategory` | 700 361 | 28 | 31 | 11% | 0.00 | F6 separateurs 10 |
-| `hasArtist` | 635 219 | 208 982 | 106946 | 69% | 0.33 | F1 ouverte, F3 hapax 69%, F6 separateurs 54350, F8 casse 27, F11 troncature 19247 |
+| `hasArtist` | 635 219 | 208 982 | 106854 | 69% | 0.33 | F1 ouverte, F3 hapax 69%, F6 separateurs 54350, F8 casse 27, F11 troncature 19247 |
 | `hasBrand` | 616 303 | 16 331 | 27156 | 0% | 0.03 | F1 ouverte, F6 separateurs 411, F9 artefacts 3 |
 | `hasRecordLabel` | 591 654 | 13 416 | 6876 | 0% | 0.02 | F1 ouverte, F6 separateurs 315, F9 artefacts 2 |
 | `hasPriceRange` | 552 059 | 6 | 9 | 0% | 0.00 | — |

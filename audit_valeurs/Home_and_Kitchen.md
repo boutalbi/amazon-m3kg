@@ -4,9 +4,9 @@
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 13 199 202 | 1 490 | 1623 | 20% | 0.00 | F1 ouverte |
-| `hasBrand` | 3 380 935 | 139 312 | 55991 | 0% | 0.04 | F1 ouverte, F9 artefacts 4 |
-| `hasMainCategory` | 3 371 815 | 38 | 68 | 3% | 0.00 | F6 separateurs 12 |
+| `hasCategory` | 13 199 202 | 1 490 | 1596 | 20% | 0.00 | F1 ouverte |
+| `hasBrand` | 3 380 935 | 139 312 | 55985 | 0% | 0.04 | F1 ouverte, F9 artefacts 4 |
+| `hasMainCategory` | 3 371 815 | 38 | 67 | 3% | 0.00 | F6 separateurs 12 |
 | `hasWeightCategory` | 3 077 287 | 15 | 66 | 0% | 0.00 | — |
 | `hasMaterial` | 2 690 293 | 18 519 | 9209 | 64% | 0.01 | F1 ouverte, F3 hapax 64%, F9 artefacts 19 |
 | `hasStyle` | 2 281 594 | 5 427 | 2934 | 1% | 0.00 | F1 ouverte, F6 separateurs 60, F7 numeriques 301 |
@@ -64,12 +64,12 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasMountingType` ↔ `hasTopStyle` | 11 | `Base`, `Cross`, `Fixed`, `Foldable`, `Hook`, `Pedestal` |
 | `hasClosureType` ↔ `hasFrameMaterial` | 10 | `Cotton`, `Foam`, `Linen`, `Magnetic`, `Not Relevant for This Product`, `Polyester` |
 | `hasFrameMaterial` ↔ `hasTopStyle` | 10 | `Base`, `Fabric`, `Foam`, `Legs`, `Mesh`, `Metal` |
-| `hasFrameMaterial` ↔ `hasFrameType` | 10 | `Canvas`, `Frame Not Included`, `Framed`, `Glass`, `Matted`, `Metal` |
 | `hasFinish` ↔ `hasFrameType` | 10 | `Beveled`, `Canvas`, `Embossed`, `Gilded`, `Glass`, `Matted` |
+| `hasFrameMaterial` ↔ `hasFrameType` | 10 | `Canvas`, `Frame Not Included`, `Framed`, `Glass`, `Matted`, `Metal` |
 | `hasFrameType` ↔ `hasTopStyle` | 10 | `Adjustable`, `Beaded`, `Classic`, `Metal`, `Oval`, `Rectangular` |
 | `hasItemForm` ↔ `hasMountingType` | 10 | `Candle`, `Clip`, `Ground`, `Hanging`, `Loop`, `Paste` |
-| `hasRoomType` ↔ `hasTopStyle` | 8 | `Christmas`, `Farmhouse`, `Fish`, `Foam`, `Lodge`, `Memory Foam` |
 | `hasFinish` ↔ `hasMountingType` | 8 | `Accent`, `Adhesive`, `Clip-in`, `Coffee`, `Decor`, `Diy` |
+| `hasRoomType` ↔ `hasTopStyle` | 8 | `Christmas`, `Farmhouse`, `Fish`, `Foam`, `Lodge`, `Memory Foam` |
 | `hasFinish` ↔ `hasPowerSource` | 7 | `Charcoal`, `Hand`, `Led`, `Non`, `Oil`, `Wax` |
 | `hasFrameType` ↔ `hasItemForm` | 7 | `Glass`, `Oval`, `Rectangle`, `Rectangular`, `Round`, `Square` |
 | `hasItemForm` ↔ `hasPowerSource` | 7 | `Candle`, `Oil`, `Pellet`, `Plug`, `Standard`, `Wax` |

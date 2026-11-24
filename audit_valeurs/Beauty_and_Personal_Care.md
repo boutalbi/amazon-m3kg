@@ -4,9 +4,9 @@
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 3 793 249 | 452 | 870 | 16% | 0.00 | F1 ouverte |
-| `hasMainCategory` | 925 854 | 36 | 35 | 8% | 0.00 | F6 separateurs 13 |
-| `hasBrand` | 912 847 | 45 093 | 29094 | 0% | 0.05 | F1 ouverte, F6 separateurs 645, F9 artefacts 4 |
+| `hasCategory` | 3 793 249 | 452 | 855 | 16% | 0.00 | F1 ouverte |
+| `hasMainCategory` | 925 854 | 36 | 34 | 8% | 0.00 | F6 separateurs 13 |
+| `hasBrand` | 912 847 | 45 093 | 29090 | 0% | 0.05 | F1 ouverte, F6 separateurs 645, F9 artefacts 4 |
 | `hasItemForm` | 420 024 | 2 179 | 1477 | 60% | 0.01 | F1 ouverte, F3 hapax 60%, F6 separateurs 91, F8 casse 1 |
 | `hasSkinType` | 417 412 | 3 765 | 754 | 64% | 0.01 | F1 ouverte, F3 hapax 64%, F6 separateurs 51, F9 artefacts 2 |
 | `hasMaterial` | 412 327 | 4 363 | 3605 | 60% | 0.01 | F1 ouverte, F3 hapax 60%, F9 artefacts 2 |
@@ -47,8 +47,8 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasIncludedComponent` ↔ `hasStyle` | 8 | `Bag`, `Bottle`, `Box`, `Gel`, `Glitter`, `Handle` |
 | `hasStyle` ↔ `hasTargetAudience` | 5 | `Adult`, `Baby`, `Kids`, `Teen`, `Unisex` |
 | `hasClosureType` ↔ `hasStyle` | 5 | `Adjustable`, `Claw`, `Elastic`, `Magnetic`, `Zipper` |
-| `hasCategory` ↔ `hasIncludedComponent` | 3 | `Blades`, `Nail Art`, `Tweezers` |
 | `hasPowerSource` ↔ `hasStyle` | 3 | `Hand`, `Handheld`, `Rechargeable` |
+| `hasCategory` ↔ `hasIncludedComponent` | 3 | `Blades`, `Nail Art`, `Tweezers` |
 | `hasAgeRange` ↔ `hasTargetAudience` | 3 | `Adult`, `Teen`, `Toddler` |
 | `hasFinish` ↔ `hasIncludedComponent` | 3 | `Gel`, `Glitter`, `Mirror` |
 | `hasCategory` ↔ `hasMountingType` | 2 | `Compact`, `Tweezers` |
@@ -56,15 +56,15 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasAgeRange` ↔ `hasStyle` | 2 | `Adult`, `Teen` |
 | `hasReusability` ↔ `hasStyle` | 2 | `Rechargeable`, `Reusable` |
 | `hasClosureType` ↔ `hasMountingType` | 2 | `Clip`, `Magnetic` |
-| `hasCategory` ↔ `hasMainCategory` | 1 | `Appliances` |
 | `hasFinish` ↔ `hasMainCategory` | 1 | `Handmade` |
 | `hasMainCategory` ↔ `hasStyle` | 1 | `Baby` |
 | `hasMainCategory` ↔ `hasTargetAudience` | 1 | `Baby` |
+| `hasCategory` ↔ `hasMainCategory` | 1 | `Appliances` |
 | `hasCategory` ↔ `hasPowerSource` | 1 | `Hand` |
 | `hasCategory` ↔ `hasFinish` | 1 | `Powder` |
 | `hasFinish` ↔ `hasMountingType` | 1 | `Adhesive` |
-| `hasPowerSource` ↔ `hasReusability` | 1 | `Rechargeable` |
 | `hasMountingType` ↔ `hasPowerSource` | 1 | `Handheld` |
+| `hasPowerSource` ↔ `hasReusability` | 1 | `Rechargeable` |
 | `hasIncludedComponent` ↔ `hasPowerSource` | 1 | `Manual` |
 
 ## Le vocabulaire, relation par relation

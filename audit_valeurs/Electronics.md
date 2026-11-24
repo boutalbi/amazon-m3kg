@@ -4,12 +4,12 @@
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 6 187 761 | 817 | 1111 | 15% | 0.00 | F1 ouverte |
-| `hasMainCategory` | 1 503 103 | 41 | 46 | 5% | 0.00 | F6 separateurs 13 |
-| `hasBrand` | 1 486 275 | 51 771 | 37124 | 0% | 0.03 | F1 ouverte |
+| `hasCategory` | 6 187 761 | 817 | 1093 | 15% | 0.00 | F1 ouverte |
+| `hasMainCategory` | 1 503 103 | 41 | 45 | 5% | 0.00 | F6 separateurs 13 |
+| `hasBrand` | 1 486 275 | 51 771 | 37119 | 0% | 0.03 | F1 ouverte |
 | `hasWeightCategory` | 1 320 613 | 15 | 43 | 0% | 0.00 | — |
 | `hasVolumeCategory` | 767 674 | 15 | 32 | 0% | 0.00 | — |
-| `hasCompatibility` | 708 710 | 37 142 | 44746 | 69% | 0.05 | F1 ouverte, F3 hapax 69%, F6 separateurs 423, F9 artefacts 16, F11 troncature 1 |
+| `hasCompatibility` | 708 710 | 37 142 | 44741 | 69% | 0.05 | F1 ouverte, F3 hapax 69%, F6 separateurs 423, F9 artefacts 16, F11 troncature 1 |
 | `hasSpecialFeature` | 678 643 | 5 582 | 2328 | 7% | 0.01 | F1 ouverte, F6 separateurs 68, F9 artefacts 16 |
 | `hasColor` | 612 484 | 1 832 | 1141 | 0% | 0.00 | F1 ouverte, F7 numeriques 255 |
 | `hasPriceRange` | 526 343 | 6 | 9 | 0% | 0.00 | — |
@@ -72,7 +72,7 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasClosureType` ↔ `hasStyle` | 4 | `Elastic`, `Hook and Loop`, `Magnetic`, `Snap` |
 | `hasStyle` ↔ `hasTargetAudience` | 3 | `Baby`, `Teen`, `Unisex` |
 | `hasCategory` ↔ `hasItemForm` | 3 | `Car Audio`, `Pyle`, `Tablets` |
-| `hasPlatform` ↔ `hasStyle` | 3 | `Camera`, `Desktop`, `Laptop` |
+| `hasItemForm` ↔ `hasMountingType` | 3 | `Car Audio`, `Stick`, `Sticks` |
 
 ## Le vocabulaire, relation par relation
 
