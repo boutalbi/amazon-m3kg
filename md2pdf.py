@@ -39,6 +39,13 @@ GLYPHES = [
     ("\u00d7", r"$\times$"),
 ]
 
+# Dans un bloc de code, rien n'est interprete : une commande LaTeX s'y
+# afficherait telle quelle. Les pictogrammes absents de DejaVu Sans Mono y
+# sont donc remplaces par du texte ASCII, pas par du balisage. Sans cette
+# table, un ⛓ ecrit dans un schema sortait en caractere manquant.
+GLYPHES_CODE = [("⬛", "[DECISION]"), ("⏱", "[duree]"),
+                ("⛓", "<-"), ("⚠", "[!]")]
+
 SPECIAUX = [("\\", r"\textbackslash{}"), ("&", r"\&"), ("%", r"\%"),
             ("$", r"\$"), ("#", r"\#"), ("_", r"\_"), ("{", r"\{"),
             ("}", r"\}"), ("~", r"\textasciitilde{}"),
@@ -216,7 +223,10 @@ def convertis(md):
                 i += 1
             i += 1
             out.append(r"\begin{Code}")
-            out.extend(bloc)
+            for b in bloc:
+                for a, r in GLYPHES_CODE:
+                    b = b.replace(a, r)
+                out.append(b)
             out.append(r"\end{Code}")
             continue
 
@@ -359,7 +369,15 @@ def main():
     manquants = sorted(set(re.findall(r"Missing character: There is no (.) ",
                                       journal)))
     print("ecrit : %s" % dst)
-    print("caracteres manquants : %s" % (", ".join(manquants) or "aucun"))
+    # La console Windows est en cp1252 : afficher les caracteres manquants
+    # tels quels faisait planter le script APRES avoir produit le PDF, ce qui
+    # ressemblait a un echec alors que le fichier etait bon. On les donne donc
+    # par leur point de code.
+    if manquants:
+        print("caracteres manquants : %s"
+              % ", ".join("U+%04X" % ord(c) for c in manquants))
+    else:
+        print("caracteres manquants : aucun")
     return 0
 
 

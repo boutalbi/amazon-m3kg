@@ -149,6 +149,26 @@ def densite(distincts, triplets):
     return distincts / (triplets ** 0.5) if triplets else 0.0
 
 
+def attendus_depuis_csv(chemin):
+    r"""Reference tiree d'un mesures.csv produit par une passe precedente,
+    donc des comptes releves dans les .kg eux-memes.
+
+    Pourquoi cette option existe : la premiere passe prenait sa reference dans
+    les .report.json, et c'est elle qui a montre que ces rapports surestiment
+    le nombre de valeurs distinctes sur 51 couples -- 1 768 101 auteurs
+    annonces pour Books contre 1 312 433 reellement presents, a triplets
+    identiques. Comparer les comptes du graphe a une reference tiree d'une
+    autre population biaisait F2 et F12. Une fois les vrais comptes mesures,
+    l'audit peut servir de propre temoin, et le calcul devient coherent."""
+    par = defaultdict(dict)
+    with io.open(chemin, encoding="utf-8-sig", newline="") as fh:
+        for r in csv.DictReader(fh, delimiter=";"):
+            n = int(r["triplets"])
+            if n:
+                par[r["relation"]][r["categorie"]] = (int(r["distincts"]), n)
+    return par
+
+
 def attendus_par_relation():
     """Pour chaque relation, sa densite de vocabulaire dans chaque categorie
     qui la porte. Lue des rapports : pas besoin de relire les graphes, et cela
@@ -425,6 +445,9 @@ def main(argv=None):
     ap.add_argument("-o", "--out", default=SORTIE)
     ap.add_argument("--seuil-ferme", type=int, default=SEUIL_FERME)
     ap.add_argument("--seuil-explosion", type=float, default=SEUIL_EXPLOSION)
+    ap.add_argument("--attendus", metavar="mesures.csv",
+                    help="reference tiree d'une passe precedente (comptes "
+                         "releves dans les .kg) au lieu des .report.json")
     args = ap.parse_args(argv)
     seuils = {"ferme": args.seuil_ferme, "explosion": args.seuil_explosion,
               "hapax": SEUIL_HAPAX, "quasi_id": SEUIL_QUASI_ID,
@@ -432,7 +455,16 @@ def main(argv=None):
 
     A.set_output_dir(None, archive=args.archives)
     os.makedirs(args.out, exist_ok=True)
-    attendus = attendus_par_relation()
+    if args.attendus:
+        # Lu entierement avant la moindre ecriture : le fichier passe en
+        # reference peut donc etre celui que cette passe va remplacer.
+        attendus = attendus_depuis_csv(args.attendus)
+        origine = ("comptes releves dans les .kg (passe precedente : %s)"
+                   % os.path.basename(args.attendus))
+    else:
+        attendus = attendus_par_relation()
+        origine = "distinct_normalized des .report.json"
+    print("reference des densites : %s" % origine, flush=True)
     cats = args.cats or categories()
 
     toutes, toutes_collisions = [], {}
@@ -462,13 +494,13 @@ def main(argv=None):
                  sum(m["triplets"] for m in mesures), time.time() - t1),
               flush=True)
 
-    ecris_synthese(toutes, toutes_collisions, args.out, seuils, t0)
+    ecris_synthese(toutes, toutes_collisions, args.out, seuils, t0, origine)
     ecris_csv(toutes, args.out)
     print("\ntermine en %.0f s -> %s" % (time.time() - t0, args.out))
     return 0
 
 
-def ecris_synthese(toutes, cols, dossier, seuils, t0):
+def ecris_synthese(toutes, cols, dossier, seuils, t0, origine):
     par_dr = Counter()
     for m in toutes:
         for d in m["drapeaux"]:
@@ -484,6 +516,8 @@ def ecris_synthese(toutes, cols, dossier, seuils, t0):
          "≥ %.2f · valeur longue > %d caractères."
          % (seuils["ferme"], seuils["explosion"], 100 * seuils["hapax"],
             seuils["quasi_id"], seuils["longue"]), "",
+         "Référence des densités (colonne **attendu**, drapeaux F2 et F12) : "
+         "%s." % origine, "",
          "| drapeau | ce qu'il attrape | relations touchées |",
          "|---|---|---:|"]
     libelle = {
