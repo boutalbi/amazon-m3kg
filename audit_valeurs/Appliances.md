@@ -65,9 +65,9 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasFormFactor` ↔ `hasIncludedComponent` | 4 | `Adapter`, `Case`, `Cover`, `Dishwasher` |
 | `hasControlType` ↔ `hasSpecialFeature` | 4 | `Full Console`, `Remote Control`, `Touch`, `Touch Control` |
 | `hasCategory` ↔ `hasIncludedComponent` | 3 | `Accessories`, `Filters`, `Handles` |
-| `hasFuelType` ↔ `hasMaterial` | 3 | `Charcoal`, `Propane`, `Wood` |
-| `hasItemForm` ↔ `hasMaterial` | 3 | `Gel`, `Plastic`, `Pods` |
 | `hasFinish` ↔ `hasSpecialFeature` | 3 | `Magnetic`, `Non Stick`, `Stainless Steel` |
+| `hasItemForm` ↔ `hasMaterial` | 3 | `Gel`, `Plastic`, `Pods` |
+| `hasFuelType` ↔ `hasMaterial` | 3 | `Charcoal`, `Propane`, `Wood` |
 | `hasCompatibleDevice` ↔ `hasIncludedComponent` | 3 | `Dryer`, `Range Hood`, `Refrigerator` |
 | `hasFormFactor` ↔ `hasStyle` | 3 | `Compact`, `Handheld`, `Top Load` |
 | `hasControlType` ↔ `hasIncludedComponent` | 3 | `Knob`, `Remote`, `Remote Control` |

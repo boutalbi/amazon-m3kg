@@ -1,6 +1,6 @@
 # All Beauty — vocabulaire des relations
 
-30 relations, 539305 triplets, 9832 valeurs distinctes au total. **9 relations portent au moins un drapeau.**
+28 relations, 539211 triplets, 9825 valeurs distinctes au total. **9 relations portent au moins un drapeau.**
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
@@ -29,8 +29,6 @@
 | `hasAvailabilityStatus` | 445 | 1 | 0 | 0% | 0.00 | — |
 | `hasCareInstruction` | 345 | 4 | 4 | 0% | 0.01 | — |
 | `hasClosureType` | 314 | 9 | 8 | 0% | 0.03 | — |
-| `hasRatingLevel` | 47 | 4 | — | 0% | 0.09 | — |
-| `hasPopularity` | 47 | 3 | — | 33% | 0.06 | — |
 | `hasLoadCategory` | 11 | 7 | 1 | 43% | 0.64 | — |
 | `hasBatteryRequirement` | 8 | 1 | 0 | 0% | 0.12 | — |
 | `hasBladeLengthCategory` | 2 | 2 | 1 | 100% | 1.00 | — |
@@ -53,15 +51,15 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasItemForm` ↔ `hasStyle` | 9 | `Bow`, `Butterfly`, `Comb`, `Glove`, `Leaf`, `Oval` |
 | `hasItemForm` ↔ `hasSkinType` | 8 | `Hair Removal Cream`, `Loose`, `Oil`, `Shampoo`, `Straight`, `Volume` |
 | `hasFinish` ↔ `hasItemForm` | 7 | `Cream`, `Creme`, `Glossy`, `Lustre`, `Matte`, `Oil` |
-| `hasFinish` ↔ `hasMaterial` | 7 | `Glitter`, `Matte`, `Natural`, `Opaque`, `Pearl`, `Shimmery` |
 | `hasScent` ↔ `hasSpecialFeature` | 7 | `Clean`, `Exfoliating`, `Hydrating`, `Moisturizing`, `Natural`, `Peel Off` |
+| `hasFinish` ↔ `hasMaterial` | 7 | `Glitter`, `Matte`, `Natural`, `Opaque`, `Pearl`, `Shimmery` |
 | `hasColor` ↔ `hasMaterial` | 7 | `Amber`, `Black`, `Gold`, `Natural`, `Pink`, `Silver` |
 | `hasColor` ↔ `hasScent` | 7 | `Amber`, `Black`, `Blue`, `Natural`, `Orange`, `Pink` |
 | `hasColor` ↔ `hasSkinType` | 5 | `Deep`, `Fair`, `Grey`, `Light`, `Natural` |
 | `hasColor` ↔ `hasStyle` | 5 | `3 Bundle`, `Closure`, `Colorful`, `Natural`, `Silver` |
 | `hasScent` ↔ `hasStyle` | 5 | `Almond`, `Floral`, `Flower`, `Natural`, `Rustic` |
-| `hasFinish` ↔ `hasSpecialFeature` | 4 | `Glitter`, `Matte`, `Natural`, `Radiant` |
 | `hasItemForm` ↔ `hasScent` | 4 | `Hydrating`, `Mask`, `Milk`, `Sheet` |
+| `hasFinish` ↔ `hasSpecialFeature` | 4 | `Glitter`, `Matte`, `Natural`, `Radiant` |
 | `hasFinish` ↔ `hasSkinType` | 3 | `Natural`, `Oil`, `Textured` |
 | `hasAgeRange` ↔ `hasTargetAudience` | 3 | `Adult`, `Teen`, `Toddler` |
 | `hasSkinType` ↔ `hasTargetAudience` | 3 | `Adult`, `Baby`, `Kids` |
@@ -322,18 +320,6 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 > `Ear Loop` ×131 · `Pull On` ×49 · `Zipper` ×46 · `Screw` ×34 · `Buckle` ×22 · `Snap` ×11 · `Claw` ×8 · `Button` ×8 · `Adjustable` ×5
-
-### `hasRatingLevel` — 4 valeurs distinctes
-
-Vocabulaire fermé, donné en entier (valeur ×fréquence) :
-
-> `Average (3-3.9)` ×24 · `Low (<3)` ×9 · `Good (4-4.4)` ×8 · `Excellent (4.5+)` ×6
-
-### `hasPopularity` — 3 valeurs distinctes
-
-Vocabulaire fermé, donné en entier (valeur ×fréquence) :
-
-> `Niche (<10)` ×29 · `Low (10-99)` ×17 · `Medium (100-999)` ×1
 
 ### `hasLoadCategory` — 7 valeurs distinctes
 

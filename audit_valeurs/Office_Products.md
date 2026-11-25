@@ -71,8 +71,8 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasCoverMaterial` ↔ `hasSpecialFeature` | 11 | `Fabric`, `Flexible`, `Glass`, `Hard Cover`, `Hardcover`, `Leather` |
 | `hasCompatibleDevice` ↔ `hasSpecialFeature` | 11 | `Camera`, `Desktop`, `Laptop`, `Phone`, `Printer`, `Scanner` |
 | `hasBinding` ↔ `hasStyle` | 9 | `Hardcover`, `Home`, `Jewelry`, `Journal`, `Notebook`, `Spiral-bound` |
-| `hasFinish` ↔ `hasPaperFinish` | 9 | `Coated`, `Embossed`, `Glossy`, `Matte`, `Metallic`, `Satin` |
 | `hasMountingType` ↔ `hasSpecialFeature` | 9 | `Desk`, `Door`, `Foldable`, `Freestanding`, `Magnetic`, `Portable` |
+| `hasFinish` ↔ `hasPaperFinish` | 9 | `Coated`, `Embossed`, `Glossy`, `Matte`, `Metallic`, `Satin` |
 
 ## Le vocabulaire, relation par relation
 

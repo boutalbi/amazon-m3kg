@@ -368,8 +368,14 @@ def ecris_categorie(cat, mesures, par_paire, dossier, seuils, taxo):
                    "Au moins une des deux extractions se trompe.", "",
                    "| relations | valeurs en commun | exemples |",
                    "|---|---:|---|"]
+        # Le nom de la paire departage les ex aequo. Sans lui l'ordre des
+        # paires de meme taille suivait l'ordre d'insertion du dictionnaire,
+        # qui depend du parcours d'ensembles : la table etant coupee a 25
+        # lignes, deux executions sur des donnees identiques ne retenaient pas
+        # les memes paires. Les comptes ne bougeaient pas, mais le rapport
+        # n'etait pas reproductible a l'octet.
         for (a, b), vs in sorted(par_paire.items(),
-                                 key=lambda kv: -len(kv[1]))[:25]:
+                                 key=lambda kv: (-len(kv[1]), kv[0]))[:25]:
             lignes.append("| `%s` ↔ `%s` | %d | %s |"
                           % (a, b, len(vs),
                              ", ".join("`%s`" % v.replace("|", "\\|")

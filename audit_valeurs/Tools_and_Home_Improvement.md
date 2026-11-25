@@ -68,12 +68,12 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasControlType` ↔ `hasSwitchType` | 13 | `App`, `App Control`, `Button`, `Knob`, `Pull Chain`, `Push Button` |
 | `hasLightSourceType` ↔ `hasMountingType` | 12 | `Adjustable`, `Candelabra`, `Chandelier`, `Down`, `E26`, `Hardwired` |
 | `hasFinish` ↔ `hasPowerSource` | 11 | `Bulb`, `Charcoal`, `Hand`, `Led`, `Natural`, `Non` |
-| `hasPowerSource` ↔ `hasSwitchType` | 11 | `Cord`, `Flush`, `Found in Image`, `Hard Wire`, `Hard-wired`, `Hardwire` |
 | `hasLightSourceType` ↔ `hasSwitchType` | 11 | `Candelabra`, `Chandelier`, `Dimmable`, `E26`, `Hardwired`, `Pendant` |
+| `hasPowerSource` ↔ `hasSwitchType` | 11 | `Cord`, `Flush`, `Found in Image`, `Hard Wire`, `Hard-wired`, `Hardwire` |
 | `hasClosureType` ↔ `hasSwitchType` | 10 | `Button`, `Clip`, `Clip On`, `Foldable`, `Hook`, `Knob` |
 | `hasLightSourceType` ↔ `hasPlugFormat` | 10 | `Ac`, `DC`, `E12`, `E14`, `E26`, `Hardwired` |
-| `hasFinish` ↔ `hasLightSourceType` | 9 | `Bulb`, `E12`, `Edison Bulb`, `Laser`, `Lighting`, `Night Light` |
 | `hasMountingType` ↔ `hasRoomType` | 9 | `Bedroom`, `Corner`, `Deck`, `Door`, `Home`, `Kitchen` |
+| `hasFinish` ↔ `hasLightSourceType` | 9 | `Bulb`, `E12`, `Edison Bulb`, `Laser`, `Lighting`, `Night Light` |
 | `hasHandleMaterial` ↔ `hasItemForm` | 9 | `Acrylic`, `Aluminum`, `Ceramic`, `Crystal`, `Foam`, `Metal` |
 | `hasFinish` ↔ `hasMountingType` | 9 | `Adhesive`, `Decor`, `Diy`, `Ground`, `Magnetic`, `Multi` |
 

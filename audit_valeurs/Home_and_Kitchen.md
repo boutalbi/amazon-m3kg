@@ -64,14 +64,14 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasMountingType` ↔ `hasTopStyle` | 11 | `Base`, `Cross`, `Fixed`, `Foldable`, `Hook`, `Pedestal` |
 | `hasClosureType` ↔ `hasFrameMaterial` | 10 | `Cotton`, `Foam`, `Linen`, `Magnetic`, `Not Relevant for This Product`, `Polyester` |
 | `hasFrameMaterial` ↔ `hasTopStyle` | 10 | `Base`, `Fabric`, `Foam`, `Legs`, `Mesh`, `Metal` |
-| `hasFinish` ↔ `hasFrameType` | 10 | `Beveled`, `Canvas`, `Embossed`, `Gilded`, `Glass`, `Matted` |
 | `hasFrameMaterial` ↔ `hasFrameType` | 10 | `Canvas`, `Frame Not Included`, `Framed`, `Glass`, `Matted`, `Metal` |
+| `hasFinish` ↔ `hasFrameType` | 10 | `Beveled`, `Canvas`, `Embossed`, `Gilded`, `Glass`, `Matted` |
 | `hasFrameType` ↔ `hasTopStyle` | 10 | `Adjustable`, `Beaded`, `Classic`, `Metal`, `Oval`, `Rectangular` |
 | `hasItemForm` ↔ `hasMountingType` | 10 | `Candle`, `Clip`, `Ground`, `Hanging`, `Loop`, `Paste` |
 | `hasFinish` ↔ `hasMountingType` | 8 | `Accent`, `Adhesive`, `Clip-in`, `Coffee`, `Decor`, `Diy` |
 | `hasRoomType` ↔ `hasTopStyle` | 8 | `Christmas`, `Farmhouse`, `Fish`, `Foam`, `Lodge`, `Memory Foam` |
-| `hasFinish` ↔ `hasPowerSource` | 7 | `Charcoal`, `Hand`, `Led`, `Non`, `Oil`, `Wax` |
 | `hasFrameType` ↔ `hasItemForm` | 7 | `Glass`, `Oval`, `Rectangle`, `Rectangular`, `Round`, `Square` |
+| `hasFinish` ↔ `hasPowerSource` | 7 | `Charcoal`, `Hand`, `Led`, `Non`, `Oil`, `Wax` |
 | `hasItemForm` ↔ `hasPowerSource` | 7 | `Candle`, `Oil`, `Pellet`, `Plug`, `Standard`, `Wax` |
 
 ## Le vocabulaire, relation par relation

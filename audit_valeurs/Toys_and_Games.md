@@ -57,8 +57,8 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasColor` ↔ `hasFinish` | 22 | `Antique`, `Black`, `Blue`, `Brass`, `Clear`, `Glitter` |
 | `hasColor` ↔ `hasIncludedComponent` | 21 | `Balloon`, `Balloons`, `Banner`, `Black`, `Blue`, `Box` |
 | `hasIncludedComponent` ↔ `hasItemForm` | 20 | `Bag`, `Ball`, `Balloons`, `Banner`, `Battery`, `Box` |
-| `hasCategory` ↔ `hasIncludedComponent` | 19 | `Accessories`, `Arts`, `Balloons`, `Cards`, `Crafts`, `Cupcake Toppers` |
 | `hasCharacter` ↔ `hasIncludedComponent` | 19 | `Balloon`, `Balloons`, `Blue`, `Card Game`, `Cards`, `Christmas Tree` |
+| `hasCategory` ↔ `hasIncludedComponent` | 19 | `Accessories`, `Arts`, `Balloons`, `Cards`, `Crafts`, `Cupcake Toppers` |
 | `hasCategory` ↔ `hasColor` | 18 | `Animals`, `Balloons`, `Basketball`, `Brass`, `Cars`, `Dinosaurs` |
 | `hasRoomType` ↔ `hasSpecialFeature` | 13 | `Bathroom`, `Bathtub`, `Bedroom`, `Classroom`, `Garage`, `Garden` |
 | `hasCharacter` ↔ `hasItemForm` | 12 | `Action Figure`, `Balloons`, `Butterfly`, `Car`, `Color`, `Frozen` |
@@ -67,12 +67,12 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasCategory` ↔ `hasItemForm` | 11 | `Bags`, `Balloons`, `Balls`, `Cake`, `Chalk`, `Clay` |
 | `hasItemForm` ↔ `hasSpecialFeature` | 8 | `Car`, `Elastic`, `Flat`, `Paper`, `Pen`, `Pencil` |
 | `hasCategory` ↔ `hasEducationalObjective` | 7 | `Creativity`, `Learning`, `Music`, `Play`, `Pretend Play`, `Reading` |
-| `hasFinish` ↔ `hasIncludedComponent` | 6 | `Acrylic`, `Black`, `Blue`, `Glitter`, `Green`, `Plastic` |
 | `hasFinish` ↔ `hasSpecialFeature` | 6 | `Blue`, `Glitter`, `Metallic`, `Non Stick`, `Plastic`, `Smooth` |
+| `hasFinish` ↔ `hasIncludedComponent` | 6 | `Acrylic`, `Black`, `Blue`, `Glitter`, `Green`, `Plastic` |
 | `hasClosureType` ↔ `hasSpecialFeature` | 6 | `Clip`, `Elastic`, `Flip Top`, `Fold`, `Magnetic`, `Retractable` |
 | `hasCharacter` ↔ `hasRoomType` | 5 | `Baby`, `Garden`, `Kids`, `Kitchen`, `Vehicle` |
 | `hasCharacter` ↔ `hasTargetAudience` | 5 | `Adult`, `Baby`, `Kids`, `Pets`, `Teen` |
-| `hasCharacter` ↔ `hasFinish` | 5 | `Blue`, `Glossy`, `Silver`, `Solid`, `Wood` |
+| `hasFinish` ↔ `hasItemForm` | 5 | `Oil`, `Plastic`, `Rubber`, `Solid`, `Watercolor` |
 
 ## Le vocabulaire, relation par relation
 

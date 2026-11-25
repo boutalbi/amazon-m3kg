@@ -62,17 +62,17 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasIncludedComponent` ↔ `hasPlatform` | 9 | `Camcorder`, `Camera`, `Desktop`, `Headphones`, `Laptop`, `Speaker` |
 | `hasFormFactor` ↔ `hasItemForm` | 9 | `1 Pack`, `Bag`, `Bar`, `Box`, `Notebook`, `Plastic` |
 | `hasCategory` ↔ `hasMainCategory` | 6 | `Amazon Devices`, `Car Electronics`, `Computers`, `Musical Instruments`, `Office Products`, `Video Games` |
-| `hasCategory` ↔ `hasMountingType` | 6 | `Car`, `Car Audio`, `Phone`, `Portable`, `Tabletop`, `Truck` |
 | `hasCategory` ↔ `hasPlatform` | 6 | `Camera`, `Headphones`, `Laptops`, `Speakers`, `Television`, `Windows 7 Home Premium` |
 | `hasFormFactor` ↔ `hasPlatform` | 6 | `Chromebook`, `Desktop`, `Headphones`, `Laptop`, `Notebook`, `Smartphone` |
 | `hasPowerSource` ↔ `hasStyle` | 6 | `10`, `Adapter`, `Handheld`, `Manual`, `Rechargeable`, `Wireless` |
+| `hasCategory` ↔ `hasMountingType` | 6 | `Car`, `Car Audio`, `Phone`, `Portable`, `Tabletop`, `Truck` |
 | `hasFinish` ↔ `hasItemForm` | 6 | `Black`, `Cream`, `Creme`, `Crystal`, `Oil`, `Plastic` |
 | `hasIncludedComponent` ↔ `hasPowerSource` | 6 | `Adapter`, `Battery Powered`, `Manual`, `Power`, `Power Adapter`, `USB` |
 | `hasClosureType` ↔ `hasMountingType` | 5 | `Clip`, `Hook`, `Magnetic`, `Screw`, `Snap` |
 | `hasClosureType` ↔ `hasStyle` | 4 | `Elastic`, `Hook and Loop`, `Magnetic`, `Snap` |
 | `hasStyle` ↔ `hasTargetAudience` | 3 | `Baby`, `Teen`, `Unisex` |
+| `hasPlatform` ↔ `hasStyle` | 3 | `Camera`, `Desktop`, `Laptop` |
 | `hasCategory` ↔ `hasItemForm` | 3 | `Car Audio`, `Pyle`, `Tablets` |
-| `hasItemForm` ↔ `hasMountingType` | 3 | `Car Audio`, `Stick`, `Sticks` |
 
 ## Le vocabulaire, relation par relation
 

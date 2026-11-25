@@ -55,8 +55,8 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasClosureType` ↔ `hasIncludedComponent` | 5 | `Clip`, `Hook`, `Latch`, `Lid`, `Screw` |
 | `hasCategory` ↔ `hasFinish` | 4 | `Exterior`, `Interior`, `Polishing`, `Valve Cover` |
 | `hasFitType` ↔ `hasItemForm` | 4 | `Car`, `Custom`, `Standard`, `Universal` |
-| `hasFinish` ↔ `hasMountingType` | 3 | `Adhesive`, `Easy Installation`, `Latch` |
 | `hasFinish` ↔ `hasFitType` | 3 | `Direct Fit`, `Sleek`, `Standard` |
+| `hasFinish` ↔ `hasMountingType` | 3 | `Adhesive`, `Easy Installation`, `Latch` |
 | `hasAgeRange` ↔ `hasTargetAudience` | 3 | `Adult`, `Teen`, `Toddler` |
 | `hasClosureType` ↔ `hasItemForm` | 3 | `Clip`, `Foldable`, `Roll` |
 | `hasCategory` ↔ `hasClosureType` | 2 | `Magnets`, `Ring` |
@@ -66,8 +66,8 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasLightSource` ↔ `hasMountingType` | 2 | `Universal`, `Universal Fit` |
 | `hasMountingType` ↔ `hasPowerSource` | 2 | `Found in Image`, `Plug and Play` |
 | `hasIncludedComponent` ↔ `hasPowerSource` | 2 | `Adapter`, `Manual` |
-| `hasMainCategory` ↔ `hasTargetAudience` | 1 | `Baby` |
 | `hasCategory` ↔ `hasMainCategory` | 1 | `Car Electronics` |
+| `hasMainCategory` ↔ `hasTargetAudience` | 1 | `Baby` |
 
 ## Le vocabulaire, relation par relation
 

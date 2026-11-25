@@ -63,15 +63,15 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasFinish` ↔ `hasItemForm` | 9 | `Copper`, `Cream`, `Crystal`, `Oil`, `Plastic`, `Powder` |
 | `hasFrameMaterial` ↔ `hasPlantType` | 9 | `Acacia`, `Bamboo`, `Birch`, `Cedar`, `Cotton`, `Cypress` |
 | `hasFinish` ↔ `hasIncludedComponent` | 8 | `Black`, `Chair`, `Mesh`, `Metal`, `Polyresin`, `Resin` |
-| `hasCategory` ↔ `hasItemForm` | 7 | `Baits`, `Chemicals`, `Copper`, `Plugs`, `Seeds`, `Sprays` |
 | `hasCategory` ↔ `hasMountingType` | 7 | `Freestanding`, `Garden`, `Garden Decor`, `Statues`, `Tabletop`, `Trees` |
+| `hasCategory` ↔ `hasItemForm` | 7 | `Baits`, `Chemicals`, `Copper`, `Plugs`, `Seeds`, `Sprays` |
 | `hasItemForm` ↔ `hasMountingType` | 7 | `Box`, `Clip`, `Ground`, `Plug`, `Spray`, `Stick` |
 | `hasClosureType` ↔ `hasIncludedComponent` | 7 | `Cord`, `Hook`, `Lid`, `Lock`, `Rope`, `Screw` |
-| `hasMountingType` ↔ `hasRoomType` | 6 | `Deck`, `Garden`, `Indoor`, `Outdoor`, `Portable`, `Yard` |
 | `hasCategory` ↔ `hasPlantType` | 6 | `Artificial Grass`, `Flower Seeds`, `Planters`, `Plants`, `Seeds`, `Trees` |
+| `hasMountingType` ↔ `hasRoomType` | 6 | `Deck`, `Garden`, `Indoor`, `Outdoor`, `Portable`, `Yard` |
 | `hasBloomingPeriod` ↔ `hasPlantType` | 5 | `0.02`, `Non-GMO Seeds`, `Pounds`, `USA with Global Materials`, `Vegetable` |
-| `hasCategory` ↔ `hasRoomType` | 4 | `Garden`, `Gardening`, `Patio`, `Yard` |
 | `hasCategory` ↔ `hasFinish` | 4 | `Black`, `Cast Iron`, `Copper`, `Steel` |
+| `hasCategory` ↔ `hasRoomType` | 4 | `Garden`, `Gardening`, `Patio`, `Yard` |
 | `hasIncludedComponent` ↔ `hasPlantType` | 4 | `Pepper`, `Planter`, `Planters`, `White` |
 | `hasCareInstruction` ↔ `hasSoilType` | 4 | `Dry Soil`, `Moist Soil`, `Summer to Fall`, `Well-drained` |
 | `hasIncludedComponent` ↔ `hasPowerSource` | 4 | `Adapter`, `Cord`, `Manual`, `Power Cord` |

@@ -66,9 +66,9 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasMaterial` ↔ `hasReusability` | 3 | `Recycled`, `Resealable`, `Reusable` |
 | `hasSkinType` ↔ `hasSpecialFeature` | 3 | `Adjustable`, `Dryness`, `Thin` |
 | `hasScent` ↔ `hasSpecialFeature` | 3 | `Clean`, `Natural`, `Scented` |
+| `hasSkinType` ↔ `hasStyle` | 3 | `Adjustable`, `Flat`, `Straight` |
 | `hasColor` ↔ `hasMaterial` | 3 | `Gold`, `Natural`, `Silver` |
 | `hasColor` ↔ `hasScent` | 3 | `Green`, `Natural`, `Orange` |
-| `hasSkinType` ↔ `hasStyle` | 3 | `Adjustable`, `Flat`, `Straight` |
 | `hasDosageForm` ↔ `hasPackaging` | 3 | `Bag`, `Bottle`, `Box` |
 | `hasDosageForm` ↔ `hasScent` | 3 | `Creamy`, `Gummy`, `Salt` |
 

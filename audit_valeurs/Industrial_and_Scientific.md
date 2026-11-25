@@ -58,8 +58,8 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasColor` ↔ `hasSpecialFeature` | 28 | `304 Stainless Steel`, `Aluminum`, `Black`, `Blue`, `Brake`, `Brass` |
 | `hasFastenerType` ↔ `hasStyle` | 25 | `Acorn`, `Barrel`, `Cap`, `Carriage`, `Countersunk`, `Coupling` |
 | `hasHeadStyle` ↔ `hasStyle` | 21 | `Cone`, `Countersunk`, `Cup`, `Cylindrical`, `Dome`, `Domed` |
-| `hasCompatibleMaterial` ↔ `hasFinish` | 18 | `Acrylic`, `Alloy Steel`, `Aluminum`, `Brass`, `Carbon Steel`, `Ceramic` |
 | `hasItemForm` ↔ `hasSpecialFeature` | 18 | `304 Stainless Steel`, `Absorbent`, `Aluminum`, `Bag`, `Bottle`, `Cleaner` |
+| `hasCompatibleMaterial` ↔ `hasFinish` | 18 | `Acrylic`, `Alloy Steel`, `Aluminum`, `Brass`, `Carbon Steel`, `Ceramic` |
 | `hasCompatibleMaterial` ↔ `hasSpecialFeature` | 17 | `Aluminum`, `Automotive`, `Brass`, `Carpet`, `Concrete`, `Craft` |
 | `hasConnectorType` ↔ `hasStyle` | 17 | `Adapter`, `Bullet`, `Cap`, `Compression`, `Coupling`, `Cross` |
 | `hasIncludedComponent` ↔ `hasStyle` | 16 | `100-Pack`, `Black`, `Bulb`, `Coupling`, `Hook`, `Knob` |
@@ -71,8 +71,8 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasFinish` ↔ `hasItemForm` | 10 | `304 Stainless Steel`, `Aluminum`, `Ball`, `Copper`, `Oil`, `Plastic` |
 | `hasFastenerType` ↔ `hasIncludedComponent` | 10 | `Bolt`, `Carriage Bolt`, `Coupling`, `Deck Screws`, `Flat Washer`, `Hook` |
 | `hasMountingType` ↔ `hasSpecialFeature` | 10 | `Adhesive`, `Countertop`, `Deck`, `Door`, `Floor`, `Holder` |
-| `hasDriveSystem` ↔ `hasHeadStyle` | 9 | `Hex`, `Hex Socket`, `Phillips`, `Slotted`, `Square`, `Star` |
 | `hasCompatibleMaterial` ↔ `hasMetalType` | 9 | `Alloy Steel`, `Aluminum`, `Brass`, `Carbon Steel`, `Copper`, `Iron` |
+| `hasDriveSystem` ↔ `hasHeadStyle` | 9 | `Hex`, `Hex Socket`, `Phillips`, `Slotted`, `Square`, `Star` |
 | `hasClosureType` ↔ `hasFastenerType` | 9 | `Buckle`, `Button`, `Cap`, `Hook`, `Hook and Loop`, `Magnetic` |
 
 ## Le vocabulaire, relation par relation

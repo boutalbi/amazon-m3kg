@@ -37,10 +37,10 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasAgeRange` ↔ `hasTargetAudience` | 3 | `Adult`, `Teen`, `Toddler` |
 | `hasItemForm` ↔ `hasReleaseType` | 2 | `Box Set`, `Import` |
 | `hasCategory` ↔ `hasGenre` | 2 | `Country`, `Rock` |
-| `hasGenre` ↔ `hasReleaseType` | 1 | `Soundtrack` |
 | `hasPackSize` ↔ `hasReleaseType` | 1 | `Single` |
-| `hasItemForm` ↔ `hasMediaFormat` | 1 | `DVD` |
+| `hasGenre` ↔ `hasReleaseType` | 1 | `Soundtrack` |
 | `hasMediaFormat` ↔ `hasSpecialFeature` | 1 | `CD` |
+| `hasItemForm` ↔ `hasMediaFormat` | 1 | `DVD` |
 
 ## Le vocabulaire, relation par relation
 
