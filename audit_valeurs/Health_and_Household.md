@@ -58,8 +58,8 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasFlavor` ↔ `hasStyle` | 24 | `Apple`, `Bacon`, `Classic`, `Fish`, `Fruit`, `Fruits` |
 | `hasCategory` ↔ `hasUse` | 20 | `Aromatherapy`, `Baby`, `Bath`, `Dishwashing`, `Energy`, `Eye Health` |
 | `hasCategory` ↔ `hasDosageForm` | 20 | `Bandages`, `Chews`, `Chips`, `Cough`, `Cushions`, `Gels` |
-| `hasFlavor` ↔ `hasSupplementType` | 18 | `Apple Cider Vinegar`, `Ashwagandha`, `Astaxanthin`, `Caffeine`, `Collagen`, `Elderberry` |
 | `hasFinish` ↔ `hasStyle` | 18 | `Adhesive`, `Antique`, `Black`, `Blue`, `Brass`, `Chrome` |
+| `hasFlavor` ↔ `hasSupplementType` | 18 | `Apple Cider Vinegar`, `Ashwagandha`, `Astaxanthin`, `Caffeine`, `Collagen`, `Elderberry` |
 | `hasDosageForm` ↔ `hasFlavor` | 18 | `100 Mg`, `1000 Mg`, `200 Mg`, `Butter`, `Capsule`, `Capsules` |
 | `hasPackaging` ↔ `hasStyle` | 16 | `Bag`, `Bags`, `Basket`, `Bottle`, `Bowl`, `Box` |
 | `hasCategory` ↔ `hasStyle` | 15 | `Aromatherapy`, `Baby`, `Bandages`, `Candy`, `Disposable Plates`, `Electric` |
@@ -71,7 +71,7 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasColor` ↔ `hasSkinType` | 9 | `All`, `Color`, `Dark`, `Deep`, `Fair`, `Light` |
 | `hasSkinType` ↔ `hasStyle` | 8 | `All`, `Any`, `Fair`, `Fine`, `Light`, `Medium` |
 | `hasColor` ↔ `hasIncludedComponent` | 8 | `Black`, `Brush`, `Case`, `Forks`, `Kit`, `Spoon` |
-| `hasFlavor` ↔ `hasSpecialty` | 7 | `Aloe Vera`, `Herbal`, `Natural`, `No Artificial Sweeteners`, `Organic`, `Vegan` |
+| `hasFlavor` ↔ `hasUse` | 7 | `Chicken`, `Cookie`, `Cookies`, `Energy`, `Fresh`, `Liver` |
 
 ## Le vocabulaire, relation par relation
 

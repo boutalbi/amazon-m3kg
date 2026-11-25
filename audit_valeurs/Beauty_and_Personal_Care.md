@@ -43,28 +43,28 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 |---|---:|---|
 | `hasFinish` ↔ `hasStyle` | 22 | `Acrylic`, `Adhesive`, `Antique`, `Black`, `Classic`, `Clear` |
 | `hasCategory` ↔ `hasStyle` | 14 | `Beauty`, `Bun`, `Compact`, `Essential Oils`, `Hand`, `Laser` |
-| `hasMountingType` ↔ `hasStyle` | 8 | `Adhesive`, `Compact`, `Handheld`, `Hanging`, `Magnetic`, `Portable` |
 | `hasIncludedComponent` ↔ `hasStyle` | 8 | `Bag`, `Bottle`, `Box`, `Gel`, `Glitter`, `Handle` |
+| `hasMountingType` ↔ `hasStyle` | 8 | `Adhesive`, `Compact`, `Handheld`, `Hanging`, `Magnetic`, `Portable` |
 | `hasStyle` ↔ `hasTargetAudience` | 5 | `Adult`, `Baby`, `Kids`, `Teen`, `Unisex` |
 | `hasClosureType` ↔ `hasStyle` | 5 | `Adjustable`, `Claw`, `Elastic`, `Magnetic`, `Zipper` |
-| `hasPowerSource` ↔ `hasStyle` | 3 | `Hand`, `Handheld`, `Rechargeable` |
 | `hasCategory` ↔ `hasIncludedComponent` | 3 | `Blades`, `Nail Art`, `Tweezers` |
+| `hasPowerSource` ↔ `hasStyle` | 3 | `Hand`, `Handheld`, `Rechargeable` |
 | `hasAgeRange` ↔ `hasTargetAudience` | 3 | `Adult`, `Teen`, `Toddler` |
 | `hasFinish` ↔ `hasIncludedComponent` | 3 | `Gel`, `Glitter`, `Mirror` |
 | `hasCategory` ↔ `hasMountingType` | 2 | `Compact`, `Tweezers` |
 | `hasIncludedComponent` ↔ `hasMountingType` | 2 | `Eyelash Glue`, `Tweezers` |
 | `hasAgeRange` ↔ `hasStyle` | 2 | `Adult`, `Teen` |
-| `hasReusability` ↔ `hasStyle` | 2 | `Rechargeable`, `Reusable` |
 | `hasClosureType` ↔ `hasMountingType` | 2 | `Clip`, `Magnetic` |
+| `hasReusability` ↔ `hasStyle` | 2 | `Rechargeable`, `Reusable` |
 | `hasFinish` ↔ `hasMainCategory` | 1 | `Handmade` |
 | `hasMainCategory` ↔ `hasStyle` | 1 | `Baby` |
 | `hasMainCategory` ↔ `hasTargetAudience` | 1 | `Baby` |
 | `hasCategory` ↔ `hasMainCategory` | 1 | `Appliances` |
-| `hasCategory` ↔ `hasPowerSource` | 1 | `Hand` |
 | `hasCategory` ↔ `hasFinish` | 1 | `Powder` |
+| `hasCategory` ↔ `hasPowerSource` | 1 | `Hand` |
 | `hasFinish` ↔ `hasMountingType` | 1 | `Adhesive` |
-| `hasMountingType` ↔ `hasPowerSource` | 1 | `Handheld` |
 | `hasPowerSource` ↔ `hasReusability` | 1 | `Rechargeable` |
+| `hasMountingType` ↔ `hasPowerSource` | 1 | `Handheld` |
 | `hasIncludedComponent` ↔ `hasPowerSource` | 1 | `Manual` |
 
 ## Le vocabulaire, relation par relation

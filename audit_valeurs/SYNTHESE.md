@@ -1,10 +1,10 @@
 # Audit des valeurs — synthèse
 
-978 couples (catégorie, relation) examinés sur 33 catégories. **517 portent au moins un drapeau.**
+976 couples (catégorie, relation) examinés sur 33 catégories. **517 portent au moins un drapeau.**
 
 Seuils : vocabulaire fermé ≤ 60 valeurs · explosion ≥ ×10 la médiane des autres catégories · hapax ≥ 50% · quasi-identifiant ≥ 0.50 · valeur longue > 80 caractères.
 
-Référence des densités (colonne **attendu**, drapeaux F2 et F12) : comptes releves dans les .kg (passe precedente : mesures_passe1.csv).
+Référence des densités (colonne **attendu**, drapeaux F2 et F12) : comptes releves dans les .kg (passe precedente : mesures_v1.1.csv).
 
 | drapeau | ce qu'il attrape | relations touchées |
 |---|---|---:|

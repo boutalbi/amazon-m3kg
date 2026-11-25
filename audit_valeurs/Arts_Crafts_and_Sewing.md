@@ -55,15 +55,15 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasCategory` ↔ `hasFinish` | 5 | `Diamond`, `Fabric`, `Gold`, `Oil`, `Painting` |
 | `hasClosureType` ↔ `hasItemForm` | 5 | `Clip`, `Elastic`, `Glue`, `String`, `Tape` |
 | `hasClosureType` ↔ `hasIncludedComponent` | 4 | `Glue`, `Hook`, `Lid`, `Screw` |
-| `hasReusability` ↔ `hasSpecialFeature` | 4 | `Rechargeable`, `Recyclable`, `Reusable`, `Self-adhesive` |
 | `hasCareInstruction` ↔ `hasSpecialFeature` | 4 | `Dishwasher Safe`, `Hand Wash`, `Hand Wash Only`, `Water` |
+| `hasReusability` ↔ `hasSpecialFeature` | 4 | `Rechargeable`, `Recyclable`, `Reusable`, `Self-adhesive` |
 | `hasItemForm` ↔ `hasMountingType` | 3 | `Adhesive`, `Stick`, `Sticks` |
 | `hasAgeRange` ↔ `hasTargetAudience` | 3 | `Adult`, `Teen`, `Toddler` |
 | `hasIncludedComponent` ↔ `hasPowerSource` | 3 | `Adapter`, `Cord`, `Manual` |
 | `hasClosureType` ↔ `hasMountingType` | 3 | `Cap`, `Hook`, `Hook and Loop` |
 | `hasIncludedComponent` ↔ `hasMountingType` | 2 | `Hook`, `Sewing` |
-| `hasClosureType` ↔ `hasSpecialFeature` | 2 | `Magnetic`, `Retractable` |
 | `hasPowerSource` ↔ `hasSpecialFeature` | 2 | `Cordless`, `Manual` |
+| `hasClosureType` ↔ `hasSpecialFeature` | 2 | `Magnetic`, `Retractable` |
 | `hasMainCategory` ↔ `hasSpecialFeature` | 1 | `Handmade` |
 | `hasMainCategory` ↔ `hasTargetAudience` | 1 | `Baby` |
 

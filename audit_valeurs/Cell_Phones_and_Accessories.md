@@ -46,19 +46,19 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasConnectivity` ↔ `hasIncludedComponent` | 11 | `Adapter`, `Cable`, `Car Charger`, `Charging Cable`, `Phone`, `Power Cord` |
 | `hasFinish` ↔ `hasStyle` | 10 | `Antique`, `Black`, `Blue`, `Clear`, `Glossy`, `Magnetic` |
 | `hasConnectivity` ↔ `hasMountingType` | 9 | `Car Charger`, `Magnet`, `Magnetic`, `Phones`, `Plug`, `Plug In` |
-| `hasConnectivity` ↔ `hasOperatingSystem` | 7 | `Apple`, `Hotspot`, `IOS`, `IPhone`, `Magsafe Car Charger`, `Not` |
 | `hasConnectivity` ↔ `hasStyle` | 7 | `Apple`, `Cable`, `Custom`, `IPhone`, `Magnetic`, `Phone` |
+| `hasConnectivity` ↔ `hasOperatingSystem` | 7 | `Apple`, `Hotspot`, `IOS`, `IPhone`, `Magsafe Car Charger`, `Not` |
 | `hasOperatingSystem` ↔ `hasStyle` | 5 | `Apple`, `IPhone`, `IPhone 8`, `Sparkle`, `Universal` |
-| `hasIncludedComponent` ↔ `hasStyle` | 4 | `Battery`, `Cable`, `Holster`, `Phone` |
 | `hasItemForm` ↔ `hasStyle` | 4 | `Leaves`, `Pouch`, `Solid`, `Strip` |
+| `hasIncludedComponent` ↔ `hasStyle` | 4 | `Battery`, `Cable`, `Holster`, `Phone` |
 | `hasIncludedComponent` ↔ `hasOperatingSystem` | 4 | `Case`, `Cell Phone Case`, `Phone Case`, `Screen Protector` |
 | `hasAgeRange` ↔ `hasTargetAudience` | 3 | `Adult`, `Teen`, `Toddler` |
 | `hasClosureType` ↔ `hasMountingType` | 3 | `Clip`, `Hook`, `Magnetic` |
 | `hasMountingType` ↔ `hasStyle` | 3 | `Car`, `Magnetic`, `Portable` |
 | `hasItemForm` ↔ `hasMountingType` | 3 | `Clip`, `Stick`, `Tripod` |
 | `hasMainCategory` ↔ `hasStyle` | 2 | `Baby`, `Video Games` |
-| `hasCategory` ↔ `hasIncludedComponent` | 2 | `Cases`, `Sleeves` |
 | `hasCategory` ↔ `hasConnectivity` | 2 | `Cables`, `Verizon Wireless` |
+| `hasCategory` ↔ `hasIncludedComponent` | 2 | `Cases`, `Sleeves` |
 | `hasFinish` ↔ `hasMountingType` | 2 | `Adhesive`, `Magnetic` |
 | `hasItemForm` ↔ `hasOperatingSystem` | 2 | `Pen`, `Screen Protector` |
 | `hasIncludedComponent` ↔ `hasMountingType` | 2 | `Car Charger`, `Stand` |

@@ -49,8 +49,8 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasGenre` ↔ `hasItemForm` | 2 | `Classical`, `Karaoke` |
 | `hasItemForm` ↔ `hasMediaFormat` | 2 | `Blu-ray`, `DVD` |
 | `hasMainCategory` ↔ `hasTargetAudience` | 1 | `Baby` |
-| `hasGenre` ↔ `hasStyle` | 1 | `Christmas` |
 | `hasCategory` ↔ `hasMediaFormat` | 1 | `Vinyl` |
+| `hasGenre` ↔ `hasStyle` | 1 | `Christmas` |
 | `hasGenre` ↔ `hasReleaseType` | 1 | `Soundtrack` |
 | `hasItemForm` ↔ `hasPackSize` | 1 | `Single` |
 | `hasPackSize` ↔ `hasReleaseType` | 1 | `Single` |

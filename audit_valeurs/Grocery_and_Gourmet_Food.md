@@ -55,8 +55,8 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasSpecialFeature` ↔ `hasStyle` | 14 | `Adjustable`, `Baking`, `Candy`, `Celebration`, `Food`, `Garden` |
 | `hasCategory` ↔ `hasSpecialFeature` | 13 | `Baking`, `Candy`, `Cookies`, `Cooking`, `Food`, `Fresh Flowers` |
 | `hasAllergenInformation` ↔ `hasMaterial` | 10 | `Dairy`, `Dairy Free`, `Egg Free`, `Gluten`, `Gluten Free`, `Lactose Free` |
-| `hasCategory` ↔ `hasTeaVariety` | 9 | `Black`, `Chai`, `Fennel`, `Green`, `Jasmine`, `Lemon Grass` |
 | `hasCategory` ↔ `hasStyle` | 9 | `Asian`, `Baking`, `Basketball`, `Candy`, `Food`, `Fruit` |
+| `hasCategory` ↔ `hasTeaVariety` | 9 | `Black`, `Chai`, `Fennel`, `Green`, `Jasmine`, `Lemon Grass` |
 | `hasColor` ↔ `hasMaterial` | 9 | `Black`, `Cherry`, `Gold`, `Jade`, `Natural`, `Silver` |
 | `hasAllergenInformation` ↔ `hasSpecialty` | 9 | `Dairy`, `Dairy Free`, `Egg Free`, `Gluten Free`, `Lactose Free`, `Nut Free` |
 | `hasCategory` ↔ `hasPackaging` | 8 | `Bagels`, `Baguette`, `Bakery`, `Canned`, `Pasta`, `Pods` |

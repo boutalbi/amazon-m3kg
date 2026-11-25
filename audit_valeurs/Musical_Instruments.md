@@ -63,14 +63,14 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasCompatibleDevice` ↔ `hasSpecialFeature` | 14 | `Amplifier`, `Camera`, `Electric`, `Guitar`, `Home Theater`, `Keyboard` |
 | `hasFinish` ↔ `hasStringMaterial` | 13 | `Alloy`, `Brass`, `Bronze`, `Chrome`, `Copper`, `Gold` |
 | `hasCategory` ↔ `hasSpecialFeature` | 12 | `Brass`, `Digital`, `Guitar`, `Karaoke`, `Keyboards`, `Live Sound` |
-| `hasItemForm` ↔ `hasStyle` | 10 | `1 Pack`, `3 Pack`, `Bag`, `Bar`, `Box`, `Digital` |
 | `hasFinish` ↔ `hasFretboardMaterial` | 10 | `Alloy`, `Aluminum`, `Brass`, `Mahogany`, `Metal`, `Oak` |
+| `hasItemForm` ↔ `hasStyle` | 10 | `1 Pack`, `3 Pack`, `Bag`, `Bar`, `Box`, `Digital` |
 | `hasCategory` ↔ `hasStyle` | 9 | `Acoustic`, `Brass`, `Cases`, `Classical`, `Delay`, `Digital` |
 | `hasColor` ↔ `hasSpecialFeature` | 9 | `1-pack`, `Brass`, `Clear`, `Colorful`, `Electric`, `Guitar` |
 | `hasFretboardMaterial` ↔ `hasStringMaterial` | 9 | `All`, `Alloy`, `Brass`, `Carbon`, `Metal`, `Nylon` |
 | `hasCategory` ↔ `hasCompatibleDevice` | 8 | `Amplifiers`, `Electric Guitars`, `Guitar`, `Headphone`, `Microphones`, `Monitors` |
-| `hasIncludedComponent` ↔ `hasStyle` | 8 | `10-Pack`, `Bag`, `Black`, `Bulb`, `Case`, `Guitar Picks` |
 | `hasIncludedComponent` ↔ `hasSpecialFeature` | 8 | `Amplifier`, `Handle`, `Manual`, `Microphone`, `Pop Filter`, `Remote Control` |
+| `hasIncludedComponent` ↔ `hasStyle` | 8 | `10-Pack`, `Bag`, `Black`, `Bulb`, `Case`, `Guitar Picks` |
 | `hasConnectorType` ↔ `hasSpecialFeature` | 8 | `3.5mm Jack`, `Bluetooth`, `Plug and Play`, `RCA`, `Stereo`, `USB` |
 | `hasFinish` ↔ `hasStyle` | 7 | `Antique`, `Black`, `Brass`, `Gold`, `Rustic`, `Silver` |
 | `hasColor` ↔ `hasIncludedComponent` | 7 | `Black`, `Cable`, `Case`, `Microphone`, `Pop Filter`, `Power Supply` |

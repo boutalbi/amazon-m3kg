@@ -59,8 +59,8 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasOperatingSystem` ↔ `hasSpecialFeature` | 6 | `Android`, `Mac`, `Meta Quest 2`, `Playstation`, `Windows`, `Xbox` |
 | `hasItemForm` ↔ `hasItemType` | 5 | `Blu-ray`, `CD-ROM`, `DVD`, `DVD-ROM`, `UMD for PSP` |
 | `hasCategory` ↔ `hasSpecialFeature` | 4 | `Games`, `Mac`, `Storage`, `Xbox` |
-| `hasColor` ↔ `hasSpecialFeature` | 4 | `Backlit`, `Game`, `Wireless`, `Xbox` |
 | `hasItemType` ↔ `hasPlatform` | 4 | `Camera`, `Console`, `PlayStation`, `Video Game` |
+| `hasColor` ↔ `hasSpecialFeature` | 4 | `Backlit`, `Game`, `Wireless`, `Xbox` |
 | `hasColor` ↔ `hasFinish` | 4 | `Black`, `Green`, `Metallic`, `Silver` |
 | `hasColor` ↔ `hasMaterial` | 4 | `Black`, `Gold`, `Red`, `Silver` |
 | `hasColor` ↔ `hasPlatform` | 3 | `Keyboard`, `Switch`, `Xbox` |
@@ -69,11 +69,11 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasFinish` ↔ `hasMaterial` | 3 | `Black`, `Oled`, `Silver` |
 | `hasItemType` ↔ `hasMainCategory` | 2 | `Software`, `Tools & Home Improvement` |
 | `hasCategory` ↔ `hasStyle` | 2 | `Adventure`, `Games` |
-| `hasItemType` ↔ `hasSpecialFeature` | 2 | `Camera`, `Game` |
 | `hasPlatform` ↔ `hasStyle` | 2 | `Keyboard`, `Video Game` |
+| `hasItemType` ↔ `hasSpecialFeature` | 2 | `Camera`, `Game` |
 | `hasIncludedComponent` ↔ `hasPlatform` | 2 | `Controller`, `Keyboard` |
 | `hasMaterial` ↔ `hasStyle` | 2 | `Black`, `Military` |
-| `hasControlType` ↔ `hasPlatform` | 2 | `Remote`, `Windows` |
+| `hasItemForm` ↔ `hasPlatform` | 2 | `Nintendo`, `Tablet` |
 
 ## Le vocabulaire, relation par relation
 

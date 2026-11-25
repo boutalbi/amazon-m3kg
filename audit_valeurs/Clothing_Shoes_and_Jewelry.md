@@ -50,8 +50,8 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasColor` ↔ `hasFinish` | 13 | `Black`, `Blue`, `Bronze`, `Brown`, `Clear`, `Copper` |
 | `hasFinish` ↔ `hasMaterial` | 12 | `Acrylic`, `Alloy`, `Brass`, `Copper`, `Leather`, `Linen` |
 | `hasClosureType` ↔ `hasIncludedComponent` | 8 | `Belt`, `Hook`, `Key Ring`, `Keychain`, `Lid`, `Lock` |
-| `hasProductSubtype` ↔ `hasSpecialFeature` | 8 | `Bangle`, `Bracelet`, `Earring`, `Heel`, `Necklace`, `Ring` |
 | `hasItemForm` ↔ `hasSpecialFeature` | 8 | `Crystal`, `Earring`, `Elastic`, `Heels`, `Organizer`, `Ring` |
+| `hasProductSubtype` ↔ `hasSpecialFeature` | 8 | `Bangle`, `Bracelet`, `Earring`, `Heel`, `Necklace`, `Ring` |
 | `hasIncludedComponent` ↔ `hasProductSubtype` | 7 | `Bracelet`, `Clutch`, `Messenger Bag`, `Necklace`, `Pendant`, `Shoulder Bag` |
 | `hasIncludedComponent` ↔ `hasItemForm` | 6 | `Bag`, `Box`, `Glove`, `Mask`, `Pants`, `Sticker` |
 | `hasProductType` ↔ `hasSpecialFeature` | 5 | `Hoodie`, `Jewelry`, `Keychain`, `Wallet`, `Watch` |
@@ -62,8 +62,8 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasClosureType` ↔ `hasItemForm` | 4 | `Band`, `Elastic`, `Lobster Clasp`, `Ring` |
 | `hasReusability` ↔ `hasSpecialFeature` | 4 | `Rechargeable`, `Recycled`, `Reusable`, `Zipper` |
 | `hasAgeRange` ↔ `hasTargetAudience` | 3 | `Adult`, `Teen`, `Toddler` |
-| `hasItemForm` ↔ `hasProductType` | 3 | `Bag`, `Mask`, `Pants` |
 | `hasClosureType` ↔ `hasProductType` | 3 | `Belt`, `Keychain`, `Tie` |
+| `hasItemForm` ↔ `hasProductType` | 3 | `Bag`, `Mask`, `Pants` |
 | `hasFinish` ↔ `hasIncludedComponent` | 3 | `Black`, `Ceramic`, `Handbag` |
 | `hasItemForm` ↔ `hasMaterial` | 3 | `Crystal`, `Pearl`, `Rubber` |
 | `hasClosureType` ↔ `hasMountingType` | 3 | `Clip`, `Hook`, `Hook and Loop` |
