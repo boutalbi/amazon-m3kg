@@ -57,22 +57,45 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasColor` ↔ `hasFinish` | 22 | `Antique`, `Black`, `Blue`, `Brass`, `Clear`, `Glitter` |
 | `hasColor` ↔ `hasIncludedComponent` | 21 | `Balloon`, `Balloons`, `Banner`, `Black`, `Blue`, `Box` |
 | `hasIncludedComponent` ↔ `hasItemForm` | 20 | `Bag`, `Ball`, `Balloons`, `Banner`, `Battery`, `Box` |
-| `hasCharacter` ↔ `hasIncludedComponent` | 19 | `Balloon`, `Balloons`, `Blue`, `Card Game`, `Cards`, `Christmas Tree` |
 | `hasCategory` ↔ `hasIncludedComponent` | 19 | `Accessories`, `Arts`, `Balloons`, `Cards`, `Crafts`, `Cupcake Toppers` |
+| `hasCharacter` ↔ `hasIncludedComponent` | 19 | `Balloon`, `Balloons`, `Blue`, `Card Game`, `Cards`, `Christmas Tree` |
 | `hasCategory` ↔ `hasColor` | 18 | `Animals`, `Balloons`, `Basketball`, `Brass`, `Cars`, `Dinosaurs` |
 | `hasRoomType` ↔ `hasSpecialFeature` | 13 | `Bathroom`, `Bathtub`, `Bedroom`, `Classroom`, `Garage`, `Garden` |
-| `hasCharacter` ↔ `hasItemForm` | 12 | `Action Figure`, `Balloons`, `Butterfly`, `Car`, `Color`, `Frozen` |
 | `hasCharacter` ↔ `hasEducationalObjective` | 12 | `Adult`, `Collectable Game`, `History`, `Language`, `Learning`, `Movie` |
-| `hasColor` ↔ `hasItemForm` | 11 | `Balloons`, `Banner`, `Box`, `Butterfly`, `Car`, `Color` |
+| `hasCharacter` ↔ `hasItemForm` | 12 | `Action Figure`, `Balloons`, `Butterfly`, `Car`, `Color`, `Frozen` |
 | `hasCategory` ↔ `hasItemForm` | 11 | `Bags`, `Balloons`, `Balls`, `Cake`, `Chalk`, `Clay` |
+| `hasColor` ↔ `hasItemForm` | 11 | `Balloons`, `Banner`, `Box`, `Butterfly`, `Car`, `Color` |
 | `hasItemForm` ↔ `hasSpecialFeature` | 8 | `Car`, `Elastic`, `Flat`, `Paper`, `Pen`, `Pencil` |
 | `hasCategory` ↔ `hasEducationalObjective` | 7 | `Creativity`, `Learning`, `Music`, `Play`, `Pretend Play`, `Reading` |
-| `hasFinish` ↔ `hasSpecialFeature` | 6 | `Blue`, `Glitter`, `Metallic`, `Non Stick`, `Plastic`, `Smooth` |
-| `hasFinish` ↔ `hasIncludedComponent` | 6 | `Acrylic`, `Black`, `Blue`, `Glitter`, `Green`, `Plastic` |
 | `hasClosureType` ↔ `hasSpecialFeature` | 6 | `Clip`, `Elastic`, `Flip Top`, `Fold`, `Magnetic`, `Retractable` |
+| `hasFinish` ↔ `hasIncludedComponent` | 6 | `Acrylic`, `Black`, `Blue`, `Glitter`, `Green`, `Plastic` |
+| `hasFinish` ↔ `hasSpecialFeature` | 6 | `Blue`, `Glitter`, `Metallic`, `Non Stick`, `Plastic`, `Smooth` |
+| `hasCharacter` ↔ `hasFinish` | 5 | `Blue`, `Glossy`, `Silver`, `Solid`, `Wood` |
 | `hasCharacter` ↔ `hasRoomType` | 5 | `Baby`, `Garden`, `Kids`, `Kitchen`, `Vehicle` |
 | `hasCharacter` ↔ `hasTargetAudience` | 5 | `Adult`, `Baby`, `Kids`, `Pets`, `Teen` |
-| `hasFinish` ↔ `hasItemForm` | 5 | `Oil`, `Plastic`, `Rubber`, `Solid`, `Watercolor` |
+
+## F13 — valeurs partagées dans un vocabulaire ouvert
+
+F10 s'arrête à 1 200 valeurs distinctes, parce qu'un homonyme entre deux vocabulaires ouverts n'est pas une faute. Ce qui en est une, c'est le **trafic** : le nombre d'arêtes qui pointent sur une valeur que deux relations se partagent. Seules les paires dépassant 1 000 arêtes d'un côté sont listées.
+
+Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule fois dans leur relation sont écartées, ne pouvant porter qu'une arête.
+
+| relations | valeurs partagées | arêtes douteuses | arêtes à gauche | arêtes à droite | exemples |
+|---|---:|---:|---:|---:|---|
+| `hasCharacter` ↔ `hasStyle` | 539 | **137 357** | 156 964 | 203 680 | `Anime` 18224/18074 · `Animal` 8198/7717 · `Cartoon` 6766/9019 · `Number` 5309/5495 |
+| `hasCategory` ↔ `hasStyle` | 89 | **10 985** | 839 843 | 19 585 | `Novelty` 38070/2232 · `Games` 100260/1839 · `Sports` 45073/1299 · `Animals` 1030/2557 |
+| `hasBrand` ↔ `hasCharacter` | 182 | **7 020** | 39 147 | 51 092 | `Disney` 5085/1776 · `Pokemon` 8709/413 · `Marvel` 699/334 · `Dragon` 325/987 |
+| `hasBrand` ↔ `hasStyle` | 190 | **6 954** | 55 524 | 60 860 | `Disney` 5085/1629 · `Unique` 1843/1292 · `Dragon` 325/689 · `Pokemon` 8709/289 |
+| `hasSpecialFeature` ↔ `hasStyle` | 139 | **4 830** | 28 075 | 49 315 | `Portable` 2212/847 · `Party` 393/1218 · `Adjustable` 359/340 · `Outdoor` 309/281 |
+| `hasColor` ↔ `hasStyle` | 238 | **4 469** | 133 299 | 86 617 | `Silver` 2586/606 · `Colorful` 1180/485 · `Wood` 142/222 · `Unicorn` 117/711 |
+| `hasCategory` ↔ `hasMaterial` | 28 | **3 718** | 123 474 | 52 810 | `Wood` 1124/17459 · `Chalk` 653/498 · `Cards` 494/759 · `Clay` 689/379 |
+| `hasIncludedComponent` ↔ `hasMaterial` | 41 | **2 676** | 16 010 | 99 019 | `Cards` 9950/759 · `Canvas` 434/1007 · `Diamond` 367/353 · `Magnet` 187/258 |
+| `hasBrand` ↔ `hasCategory` | 45 | **2 119** | 62 935 | 687 729 | `Toys` 954/21069 · `Play` 407/1176 · `Party Supplies` 90/79971 · `Hasbro` 19881/75 |
+| `hasMaterial` ↔ `hasStyle` | 110 | **1 870** | 40 913 | 13 883 | `Sand` 449/365 · `Wood` 17459/222 · `Silver` 188/606 · `Marble` 333/157 |
+| `hasBrand` ↔ `hasCountryOfOrigin` | 9 | **1 585** | 1 585 | 84 822 | `USA` 1011/10750 · `China` 470/71266 · `Thailand` 36/266 · `Japan` 29/173 |
+| `hasIncludedComponent` ↔ `hasStyle` | 45 | **1 516** | 15 447 | 6 439 | `Game` 145/2572 · `Sand` 115/365 · `Toy` 220/112 · `Magnet` 187/105 |
+| `hasCharacter` ↔ `hasMaterial` | 46 | **1 276** | 12 904 | 20 347 | `Sand` 536/449 · `Wood` 227/17459 · `Silver` 415/188 · `Marble` 139/333 |
+| `hasFinish` ↔ `hasMaterial` | 25 | **1 096** | 3 409 | 116 913 | `Metal` 420/22175 · `Plastic` 179/56294 · `Silver` 99/188 · `Gold` 98/119 |
 
 ## Le vocabulaire, relation par relation
 

@@ -89,6 +89,15 @@ SEUIL_LONGUE = 80       # caracteres
 PART_LONGUES = 0.01
 PART_SEPARATEURS = 0.01
 PART_NUMERIQUES = 0.05
+# F13 : une paire de relations n'est signalee que si les valeurs qu'elles
+# partagent portent au moins ce nombre d'aretes dans l'une des deux. En
+# dessous d'un millier d'aretes, un homonyme dans un vocabulaire ouvert n'est
+# pas actionnable.
+SEUIL_TRAFIC = 1000
+# F14 : nombre de valeurs les plus frequentes retenues par relation pour
+# l'index entre categories. « Frequente » est la premisse du detecteur, donc
+# s'arreter aux 500 premieres n'est pas un compromis : c'est la definition.
+TOP_GLOBAL = 500
 CAP_LISTE = 1000        # valeurs ecrites au plus par relation dans listes/
 EXEMPLES = 8            # exemples fautifs montres par drapeau
 
@@ -338,8 +347,219 @@ def collisions(par_rel, seuils):
     return par_paire
 
 
+def collisions_ouvertes(par_rel, seuils):
+    """F13 : valeurs partagees quand au moins une relation a un vocabulaire
+    ouvert, pesees par le nombre d'aretes qu'elles portent.
+
+    F10 ecarte les relations de plus de 1 200 valeurs, et pour une raison
+    valable : qu'une marque et un studio portent le meme nom n'a rien
+    d'anormal. Mais cette prudence a entierement rate le cas le plus parlant
+    du jeu -- dans Books, des valeurs qui sont a la fois auteur et editeur.
+
+    Ce qui separe l'homonyme de la faute n'est pas le partage lui-meme, c'est
+    le trafic : « Scholastic » auteur 881 fois et editeur 16 541 fois n'est pas
+    une coincidence de noms, c'est une extraction qui se trompe. On mesure
+    donc, pour chaque paire, les aretes que les valeurs partagees portent de
+    chaque cote, et on ne retient que les paires qui depassent SEUIL_TRAFIC.
+
+    Les valeurs vues une seule fois dans leur relation sont ignorees : elles
+    ne peuvent porter qu'une arete, donc rien de ce qui est mesure ici. C'est
+    aussi ce qui borne la memoire sur Books, ou hasAuthor porte 1,3 million de
+    valeurs distinctes. Le nombre de valeurs partagees annonce est donc une
+    borne basse ; le trafic, lui, est complet a une arete par valeur pres.
+    """
+    plafond = seuils["ferme"] * 20
+    ouvertes = set(r for r, v in par_rel.items() if len(v) > plafond)
+    if not ouvertes:
+        return {}
+
+    # Deux dictionnaires au lieu d'un : « premiere » garde un simple couple
+    # tant qu'une valeur n'a ete vue que dans une relation, et seules celles
+    # vues dans deux passent dans « multiples ». Sans cela on allouerait un
+    # dictionnaire par valeur pour les centaines de milliers qui n'en ont
+    # besoin d'aucun.
+    premiere, multiples = {}, {}
+    for r, c in par_rel.items():
+        for v, n in c.items():
+            if n < 2:
+                continue
+            if v in multiples:
+                multiples[v][r] = n
+            elif v in premiere:
+                r0, n0 = premiere.pop(v)
+                multiples[v] = {r0: n0, r: n}
+            else:
+                premiere[v] = (r, n)
+    del premiere
+
+    par_paire = {}
+    for v, rs in multiples.items():
+        noms = sorted(rs)
+        for i, a in enumerate(noms):
+            for b in noms[i + 1:]:
+                if a not in ouvertes and b not in ouvertes:
+                    continue            # du ressort de F10, deja traite
+                e = par_paire.get((a, b))
+                if e is None:
+                    e = par_paire[(a, b)] = {"valeurs": [], "trafic_a": 0,
+                                             "trafic_b": 0, "douteux": 0}
+                e["valeurs"].append((v, rs[a], rs[b]))
+                e["trafic_a"] += rs[a]
+                e["trafic_b"] += rs[b]
+                # Le cote FAIBLE est celui qui est en cause. « Women » est une
+                # categorie 4 027 065 fois et une marque 3 fois : ce sont les
+                # 3 aretes de marque qui sont fautives, pas les 4 millions de
+                # categorie. Classer sur le maximum rapportait l'inverse, et
+                # faisait annoncer plus d'aretes douteuses que le graphe n'en
+                # porte. On somme donc le minimum, valeur par valeur.
+                e["douteux"] += min(rs[a], rs[b])
+    return dict((k, e) for k, e in par_paire.items()
+                if e["douteux"] >= seuils["trafic"])
+
+
+def familles_des_relations(cat):
+    """{relation: famille d'operateurs} pour une categorie.
+
+    FAMILLES et PRECEDENCE viennent de sample_annotation.py : une seule source
+    dans tout le depot pour la correspondance operateur -> famille. Une
+    relation dont le pipeline melange plusieurs familles prend la premiere de
+    PRECEDENCE, comme l'echantillonnage d'annotation le fait deja.
+    """
+    try:
+        sys.path.insert(0, RACINE)
+        from build_trimodal_kg import make_plan, load_config
+        from sample_annotation import FAMILLES, PRECEDENCE
+    except Exception:                                        # noqa: BLE001
+        return {}
+    try:
+        cfg = load_config(os.path.join(RACINE, "configs", "categories.yaml"))
+        plan = make_plan(cfg, cat)
+    except Exception:                                        # noqa: BLE001
+        return {}
+    out = {}
+    for rel, spec in (plan.relations or {}).items():
+        # Un operateur s'ecrit soit comme un nom, soit comme un dictionnaire
+        # portant ses parametres sous la cle « op ».
+        noms = set()
+        for o in spec.get("ops") or []:
+            noms.add(o if isinstance(o, str) else o.get("op", "?"))
+        trouvees = set(FAMILLES[o] for o in noms if o in FAMILLES)
+        for f in PRECEDENCE:
+            if f in trouvees:
+                out[rel] = f
+                break
+    return out
+
+
+NOMMANTES = ("personnes", "roles")
+NON_NOMMANTES = ("lexiques", "tables", "mesures")
+_JETON = re.compile(r"[^\W\d_]+", re.UNICODE)
+
+
+def valeurs_entre_familles(index, seuil_trafic):
+    """F14 : valeur d'une relation nommante dont le vocabulaire trahit l'origine.
+
+    Le detecteur que l'audit n'avait pas. « German Edition » figure parmi les
+    dix auteurs les plus frequents de Books, et aucun des douze drapeaux ne le
+    voyait : frequent donc pas hapax, court donc pas F5, sans separateur ni
+    chiffre.
+
+    Premiere tentative : signaler les valeurs portees par deux familles
+    d'operateurs differentes. Elle ne marche pas ici, et il faut le dire --
+    « German Edition » n'existe sous AUCUNE autre relation, donc la
+    comparaison de valeurs entieres ne peut pas le voir. Ce qui le trahit est
+    un cran plus bas : son JETON « German » est, lui, une valeur entiere de
+    hasLanguage, qui est une relation de table. Un nom de personne ne se
+    compose pas de mots qui sont par ailleurs des valeurs de vocabulaire.
+
+    On construit donc le vocabulaire des relations non nommantes -- lexiques,
+    tables, mesures -- puis on signale les valeurs frequentes des relations
+    nommantes dont au moins un jeton s'y trouve. Aucun lexique n'est ecrit a
+    la main : ce sont les valeurs du jeu lui-meme, et les familles
+    d'operateurs de sample_annotation.py, qui disent ce qui ne va pas
+    ensemble.
+
+    Le classement se fait sur le trafic NOMMANT, pas sur le trafic total. La
+    premiere version classait sur le total et sortait « Kitchen », 1 531 601
+    aretes dont 1 950 seulement suspectes : le total est domine par l'usage
+    legitime, c'est la part nommante qui est le defaut.
+    """
+    # Le vocabulaire des relations non nommantes : valeur entiere -> ou on l'a
+    # vue. Les valeurs d'un seul caractere sont ecartees : « M » est une taille
+    # et se retrouverait dans trop d'initiales.
+    vocab = {}
+    for v, portages in index.items():
+        if len(v) < 2:
+            continue
+        for cat, rel, fam, n in portages:
+            if fam in NON_NOMMANTES:
+                vocab.setdefault(v.lower(), []).append((cat, rel, n))
+
+    # Le trafic nommant est le defaut lui-meme, donc le seuil porte sur lui et
+    # non sur le total. Un cinquieme du seuil de F13 : 658 aretes de faux
+    # auteur comptent, quand 658 aretes partagees dans un vocabulaire ouvert
+    # ne disent rien.
+    seuil = max(100, seuil_trafic // 5)
+    suspectes = []
+    for v, portages in index.items():
+        nommants = [p for p in portages if p[2] in NOMMANTES]
+        nom = sum(p[3] for p in nommants)
+        if nom < seuil:
+            continue
+        jetons = [j for j in _JETON.findall(v) if len(j) > 1]
+        if not jetons:
+            continue
+        # La preuve doit venir de la MEME categorie que l'usage nommant. Un
+        # defaut d'extraction est interne au pipeline d'une categorie ; entre
+        # categories, c'est de la polysemie ordinaire. « Universal » est un
+        # label de disque dans CDs_and_Vinyl et une valeur de montage dans
+        # Automotive : les deux sont justes. Sans cette contrainte, F14a
+        # sortait « Universal » premier et enterrait « Zondervan », qui est
+        # auteur ET editeur dans Books, c'est-a-dire le vrai defaut.
+        cats_nommantes = set(p[0] for p in nommants)
+        # La valeur entiere reconnue dans la meme categorie est la preuve la
+        # plus forte : « Zondervan » est auteur et editeur dans Books.
+        entier = any(cat in cats_nommantes
+                     for cat, _r, _n in vocab.get(v.lower(), []))
+        preuves, vus = [], set()
+        for j in ([v] if entier else []) + jetons:
+            for cat, rel, n in vocab.get(j.lower(), []):
+                if cat not in cats_nommantes or (j.lower(), rel) in vus:
+                    continue
+                vus.add((j.lower(), rel))
+                preuves.append((j, cat, rel, n))
+        if not preuves:
+            continue
+        preuves.sort(key=lambda p: (-p[3], p[0], p[1]))
+        suspectes.append({
+            "valeur": v,
+            "jetons": len(jetons),
+            "jetons_vocabulaire": len(set(p[0].lower() for p in preuves)),
+            "valeur_entiere": entier,
+            "familles": sorted(set(f for _c, _r, f, _n in portages if f)),
+            "trafic": sum(n for _c, _r, _f, n in portages),
+            "trafic_nommant": nom,
+            "preuves": preuves,
+            "portages": sorted(nommants, key=lambda p: (-p[3], p[0], p[1])),
+        })
+    # Le cote faible, encore. « Disney » est une marque 38 993 fois et une
+    # couleur 11 fois : le defaut, ce sont les 11 aretes de couleur, pas les
+    # 38 993 de marque. Classer sur le trafic nommant sortait « Disney »
+    # deuxieme sur l'ensemble du jeu, c'est-a-dire l'inverse de ce qu'il faut
+    # lire. Le score est donc le minimum des deux usages : ce qui est en cause
+    # ne peut pas depasser le plus petit des deux.
+    for d in suspectes:
+        preuve = max([p[3] for p in d["preuves"]] or [0])
+        d["preuve_max"] = preuve
+        d["score"] = min(d["trafic_nommant"], preuve)
+    suspectes.sort(key=lambda d: (-d["score"], not d["valeur_entiere"],
+                                  d["valeur"]))
+    return suspectes
+
+
 # ---------------------------------------------------------------------------
-def ecris_categorie(cat, mesures, par_paire, dossier, seuils, taxo):
+def ecris_categorie(cat, mesures, par_paire, dossier, seuils, taxo,
+                    ouvertes=None):
     lignes = ["# %s — vocabulaire des relations" % cat.replace("_", " "), ""]
     total_dr = sum(1 for m in mesures if m["drapeaux"])
     lignes += ["%d relations, %d triplets, %d valeurs distinctes au total. "
@@ -380,6 +600,35 @@ def ecris_categorie(cat, mesures, par_paire, dossier, seuils, taxo):
                           % (a, b, len(vs),
                              ", ".join("`%s`" % v.replace("|", "\\|")
                                        for v in sorted(vs)[:6])))
+        lignes.append("")
+
+    if ouvertes:
+        lignes += ["## F13 — valeurs partagées dans un vocabulaire ouvert", "",
+                   "F10 s'arrête à %s valeurs distinctes, parce qu'un homonyme "
+                   "entre deux vocabulaires ouverts n'est pas une faute. Ce qui "
+                   "en est une, c'est le **trafic** : le nombre d'arêtes qui "
+                   "pointent sur une valeur que deux relations se partagent. "
+                   "Seules les paires dépassant %s arêtes d'un côté sont "
+                   "listées." % ("{:,}".format(seuils["ferme"] * 20).replace(",", " "),
+                                 "{:,}".format(seuils["trafic"]).replace(",", " ")),
+                   "",
+                   "Le nombre de valeurs partagées est une borne basse : les "
+                   "valeurs vues une seule fois dans leur relation sont "
+                   "écartées, ne pouvant porter qu'une arête.", "",
+                   "| relations | valeurs partagées | arêtes douteuses | "
+                   "arêtes à gauche | arêtes à droite | exemples |",
+                   "|---|---:|---:|---:|---:|---|"]
+        for (a, b), e in sorted(ouvertes.items(),
+                                key=lambda kv: (-kv[1]["douteux"], kv[0])):
+            ex = sorted(e["valeurs"], key=lambda t: (-min(t[1], t[2]), t[0]))[:4]
+            lignes.append("| `%s` ↔ `%s` | %s | **%s** | %s | %s | %s |"
+                          % (a, b,
+                             "{:,}".format(len(e["valeurs"])).replace(",", " "),
+                             "{:,}".format(e["douteux"]).replace(",", " "),
+                             "{:,}".format(e["trafic_a"]).replace(",", " "),
+                             "{:,}".format(e["trafic_b"]).replace(",", " "),
+                             " · ".join("`%s` %d/%d" % (v.replace("|", "\\|"), na, nb)
+                                        for v, na, nb in ex)))
         lignes.append("")
 
     lignes += ["## Le vocabulaire, relation par relation", ""]
@@ -454,10 +703,13 @@ def main(argv=None):
     ap.add_argument("--attendus", metavar="mesures.csv",
                     help="reference tiree d'une passe precedente (comptes "
                          "releves dans les .kg) au lieu des .report.json")
+    ap.add_argument("--seuil-trafic", type=int, default=SEUIL_TRAFIC,
+                    help="F13 : aretes minimales portees par les valeurs "
+                         "partagees pour signaler une paire de relations")
     args = ap.parse_args(argv)
     seuils = {"ferme": args.seuil_ferme, "explosion": args.seuil_explosion,
               "hapax": SEUIL_HAPAX, "quasi_id": SEUIL_QUASI_ID,
-              "longue": SEUIL_LONGUE}
+              "longue": SEUIL_LONGUE, "trafic": args.seuil_trafic}
 
     A.set_output_dir(None, archive=args.archives)
     os.makedirs(args.out, exist_ok=True)
@@ -473,22 +725,32 @@ def main(argv=None):
     print("reference des densites : %s" % origine, flush=True)
     cats = args.cats or categories()
 
-    toutes, toutes_collisions = [], {}
+    toutes, toutes_collisions, toutes_ouvertes = [], {}, {}
+    # Index pour F14 : valeur -> [(categorie, relation, famille, frequence)],
+    # borne aux TOP_GLOBAL valeurs les plus frequentes de chaque relation.
+    index_global = defaultdict(list)
     t0 = time.time()
     for i, cat in enumerate(cats, 1):
         t1 = time.time()
         par_rel, taxo = lis_categorie(cat)
+        familles = familles_des_relations(cat)
         mesures = []
         for rel in sorted(par_rel, key=lambda r: -sum(par_rel[r].values())):
             m = analyse(cat, rel, par_rel[rel], attendus, seuils)
             if m["distincts"] <= seuils["ferme"]:
                 m["valeurs_triees"] = par_rel[rel].most_common()
             mesures.append(m)
+            fam = familles.get(rel)
+            for v, n in par_rel[rel].most_common(TOP_GLOBAL):
+                index_global[v].append((cat, rel, fam, n))
         paires = collisions(par_rel, seuils)
         for (a, b), vs in paires.items():
             if len(vs) >= 2:
                 toutes_collisions[(cat, a, b)] = vs
-        ecris_categorie(cat, mesures, paires, args.out, seuils, taxo)
+        ouvertes = collisions_ouvertes(par_rel, seuils)
+        for (a, b), e in ouvertes.items():
+            toutes_ouvertes[(cat, a, b)] = e
+        ecris_categorie(cat, mesures, paires, args.out, seuils, taxo, ouvertes)
         ecris_listes(cat, par_rel, args.out)
         for m in mesures:
             m.pop("valeurs_triees", None)
@@ -500,13 +762,22 @@ def main(argv=None):
                  sum(m["triplets"] for m in mesures), time.time() - t1),
               flush=True)
 
-    ecris_synthese(toutes, toutes_collisions, args.out, seuils, t0, origine)
+    # F14 : l'index entre categories n'est exploitable qu'une fois toutes les
+    # categories lues -- c'est le seul controle de cet audit qui ne soit pas
+    # local a une categorie.
+    entre_familles = valeurs_entre_familles(index_global, seuils["trafic"])
+    print("F14 : %d valeurs frequentes portees par plusieurs familles "
+          "d'operateurs" % len(entre_familles), flush=True)
+
+    ecris_synthese(toutes, toutes_collisions, args.out, seuils, t0, origine,
+                   toutes_ouvertes, entre_familles)
     ecris_csv(toutes, args.out)
     print("\ntermine en %.0f s -> %s" % (time.time() - t0, args.out))
     return 0
 
 
-def ecris_synthese(toutes, cols, dossier, seuils, t0, origine):
+def ecris_synthese(toutes, cols, dossier, seuils, t0, origine,
+                   ouvertes=None, entre_familles=None):
     par_dr = Counter()
     for m in toutes:
         for d in m["drapeaux"]:
@@ -625,11 +896,117 @@ def ecris_synthese(toutes, cols, dossier, seuils, t0, origine):
           "partagent le plus de valeurs.", "",
           "| catégorie | relations | communes | exemples |",
           "|---|---|---:|---|"]
-    for (cat, a, b), vs in sorted(cols.items(), key=lambda kv: -len(kv[1]))[:30]:
+    for (cat, a, b), vs in sorted(cols.items(),
+                                  key=lambda kv: (-len(kv[1]), kv[0]))[:30]:
         l.append("| %s | `%s` ↔ `%s` | %d | %s |"
                  % (cat, a, b, len(vs),
                     ", ".join("`%s`" % v.replace("|", "\\|")
                               for v in sorted(vs)[:5])))
+
+    if ouvertes:
+        tot_t = sum(e["douteux"] for e in ouvertes.values())
+        l += ["", "## F13 — la même valeur sous deux relations, vocabulaire ouvert",
+              "",
+              "F10 s'arrête à %s valeurs distinctes. Cette prudence écartait "
+              "les relations à personnes et à organisations, c'est-à-dire "
+              "précisément celles où la confusion coûte le plus cher. On les "
+              "mesure ici au **trafic** : le nombre d'arêtes qui pointent sur "
+              "une valeur que deux relations se partagent, **du côté où elle "
+              "est le moins chez elle**. « Women » est une catégorie 4 027 065 "
+              "fois et une marque 3 fois : ce sont les 3 arêtes de marque qui "
+              "sont en cause, et on somme donc le minimum des deux côtés, "
+              "valeur par valeur."
+              % "{:,}".format(seuils["ferme"] * 20).replace(",", " "), "",
+              "**%d paires** portent au moins %s arêtes douteuses, pour **%s "
+              "arêtes** au total." % (len(ouvertes),
+                             "{:,}".format(seuils["trafic"]).replace(",", " "),
+                             "{:,}".format(tot_t).replace(",", " ")), "",
+              "| catégorie | relations | valeurs | arêtes douteuses | "
+              "arêtes à gauche | arêtes à droite | exemples |",
+              "|---|---|---:|---:|---:|---:|---|"]
+        for (cat, a, b), e in sorted(ouvertes.items(),
+                                     key=lambda kv: (-kv[1]["douteux"],
+                                                     kv[0]))[:30]:
+            ex = sorted(e["valeurs"], key=lambda t: (-min(t[1], t[2]), t[0]))[:3]
+            l.append("| %s | `%s` ↔ `%s` | %s | **%s** | %s | %s | %s |"
+                     % (cat, a, b,
+                        "{:,}".format(len(e["valeurs"])).replace(",", " "),
+                        "{:,}".format(e["douteux"]).replace(",", " "),
+                        "{:,}".format(e["trafic_a"]).replace(",", " "),
+                        "{:,}".format(e["trafic_b"]).replace(",", " "),
+                        " · ".join("`%s` %d/%d" % (v.replace("|", "\\|"), na, nb)
+                                   for v, na, nb in ex)))
+
+    if entre_familles:
+        tot_p = sum(d["trafic_nommant"] for d in entre_familles)
+        l += ["", "## F14 — valeur fréquente portée par plusieurs familles "
+                  "d'opérateurs", "",
+              "Le détecteur qui manquait. « German Edition » figure parmi les "
+              "dix auteurs les plus fréquents de Books, et aucun des douze "
+              "drapeaux ne le voyait : fréquent donc pas hapax, court donc pas "
+              "F5, sans séparateur ni chiffre. Ce qui le trahit est qu'un "
+              "marqueur d'édition se lit normalement par un opérateur de "
+              "lexique ou de table, jamais par `person_name`.", "",
+              "Comparer des valeurs entières ne suffit pas : « German Edition » "
+              "n'existe sous aucune autre relation. Ce qui le trahit est un "
+              "cran plus bas — son jeton « German » est, lui, une valeur "
+              "entière de `hasLanguage`, qui est une relation de table. On "
+              "construit donc le vocabulaire des relations non nommantes — "
+              "lexiques, tables, mesures — parmi leurs %d valeurs les plus "
+              "fréquentes, puis on signale les valeurs des relations nommantes "
+              "dont au moins un jeton s'y trouve. Aucun lexique n'est écrit à "
+              "la main : ce sont les valeurs du jeu lui-même qui disent ce qui "
+              "ne va pas ensemble." % TOP_GLOBAL, "",
+              ("**%d valeurs.** Le classement porte sur les **arêtes en cause** : "
+               "le minimum entre l'usage nommant et le vocabulaire qui le "
+               "contredit, car ce qui est fautif ne peut pas dépasser le plus "
+               "petit des deux. « Disney » est une marque 38 993 fois et une "
+               "couleur 11 fois — le défaut, ce sont les 11 arêtes de couleur. "
+               "Pour mémoire, ces valeurs totalisent %s arêtes sous une "
+               "relation nommante."
+               % (len(entre_familles),
+                  "{:,}".format(tot_p).replace(",", " "))), "",
+              "Les deux natures de preuve ne se classent pas ensemble, et "
+              "prétendre le contraire donnait un tableau faux. Elles sont donc "
+              "séparées.", ""]
+
+        entieres = [d for d in entre_familles if d["valeur_entiere"]]
+        jetons = [d for d in entre_familles if not d["valeur_entiere"]]
+
+        def table_f14(titre, chapeau, lot, combien):
+            l.extend(["### %s" % titre, "", chapeau, "",
+                      "| valeur | preuve | arêtes en cause | arêtes nommantes | "
+                      "portée par | le vocabulaire qui la trahit |",
+                      "|---|---|---:|---:|---|---|"])
+            for d in lot[:combien]:
+                porte = " · ".join("%s/`%s` %d" % (c, r, n)
+                                   for c, r, _f, n in d["portages"][:2])
+                preuve = " · ".join("`%s` = %s/`%s` %d" % (j, c, r, n)
+                                    for j, c, r, n in d["preuves"][:2])
+                l.append("| `%s` | %s | **%s** | %s | %s | %s |"
+                         % (d["valeur"].replace("|", "\\|"),
+                            ("valeur entière" if d["valeur_entiere"]
+                             else "%d/%d jetons" % (d["jetons_vocabulaire"],
+                                                    d["jetons"])),
+                            "{:,}".format(d["score"]).replace(",", " "),
+                            "{:,}".format(d["trafic_nommant"]).replace(",", " "),
+                            porte, preuve))
+            l.append("")
+
+        table_f14(u"F14a — la valeur entière est du vocabulaire (%d)" % len(entieres),
+                  u"Preuve forte : la valeur elle-même est une valeur d'une "
+                  u"relation non nommante. `Scholastic` est auteur 881 fois et "
+                  u"éditeur 16 541 fois — ce n'est pas une coïncidence de noms.",
+                  entieres, 25)
+        table_f14(u"F14b — un jeton de la valeur est du vocabulaire (%d)" % len(jetons),
+                  u"Preuve faible, à lire et non à appliquer. C'est ici que vit "
+                  u"« German Edition », dont le jeton `German` est une valeur de "
+                  u"`hasLanguage` — mais aussi « Blue Note » et « CD Baby », qui "
+                  u"sont de vrais labels dont le nom contient des mots courants. "
+                  u"Un nom propre multi-mots ne se juge pas sans le lire.",
+                  jetons, 25)
+        l.append("")
+
     l += ["", "---", "",
           "Détail par catégorie : un fichier `<CATEGORIE>.md` par catégorie. "
           "Vocabulaires complets : `listes/<CATEGORIE>.txt`. "

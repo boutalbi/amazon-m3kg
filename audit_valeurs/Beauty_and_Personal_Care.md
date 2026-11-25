@@ -45,27 +45,67 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasCategory` ↔ `hasStyle` | 14 | `Beauty`, `Bun`, `Compact`, `Essential Oils`, `Hand`, `Laser` |
 | `hasIncludedComponent` ↔ `hasStyle` | 8 | `Bag`, `Bottle`, `Box`, `Gel`, `Glitter`, `Handle` |
 | `hasMountingType` ↔ `hasStyle` | 8 | `Adhesive`, `Compact`, `Handheld`, `Hanging`, `Magnetic`, `Portable` |
-| `hasStyle` ↔ `hasTargetAudience` | 5 | `Adult`, `Baby`, `Kids`, `Teen`, `Unisex` |
 | `hasClosureType` ↔ `hasStyle` | 5 | `Adjustable`, `Claw`, `Elastic`, `Magnetic`, `Zipper` |
-| `hasCategory` ↔ `hasIncludedComponent` | 3 | `Blades`, `Nail Art`, `Tweezers` |
-| `hasPowerSource` ↔ `hasStyle` | 3 | `Hand`, `Handheld`, `Rechargeable` |
+| `hasStyle` ↔ `hasTargetAudience` | 5 | `Adult`, `Baby`, `Kids`, `Teen`, `Unisex` |
 | `hasAgeRange` ↔ `hasTargetAudience` | 3 | `Adult`, `Teen`, `Toddler` |
+| `hasCategory` ↔ `hasIncludedComponent` | 3 | `Blades`, `Nail Art`, `Tweezers` |
 | `hasFinish` ↔ `hasIncludedComponent` | 3 | `Gel`, `Glitter`, `Mirror` |
-| `hasCategory` ↔ `hasMountingType` | 2 | `Compact`, `Tweezers` |
-| `hasIncludedComponent` ↔ `hasMountingType` | 2 | `Eyelash Glue`, `Tweezers` |
+| `hasPowerSource` ↔ `hasStyle` | 3 | `Hand`, `Handheld`, `Rechargeable` |
 | `hasAgeRange` ↔ `hasStyle` | 2 | `Adult`, `Teen` |
+| `hasCategory` ↔ `hasMountingType` | 2 | `Compact`, `Tweezers` |
 | `hasClosureType` ↔ `hasMountingType` | 2 | `Clip`, `Magnetic` |
+| `hasIncludedComponent` ↔ `hasMountingType` | 2 | `Eyelash Glue`, `Tweezers` |
 | `hasReusability` ↔ `hasStyle` | 2 | `Rechargeable`, `Reusable` |
+| `hasCategory` ↔ `hasFinish` | 1 | `Powder` |
+| `hasCategory` ↔ `hasMainCategory` | 1 | `Appliances` |
+| `hasCategory` ↔ `hasPowerSource` | 1 | `Hand` |
 | `hasFinish` ↔ `hasMainCategory` | 1 | `Handmade` |
+| `hasFinish` ↔ `hasMountingType` | 1 | `Adhesive` |
+| `hasIncludedComponent` ↔ `hasPowerSource` | 1 | `Manual` |
 | `hasMainCategory` ↔ `hasStyle` | 1 | `Baby` |
 | `hasMainCategory` ↔ `hasTargetAudience` | 1 | `Baby` |
-| `hasCategory` ↔ `hasMainCategory` | 1 | `Appliances` |
-| `hasCategory` ↔ `hasFinish` | 1 | `Powder` |
-| `hasCategory` ↔ `hasPowerSource` | 1 | `Hand` |
-| `hasFinish` ↔ `hasMountingType` | 1 | `Adhesive` |
-| `hasPowerSource` ↔ `hasReusability` | 1 | `Rechargeable` |
 | `hasMountingType` ↔ `hasPowerSource` | 1 | `Handheld` |
-| `hasIncludedComponent` ↔ `hasPowerSource` | 1 | `Manual` |
+| `hasMountingType` ↔ `hasReusability` | 1 | `Attribute Not Applicable for Product` |
+
+## F13 — valeurs partagées dans un vocabulaire ouvert
+
+F10 s'arrête à 1 200 valeurs distinctes, parce qu'un homonyme entre deux vocabulaires ouverts n'est pas une faute. Ce qui en est une, c'est le **trafic** : le nombre d'arêtes qui pointent sur une valeur que deux relations se partagent. Seules les paires dépassant 1 000 arêtes d'un côté sont listées.
+
+Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule fois dans leur relation sont écartées, ne pouvant porter qu'une arête.
+
+| relations | valeurs partagées | arêtes douteuses | arêtes à gauche | arêtes à droite | exemples |
+|---|---:|---:|---:|---:|---|
+| `hasFinish` ↔ `hasMaterial` | 42 | **14 460** | 43 402 | 160 595 | `Natural` 11805/33213 · `Velvet` 1406/963 · `Pearl` 671/1528 · `Metal` 179/39866 |
+| `hasCategory` ↔ `hasSpecialFeature` | 43 | **11 118** | 1 870 717 | 11 777 | `Conditioner` 42179/2190 · `Makeup` 120652/1221 · `Beard` 5858/1178 · `Compact` 2885/1171 |
+| `hasMaterial` ↔ `hasSpecialFeature` | 224 | **9 534** | 182 656 | 136 595 | `Hypoallergenic` 1711/2888 · `Cruelty Free` 11278/992 · `Organic` 6989/749 · `Reusable` 708/1482 |
+| `hasMaterial` ↔ `hasScent` | 134 | **8 936** | 80 661 | 54 334 | `Natural` 33213/4414 · `Fragrance Free` 2615/2255 · `Unscented` 920/15591 · `Wood` 7508/376 |
+| `hasSpecialFeature` ↔ `hasStyle` | 133 | **8 312** | 43 777 | 66 258 | `Durable` 1815/3023 · `Professional` 1183/2709 · `Compact` 1171/907 · `Travel` 624/739 |
+| `hasItemForm` ↔ `hasMaterial` | 102 | **7 702** | 294 336 | 240 404 | `Gel` 41658/3011 · `Foam` 4188/1236 · `Loofah` 1545/1204 · `Elastic` 4171/1056 |
+| `hasFinish` ↔ `hasItemForm` | 35 | **7 237** | 84 836 | 157 701 | `Cream` 5405/64456 · `Creme` 1446/741 · `Oil` 468/24052 · `Glossy` 17835/150 |
+| `hasColor` ↔ `hasScent` | 220 | **6 708** | 186 677 | 60 656 | `Natural` 2300/4414 · `Orange` 3891/1653 · `Amber` 656/199 · `Wood` 128/376 |
+| `hasCategory` ↔ `hasItemForm` | 32 | **6 157** | 529 400 | 24 126 | `Powder` 4723/22673 · `Conditioner` 42179/372 · `Creams` 25472/189 · `Shampoo` 42298/172 |
+| `hasSkinType` ↔ `hasStyle` | 91 | **5 545** | 125 036 | 27 341 | `Straight` 30498/2399 · `Curly` 35767/1211 · `Wavy` 30071/677 · `Flat` 155/1935 |
+| `hasColor` ↔ `hasMaterial` | 109 | **4 916** | 181 906 | 171 468 | `Natural` 2300/33213 · `Silver` 11297/1065 · `Gold` 13258/353 · `Wood` 128/7508 |
+| `hasFinish` ↔ `hasScent` | 25 | **4 875** | 29 833 | 5 350 | `Natural` 11805/4414 · `Cream` 5405/78 · `Classic` 65/72 · `Gold` 89/46 |
+| `hasColor` ↔ `hasFinish` | 49 | **4 328** | 133 126 | 73 717 | `Natural` 2300/11805 · `Stainless Steel` 784/379 · `Metallic` 140/3968 · `Translucent` 126/595 |
+| `hasFinish` ↔ `hasSpecialFeature` | 31 | **3 796** | 69 288 | 9 312 | `Matte` 17983/1609 · `Glitter` 1906/493 · `Radiant` 1098/409 · `Shine` 338/3310 |
+| `hasItemForm` ↔ `hasStyle` | 75 | **3 768** | 130 601 | 27 688 | `Solid` 1551/5151 · `Pad` 1061/539 · `Glove` 507/299 · `Comb` 294/284 |
+| `hasColor` ↔ `hasStyle` | 203 | **3 480** | 200 709 | 56 195 | `Colorful` 1266/341 · `Straight` 167/2399 · `Leopard` 135/182 · `Butterfly` 84/977 |
+| `hasSkinType` ↔ `hasSpecialFeature` | 171 | **2 970** | 387 781 | 37 915 | `All Hair Types` 357/211 · `Dry Hair` 398/187 · `Long` 260/157 · `Natural` 138/256 |
+| `hasColor` ↔ `hasSkinType` | 124 | **2 896** | 113 473 | 283 390 | `Medium` 458/628 · `Light` 439/554 · `Body Wave` 231/338 · `Straight` 167/30498 |
+| `hasScent` ↔ `hasStyle` | 96 | **2 794** | 25 606 | 16 280 | `Floral` 3463/1535 · `Tropical` 100/87 · `Natural` 4414/80 · `Classic` 72/5537 |
+| `hasBrand` ↔ `hasCountryOfOrigin` | 9 | **2 770** | 2 797 | 52 422 | `USA` 2393/21671 · `China` 193/27192 · `Thailand` 154/127 · `France` 20/2204 |
+| `hasScent` ↔ `hasSpecialFeature` | 163 | **2 464** | 70 155 | 68 350 | `Scented` 391/1436 · `Unscented` 15591/364 · `Natural` 4414/256 · `Hydrating` 152/14189 |
+| `hasBrand` ↔ `hasStyle` | 74 | **1 746** | 7 284 | 26 329 | `Unique` 157/1110 · `Star` 138/436 · `Edge` 125/131 · `Diamond` 109/356 |
+| `hasBrand` ↔ `hasScent` | 144 | **1 729** | 15 406 | 22 870 | `Fresh` 480/8063 · `Rose` 93/3381 · `Olive` 72/196 · `Sunflower` 60/60 |
+| `hasBrand` ↔ `hasColor` | 126 | **1 672** | 13 068 | 71 191 | `Green` 175/9111 · `Clear` 165/9087 · `Crystal` 153/87 · `Satin` 143/85 |
+| `hasMaterial` ↔ `hasStyle` | 81 | **1 626** | 167 770 | 29 958 | `Reusable` 708/234 · `Rhinestone` 1212/234 · `Disposable` 477/95 · `Silver` 1065/84 |
+| `hasBrand` ↔ `hasSpecialFeature` | 76 | **1 598** | 7 905 | 6 902 | `New` 437/293 · `Pure` 738/230 · `Organic` 132/749 · `Hair` 381/75 |
+| `hasReusability` ↔ `hasSpecialFeature` | 4 | **1 547** | 15 033 | 3 688 | `Reusable` 4749/1482 · `Rechargeable` 54/2191 · `Resealable` 6/10 · `Single Use` 10224/5 |
+| `hasColor` ↔ `hasSpecialFeature` | 103 | **1 490** | 152 741 | 12 537 | `Natural` 2300/256 · `Matte` 91/1609 · `Color` 95/84 · `Glitter` 82/493 |
+| `hasMaterial` ↔ `hasSkinType` | 101 | **1 452** | 155 625 | 298 238 | `Synthetic` 26113/379 · `Human Hair` 36606/255 · `Natural` 33213/138 · `Gel` 3011/56 |
+| `hasItemForm` ↔ `hasSpecialFeature` | 93 | **1 306** | 164 094 | 68 209 | `Conditioner` 372/2190 · `Shaver` 226/127 · `Shampoo` 172/123 · `Oil` 24052/52 |
+| `hasItemForm` ↔ `hasMountingType` | 8 | **1 101** | 11 639 | 5 628 | `Clip` 1280/558 · `Stick` 10156/345 · `Tape` 159/452 · `Round` 22/17 |
 
 ## Le vocabulaire, relation par relation
 

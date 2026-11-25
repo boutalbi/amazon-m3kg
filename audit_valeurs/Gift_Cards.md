@@ -29,8 +29,8 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 |---|---:|---|
 | `hasCategory` ↔ `hasMainCategory` | 3 | `Gift Cards`, `Grocery`, `Video Games` |
 | `hasCategory` ↔ `hasTargetAudience` | 2 | `Baby`, `Kids` |
-| `hasCategory` ↔ `hasStyle` | 1 | `Christmas` |
 | `hasAgeRange` ↔ `hasTargetAudience` | 1 | `Adult` |
+| `hasCategory` ↔ `hasStyle` | 1 | `Christmas` |
 
 ## Le vocabulaire, relation par relation
 

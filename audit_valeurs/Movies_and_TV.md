@@ -29,6 +29,27 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasAudioFormat` ↔ `hasCategory` | 4 | `Canada`, `DTS`, `France`, `India` |
 | `hasCategory` ↔ `hasMainCategory` | 2 | `Entertainment`, `Prime Video` |
 
+## F13 — valeurs partagées dans un vocabulaire ouvert
+
+F10 s'arrête à 1 200 valeurs distinctes, parce qu'un homonyme entre deux vocabulaires ouverts n'est pas une faute. Ce qui en est une, c'est le **trafic** : le nombre d'arêtes qui pointent sur une valeur que deux relations se partagent. Seules les paires dépassant 1 000 arêtes d'un côté sont listées.
+
+Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule fois dans leur relation sont écartées, ne pouvant porter qu'une arête.
+
+| relations | valeurs partagées | arêtes douteuses | arêtes à gauche | arêtes à droite | exemples |
+|---|---:|---:|---:|---:|---|
+| `hasActor` ↔ `hasContributor` | 12 689 | **69 412** | 385 422 | 78 231 | `Jim Cummings` 194/129 · `Christopher Lee` 489/92 · `Alec Baldwin` 404/91 · `Stephen Tobolowsky` 75/78 |
+| `hasDirector` ↔ `hasWriter` | 4 265 | **22 760** | 66 876 | 30 132 | `John Hughes` 112/160 · `Billy Wilder` 158/92 · `Oliver Stone` 153/89 · `George Lucas` 97/83 |
+| `hasDirector` ↔ `hasProducer` | 4 350 | **21 664** | 69 678 | 30 709 | `Steven Spielberg` 354/203 · `Roger Corman` 173/121 · `Clint Eastwood` 253/118 · `Ron Howard` 209/103 |
+| `hasActor` ↔ `hasDirector` | 4 099 | **21 029** | 99 604 | 50 380 | `Clint Eastwood` 426/253 · `Woody Allen` 158/192 · `Ron Howard` 131/209 · `Orson Welles` 287/118 |
+| `hasProducer` ↔ `hasWriter` | 2 995 | **13 474** | 24 118 | 26 346 | `John Hughes` 83/160 · `George Lucas` 65/83 · `Ethan Coen` 64/69 · `Luc Besson` 87/63 |
+| `hasActor` ↔ `hasProducer` | 2 386 | **10 441** | 91 652 | 17 998 | `Clint Eastwood` 426/118 · `Ron Howard` 131/103 · `National Geographic` 96/91 · `Vin Diesel` 253/83 |
+| `hasContributor` ↔ `hasDirector` | 2 596 | **10 107** | 14 664 | 59 507 | `Frank Oz` 67/84 · `Steven Spielberg` 44/354 · `Richard Attenborough` 43/69 · `Kevin Dunn` 39/59 |
+| `hasActor` ↔ `hasWriter` | 2 091 | **9 206** | 53 169 | 15 973 | `Eric Vale` 151/125 · `Rod Serling` 118/81 · `Woody Allen` 158/66 · `Sylvester Stallone` 355/63 |
+| `hasContributor` ↔ `hasProducer` | 2 024 | **7 416** | 11 605 | 24 812 | `Steven Spielberg` 44/203 · `Robert de Niro` 65/30 · `John Wayne` 27/26 · `Jerry Bruckheimer` 25/122 |
+| `hasCategory` ↔ `hasStudio` | 34 | **6 957** | 169 780 | 15 471 | `BBC` 1969/2180 · `A&E Home Video` 1422/2543 · `HBO` 940/2118 · `PBS` 865/3603 |
+| `hasContributor` ↔ `hasWriter` | 1 580 | **5 654** | 8 894 | 16 447 | `Dan Aykroyd` 37/48 · `Stan Lee` 41/30 · `Steve Martin` 29/28 · `Steven Spielberg` 44/25 |
+| `hasDirector` ↔ `hasStudio` | 123 | **1 713** | 1 843 | 22 612 | `Sinister Cinema` 350/391 · `The Great Courses` 251/229 · `Paladin Press` 55/154 · `Hal Leonard` 46/492 |
+
 ## Le vocabulaire, relation par relation
 
 ### `hasCategory` — 823 valeurs distinctes

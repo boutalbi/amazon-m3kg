@@ -55,10 +55,10 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasSpecialFeature` ↔ `hasStyle` | 14 | `Adjustable`, `Baking`, `Candy`, `Celebration`, `Food`, `Garden` |
 | `hasCategory` ↔ `hasSpecialFeature` | 13 | `Baking`, `Candy`, `Cookies`, `Cooking`, `Food`, `Fresh Flowers` |
 | `hasAllergenInformation` ↔ `hasMaterial` | 10 | `Dairy`, `Dairy Free`, `Egg Free`, `Gluten`, `Gluten Free`, `Lactose Free` |
+| `hasAllergenInformation` ↔ `hasSpecialty` | 9 | `Dairy`, `Dairy Free`, `Egg Free`, `Gluten Free`, `Lactose Free`, `Nut Free` |
 | `hasCategory` ↔ `hasStyle` | 9 | `Asian`, `Baking`, `Basketball`, `Candy`, `Food`, `Fruit` |
 | `hasCategory` ↔ `hasTeaVariety` | 9 | `Black`, `Chai`, `Fennel`, `Green`, `Jasmine`, `Lemon Grass` |
 | `hasColor` ↔ `hasMaterial` | 9 | `Black`, `Cherry`, `Gold`, `Jade`, `Natural`, `Silver` |
-| `hasAllergenInformation` ↔ `hasSpecialty` | 9 | `Dairy`, `Dairy Free`, `Egg Free`, `Gluten Free`, `Lactose Free`, `Nut Free` |
 | `hasCategory` ↔ `hasPackaging` | 8 | `Bagels`, `Baguette`, `Bakery`, `Canned`, `Pasta`, `Pods` |
 | `hasMaterial` ↔ `hasPackaging` | 7 | `Bag`, `Carton`, `Glass`, `Packaging`, `Plastic`, `Resealable Bag` |
 | `hasAllergenInformation` ↔ `hasCategory` | 6 | `Dairy`, `Eggs`, `Fish`, `Gluten Free`, `Milk`, `Non-GMO` |
@@ -66,12 +66,31 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasPackaging` ↔ `hasStyle` | 5 | `Basket`, `Box`, `Can`, `Pouch`, `Vase` |
 | `hasColor` ↔ `hasTeaVariety` | 4 | `Black`, `Green`, `White`, `Yellow` |
 | `hasMaterial` ↔ `hasTeaVariety` | 4 | `Black`, `Ceylon`, `White`, `Yellow` |
-| `hasColor` ↔ `hasStyle` | 3 | `Mixed`, `With Vase`, `Without Vase` |
 | `hasAgeRange` ↔ `hasTargetAudience` | 3 | `Adult`, `Teen`, `Toddler` |
-| `hasMaterial` ↔ `hasStyle` | 2 | `Food`, `Rose` |
+| `hasColor` ↔ `hasStyle` | 3 | `Mixed`, `With Vase`, `Without Vase` |
 | `hasAllergenInformation` ↔ `hasSpecialFeature` | 2 | `Gluten`, `Gluten Free` |
 | `hasCaffeineContent` ↔ `hasSpecialty` | 2 | `Caffeine Free`, `Decaffeinated` |
 | `hasColor` ↔ `hasFinish` | 2 | `Gold`, `Natural` |
+| `hasColor` ↔ `hasSpecialty` | 2 | `Caramel`, `Natural` |
+
+## F13 — valeurs partagées dans un vocabulaire ouvert
+
+F10 s'arrête à 1 200 valeurs distinctes, parce qu'un homonyme entre deux vocabulaires ouverts n'est pas une faute. Ce qui en est une, c'est le **trafic** : le nombre d'arêtes qui pointent sur une valeur que deux relations se partagent. Seules les paires dépassant 1 000 arêtes d'un côté sont listées.
+
+Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule fois dans leur relation sont écartées, ne pouvant porter qu'une arête.
+
+| relations | valeurs partagées | arêtes douteuses | arêtes à gauche | arêtes à droite | exemples |
+|---|---:|---:|---:|---:|---|
+| `hasCategory` ↔ `hasFlavor` | 125 | **33 609** | 466 021 | 37 073 | `Chocolate` 46892/10291 · `Fruit` 13197/2542 · `Coffee` 27381/2022 · `Beef` 1952/1784 |
+| `hasCategory` ↔ `hasItemForm` | 64 | **9 304** | 508 617 | 9 343 | `Pods` 8985/1789 · `Cream` 2001/1604 · `Beans` 2673/1150 · `Chips` 10224/1040 |
+| `hasBrand` ↔ `hasCategory` | 68 | **6 969** | 13 666 | 533 647 | `Produce` 2689/11776 · `Bakery` 941/26571 · `Prepared Foods` 903/7048 · `Seafood` 488/9755 |
+| `hasFlavor` ↔ `hasTeaVariety` | 30 | **3 637** | 8 056 | 12 138 | `Ginger` 1408/463 · `Green` 414/3500 · `Chamomile` 337/394 · `Hibiscus` 304/436 |
+| `hasItemForm` ↔ `hasPackaging` | 40 | **3 515** | 10 300 | 65 860 | `Bag` 1642/16677 · `Box` 526/10711 · `Pouch` 358/3743 · `Bottle` 255/13668 |
+| `hasFlavor` ↔ `hasSpecialty` | 51 | **3 382** | 34 712 | 17 286 | `Smoked` 534/532 · `Garlic` 935/398 · `Herbal` 321/348 · `Pepper` 749/251 |
+| `hasFlavor` ↔ `hasItemForm` | 100 | **3 055** | 39 094 | 41 556 | `Roasted` 628/1151 · `Whole Bean` 373/4278 · `Cream` 256/1604 · `Toffee` 248/2322 |
+| `hasBrand` ↔ `hasFlavor` | 135 | **2 677** | 8 628 | 27 240 | `Cherry` 276/2561 · `Coffee` 244/2022 · `Chocolate` 197/10291 · `Seafood` 488/92 |
+| `hasColor` ↔ `hasFlavor` | 22 | **1 315** | 7 801 | 12 357 | `Green` 930/414 · `Orange` 410/2616 · `White` 1091/105 · `Blue` 792/82 |
+| `hasAllergenInformation` ↔ `hasFlavor` | 9 | **1 111** | 1 301 | 1 597 | `Wheat` 402/441 · `Milk` 321/447 · `Soy` 269/158 · `Fish` 109/165 |
 
 ## Le vocabulaire, relation par relation
 

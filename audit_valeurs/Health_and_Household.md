@@ -56,11 +56,11 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasIncludedComponent` ↔ `hasStyle` | 27 | `Bag`, `Bags`, `Black`, `Box`, `Bulb`, `Candle` |
 | `hasColor` ↔ `hasFinish` | 26 | `Aluminum`, `Antique`, `Black`, `Blue`, `Brass`, `Clear` |
 | `hasFlavor` ↔ `hasStyle` | 24 | `Apple`, `Bacon`, `Classic`, `Fish`, `Fruit`, `Fruits` |
-| `hasCategory` ↔ `hasUse` | 20 | `Aromatherapy`, `Baby`, `Bath`, `Dishwashing`, `Energy`, `Eye Health` |
 | `hasCategory` ↔ `hasDosageForm` | 20 | `Bandages`, `Chews`, `Chips`, `Cough`, `Cushions`, `Gels` |
+| `hasCategory` ↔ `hasUse` | 20 | `Aromatherapy`, `Baby`, `Bath`, `Dishwashing`, `Energy`, `Eye Health` |
+| `hasDosageForm` ↔ `hasFlavor` | 18 | `100 Mg`, `1000 Mg`, `200 Mg`, `Butter`, `Capsule`, `Capsules` |
 | `hasFinish` ↔ `hasStyle` | 18 | `Adhesive`, `Antique`, `Black`, `Blue`, `Brass`, `Chrome` |
 | `hasFlavor` ↔ `hasSupplementType` | 18 | `Apple Cider Vinegar`, `Ashwagandha`, `Astaxanthin`, `Caffeine`, `Collagen`, `Elderberry` |
-| `hasDosageForm` ↔ `hasFlavor` | 18 | `100 Mg`, `1000 Mg`, `200 Mg`, `Butter`, `Capsule`, `Capsules` |
 | `hasPackaging` ↔ `hasStyle` | 16 | `Bag`, `Bags`, `Basket`, `Bottle`, `Bowl`, `Box` |
 | `hasCategory` ↔ `hasStyle` | 15 | `Aromatherapy`, `Baby`, `Bandages`, `Candy`, `Disposable Plates`, `Electric` |
 | `hasColor` ↔ `hasDosageForm` | 15 | `Ball`, `Capsules`, `Clay`, `Creme`, `Crystal`, `Kit` |
@@ -69,9 +69,45 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasDosageForm` ↔ `hasIncludedComponent` | 10 | `Applicator`, `Bag`, `Bags`, `Box`, `Kit`, `Plastic` |
 | `hasClosureType` ↔ `hasStyle` | 9 | `Adjustable`, `Bandages`, `Drawstring`, `Elastic`, `Lid`, `Magnetic` |
 | `hasColor` ↔ `hasSkinType` | 9 | `All`, `Color`, `Dark`, `Deep`, `Fair`, `Light` |
-| `hasSkinType` ↔ `hasStyle` | 8 | `All`, `Any`, `Fair`, `Fine`, `Light`, `Medium` |
 | `hasColor` ↔ `hasIncludedComponent` | 8 | `Black`, `Brush`, `Case`, `Forks`, `Kit`, `Spoon` |
-| `hasFlavor` ↔ `hasUse` | 7 | `Chicken`, `Cookie`, `Cookies`, `Energy`, `Fresh`, `Liver` |
+| `hasSkinType` ↔ `hasStyle` | 8 | `All`, `Any`, `Fair`, `Fine`, `Light`, `Medium` |
+| `hasCategory` ↔ `hasColor` | 7 | `Aromatherapy`, `Candy`, `Chamomile`, `Cinnamon`, `Corn`, `Natural` |
+
+## F13 — valeurs partagées dans un vocabulaire ouvert
+
+F10 s'arrête à 1 200 valeurs distinctes, parce qu'un homonyme entre deux vocabulaires ouverts n'est pas une faute. Ce qui en est une, c'est le **trafic** : le nombre d'arêtes qui pointent sur une valeur que deux relations se partagent. Seules les paires dépassant 1 000 arêtes d'un côté sont listées.
+
+Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule fois dans leur relation sont écartées, ne pouvant porter qu'une arête.
+
+| relations | valeurs partagées | arêtes douteuses | arêtes à gauche | arêtes à droite | exemples |
+|---|---:|---:|---:|---:|---|
+| `hasDosageForm` ↔ `hasItemForm` | 303 | **191 518** | 193 336 | 209 521 | `Capsule` 40037/38951 · `Powder` 22685/23751 · `Liquid` 21332/22961 · `Tablet` 13585/15240 |
+| `hasCategory` ↔ `hasMaterial` | 29 | **71 054** | 163 496 | 94 975 | `Plastic` 46948/41587 · `Paper` 46948/27316 · `Zinc` 1129/639 · `Natural` 525/16069 |
+| `hasFlavor` ↔ `hasScent` | 752 | **67 904** | 69 560 | 91 581 | `Unflavored` 26183/26138 · `Mint` 3494/3600 · `Chocolate` 2375/2227 · `Vanilla` 2122/2412 |
+| `hasSpecialFeature` ↔ `hasUse` | 327 | **42 957** | 89 276 | 70 526 | `Noise Protection` 2269/2373 · `Camera` 2552/2183 · `Immune Support` 6485/2126 · `Boost Energy` 2125/2029 |
+| `hasMaterial` ↔ `hasSpecialty` | 23 | **18 288** | 50 906 | 32 022 | `Gluten Free` 7971/13108 · `Vegetarian` 3989/4966 · `Vegan` 3975/7717 · `Plant Based` 2089/1415 |
+| `hasCategory` ↔ `hasSpecialFeature` | 84 | **11 016** | 1 010 003 | 21 950 | `Aromatherapy` 36206/3853 · `Energy` 3830/1452 · `Weight Loss` 5321/1062 · `Cold` 8021/588 |
+| `hasItemForm` ↔ `hasPackaging` | 33 | **10 026** | 41 334 | 51 958 | `Standard Packaging` 3832/3832 · `Box` 2489/4355 · `Bag` 12240/2295 · `Bulk` 283/320 |
+| `hasMaterial` ↔ `hasSpecialFeature` | 190 | **9 622** | 191 317 | 98 308 | `Biodegradable` 1712/2852 · `Glass` 6437/1088 · `Reusable` 1071/11339 · `Organic` 7826/526 |
+| `hasReusability` ↔ `hasSpecialFeature` | 6 | **9 613** | 9 613 | 23 270 | `Reusable` 6179/11339 · `Rechargeable` 3092/5792 · `Resealable` 318/338 · `Recyclable` 19/73 |
+| `hasSpecialFeature` ↔ `hasStyle` | 163 | **6 985** | 86 397 | 29 282 | `Portable` 7547/774 · `Compact` 1800/664 · `Adjustable` 2883/624 · `Reusable` 11339/563 |
+| `hasItemForm` ↔ `hasMaterial` | 78 | **6 945** | 128 150 | 125 653 | `Gel` 7106/2939 · `Foam` 2860/3763 · `Wax` 320/704 · `Paper` 90/27316 |
+| `hasDosageForm` ↔ `hasMaterial` | 49 | **6 555** | 116 071 | 108 990 | `Gel` 5582/2939 · `Foam` 2628/3763 · `Wax` 273/704 · `Paper` 90/27316 |
+| `hasColor` ↔ `hasScent` | 141 | **5 284** | 85 550 | 29 063 | `Orange` 3578/2347 · `Natural` 1061/1338 · `Wood` 415/177 · `Amber` 126/78 |
+| `hasMaterial` ↔ `hasScent` | 127 | **3 830** | 65 281 | 32 567 | `Natural` 16069/1338 · `Fragrance Free` 1459/596 · `Unscented` 367/8446 · `Wood` 8455/177 |
+| `hasCategory` ↔ `hasScent` | 54 | **3 339** | 170 811 | 4 598 | `Natural` 525/1338 · `Aloe Vera` 573/421 · `Aromatherapy` 36206/390 · `Cinnamon` 375/591 |
+| `hasColor` ↔ `hasMaterial` | 93 | **2 759** | 154 890 | 106 415 | `Natural` 1061/16069 · `Silver` 7618/452 · `Wood` 415/8455 · `Gold` 6098/58 |
+| `hasMaterial` ↔ `hasStyle` | 83 | **2 677** | 118 187 | 21 159 | `Reusable` 1071/563 · `Silver` 452/427 · `Disposable` 239/320 · `Elastic` 218/887 |
+| `hasCategory` ↔ `hasItemForm` | 29 | **2 486** | 298 296 | 3 071 | `Pads` 652/653 · `Lozenges` 369/391 · `Strips` 404/365 · `Sticks` 786/342 |
+| `hasScent` ↔ `hasSpecialFeature` | 90 | **2 220** | 17 482 | 31 897 | `Scented` 675/3328 · `Aromatherapy` 390/3853 · `Unscented` 8446/211 · `Natural` 1338/136 |
+| `hasItemForm` ↔ `hasStyle` | 53 | **1 665** | 46 913 | 20 481 | `Gauze` 472/1064 · `Gel` 7106/160 · `Box` 2489/155 · `Solid` 153/8682 |
+| `hasBrand` ↔ `hasStyle` | 73 | **1 585** | 4 742 | 11 237 | `Unique` 487/418 · `Simple` 170/181 · `Medical` 141/213 · `Silver` 123/427 |
+| `hasFlavor` ↔ `hasMaterial` | 64 | **1 548** | 14 999 | 35 721 | `Natural` 753/16069 · `Vegetarian` 147/3989 · `No Artificial Flavors` 117/507 · `Organic` 56/7826 |
+| `hasBrand` ↔ `hasSpecialFeature` | 79 | **1 483** | 4 344 | 13 747 | `Premium` 421/2044 · `Health` 728/125 · `Ultra` 179/115 · `Rejuvenate` 112/124 |
+| `hasScent` ↔ `hasStyle` | 73 | **1 457** | 24 480 | 16 490 | `Floral` 342/1693 · `Fruit` 760/145 · `Fish` 165/116 · `Regular` 80/116 |
+| `hasCareInstruction` ↔ `hasSpecialFeature` | 6 | **1 274** | 1 420 | 10 413 | `Dishwasher Safe` 537/428 · `Microwave Safe` 403/631 · `Disposable` 375/9204 · `Freezer Safe` 26/108 |
+| `hasMaterial` ↔ `hasReusability` | 3 | **1 093** | 1 497 | 6 201 | `Reusable` 1071/6179 · `Recyclable` 349/19 · `Recycled` 77/3 |
+| `hasBrand` ↔ `hasScent` | 95 | **1 075** | 5 879 | 14 320 | `Fresh` 128/2673 · `Sage` 168/107 · `Original` 81/1191 · `Sundown` 550/66 |
 
 ## Le vocabulaire, relation par relation
 

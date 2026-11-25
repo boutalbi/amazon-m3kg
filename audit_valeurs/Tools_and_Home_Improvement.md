@@ -61,9 +61,9 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasFinish` ↔ `hasItemForm` | 28 | `Acrylic`, `Aluminum`, `Biscuit`, `Brush`, `Ceramic`, `Chocolate` |
 | `hasFinishType` ↔ `hasItemForm` | 20 | `Acrylic`, `Aluminum`, `Brush`, `Ceramic`, `Color`, `Cream` |
 | `hasLightSourceType` ↔ `hasPowerSource` | 18 | `120 Volt`, `A/c`, `AC/DC`, `Bulb`, `Corded Electric`, `Electric Plug In` |
-| `hasMountingType` ↔ `hasPowerSource` | 15 | `Attribute Not Applicable for Product`, `Cord`, `Flush`, `Found in Image`, `Handheld`, `Hard-wired` |
-| `hasItemForm` ↔ `hasShadeMaterial` | 15 | `Acrylic`, `Aluminum`, `Ceramic`, `Crystal`, `Epoxy`, `Fabric` |
 | `hasItemForm` ↔ `hasMountingType` | 15 | `Box`, `Clip`, `Glue`, `Ground`, `Grout`, `Paste` |
+| `hasItemForm` ↔ `hasShadeMaterial` | 15 | `Acrylic`, `Aluminum`, `Ceramic`, `Crystal`, `Epoxy`, `Fabric` |
+| `hasMountingType` ↔ `hasPowerSource` | 15 | `Attribute Not Applicable for Product`, `Cord`, `Flush`, `Found in Image`, `Handheld`, `Hard-wired` |
 | `hasCategory` ↔ `hasLightSourceType` | 13 | `Batteries`, `DIY`, `Halogen Bulbs`, `Incandescent Bulbs`, `Krypton`, `LED Bulbs` |
 | `hasControlType` ↔ `hasSwitchType` | 13 | `App`, `App Control`, `Button`, `Knob`, `Pull Chain`, `Push Button` |
 | `hasLightSourceType` ↔ `hasMountingType` | 12 | `Adjustable`, `Candelabra`, `Chandelier`, `Down`, `E26`, `Hardwired` |
@@ -72,10 +72,86 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasPowerSource` ↔ `hasSwitchType` | 11 | `Cord`, `Flush`, `Found in Image`, `Hard Wire`, `Hard-wired`, `Hardwire` |
 | `hasClosureType` ↔ `hasSwitchType` | 10 | `Button`, `Clip`, `Clip On`, `Foldable`, `Hook`, `Knob` |
 | `hasLightSourceType` ↔ `hasPlugFormat` | 10 | `Ac`, `DC`, `E12`, `E14`, `E26`, `Hardwired` |
-| `hasMountingType` ↔ `hasRoomType` | 9 | `Bedroom`, `Corner`, `Deck`, `Door`, `Home`, `Kitchen` |
 | `hasFinish` ↔ `hasLightSourceType` | 9 | `Bulb`, `E12`, `Edison Bulb`, `Laser`, `Lighting`, `Night Light` |
-| `hasHandleMaterial` ↔ `hasItemForm` | 9 | `Acrylic`, `Aluminum`, `Ceramic`, `Crystal`, `Foam`, `Metal` |
 | `hasFinish` ↔ `hasMountingType` | 9 | `Adhesive`, `Decor`, `Diy`, `Ground`, `Magnetic`, `Multi` |
+| `hasHandleMaterial` ↔ `hasItemForm` | 9 | `Acrylic`, `Aluminum`, `Ceramic`, `Crystal`, `Foam`, `Metal` |
+| `hasLightSourceType` ↔ `hasShadeMaterial` | 9 | `Bulb`, `Candle`, `LED`, `Light`, `Night Light`, `Not Included` |
+
+## F13 — valeurs partagées dans un vocabulaire ouvert
+
+F10 s'arrête à 1 200 valeurs distinctes, parce qu'un homonyme entre deux vocabulaires ouverts n'est pas une faute. Ce qui en est une, c'est le **trafic** : le nombre d'arêtes qui pointent sur une valeur que deux relations se partagent. Seules les paires dépassant 1 000 arêtes d'un côté sont listées.
+
+Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule fois dans leur relation sont écartées, ne pouvant porter qu'une arête.
+
+| relations | valeurs partagées | arêtes douteuses | arêtes à gauche | arêtes à droite | exemples |
+|---|---:|---:|---:|---:|---|
+| `hasMaterial` ↔ `hasShadeMaterial` | 118 | **93 259** | 971 183 | 95 231 | `Glass` 85162/38383 · `Plastic` 161679/20499 · `Metal` 436912/17590 · `Fabric` 4338/5707 |
+| `hasColor` ↔ `hasFinish` | 294 | **85 288** | 694 478 | 352 035 | `Black` 154704/15948 · `White` 156917/11887 · `Clear` 20252/9812 · `Brass` 7000/11694 |
+| `hasSpecialFeature` ↔ `hasStyle` | 933 | **41 411** | 375 819 | 453 093 | `Adjustable` 16695/5072 · `Heavy Duty` 4969/4221 · `Portable` 11179/2476 · `Durable` 15406/2405 |
+| `hasFinish` ↔ `hasMaterial` | 167 | **41 271** | 304 129 | 901 929 | `Metal` 8196/436912 · `Bronze` 11734/6172 · `Nickel` 8172/5615 · `Chrome` 21981/3113 |
+| `hasHandleMaterial` ↔ `hasMaterial` | 62 | **31 696** | 31 883 | 943 236 | `Zinc` 5408/12121 · `Metal` 5270/436912 · `Plastic` 4488/161679 · `Bronze` 3857/6172 |
+| `hasColor` ↔ `hasFinishType` | 152 | **25 146** | 721 270 | 75 646 | `Clear` 20252/4899 · `White` 156917/2329 · `Black` 154704/1826 · `Nickel` 3649/1168 |
+| `hasCategory` ↔ `hasIncludedComponent` | 112 | **22 027** | 2 690 996 | 24 958 | `Hardware` 158282/3367 · `Accessories` 231389/1962 · `Electrical` 91609/1884 · `Paint` 89146/922 |
+| `hasColor` ↔ `hasHandleMaterial` | 51 | **21 051** | 82 094 | 62 903 | `Stainless Steel` 8593/9878 · `Brass` 7000/15819 · `Wood` 1310/3650 · `Aluminum` 1266/2561 |
+| `hasFinish` ↔ `hasStyle` | 167 | **19 595** | 333 098 | 250 971 | `Antique` 13817/10826 · `Rustic` 1429/5056 · `Brass` 11694/1331 · `Black` 15948/403 |
+| `hasIncludedComponent` ↔ `hasSpecialFeature` | 297 | **19 111** | 163 900 | 170 707 | `Remote Control` 8640/3810 · `Lamp` 1370/1605 · `Manual` 1027/783 · `Light` 1359/758 |
+| `hasIncludedComponent` ↔ `hasStyle` | 442 | **18 353** | 189 849 | 37 670 | `Bulb` 12659/5214 · `Knob` 15658/790 · `Manual` 1027/593 · `Black` 288/403 |
+| `hasFinishType` ↔ `hasMaterial` | 108 | **14 759** | 64 197 | 846 537 | `Metal` 3350/436912 · `Bronze` 2966/6172 · `Chrome` 2476/3113 · `Nickel` 1168/5615 |
+| `hasControlType` ↔ `hasIncludedComponent` | 11 | **14 291** | 122 484 | 32 877 | `Remote Control` 18868/8640 · `Remote` 54585/5435 · `Pull Chain` 127/80 · `Push Button` 47674/44 |
+| `hasColor` ↔ `hasStyle` | 639 | **14 287** | 775 265 | 390 214 | `Brass` 7000/1331 · `Colorful` 1419/425 · `Black` 154704/403 · `Satin` 656/282 |
+| `hasColor` ↔ `hasMaterial` | 270 | **13 173** | 724 656 | 881 339 | `Nickel` 3649/5615 · `Wood` 1310/38834 · `Silver` 75308/1011 · `Stainless` 1066/973 |
+| `hasReusability` ↔ `hasSpecialFeature` | 8 | **12 873** | 47 862 | 21 019 | `Reusable` 14390/10344 · `Rechargeable` 2468/10244 · `Resealable` 41/92 · `Single Use` 30949/6 |
+| `hasFinishType` ↔ `hasStyle` | 126 | **11 233** | 69 307 | 236 293 | `Antique` 4797/10826 · `Brass` 1067/1331 · `Rustic` 517/5056 · `Black` 1826/403 |
+| `hasCategory` ↔ `hasSpecialFeature` | 80 | **9 861** | 2 466 819 | 12 509 | `Interior` 3040/1708 · `Cabinets` 1609/2013 · `Lamps` 46907/890 · `Lighting` 280470/783 |
+| `hasColor` ↔ `hasShadeMaterial` | 80 | **7 952** | 435 055 | 118 245 | `Stainless Steel` 8593/1325 · `Wood` 1310/3219 · `Aluminum` 1266/8191 · `Brass` 7000/982 |
+| `hasIncludedComponent` ↔ `hasSwitchType` | 61 | **7 902** | 60 814 | 44 674 | `Remote` 5435/7926 · `Dimmer` 724/1502 · `Pendant` 289/94 · `Dimmer Switch` 85/641 |
+| `hasRoomType` ↔ `hasSpecialFeature` | 69 | **7 425** | 242 721 | 11 916 | `Garden` 2959/1258 · `Outdoor` 3221/825 · `Home` 737/1289 · `Bathroom` 23878/599 |
+| `hasBrand` ↔ `hasStyle` | 262 | **6 703** | 30 320 | 272 095 | `American` 700/1007 · `Universal` 559/1080 · `Star` 279/434 · `Diamond` 274/427 |
+| `hasColor` ↔ `hasSpecialFeature` | 321 | **6 613** | 653 287 | 187 528 | `Color` 840/1428 · `Stainless Steel` 8593/762 · `Frosted` 469/1818 · `Colorful` 1419/268 |
+| `hasFinish` ↔ `hasSpecialFeature` | 138 | **5 979** | 241 281 | 66 964 | `Frosted` 2317/1818 · `Stainless Steel` 6479/762 · `Corrosion Resistant` 574/412 · `Premium` 251/607 |
+| `hasRoomType` ↔ `hasStyle` | 43 | **5 688** | 210 105 | 11 025 | `Garden` 2959/6656 · `Baby` 1200/1188 · `Outdoor` 3221/460 · `Indoor` 407/940 |
+| `hasMaterial` ↔ `hasStyle` | 364 | **5 432** | 958 499 | 301 531 | `Marble` 2224/564 · `Diamond` 2376/427 · `LED` 648/290 · `Wood` 38834/185 |
+| `hasControlType` ↔ `hasSpecialFeature` | 27 | **4 987** | 151 993 | 7 331 | `Remote Control` 18868/3810 · `Remote` 54585/329 · `Touch Control` 166/369 · `App Control` 131/242 |
+| `hasBatteryInclusion` ↔ `hasIncludedComponent` | 1 | **4 892** | 51 496 | 4 892 | `Batteries Included` 51496/4892 |
+| `hasIncludedComponent` ↔ `hasMountingType` | 75 | **4 475** | 40 538 | 128 524 | `Deck Plate` 2078/464 · `Door` 689/435 · `Countertop` 371/2615 · `Screw` 18961/218 |
+| `hasBrand` ↔ `hasCategory` | 117 | **4 387** | 39 561 | 1 061 491 | `Stanley` 3910/823 · `Kohler` 5471/682 · `Delta` 1571/360 · `Milwaukee` 4055/248 |
+| `hasMaterial` ↔ `hasSpecialFeature` | 352 | **4 339** | 902 817 | 225 792 | `LED` 648/554 · `Electrical` 154/182 · `Lead Free` 154/4370 · `Glass` 85162/139 |
+| `hasMountingType` ↔ `hasSpecialFeature` | 122 | **4 307** | 241 250 | 79 263 | `Decoration` 568/756 · `Door` 435/1561 · `Kitchen` 229/545 · `Pendant` 167/222 |
+| `hasCategory` ↔ `hasStyle` | 58 | **4 004** | 1 516 843 | 5 268 | `Safety` 97608/2578 · `Knobs` 13280/376 · `Hand` 18180/115 · `Lighting` 280470/69 |
+| `hasFinishType` ↔ `hasSpecialFeature` | 112 | **3 937** | 56 761 | 20 017 | `Frosted` 1129/1818 · `Stainless Steel` 876/762 · `Glass` 374/139 · `Clear` 4899/84 |
+| `hasMountingType` ↔ `hasStyle` | 115 | **3 735** | 193 789 | 24 495 | `Decor` 444/541 · `Hanging` 3965/355 · `Decorative` 410/151 · `Portable` 139/2476 |
+| `hasIncludedComponent` ↔ `hasMaterial` | 160 | **3 700** | 95 239 | 781 101 | `Not Null` 715/429 · `LED` 288/648 · `Glass` 171/85162 · `Peel` 168/439 |
+| `hasColor` ↔ `hasIncludedComponent` | 136 | **3 179** | 648 278 | 69 169 | `White` 156917/343 · `Black` 154704/288 · `Glass` 365/171 · `Wood` 1310/116 |
+| `hasIncludedComponent` ↔ `hasPowerSource` | 34 | **3 102** | 27 059 | 142 847 | `Battery Powered` 1150/92179 · `Manual` 1027/16471 · `Adapter` 388/241 · `Wood` 116/103 |
+| `hasSpecialFeature` ↔ `hasSwitchType` | 111 | **3 024** | 91 126 | 83 118 | `Magnetic` 564/704 · `Remote` 329/7926 · `Wall` 177/527 · `Deck` 133/254 |
+| `hasFinish` ↔ `hasIncludedComponent` | 47 | **2 961** | 125 059 | 21 909 | `White` 11887/343 · `Black` 15948/288 · `Plating` 223/898 · `Mirror` 210/385 |
+| `hasStyle` ↔ `hasTargetAudience` | 7 | **2 955** | 2 955 | 139 367 | `Baby` 1188/5882 · `Unisex` 1149/33547 · `Kids` 468/26164 · `Adult` 74/30769 |
+| `hasPowerSource` ↔ `hasSpecialFeature` | 50 | **2 891** | 328 088 | 17 046 | `Manual` 16471/783 · `Solar Powered` 32280/467 · `Rechargeable` 431/10244 · `Cordless` 403/3946 |
+| `hasShadeMaterial` ↔ `hasStyle` | 70 | **2 809** | 120 445 | 206 799 | `Brass` 982/1331 · `Crystal` 6624/224 · `Wood` 3219/185 · `Stainless Steel` 1325/164 |
+| `hasStyle` ↔ `hasSwitchType` | 89 | **2 778** | 8 754 | 100 705 | `Magnetic` 1146/704 · `Hanging` 355/2366 · `Outlet` 194/121 · `Toggle` 113/8126 |
+| `hasHandleMaterial` ↔ `hasStyle` | 46 | **2 675** | 57 368 | 3 145 | `Brass` 15819/1331 · `Wood` 3650/185 · `Stainless Steel` 9878/164 · `Leather` 109/98 |
+| `hasFinishType` ↔ `hasIncludedComponent` | 41 | **2 604** | 28 031 | 19 272 | `White` 2329/343 · `Black` 1826/288 · `Glass` 374/171 · `Plating` 155/898 |
+| `hasLightSourceType` ↔ `hasSpecialFeature` | 86 | **2 571** | 189 587 | 137 395 | `LED` 158131/554 · `Energy Efficient` 409/14422 · `Electric` 220/718 · `Solar` 122/164 |
+| `hasBrand` ↔ `hasSpecialFeature` | 139 | **2 570** | 12 065 | 13 544 | `Home` 384/1289 · `Universal` 559/328 · `Premium` 206/607 · `Creative` 163/117 |
+| `hasLightSourceType` ↔ `hasStyle` | 77 | **2 393** | 189 607 | 20 296 | `A19` 419/2829 · `LED` 158131/290 · `Bulb` 193/5214 · `E26` 184/153 |
+| `hasPowerSource` ↔ `hasStyle` | 38 | **1 854** | 324 880 | 9 128 | `Manual` 16471/593 · `Rechargeable` 431/292 · `Cordless` 403/184 · `Wood` 103/185 |
+| `hasShadeMaterial` ↔ `hasSpecialFeature` | 64 | **1 785** | 110 414 | 5 577 | `Stainless Steel` 1325/762 · `Glass` 38383/139 · `Metal` 17590/78 · `Wood` 3219/65 |
+| `hasSpecialFeature` ↔ `hasUsageLocation` | 2 | **1 654** | 1 654 | 88 563 | `Indoor` 829/44783 · `Outdoor` 825/43780 |
+| `hasBrand` ↔ `hasIncludedComponent` | 86 | **1 539** | 2 608 | 45 676 | `Tool` 103/231 · `Safe` 98/94 · `Case` 84/2762 · `Hardware` 75/3367 |
+| `hasBrand` ↔ `hasMaterial` | 110 | **1 531** | 6 261 | 174 022 | `Diamond` 274/2376 · `China` 215/137 · `PS` 80/113 · `Kobalt` 580/76 |
+| `hasClosureType` ↔ `hasSpecialFeature` | 26 | **1 522** | 7 397 | 25 116 | `Magnetic` 592/564 · `Elastic` 362/827 · `Adjustable` 153/16695 · `Flip Top` 150/113 |
+| `hasHandleMaterial` ↔ `hasSpecialFeature` | 35 | **1 486** | 54 023 | 1 554 | `Stainless Steel` 9878/762 · `Glass` 1203/139 · `Metal` 5270/78 · `Wood` 3650/65 |
+| `hasBrand` ↔ `hasColor` | 136 | **1 439** | 7 916 | 325 625 | `Daylight` 95/960 · `Gold` 69/20300 · `Moon` 56/56 · `Cat` 88/50 |
+| `hasClosureType` ↔ `hasStyle` | 32 | **1 424** | 7 606 | 8 599 | `Magnetic` 592/1146 · `Adjustable` 153/5072 · `Zipper` 2166/68 · `Magnet` 66/98 |
+| `hasBrand` ↔ `hasSize` | 8 | **1 404** | 1 847 | 22 269 | `S` 609/6994 · `M` 532/7118 · `L` 239/7961 · `d` 414/13 |
+| `hasStyle` ↔ `hasUsageLocation` | 2 | **1 400** | 1 400 | 88 563 | `Indoor` 940/44783 · `Outdoor` 460/43780 |
+| `hasMainCategory` ↔ `hasStyle` | 5 | **1 250** | 28 709 | 1 254 | `Baby` 3691/1188 · `Automotive` 24844/35 · `Handmade` 120/16 · `Video Games` 49/6 |
+| `hasColor` ↔ `hasSize` | 92 | **1 211** | 3 556 | 32 183 | `1-light` 73/477 · `100w` 73/76 · `3-light` 64/505 · `2700k` 273/48 |
+| `hasIncludedComponent` ↔ `hasItemForm` | 29 | **1 129** | 4 689 | 2 262 | `Bag` 734/708 · `Pen` 164/97 · `Box` 99/36 · `Stick` 35/136 |
+| `hasIncludedComponent` ↔ `hasShadeMaterial` | 30 | **1 129** | 16 913 | 99 572 | `Glass` 171/38383 · `Wood` 116/3219 · `Stainless Steel` 98/1325 · `Metal` 95/17590 |
+| `hasClosureType` ↔ `hasIncludedComponent` | 17 | **1 073** | 3 365 | 43 652 | `Hook` 1305/357 · `Screw` 178/18961 · `Tape` 88/130 · `Latch` 79/2263 |
+| `hasHandleMaterial` ↔ `hasIncludedComponent` | 18 | **1 047** | 54 600 | 1 164 | `Glass` 1203/171 · `Wood` 3650/116 · `Steel` 344/104 · `Stainless Steel` 9878/98 |
+| `hasLightSourceType` ↔ `hasMaterial` | 37 | **1 038** | 186 236 | 1 251 | `LED` 158131/648 · `Fluorescent` 2715/116 · `White` 28/102 · `Neon` 310/26 |
 
 ## Le vocabulaire, relation par relation
 

@@ -35,12 +35,23 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | relations | valeurs en commun | exemples |
 |---|---:|---|
 | `hasAgeRange` ↔ `hasTargetAudience` | 3 | `Adult`, `Teen`, `Toddler` |
-| `hasItemForm` ↔ `hasReleaseType` | 2 | `Box Set`, `Import` |
 | `hasCategory` ↔ `hasGenre` | 2 | `Country`, `Rock` |
-| `hasPackSize` ↔ `hasReleaseType` | 1 | `Single` |
+| `hasItemForm` ↔ `hasReleaseType` | 2 | `Box Set`, `Import` |
 | `hasGenre` ↔ `hasReleaseType` | 1 | `Soundtrack` |
-| `hasMediaFormat` ↔ `hasSpecialFeature` | 1 | `CD` |
 | `hasItemForm` ↔ `hasMediaFormat` | 1 | `DVD` |
+| `hasMediaFormat` ↔ `hasSpecialFeature` | 1 | `CD` |
+| `hasPackSize` ↔ `hasReleaseType` | 1 | `Single` |
+
+## F13 — valeurs partagées dans un vocabulaire ouvert
+
+F10 s'arrête à 1 200 valeurs distinctes, parce qu'un homonyme entre deux vocabulaires ouverts n'est pas une faute. Ce qui en est une, c'est le **trafic** : le nombre d'arêtes qui pointent sur une valeur que deux relations se partagent. Seules les paires dépassant 1 000 arêtes d'un côté sont listées.
+
+Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule fois dans leur relation sont écartées, ne pouvant porter qu'une arête.
+
+| relations | valeurs partagées | arêtes douteuses | arêtes à gauche | arêtes à droite | exemples |
+|---|---:|---:|---:|---:|---|
+| `hasBrand` ↔ `hasRecordLabel` | 1 221 | **19 410** | 19 845 | 19 484 | `Sony` 594/592 · `Import` 576/576 · `Columbia` 467/467 · `CD Baby` 432/433 |
+| `hasArtist` ↔ `hasBrand` | 1 058 | **6 460** | 12 312 | 7 045 | `The Beatles` 301/150 · `Time Life` 114/390 · `Reader's Digest` 113/140 · `Pink Floyd` 136/71 |
 
 ## Le vocabulaire, relation par relation
 

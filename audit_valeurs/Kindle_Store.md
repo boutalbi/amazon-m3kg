@@ -18,6 +18,16 @@
 | `hasXRay` | 157 906 | 1 | — | 0% | 0.00 | — |
 | `hasEdition` | 25 420 | 53 | 114 | 0% | 0.00 | F6 separateurs 51 |
 
+## F13 — valeurs partagées dans un vocabulaire ouvert
+
+F10 s'arrête à 1 200 valeurs distinctes, parce qu'un homonyme entre deux vocabulaires ouverts n'est pas une faute. Ce qui en est une, c'est le **trafic** : le nombre d'arêtes qui pointent sur une valeur que deux relations se partagent. Seules les paires dépassant 1 000 arêtes d'un côté sont listées.
+
+Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule fois dans leur relation sont écartées, ne pouvant porter qu'une arête.
+
+| relations | valeurs partagées | arêtes douteuses | arêtes à gauche | arêtes à droite | exemples |
+|---|---:|---:|---:|---:|---|
+| `hasAuthor` ↔ `hasPublisher` | 6 047 | **28 668** | 69 689 | 53 475 | `Charles River Editors` 1657/1378 · `Baby Professor` 191/198 · `Jenika Snow` 219/131 · `Erik Schubach` 122/115 |
+
 ## Le vocabulaire, relation par relation
 
 ### `hasCategory` — 114 valeurs distinctes

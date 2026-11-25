@@ -58,8 +58,8 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasFlavor` ↔ `hasSpecialFeature` | 22 | `All Natural`, `Cat`, `Chicken`, `Fish`, `Fish Food`, `Fresh` |
 | `hasFlavor` ↔ `hasStyle` | 21 | `Apple`, `Bone`, `Cat`, `Classic`, `Egg`, `Fish` |
 | `hasCategory` ↔ `hasTargetSpecies` | 20 | `Bird Food`, `Birds`, `Bones`, `Cat Food`, `Cats`, `Dental Care` |
-| `hasItemForm` ↔ `hasTargetSpecies` | 20 | `Bones`, `Cat Food`, `Cat Treats`, `Chew`, `Chews`, `Chicken` |
 | `hasColor` ↔ `hasSpecialFeature` | 20 | `Bones`, `Cat`, `Chicken`, `Dog`, `Fish`, `Fountain` |
+| `hasItemForm` ↔ `hasTargetSpecies` | 20 | `Bones`, `Cat Food`, `Cat Treats`, `Chew`, `Chews`, `Chicken` |
 | `hasColor` ↔ `hasFinish` | 18 | `Aluminum`, `Black`, `Blue`, `Brass`, `Clear`, `Frosted` |
 | `hasColor` ↔ `hasTargetSpecies` | 17 | `Bones`, `Butterfly`, `Cat`, `Chicken`, `Dog`, `Duck` |
 | `hasBreedRecommendation` ↔ `hasTargetSpecies` | 11 | `Cat`, `Cat, Dog`, `Cats`, `Cats and Small Dogs`, `Dog`, `Dogs` |
@@ -68,6 +68,16 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasBreedRecommendation` ↔ `hasSpecialFeature` | 9 | `All Breeds`, `Cat`, `Cats`, `Dog`, `Dogs`, `Large` |
 | `hasBreedRecommendation` ↔ `hasStyle` | 8 | `Cat`, `Dog`, `Dogs`, `Jumbo`, `Large`, `Medium` |
 | `hasClosureType` ↔ `hasSpecialFeature` | 8 | `Adjustable`, `Breakaway`, `Foldable`, `Folding`, `Lockable`, `Magnetic` |
+
+## F13 — valeurs partagées dans un vocabulaire ouvert
+
+F10 s'arrête à 1 200 valeurs distinctes, parce qu'un homonyme entre deux vocabulaires ouverts n'est pas une faute. Ce qui en est une, c'est le **trafic** : le nombre d'arêtes qui pointent sur une valeur que deux relations se partagent. Seules les paires dépassant 1 000 arêtes d'un côté sont listées.
+
+Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule fois dans leur relation sont écartées, ne pouvant porter qu'une arête.
+
+| relations | valeurs partagées | arêtes douteuses | arêtes à gauche | arêtes à droite | exemples |
+|---|---:|---:|---:|---:|---|
+| `hasColor` ↔ `hasMaterial` | 52 | **1 053** | 88 960 | 71 453 | `Natural` 423/1135 · `Wood` 163/11708 · `Silver` 2891/49 · `Stone` 41/216 |
 
 ## Le vocabulaire, relation par relation
 

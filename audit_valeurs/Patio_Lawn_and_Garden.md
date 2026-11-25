@@ -59,24 +59,65 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasIncludedComponent` ↔ `hasItemForm` | 12 | `Bag`, `Bar`, `Battery`, `Bottle`, `Container`, `Feeder` |
 | `hasItemForm` ↔ `hasPlantType` | 11 | `Beans`, `Cedar`, `Corn`, `Flowers`, `Herb`, `Leaf` |
 | `hasFinish` ↔ `hasPlantType` | 10 | `Acacia`, `Bamboo`, `Cherry`, `Oak`, `Orange`, `Pine` |
-| `hasIncludedComponent` ↔ `hasMountingType` | 9 | `Door`, `Hook`, `Manual`, `Plug`, `Stake`, `Stand` |
 | `hasFinish` ↔ `hasItemForm` | 9 | `Copper`, `Cream`, `Crystal`, `Oil`, `Plastic`, `Powder` |
 | `hasFrameMaterial` ↔ `hasPlantType` | 9 | `Acacia`, `Bamboo`, `Birch`, `Cedar`, `Cotton`, `Cypress` |
+| `hasIncludedComponent` ↔ `hasMountingType` | 9 | `Door`, `Hook`, `Manual`, `Plug`, `Stake`, `Stand` |
 | `hasFinish` ↔ `hasIncludedComponent` | 8 | `Black`, `Chair`, `Mesh`, `Metal`, `Polyresin`, `Resin` |
-| `hasCategory` ↔ `hasMountingType` | 7 | `Freestanding`, `Garden`, `Garden Decor`, `Statues`, `Tabletop`, `Trees` |
 | `hasCategory` ↔ `hasItemForm` | 7 | `Baits`, `Chemicals`, `Copper`, `Plugs`, `Seeds`, `Sprays` |
-| `hasItemForm` ↔ `hasMountingType` | 7 | `Box`, `Clip`, `Ground`, `Plug`, `Spray`, `Stick` |
+| `hasCategory` ↔ `hasMountingType` | 7 | `Freestanding`, `Garden`, `Garden Decor`, `Statues`, `Tabletop`, `Trees` |
 | `hasClosureType` ↔ `hasIncludedComponent` | 7 | `Cord`, `Hook`, `Lid`, `Lock`, `Rope`, `Screw` |
+| `hasItemForm` ↔ `hasMountingType` | 7 | `Box`, `Clip`, `Ground`, `Plug`, `Spray`, `Stick` |
 | `hasCategory` ↔ `hasPlantType` | 6 | `Artificial Grass`, `Flower Seeds`, `Planters`, `Plants`, `Seeds`, `Trees` |
 | `hasMountingType` ↔ `hasRoomType` | 6 | `Deck`, `Garden`, `Indoor`, `Outdoor`, `Portable`, `Yard` |
 | `hasBloomingPeriod` ↔ `hasPlantType` | 5 | `0.02`, `Non-GMO Seeds`, `Pounds`, `USA with Global Materials`, `Vegetable` |
+| `hasCareInstruction` ↔ `hasSoilType` | 4 | `Dry Soil`, `Moist Soil`, `Summer to Fall`, `Well-drained` |
 | `hasCategory` ↔ `hasFinish` | 4 | `Black`, `Cast Iron`, `Copper`, `Steel` |
 | `hasCategory` ↔ `hasRoomType` | 4 | `Garden`, `Gardening`, `Patio`, `Yard` |
-| `hasIncludedComponent` ↔ `hasPlantType` | 4 | `Pepper`, `Planter`, `Planters`, `White` |
-| `hasCareInstruction` ↔ `hasSoilType` | 4 | `Dry Soil`, `Moist Soil`, `Summer to Fall`, `Well-drained` |
-| `hasIncludedComponent` ↔ `hasPowerSource` | 4 | `Adapter`, `Cord`, `Manual`, `Power Cord` |
 | `hasClosureType` ↔ `hasMountingType` | 4 | `Clip`, `Foldable`, `Hook`, `Tie` |
+| `hasIncludedComponent` ↔ `hasPlantType` | 4 | `Pepper`, `Planter`, `Planters`, `White` |
+| `hasIncludedComponent` ↔ `hasPowerSource` | 4 | `Adapter`, `Cord`, `Manual`, `Power Cord` |
 | `hasItemForm` ↔ `hasTargetSpecies` | 4 | `Bass`, `Hamster`, `Herb`, `Insects` |
+
+## F13 — valeurs partagées dans un vocabulaire ouvert
+
+F10 s'arrête à 1 200 valeurs distinctes, parce qu'un homonyme entre deux vocabulaires ouverts n'est pas une faute. Ce qui en est une, c'est le **trafic** : le nombre d'arêtes qui pointent sur une valeur que deux relations se partagent. Seules les paires dépassant 1 000 arêtes d'un côté sont listées.
+
+Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule fois dans leur relation sont écartées, ne pouvant porter qu'une arête.
+
+| relations | valeurs partagées | arêtes douteuses | arêtes à gauche | arêtes à droite | exemples |
+|---|---:|---:|---:|---:|---|
+| `hasSpecialFeature` ↔ `hasStyle` | 224 | **26 290** | 138 088 | 179 188 | `Garden` 6706/26046 · `Heavy Duty` 4925/2646 · `Adjustable` 4336/1831 · `Durable` 25851/1739 |
+| `hasRoomType` ↔ `hasSpecialFeature` | 25 | **12 168** | 39 504 | 27 613 | `Garden` 8762/6706 · `Patio` 9505/3873 · `Outdoor` 575/3974 · `Indoor` 290/1449 |
+| `hasFinish` ↔ `hasMaterial` | 68 | **11 113** | 14 747 | 386 871 | `Metal` 3449/124212 · `Plastic` 1063/76892 · `Wood` 1062/22635 · `Rubber` 798/15763 |
+| `hasFrameMaterial` ↔ `hasMaterial` | 28 | **10 090** | 10 097 | 380 256 | `Metal` 5787/124212 · `Wood` 2374/22635 · `Plastic` 897/76892 · `Rattan` 194/1818 |
+| `hasRoomType` ↔ `hasStyle` | 18 | **10 059** | 24 268 | 30 247 | `Garden` 8762/26046 · `Outdoor` 575/1523 · `Indoor` 290/279 · `Patio` 9505/151 |
+| `hasColor` ↔ `hasFinish` | 66 | **8 318** | 317 008 | 30 485 | `Stainless Steel` 1918/2478 · `Brass` 934/3744 · `Black` 61269/836 · `Wood` 579/1062 |
+| `hasColor` ↔ `hasMaterial` | 136 | **6 797** | 317 222 | 379 642 | `Natural` 2947/3773 · `Wood` 579/22635 · `Silver` 10636/341 · `Terracotta` 337/422 |
+| `hasColor` ↔ `hasStyle` | 303 | **5 725** | 314 216 | 189 336 | `Butterfly` 213/555 · `Wood` 579/190 · `Colorful` 861/134 · `Welcome` 132/163 |
+| `hasSpecialFeature` ↔ `hasUsageLocation` | 2 | **5 423** | 5 423 | 48 436 | `Outdoor` 3974/18522 · `Indoor` 1449/29914 |
+| `hasCategory` ↔ `hasSpecialFeature` | 24 | **5 152** | 566 147 | 15 762 | `Seeds` 81782/1567 · `Storage` 1704/1379 · `Gardening` 247580/544 · `Solar` 7399/510 |
+| `hasMaterial` ↔ `hasSpecialFeature` | 111 | **5 131** | 290 450 | 83 539 | `Heirloom` 9822/1943 · `Organic` 5866/1915 · `Sand` 159/343 · `Live Plant` 198/128 |
+| `hasPlantType` ↔ `hasStyle` | 37 | **4 101** | 24 372 | 6 317 | `Flower` 11035/1978 · `Flowers` 711/873 · `Tree` 662/560 · `Lemon` 92/92 |
+| `hasColor` ↔ `hasFrameMaterial` | 35 | **3 393** | 5 680 | 19 292 | `Stainless Steel` 1918/2740 · `Wood` 579/2374 · `Metal` 189/5787 · `Aluminum` 138/4706 |
+| `hasBrand` ↔ `hasStyle` | 116 | **3 254** | 11 530 | 42 126 | `American` 629/427 · `Rotary` 2532/329 · `Novelty` 243/1744 · `Flag` 308/208 |
+| `hasStyle` ↔ `hasTargetSpecies` | 32 | **2 170** | 5 066 | 14 111 | `Bird` 911/968 · `Birds` 362/570 · `Dog` 246/278 · `Butterfly` 555/179 |
+| `hasIncludedComponent` ↔ `hasStyle` | 73 | **1 996** | 15 060 | 3 779 | `Battery` 329/564 · `Flag` 464/208 · `Bag` 510/146 · `Trellis` 112/1335 |
+| `hasBloomingPeriod` ↔ `hasStyle` | 7 | **1 968** | 35 036 | 3 506 | `Winter` 6773/856 · `Spring` 11280/394 · `Summer` 11468/382 · `Fall` 5473/294 |
+| `hasPlantingPeriod` ↔ `hasStyle` | 4 | **1 926** | 21 246 | 1 926 | `Winter` 3437/856 · `Spring` 7883/394 · `Summer` 5812/382 · `Fall` 4114/294 |
+| `hasMountingType` ↔ `hasSpecialFeature` | 32 | **1 874** | 45 657 | 33 656 | `Indoor` 547/1449 · `Outdoor` 501/3974 · `Home Decor` 500/228 · `Decoration` 81/256 |
+| `hasColor` ↔ `hasSpecialFeature` | 94 | **1 853** | 87 088 | 39 156 | `Stainless Steel` 1918/368 · `Sand` 652/343 · `Full Spectrum` 99/2145 · `Christmas` 79/91 |
+| `hasFinish` ↔ `hasStyle` | 46 | **1 836** | 21 993 | 5 651 | `Antique` 390/1222 · `Rustic` 325/1986 · `Wood` 1062/190 · `Black` 836/98 |
+| `hasStyle` ↔ `hasUsageLocation` | 2 | **1 802** | 1 802 | 48 436 | `Outdoor` 1523/18522 · `Indoor` 279/29914 |
+| `hasIncludedComponent` ↔ `hasSpecialFeature` | 42 | **1 770** | 9 075 | 4 793 | `Table` 230/1074 · `Remote Control` 225/223 · `Chair` 214/299 · `Wheels` 150/465 |
+| `hasColor` ↔ `hasPlantType` | 89 | **1 737** | 75 684 | 26 424 | `Orange` 9319/311 · `Sunflower` 140/343 · `Bamboo` 114/311 · `Cherry` 80/93 |
+| `hasMountingType` ↔ `hasStyle` | 32 | **1 675** | 28 790 | 32 012 | `Outdoor` 501/1523 · `Indoor` 547/279 · `Home Decor` 500/167 · `Tree` 142/560 |
+| `hasMaterial` ↔ `hasStyle` | 125 | **1 470** | 333 385 | 43 869 | `Wood` 22635/190 · `Silver` 341/82 · `Plant` 175/71 · `Leather` 1457/70 |
+| `hasCategory` ↔ `hasStyle` | 31 | **1 444** | 582 893 | 28 069 | `Birds` 18357/362 · `Lawn` 279/500 · `Protection` 216/303 · `Patio` 114/151 |
+| `hasMaterial` ↔ `hasPlantType` | 46 | **1 157** | 10 953 | 24 817 | `Grass` 246/211 · `Plant` 175/179 · `Cypress` 95/130 · `Willow` 240/91 |
+| `hasColor` ↔ `hasTargetSpecies` | 42 | **1 144** | 2 003 | 13 725 | `Butterfly` 213/179 · `Hummingbird` 146/3761 · `Cat` 103/458 · `Bird` 60/968 |
+| `hasBrand` ↔ `hasSpecialFeature` | 44 | **1 143** | 2 413 | 18 054 | `Patio` 370/3873 · `Outdoor` 155/3974 · `Premium` 145/1197 · `Holiday` 52/608 |
+| `hasBrand` ↔ `hasColor` | 97 | **1 046** | 3 567 | 80 305 | `Nature` 124/97 · `White` 56/37748 · `Bamboo` 47/114 · `Cat` 41/103 |
+| `hasClosureType` ↔ `hasSpecialFeature` | 12 | **1 022** | 5 420 | 16 991 | `Adjustable` 274/4336 · `Fold` 187/556 · `Elastic` 774/165 · `Foldable` 148/11267 |
 
 ## Le vocabulaire, relation par relation
 
