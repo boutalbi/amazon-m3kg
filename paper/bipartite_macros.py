@@ -11,6 +11,7 @@ marqueur « # taxonomie » de chaque .kg.
 
     python bipartite_macros.py
 """
+import csv
 import io
 import json
 import os
@@ -19,6 +20,13 @@ import sys
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(RACINE, "out_final", "bipartite.json")
 CHIFFRES = os.path.join(RACINE, "paper", "tables", "numbers.tex")
+# Une grandeur, une source. Les aretes entite-entite viennent de bipartite.json,
+# qui les compte apres le marqueur « # taxonomie ». Les aretes produit-valeur
+# viennent du releve fait dans les .kg : le champ item_attribut de
+# bipartite.json reprenait la somme des relations des .report.json, laquelle
+# ignore 313 triplets d'All_Beauty, et annoncait donc 325 567 233 au lieu de
+# 325 567 546. Le ratio est recalcule sur le compte releve.
+MESURES = os.path.join(RACINE, "audit_valeurs", "mesures.csv")
 
 
 def milliers(n):
@@ -30,17 +38,25 @@ def main():
         sys.exit("manquant : %s" % SRC)
     d = json.load(io.open(SRC, encoding="utf-8"))
     avec = [c for c in d["par_categorie"] if c["entite_entite"] > 0]
-    part = 100 * d["part_entite_entite"]
+    if not os.path.exists(MESURES):
+        sys.exit("introuvable : %s\nLancer d'abord audit_valeurs.py." % MESURES)
+    item_attribut = 0
+    with io.open(MESURES, encoding="utf-8-sig", newline="") as fh:
+        for r in csv.DictReader(fh, delimiter=";"):
+            item_attribut += int(r["triplets"])
+    fraction = d["entite_entite"] / float(item_attribut + d["entite_entite"])
+    part = 100 * fraction
+    print("aretes produit-valeur relevees dans les .kg : %s" % milliers(item_attribut).replace("\\,", " "))
+    print("aretes entite-entite (bipartite.json)       : %d" % d["entite_entite"])
     macros = [
         ("aretesEntiteEntite", milliers(d["entite_entite"])),
-        ("aretesItemAttribut", milliers(d["item_attribut"])),
+        ("aretesItemAttribut", milliers(item_attribut)),
         # Un pourcentage a quatre decimales se lit mal : on donne l'ordre de
         # grandeur en plus, qui est ce que le lecteur retiendra.
         ("partEntiteEntite", "%.4f" % part),
         # « une arete sur N » : le total divise par le nombre d'aretes
         # entite-entite, et non l'inverse d'un pourcentage.
-        ("unSurEntiteEntite", milliers(round(1.0 / d["part_entite_entite"]))
-         if d["part_entite_entite"] else "0"),
+        ("unSurEntiteEntite", milliers(round(1.0 / fraction)) if fraction else "0"),
         ("nbCatEntiteEntite", "%d" % len(avec)),
     ]
     noms = set("\\" + n for n, _ in macros)
@@ -54,7 +70,7 @@ def main():
         gardees.append(r"\newcommand{\%s}{%s}" % (nom, val))
     io.open(CHIFFRES, "w", encoding="utf-8").write("\n".join(gardees) + "\n")
     print("%s aretes entite-entite sur %s, soit %.4f%% ; %d categories en ont"
-          % (milliers(d["entite_entite"]), milliers(d["item_attribut"]),
+          % (milliers(d["entite_entite"]), milliers(item_attribut),
              part, len(avec)))
     print("%d macros ecrites" % len(macros))
     return 0

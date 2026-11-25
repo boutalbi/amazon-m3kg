@@ -15,6 +15,7 @@ cela Python interprete \b, \t et \r comme des echappements et corrompt le
 fichier produit.
 """
 
+import csv
 import io
 import json
 import os
@@ -23,6 +24,14 @@ import sys
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(RACINE, "out_final", "reports")   # rapports copies hors archive (archive_categories.py)
+# Les comptes de triplets viennent du releve fait en relisant les .kg publies,
+# pas du champ "triples" des rapports. Celui-ci melange deux grandeurs : il
+# ajoute les 131 aretes de taxonomie d'Amazon_Fashion et les 131 de
+# Clothing_Shoes_and_Jewelry, qui ne sont pas des triplets produit-valeur, et
+# il ignore 313 triplets d'All_Beauty. Le total annonce etait 325 567 495 pour
+# 325 567 546 reellement presents. Les aretes de taxonomie restent comptees a
+# part, dans bipartite.json.
+MESURES = os.path.join(RACINE, "audit_valeurs", "mesures.csv")
 # La serie v2 ecrit ses audits dans logs_v2/, la v1 dans logs_final/. La
 # recherche se fait fichier par fichier et non repertoire par repertoire :
 # pendant une reconstruction les deux series coexistent, et prendre le
@@ -83,10 +92,28 @@ def nombre(n):
     return "{:,}".format(n).replace(",", r"\,")
 
 
+def comptes_mesures():
+    """{categorie: (triplets, nombre de relations)} relevé dans les .kg publies."""
+    if not os.path.exists(MESURES):
+        sys.exit("introuvable : %s\nLancer d'abord audit_valeurs.py : les comptes "
+                 "de triplets en viennent, et non des .report.json." % MESURES)
+    trip, rels = {}, {}
+    with io.open(MESURES, encoding="utf-8-sig", newline="") as fh:
+        for r in csv.DictReader(fh, delimiter=";"):
+            n = int(r["triplets"])
+            if not n:
+                continue
+            cat = r["categorie"]
+            trip[cat] = trip.get(cat, 0) + n
+            rels[cat] = rels.get(cat, 0) + 1
+    return dict((c, (trip[c], rels[c])) for c in trip)
+
+
 def main():
     if not os.path.isdir(OUT):
         sys.exit("Repertoire introuvable : %s" % OUT)
 
+    mesure = comptes_mesures()
     lignes = []
     total_produits = total_triplets = 0
     for nom in sorted(os.listdir(OUT)):
@@ -95,8 +122,11 @@ def main():
         categorie = nom[: -len(".report.json")]
         with io.open(os.path.join(OUT, nom), encoding="utf-8") as fh:
             rapport = json.load(fh)
+        if categorie not in mesure:
+            sys.exit("%s absente du releve %s : relancer audit_valeurs.py"
+                     % (categorie, MESURES))
+        triplets, relations = mesure[categorie]
         score, trimod, p_texte, p_image = lire_audit(categorie)
-        relations = sum(1 for s in rapport["relations"].values() if s["triples"])
         # Apres finalize_outputs.py, tout produit publie a les trois
         # modalites : la couverture tri-modale vaut 100 % par construction et
         # ne dit plus rien. Ce qui informe, c'est la RETENTION -- la part des
@@ -107,9 +137,11 @@ def main():
         lignes.append({
             "cat": categorie.replace("_and_", " \\& ").replace("_", " "),
             "produits": rapport["products_kept"],
-            "triplets": rapport["triples"],
+            "triplets": triplets,
             "relations": relations,
-            "tpp": rapport["avg_triples_per_product"],
+            # Recalcule sur le compte releve, sinon la moyenne ne serait pas
+            # celle du nombre de triplets affiche a cote.
+            "tpp": round(triplets / float(rapport["products_kept"]), 2),
             "trimod": trimod,
             "filtre": bool(filtre),
             "construits": filtre.get("before", rapport["products_kept"]),
@@ -118,7 +150,7 @@ def main():
             "score": score,
         })
         total_produits += rapport["products_kept"]
-        total_triplets += rapport["triples"]
+        total_triplets += triplets
 
     if not lignes:
         sys.exit("Aucun fichier .report.json dans %s" % OUT)

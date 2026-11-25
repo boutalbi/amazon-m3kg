@@ -27,7 +27,7 @@ est une table ecrite a la main, ci-dessous : elle ne couvre que les relations
 dont le sens correspond a une propriete schema.org sans ambiguite.
 """
 import io
-import json
+import csv
 import os
 import sys
 from collections import Counter, defaultdict
@@ -40,6 +40,20 @@ OUT = os.path.join(RACINE, "out_final", "reports")
 TEX = os.path.join(RACINE, "paper", "tables", "vocabulary.tex")
 SUPP = os.path.join(RACINE, "paper", "supplement", "full_vocabulary.md")
 CHIFFRES = os.path.join(RACINE, "paper", "tables", "numbers.tex")
+
+# Les comptes ne viennent plus des .report.json. Ceux-ci donnaient, pour 51
+# couples (categorie, relation), un distinct_normalized superieur au nombre de
+# valeurs reellement ecrites dans le .kg -- jusqu'a +35 % sur Books/hasAuthor,
+# 1 768 101 annonces contre 1 312 433 presents -- parce qu'ils comptent les
+# variantes avant la fusion finale. Ils sous-comptaient aussi 313 triplets
+# d'All_Beauty et ignoraient deux de ses relations. La source de verite est
+# donc le releve fait en relisant les .kg publies.
+MESURES = os.path.join(RACINE, "audit_valeurs", "mesures.csv")
+
+# Les signaux d'evaluation n'ont rien a faire dans le graphe : la section 3 de
+# l'article l'affirme. Le .kg d'All_Beauty en porte pourtant. Ce generateur les
+# signale plutot que de les masquer en silence.
+SIGNAUX = ("hasPopularity", "hasRatingLevel")
 
 # Alignement schema.org, ecrit a la main et volontairement partiel : seules
 # les correspondances sans ambiguite. hasCategory n'est pas 'category' de
@@ -63,29 +77,64 @@ SCHEMA_ORG = {
 }
 
 
+def comptes_mesures():
+    """{categorie: {relation: (triplets, valeurs distinctes)}} relevé dans les .kg.
+
+    Produit par audit_valeurs.py, qui relit chaque .kg publie avec la meme
+    convention de commentaire que les exportateurs -- une ligne est un
+    commentaire si elle commence par un diese SUIVI D'UNE ESPACE, de sorte
+    qu'un titre de produit commencant par un diese reste une donnee.
+    """
+    if not os.path.exists(MESURES):
+        raise SystemExit(
+            "introuvable : %s\nLancer d'abord audit_valeurs.py : les comptes de "
+            "ce tableau en viennent, et non des .report.json, qui surestiment "
+            "51 couples." % MESURES)
+    par_cat = {}
+    with io.open(MESURES, encoding="utf-8-sig", newline="") as fh:
+        for r in csv.DictReader(fh, delimiter=";"):
+            n = int(r["triplets"])
+            if not n:
+                continue
+            par_cat.setdefault(r["categorie"], {})[r["relation"]] = (n, int(r["distincts"]))
+    return par_cat
+
+
 def main():
     cfg = load_config(os.path.join(RACINE, "configs", "categories.yaml"))
+    mesure = comptes_mesures()
     par_rel_cats = defaultdict(list)      # rel -> [(cat, triples)]
     provenance = {}                        # rel -> sources (premiere vue)
     par_cat = {}
+    fuites = []                            # (cat, rel, triplets) : signaux dans le graphe
     for nom in sorted(os.listdir(OUT)):
         if not nom.endswith(".report.json"):
             continue
         cat = nom[:-len(".report.json")]
-        rapport = json.load(io.open(os.path.join(OUT, nom), encoding="utf-8"))
+        if cat not in mesure:
+            print("ATTENTION : %s absente du releve, categorie ignoree" % cat)
+            continue
         plan = make_plan(cfg, cat)
         lignes = []
-        for rel, stats in sorted(rapport.get("relations", {}).items(),
-                                 key=lambda kv: -(kv[1].get("triples", 0) if isinstance(kv[1], dict) else 0)):
-            n = stats.get("triples", 0) if isinstance(stats, dict) else 0
-            if not n:
-                continue
+        for rel, (n, distinct) in sorted(mesure[cat].items(), key=lambda kv: -kv[1][0]):
             spec = plan.relations.get(rel, {})
             srcs = spec.get("sources") or []
+            if rel in SIGNAUX:
+                fuites.append((cat, rel, n))
             par_rel_cats[rel].append((cat, n))
             provenance.setdefault(rel, srcs)
-            lignes.append((rel, n, srcs, stats.get("distinct_normalized") if isinstance(stats, dict) else None))
+            lignes.append((rel, n, srcs, distinct))
         par_cat[cat] = lignes
+
+    if fuites:
+        print("")
+        print("ATTENTION : des signaux d'evaluation sont presents dans le graphe,")
+        print("alors que la section 3 affirme qu'ils en sont exclus :")
+        for cat, rel, n in fuites:
+            print("  %-28s %-16s %d triplets" % (cat, rel, n))
+        print("Ils sont listes ci-dessous comme le reste : le supplement decrit")
+        print("la version publiee, defauts compris. A corriger en v1.2.")
+        print("")
 
     rels = sorted(par_rel_cats, key=lambda r: (-len(par_rel_cats[r]), -sum(n for _c, n in par_rel_cats[r])))
     globales = [r for r in rels if len(par_rel_cats[r]) == len(par_cat)]
@@ -132,9 +181,13 @@ def main():
     os.makedirs(os.path.dirname(SUPP), exist_ok=True)
     m = []
     m.append("# Amazon-M3KG -- relation vocabulary per category\n")
-    m.append("Generated by `paper/relation_vocabulary.py` from the release reports. "
-             "For each relation: number of triples, number of distinct values, "
-             "metadata keys it is read from, schema.org alignment when unambiguous.\n")
+    m.append("Generated by `paper/relation_vocabulary.py`. Triple and distinct-value "
+             "counts are read back from the released `.kg` files themselves, not from "
+             "the build reports: for 51 (category, relation) pairs the reports' "
+             "`distinct_normalized` counts variants before the final merge and so "
+             "overstates what the graph holds. For each relation: number of triples, "
+             "number of distinct values, metadata keys it is read from, schema.org "
+             "alignment when unambiguous.\n")
     for cat, lignes in par_cat.items():
         m.append("\n## %s (%d relations)\n" % (cat, len(lignes)))
         m.append("| relation | triples | distinct values | source keys | schema.org |")
