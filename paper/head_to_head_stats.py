@@ -9,7 +9,10 @@ import os
 import sys
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-EXP = "C:/Users/Bouta/PycharmProjects/M3KG_vs_AmazonKG/datasets"
+if RACINE not in sys.path:
+    sys.path.insert(0, RACINE)
+import chemins  # noqa: E402
+EXP = chemins.jeux_exp()
 TEX = os.path.join(RACINE, "paper", "tables", "head_to_head_stats.tex")
 CHIFFRES = os.path.join(RACINE, "paper", "tables", "numbers.tex")
 JEUX = [("Amazon-KG-5core-Books", "akg", "Books", "Amazon-KG v2.0"),

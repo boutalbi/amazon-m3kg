@@ -24,9 +24,9 @@
 #   bash run_recbole_export.sh --now      exports with whatever is present
 # =============================================================================
 set -u
-PY="C:/Users/Bouta/AppData/Local/Programs/Python/Python312/python.exe"
-AVIS="/c/Users/Bouta/Downloads"
-AKG="/c/Users/Bouta/Downloads/grail_project/data_amazonkg"
+PY="${PYTHON:-C:/Users/Bouta/AppData/Local/Programs/Python/Python312/python.exe}"
+AVIS="${M3KG_DATA:-data}"
+AKG="${M3KG_AMAZONKG:-data/amazonkg}"
 cd "$(dirname "$0")"
 horodate() { date "+%H:%M:%S"; }
 REFAIRE=0

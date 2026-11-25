@@ -29,8 +29,9 @@ import time
 from collections import Counter
 
 RACINE = os.path.dirname(os.path.abspath(__file__))
+import chemins
 PY = sys.executable
-DL = "C:/Users/Bouta/Downloads"
+DL = chemins.donnees()
 OUT = os.path.join(RACINE, "out_amazonkg")
 SIGNAL = {"hasPopularity", "hasRatingLevel"}
 _ASIN_2014 = re.compile(r"'asin':\s*'([^']+)'")

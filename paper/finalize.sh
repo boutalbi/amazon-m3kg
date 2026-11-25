@@ -70,7 +70,7 @@ echo "[$(horodate)] 1b/3 analyses inter-categories (point 7a) et vocabulaire (po
 # effet v1 -> v2 (point 16) : lit reports_v1/ et les journaux logs_v2/
 "$PY" paper/v2_effect.py 2>&1 | tail -1
 # utilisateurs partages (point 7b) : lit les .inter exportes, sinon les avis
-"$PY" analyze_shared_users.py -o out_final --avis /c/Users/Bouta/Downloads 2>&1 | grep -E "distincts|communs" | head -4
+"$PY" analyze_shared_users.py -o out_final --avis "${M3KG_DATA:-data}" 2>&1 | grep -E "distincts|communs" | head -4
 
 echo "[$(horodate)] 1c/3 taux de liens morts, echantillon stratifie (point 13)"
 "$PY" measure_dead_links.py -o out_final --par-categorie 300 2>&1 | grep -E "TOTAL|macros"

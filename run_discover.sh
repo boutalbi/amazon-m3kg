@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Runs the 'discover' pass over every downloaded metadata file.
 PY="C:/Users/Bouta/AppData/Local/Programs/Python/Python312/python.exe"
-SRC="C:/Users/Bouta/Downloads"
+SRC="${M3KG_DATA:-data}"
 cd "$(dirname "$0")"
 mkdir -p out_discover
 for f in "$SRC"/meta_*.jsonl.gz; do

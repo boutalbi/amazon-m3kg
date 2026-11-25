@@ -17,7 +17,7 @@
 # do not write to the same file.
 # =============================================================================
 PY="C:/Users/Bouta/AppData/Local/Programs/Python/Python312/python.exe"
-SRC="C:/Users/Bouta/Downloads"
+SRC="${M3KG_DATA:-data}"
 cd "$(dirname "$0")"
 mkdir -p out_final logs_v2 reports_v1 out_final/.v2
 

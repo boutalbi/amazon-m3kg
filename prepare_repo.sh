@@ -12,7 +12,7 @@
 # =============================================================================
 set -eu
 SRC="$(cd "$(dirname "$0")" && pwd)"
-EXP="/c/Users/Bouta/PycharmProjects/M3KG_vs_AmazonKG"
+EXP="${M3KG_EXP:-$(cd "$SRC/../M3KG_vs_AmazonKG" 2>/dev/null && pwd || echo /c/Users/Bouta/PycharmProjects/M3KG_vs_AmazonKG)}"
 DEST="${1:?destination}"
 mkdir -p "$DEST"/{configs/rules,scripts,experiments/amazonkg_head_to_head/{configs,results,datasets},docs/figures}
 
@@ -50,14 +50,15 @@ done
 cd "$DEST"
 PYLINE='PY="${PYTHON:-python}"'
 for f in scripts/run_build.sh scripts/run_build_batch.sh scripts/run_recbole_export.sh scripts/run_discover.sh scripts/post_wave2.sh scripts/post_wave3.sh scripts/archive_wave2.sh; do
-  sed -i "s#^PY=\"C:/Users/Bouta/AppData/Local/Programs/Python/Python312/python.exe\"#$PYLINE#" "$f"
-  sed -i 's#^SRC="C:/Users/Bouta/Downloads"#SRC="${M3KG_DATA:-data}"#; s#^AVIS="/c/Users/Bouta/Downloads"#AVIS="${M3KG_DATA:-data}"#' "$f"
-  sed -i 's#^AKG="/c/Users/Bouta/Downloads/grail_project/data_amazonkg"#AKG="${M3KG_AMAZONKG:-data/amazonkg}"#; s#^AKG="C:/Users/Bouta/Downloads/grail_project/data_amazonkg"#AKG="${M3KG_AMAZONKG:-data/amazonkg}"#' "$f"
+  # SRC, AVIS et AKG portent deja la forme ${M3KG_*:-...} dans le depot de
+  # travail : seule la valeur par defaut de l'interpreteur reste a neutraliser.
+  sed -i "s#^PY=\"\${PYTHON:-C:/Users/Bouta/AppData/Local/Programs/Python/Python312/python.exe}\"#$PYLINE#" "$f"
   sed -i 's#--avis /c/Users/Bouta/Downloads#--avis "${M3KG_DATA:-data}"#' "$f"
   # les lanceurs sont dans scripts/ : se placer a la racine du depot
   sed -i 's#^cd "$(dirname "$0")"$#cd "$(dirname "$0")/.."#; s#^cd "$(dirname "$0")/.."$#cd "$(dirname "$0")/.."#' "$f"
 done
-sed -i 's#^DL = "C:/Users/Bouta/Downloads"#DL = os.environ.get("M3KG_DATA", "data")#' build_amazonkg_subset.py
+# DL vient maintenant de chemins.py, qui doit donc voyager avec le depot public.
+cp "$SRC/chemins.py" "$DEST/chemins.py"
 sed -i 's#C:/Users/Bouta/Downloads/grail_project/data_amazonkg/Books#data/amazonkg/Books#; s#C:/Users/Bouta/Downloads/All_Beauty#data/All_Beauty#; s#--avis C:/Users/Bouta/Downloads#--avis data#' build_amazonkg_subset.py export_recbole.py analyze_shared_users.py
 sed -i 's#^dataloaders_path:.*##' experiments/amazonkg_head_to_head/configs/*.yaml
 sed -i "s#^data_path: 'C:/Users/Bouta/PycharmProjects/M3KG_vs_AmazonKG/datasets/'#data_path: 'datasets/'#" experiments/amazonkg_head_to_head/configs/*.yaml

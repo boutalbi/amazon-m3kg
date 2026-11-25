@@ -26,7 +26,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-EXP = "C:/Users/Bouta/PycharmProjects/M3KG_vs_AmazonKG/datasets"
+if RACINE not in sys.path:
+    sys.path.insert(0, RACINE)
+import chemins  # noqa: E402
+EXP = chemins.jeux_exp()
 TEX = os.path.join(RACINE, "paper", "tables", "hubs.tex")
 FIG = os.path.join(RACINE, "paper", "figures", "degrees.pdf")
 CHIFFRES = os.path.join(RACINE, "paper", "tables", "numbers.tex")

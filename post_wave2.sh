@@ -2,8 +2,8 @@
 # Post-processing of wave 2: tri-modal filter, N-Triples, RecBole export
 # (the review source is deleted once the row counts are verified), per category.
 cd "$(dirname "$0")"
-PY="C:/Users/Bouta/AppData/Local/Programs/Python/Python312/python.exe"
-AVIS="/c/Users/Bouta/Downloads"
+PY="${PYTHON:-C:/Users/Bouta/AppData/Local/Programs/Python/Python312/python.exe}"
+AVIS="${M3KG_DATA:-data}"
 for c in Gift_Cards Magazine_Subscriptions Appliances Handmade_Products Industrial_and_Scientific Grocery_and_Gourmet_Food Kindle_Store Home_and_Kitchen; do
   echo "[$(date +%H:%M)] == $c"
   "$PY" finalize_outputs.py -o out_final --category "$c" 2>&1 | grep -E "tri-modal|already finalised|WARNING"

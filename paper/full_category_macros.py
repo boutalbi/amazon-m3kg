@@ -19,7 +19,10 @@ import statistics as st
 import sys
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-EXP = r"C:/Users/Bouta/PycharmProjects/M3KG_vs_AmazonKG/results"
+if RACINE not in sys.path:
+    sys.path.insert(0, RACINE)
+import chemins  # noqa: E402
+EXP = chemins.resultats_exp()
 TEX = os.path.join(RACINE, "paper", "tables", "full_category.tex")
 CHIFFRES = os.path.join(RACINE, "paper", "tables", "numbers.tex")
 COUV = os.path.join(RACINE, "out_final", "coverage_5core.json")

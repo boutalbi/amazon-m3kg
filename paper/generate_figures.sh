@@ -44,7 +44,7 @@ set -u
 PY="C:/Users/Bouta/AppData/Local/Programs/Python/Python312/python.exe"
 cd "$(dirname "$0")"
 
-AKG="C:/Users/Bouta/Downloads/grail_project/data_amazonkg"
+AKG="${M3KG_AMAZONKG:-data/amazonkg}"
 M3KG="../out_final"
 OUT="figures"
 REGLAGES="--police-noeuds 17 --police-relations 12 --largeur 20 --hauteur 10 \

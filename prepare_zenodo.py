@@ -28,10 +28,11 @@ import sys
 import zipfile
 
 ICI = os.path.dirname(os.path.abspath(__file__))
+import chemins
 ARCHIVE = os.path.join(ICI, "archives", "Amazon-M3KG.zip")
 OUT_FINAL = os.path.join(ICI, "out_final")
 REPORTS = os.path.join(OUT_FINAL, "reports")
-EXP = r"C:\Users\Bouta\PycharmProjects\M3KG_vs_AmazonKG\datasets"
+EXP = chemins.jeux_exp()
 PAPER = os.path.join(ICI, "paper")
 DEPOT_GIT = "https://github.com/boutalbi/amazon-m3kg"
 

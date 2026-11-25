@@ -28,8 +28,11 @@ import re
 import sys
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RESULTATS = r"C:/Users/Bouta/PycharmProjects/M3KG_vs_AmazonKG/results"
-JEUX = r"C:/Users/Bouta/PycharmProjects/M3KG_vs_AmazonKG/datasets"
+if RACINE not in sys.path:
+    sys.path.insert(0, RACINE)
+import chemins  # noqa: E402
+RESULTATS = chemins.resultats_exp()
+JEUX = chemins.jeux_exp()
 TEX = os.path.join(RACINE, "paper", "tables", "downstream.tex")
 CHIFFRES = os.path.join(RACINE, "paper", "tables", "numbers.tex")
 

@@ -4,7 +4,7 @@ r"""Table du face-a-face Amazon-KG v2.0 / Amazon-M3KG (memes produits, memes
 interactions, seul le graphe change) pour la section 6.
 
 Sources :
-  M3KG      : C:/Users/Bouta/PycharmProjects/M3KG_vs_AmazonKG/results/*.json
+  M3KG      : <M3KG_EXP>/results/*.json   (voir chemins.py)
               (run_all.py, 3 graines)
   Amazon-KG : idem (relance dans le meme environnement, memes graines)
 
@@ -21,8 +21,11 @@ import statistics
 import sys
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-EXP = r"C:/Users/Bouta/PycharmProjects/M3KG_vs_AmazonKG"
-LOGS_TR = r"C:/Users/Bouta/PycharmProjects/TensorRec/log"
+if RACINE not in sys.path:
+    sys.path.insert(0, RACINE)
+import chemins  # noqa: E402
+EXP = chemins.experiences()
+LOGS_TR = chemins.tensorrec_log()
 TEX = os.path.join(RACINE, "paper", "tables", "head_to_head.tex")
 CHIFFRES = os.path.join(RACINE, "paper", "tables", "numbers.tex")
 ALGOS = ["CKE", "CFKG", "KGCN", "RippleNet"]   # KGNNLS = KGCN (notes binaires) ; KTUP, MKR retires

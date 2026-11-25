@@ -16,7 +16,10 @@ import os
 import sys
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEPOT = r"C:/Users/Bouta/PycharmProjects/amazon-m3kg/experiments/cross_domain"
+if RACINE not in sys.path:
+    sys.path.insert(0, RACINE)
+import chemins  # noqa: E402
+DEPOT = chemins.cross_domain()
 OVERLAP = os.path.join(RACINE, "out_final", "overlap.json")
 CHIFFRES = os.path.join(RACINE, "paper", "tables", "numbers.tex")
 

@@ -3,7 +3,7 @@
 # run recbole en cours soit termine, puis reexporte les deux avec --refaire.
 cd "$(dirname "$0")"
 PY="C:/Users/Bouta/AppData/Local/Programs/Python/Python312/python.exe"
-AVIS="/c/Users/Bouta/Downloads"
+AVIS="${M3KG_DATA:-data}"
 for c in All_Beauty Amazon_Fashion; do
   while [ ! -f "$AVIS/$c.jsonl.gz" ]; do sleep 30; done
 done

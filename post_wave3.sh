@@ -6,8 +6,8 @@
 #   - loops every 10 min until the 10 categories are exported, then archives
 #     (one zip per category -> global archive) and deletes the raw files.
 cd "$(dirname "$0")"
-PY="C:/Users/Bouta/AppData/Local/Programs/Python/Python312/python.exe"
-AVIS="/c/Users/Bouta/Downloads"
+PY="${PYTHON:-C:/Users/Bouta/AppData/Local/Programs/Python/Python312/python.exe}"
+AVIS="${M3KG_DATA:-data}"
 CATS="Subscription_Boxes Health_and_Personal_Care Software Video_Games Musical_Instruments Pet_Supplies Office_Products Patio_Lawn_and_Garden Health_and_Household Tools_and_Home_Improvement"
 mkdir -p out_final/reports
 while true; do
