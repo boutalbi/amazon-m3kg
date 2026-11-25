@@ -51,21 +51,55 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasFinish` ↔ `hasItemForm` | 15 | `Acrylic`, `Adhesive`, `Fabric`, `Glass`, `Glow`, `Metallic` |
 | `hasFinish` ↔ `hasIncludedComponent` | 8 | `Acrylic`, `Crystal`, `Diamond`, `Fabric`, `Oil`, `Painting` |
 | `hasMountingType` ↔ `hasSpecialFeature` | 6 | `Adhesive`, `Home Decor`, `Peel and Stick`, `Sewing`, `Tabletop`, `Wheels` |
-| `hasCategory` ↔ `hasMainCategory` | 5 | `Books`, `Collectible Coins`, `Entertainment`, `Fine Art`, `Musical Instruments` |
 | `hasCategory` ↔ `hasFinish` | 5 | `Diamond`, `Fabric`, `Gold`, `Oil`, `Painting` |
+| `hasCategory` ↔ `hasMainCategory` | 5 | `Books`, `Collectible Coins`, `Entertainment`, `Fine Art`, `Musical Instruments` |
 | `hasClosureType` ↔ `hasItemForm` | 5 | `Clip`, `Elastic`, `Glue`, `String`, `Tape` |
-| `hasClosureType` ↔ `hasIncludedComponent` | 4 | `Glue`, `Hook`, `Lid`, `Screw` |
 | `hasCareInstruction` ↔ `hasSpecialFeature` | 4 | `Dishwasher Safe`, `Hand Wash`, `Hand Wash Only`, `Water` |
+| `hasClosureType` ↔ `hasIncludedComponent` | 4 | `Glue`, `Hook`, `Lid`, `Screw` |
 | `hasReusability` ↔ `hasSpecialFeature` | 4 | `Rechargeable`, `Recyclable`, `Reusable`, `Self-adhesive` |
-| `hasItemForm` ↔ `hasMountingType` | 3 | `Adhesive`, `Stick`, `Sticks` |
 | `hasAgeRange` ↔ `hasTargetAudience` | 3 | `Adult`, `Teen`, `Toddler` |
-| `hasIncludedComponent` ↔ `hasPowerSource` | 3 | `Adapter`, `Cord`, `Manual` |
 | `hasClosureType` ↔ `hasMountingType` | 3 | `Cap`, `Hook`, `Hook and Loop` |
+| `hasIncludedComponent` ↔ `hasPowerSource` | 3 | `Adapter`, `Cord`, `Manual` |
+| `hasItemForm` ↔ `hasMountingType` | 3 | `Adhesive`, `Stick`, `Sticks` |
+| `hasClosureType` ↔ `hasSpecialFeature` | 2 | `Magnetic`, `Retractable` |
 | `hasIncludedComponent` ↔ `hasMountingType` | 2 | `Hook`, `Sewing` |
 | `hasPowerSource` ↔ `hasSpecialFeature` | 2 | `Cordless`, `Manual` |
-| `hasClosureType` ↔ `hasSpecialFeature` | 2 | `Magnetic`, `Retractable` |
-| `hasMainCategory` ↔ `hasSpecialFeature` | 1 | `Handmade` |
-| `hasMainCategory` ↔ `hasTargetAudience` | 1 | `Baby` |
+| `hasAgeRange` ↔ `hasItemForm` | 1 | `Adult` |
+| `hasCategory` ↔ `hasClosureType` | 1 | `Elastic` |
+
+## F13 — valeurs partagées dans un vocabulaire ouvert
+
+F10 s'arrête à 1 200 valeurs distinctes, parce qu'un homonyme entre deux vocabulaires ouverts n'est pas une faute. Ce qui en est une, c'est le **trafic** : le nombre d'arêtes qui pointent sur une valeur que deux relations se partagent. Seules les paires dépassant 1 000 arêtes d'un côté sont listées.
+
+Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule fois dans leur relation sont écartées, ne pouvant porter qu'une arête.
+
+| relations | valeurs partagées | arêtes douteuses | arêtes à gauche | arêtes à droite | exemples |
+|---|---:|---:|---:|---:|---|
+| `hasCraftType` ↔ `hasStyle` | 463 | **56 277** | 70 862 | 117 566 | `Floral` 4581/6612 · `Animal` 5660/4075 · `Christmas` 3075/3515 · `Vehicle` 2787/1928 |
+| `hasCategory` ↔ `hasMaterial` | 51 | **43 714** | 691 252 | 79 708 | `Paper` 27722/33174 · `Fabric` 38696/7184 · `Canvas` 2796/23860 · `Foam` 1660/1869 |
+| `hasIncludedComponent` ↔ `hasMaterial` | 46 | **21 077** | 31 246 | 107 566 | `Canvas` 12583/23860 · `Diamond` 11115/6971 · `Fabric` 265/7184 · `Clay` 207/1496 |
+| `hasColor` ↔ `hasMaterial` | 192 | **15 150** | 212 780 | 357 882 | `Silver` 18006/8271 · `Gold` 16247/2951 · `Natural` 1905/677 · `Nickel` 558/2602 |
+| `hasColor` ↔ `hasStyle` | 334 | **10 805** | 247 612 | 151 139 | `Gold` 16247/1817 · `Colorful` 1356/1489 · `Butterfly` 215/983 · `Round` 179/41783 |
+| `hasCategory` ↔ `hasStyle` | 51 | **10 538** | 653 678 | 15 217 | `Painting` 101366/2852 · `Embroidery` 5346/2518 · `Elastic` 3193/963 · `Glitter` 1894/735 |
+| `hasSpecialFeature` ↔ `hasStyle` | 117 | **6 995** | 19 963 | 52 848 | `Portable` 1153/1320 · `Glitter` 945/735 · `Colorful` 643/1489 · `Painting` 582/2852 |
+| `hasColor` ↔ `hasCraftType` | 205 | **6 538** | 34 004 | 44 228 | `Colorful` 1356/1187 · `Butterfly` 215/449 · `Flower` 171/186 · `Cat` 152/598 |
+| `hasItemForm` ↔ `hasStyle` | 37 | **5 615** | 13 978 | 65 122 | `Solid` 3832/9790 · `Sticks` 574/442 · `Beads` 428/662 · `Box` 163/3498 |
+| `hasMaterial` ↔ `hasSpecialFeature` | 84 | **4 385** | 302 800 | 17 866 | `Glass` 19156/1451 · `Ceramic` 1779/517 · `Wood` 30880/304 · `Fabric` 7184/262 |
+| `hasMaterial` ↔ `hasStyle` | 136 | **4 357** | 169 818 | 104 491 | `Gold` 2951/1817 · `Diamond` 6971/491 · `Leather` 8407/144 · `Jacquard` 213/98 |
+| `hasFinish` ↔ `hasMaterial` | 37 | **3 375** | 9 699 | 235 341 | `Metal` 1117/56021 · `Copper` 390/5513 · `Silver` 367/8271 · `Nickel` 248/2602 |
+| `hasBrand` ↔ `hasStyle` | 95 | **2 733** | 5 714 | 28 642 | `Leaf` 284/617 · `Plaid` 282/369 · `Star` 226/1059 · `Disney` 505/186 |
+| `hasColor` ↔ `hasFinish` | 48 | **2 310** | 187 317 | 21 429 | `Silver` 18006/367 · `Metallic` 275/1556 · `Nickel` 558/248 · `Brass` 215/176 |
+| `hasIncludedComponent` ↔ `hasStyle` | 43 | **2 287** | 29 915 | 27 620 | `Diamond` 11115/491 · `Beads` 414/662 · `Embroidery` 380/2518 · `Acrylic` 1121/190 |
+| `hasColor` ↔ `hasSpecialFeature` | 60 | **2 201** | 24 420 | 8 010 | `Colorful` 1356/643 · `Wood` 385/304 · `Metallic` 275/492 · `Stone` 157/204 |
+| `hasBrand` ↔ `hasColor` | 102 | **1 493** | 4 843 | 96 697 | `Royal` 103/190 · `Natural` 84/1905 · `White` 53/41979 · `Vintage` 46/86 |
+| `hasItemForm` ↔ `hasMaterial` | 55 | **1 457** | 52 160 | 167 386 | `Wax` 454/853 · `Gel` 1276/317 · `Oil` 243/158 · `Foam` 99/1869 |
+| `hasCraftType` ↔ `hasSpecialFeature` | 31 | **1 266** | 5 569 | 2 932 | `Colorful` 1187/643 · `Car` 233/171 · `Wedding` 258/95 · `Wood` 61/304 |
+| `hasBrand` ↔ `hasCraftType` | 54 | **1 234** | 3 275 | 7 659 | `Star` 226/318 · `Disney` 505/112 · `Dragon` 91/218 · `Plaid` 282/61 |
+| `hasBrand` ↔ `hasMaterial` | 76 | **1 212** | 3 713 | 28 234 | `Jacquard` 392/213 · `Diamond` 101/6971 · `Fabric` 96/7184 · `Duck` 208/87 |
+| `hasBrand` ↔ `hasCountryOfOrigin` | 13 | **1 179** | 1 179 | 71 489 | `China` 462/43309 · `USA` 307/22127 · `Thailand` 217/595 · `India` 96/1484 |
+| `hasBrand` ↔ `hasCategory` | 39 | **1 170** | 2 905 | 572 544 | `Provo Craft` 141/183 · `Cricut` 970/140 · `Diamond` 101/368 · `Fabric` 96/38696 |
+| `hasFinish` ↔ `hasStyle` | 28 | **1 105** | 13 680 | 8 313 | `Gold` 164/1817 · `Antique` 133/1191 · `Matte` 5908/114 · `Adhesive` 95/89 |
+| `hasCategory` ↔ `hasCraftType` | 29 | **1 099** | 290 732 | 2 943 | `Sports` 22040/294 · `Music` 133/548 · `Football` 111/101 · `Movies` 133/94 |
 
 ## Le vocabulaire, relation par relation
 

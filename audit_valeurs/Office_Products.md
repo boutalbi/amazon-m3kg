@@ -55,8 +55,8 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasItemForm` ↔ `hasStyle` | 30 | `Ball`, `Book`, `Bottle`, `Box`, `Classical`, `Crystal` |
 | `hasIncludedComponent` ↔ `hasSpecialFeature` | 29 | `Armrest`, `Black`, `Cabinet`, `Cable Management Tray`, `Caster`, `Casters` |
 | `hasInkColor` ↔ `hasStyle` | 28 | `2 Pack`, `4 Pack`, `Black`, `Blue`, `Brown`, `Clear` |
-| `hasIncludedComponent` ↔ `hasStyle` | 23 | `Battery`, `Black`, `Box`, `Business Card Holder`, `Chair`, `Cushion` |
 | `hasFinish` ↔ `hasInkColor` | 23 | `Black`, `Blue`, `Bronze`, `Brown`, `Cherry`, `Chrome` |
+| `hasIncludedComponent` ↔ `hasStyle` | 23 | `Battery`, `Black`, `Box`, `Business Card Holder`, `Chair`, `Cushion` |
 | `hasCategory` ↔ `hasSpecialFeature` | 22 | `Business`, `Casters`, `Copy`, `Crafts`, `Education`, `Electric` |
 | `hasCategory` ↔ `hasStyle` | 21 | `Basic`, `Book`, `Boxes`, `Business`, `Classroom Decorations`, `Education` |
 | `hasClosureType` ↔ `hasStyle` | 21 | `Adhesive`, `Adjustable`, `Ball`, `Clip`, `Elastic`, `Envelope` |
@@ -65,14 +65,35 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasCoverMaterial` ↔ `hasFinish` | 16 | `Acrylic`, `Aluminum`, `Fabric`, `Faux Leather`, `Glass`, `Laminate` |
 | `hasItemForm` ↔ `hasSpecialFeature` | 16 | `Bar`, `Clean`, `Color`, `Digital`, `Elastic`, `Foam` |
 | `hasSheetSize` ↔ `hasStyle` | 16 | `1 Pack`, `A4`, `A5`, `A6`, `Executive`, `Large` |
-| `hasCoverMaterial` ↔ `hasStyle` | 15 | `Aluminum`, `Bonded Leather`, `Canvas`, `Fabric`, `Flexible`, `Hard Cover` |
 | `hasClosureType` ↔ `hasSpecialFeature` | 15 | `Adjustable`, `Bifold`, `Elastic`, `Flip Top`, `Fold`, `Foldable` |
+| `hasCoverMaterial` ↔ `hasStyle` | 15 | `Aluminum`, `Bonded Leather`, `Canvas`, `Fabric`, `Flexible`, `Hard Cover` |
 | `hasMountingType` ↔ `hasStyle` | 12 | `Adhesive`, `Cart`, `Desk`, `Foldable`, `Hanging`, `Magnetic` |
-| `hasCoverMaterial` ↔ `hasSpecialFeature` | 11 | `Fabric`, `Flexible`, `Glass`, `Hard Cover`, `Hardcover`, `Leather` |
 | `hasCompatibleDevice` ↔ `hasSpecialFeature` | 11 | `Camera`, `Desktop`, `Laptop`, `Phone`, `Printer`, `Scanner` |
+| `hasCoverMaterial` ↔ `hasSpecialFeature` | 11 | `Fabric`, `Flexible`, `Glass`, `Hard Cover`, `Hardcover`, `Leather` |
 | `hasBinding` ↔ `hasStyle` | 9 | `Hardcover`, `Home`, `Jewelry`, `Journal`, `Notebook`, `Spiral-bound` |
-| `hasMountingType` ↔ `hasSpecialFeature` | 9 | `Desk`, `Door`, `Foldable`, `Freestanding`, `Magnetic`, `Portable` |
 | `hasFinish` ↔ `hasPaperFinish` | 9 | `Coated`, `Embossed`, `Glossy`, `Matte`, `Metallic`, `Satin` |
+| `hasMountingType` ↔ `hasSpecialFeature` | 9 | `Desk`, `Door`, `Foldable`, `Freestanding`, `Magnetic`, `Portable` |
+
+## F13 — valeurs partagées dans un vocabulaire ouvert
+
+F10 s'arrête à 1 200 valeurs distinctes, parce qu'un homonyme entre deux vocabulaires ouverts n'est pas une faute. Ce qui en est une, c'est le **trafic** : le nombre d'arêtes qui pointent sur une valeur que deux relations se partagent. Seules les paires dépassant 1 000 arêtes d'un côté sont listées.
+
+Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule fois dans leur relation sont écartées, ne pouvant porter qu'une arête.
+
+| relations | valeurs partagées | arêtes douteuses | arêtes à gauche | arêtes à droite | exemples |
+|---|---:|---:|---:|---:|---|
+| `hasColor` ↔ `hasInkColor` | 48 | **91 800** | 361 586 | 93 685 | `Black` 103453/41772 · `Blue` 42166/15150 · `Yellow` 11033/6836 · `Red` 18709/4344 |
+| `hasCategory` ↔ `hasMaterial` | 15 | **83 027** | 369 345 | 106 484 | `Paper` 81754/103871 · `Card Stock` 40125/402 · `Tape` 15158/337 · `Chalk` 443/251 |
+| `hasCoverMaterial` ↔ `hasMaterial` | 33 | **21 984** | 22 332 | 374 484 | `Paper` 12715/103871 · `Leather` 5169/20909 · `Plastic` 760/71699 · `Metal` 746/68983 |
+| `hasColor` ↔ `hasStyle` | 292 | **5 751** | 365 182 | 109 269 | `Brass` 289/264 · `Floral` 224/1599 · `Gold` 9621/193 · `Colorful` 910/168 |
+| `hasColor` ↔ `hasFinish` | 62 | **5 168** | 355 470 | 14 343 | `Black` 103453/1388 · `White` 46129/617 · `Gold` 9621/435 · `Wood` 345/351 |
+| `hasFinish` ↔ `hasMaterial` | 71 | **4 437** | 17 239 | 363 784 | `Metal` 1154/68983 · `Wood` 351/21536 · `Nylon` 309/4108 · `Silver` 297/835 |
+| `hasColor` ↔ `hasMaterial` | 125 | **3 814** | 346 933 | 305 113 | `Silver` 14253/835 · `Wood` 345/21536 · `Laminated` 287/273 · `Graphite` 201/575 |
+| `hasMaterial` ↔ `hasSpecialFeature` | 95 | **3 593** | 332 108 | 42 929 | `Glass` 4824/830 · `Plastic` 71699/590 · `Metal` 68983/501 · `Wood` 21536/158 |
+| `hasMaterial` ↔ `hasStyle` | 100 | **2 312** | 305 776 | 71 092 | `Gel` 2240/593 · `Gold` 176/193 · `Silver` 835/152 · `Marble` 141/136 |
+| `hasBrand` ↔ `hasStyle` | 76 | **1 409** | 7 339 | 23 588 | `Arrow` 121/128 · `Star` 101/362 · `Durable` 92/1514 · `Unique` 76/995 |
+| `hasColor` ↔ `hasSpecialFeature` | 65 | **1 383** | 170 403 | 9 422 | `Metallic` 418/211 · `Wood` 345/158 · `Laminated` 287/133 · `Color` 640/125 |
+| `hasInkColor` ↔ `hasMaterial` | 35 | **1 367** | 93 595 | 76 332 | `Silver` 2634/835 · `Gold` 3051/176 · `White` 4206/31 · `Graphite` 30/575 |
 
 ## Le vocabulaire, relation par relation
 

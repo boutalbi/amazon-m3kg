@@ -58,8 +58,8 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasColor` ↔ `hasSpecialFeature` | 28 | `304 Stainless Steel`, `Aluminum`, `Black`, `Blue`, `Brake`, `Brass` |
 | `hasFastenerType` ↔ `hasStyle` | 25 | `Acorn`, `Barrel`, `Cap`, `Carriage`, `Countersunk`, `Coupling` |
 | `hasHeadStyle` ↔ `hasStyle` | 21 | `Cone`, `Countersunk`, `Cup`, `Cylindrical`, `Dome`, `Domed` |
-| `hasItemForm` ↔ `hasSpecialFeature` | 18 | `304 Stainless Steel`, `Absorbent`, `Aluminum`, `Bag`, `Bottle`, `Cleaner` |
 | `hasCompatibleMaterial` ↔ `hasFinish` | 18 | `Acrylic`, `Alloy Steel`, `Aluminum`, `Brass`, `Carbon Steel`, `Ceramic` |
+| `hasItemForm` ↔ `hasSpecialFeature` | 18 | `304 Stainless Steel`, `Absorbent`, `Aluminum`, `Bag`, `Bottle`, `Cleaner` |
 | `hasCompatibleMaterial` ↔ `hasSpecialFeature` | 17 | `Aluminum`, `Automotive`, `Brass`, `Carpet`, `Concrete`, `Craft` |
 | `hasConnectorType` ↔ `hasStyle` | 17 | `Adapter`, `Bullet`, `Cap`, `Compression`, `Coupling`, `Cross` |
 | `hasIncludedComponent` ↔ `hasStyle` | 16 | `100-Pack`, `Black`, `Bulb`, `Coupling`, `Hook`, `Knob` |
@@ -68,12 +68,33 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasIncludedComponent` ↔ `hasSpecialFeature` | 14 | `Bag`, `Black`, `Casters`, `Door`, `Electrical`, `HEPA Filter` |
 | `hasColor` ↔ `hasCompatibleMaterial` | 13 | `Aluminum`, `Brass`, `Carbon Steel`, `Ceramic`, `Glass`, `Iron` |
 | `hasColor` ↔ `hasMetalType` | 10 | `Aluminum`, `Brass`, `Carbon Steel`, `Iron`, `Metal`, `Nickel` |
-| `hasFinish` ↔ `hasItemForm` | 10 | `304 Stainless Steel`, `Aluminum`, `Ball`, `Copper`, `Oil`, `Plastic` |
 | `hasFastenerType` ↔ `hasIncludedComponent` | 10 | `Bolt`, `Carriage Bolt`, `Coupling`, `Deck Screws`, `Flat Washer`, `Hook` |
+| `hasFinish` ↔ `hasItemForm` | 10 | `304 Stainless Steel`, `Aluminum`, `Ball`, `Copper`, `Oil`, `Plastic` |
 | `hasMountingType` ↔ `hasSpecialFeature` | 10 | `Adhesive`, `Countertop`, `Deck`, `Door`, `Floor`, `Holder` |
-| `hasCompatibleMaterial` ↔ `hasMetalType` | 9 | `Alloy Steel`, `Aluminum`, `Brass`, `Carbon Steel`, `Copper`, `Iron` |
-| `hasDriveSystem` ↔ `hasHeadStyle` | 9 | `Hex`, `Hex Socket`, `Phillips`, `Slotted`, `Square`, `Star` |
 | `hasClosureType` ↔ `hasFastenerType` | 9 | `Buckle`, `Button`, `Cap`, `Hook`, `Hook and Loop`, `Magnetic` |
+| `hasClosureType` ↔ `hasStyle` | 9 | `Adjustable`, `Cap`, `Elastic`, `Hook`, `Lid`, `Locking` |
+| `hasCompatibleMaterial` ↔ `hasMetalType` | 9 | `Alloy Steel`, `Aluminum`, `Brass`, `Carbon Steel`, `Copper`, `Iron` |
+
+## F13 — valeurs partagées dans un vocabulaire ouvert
+
+F10 s'arrête à 1 200 valeurs distinctes, parce qu'un homonyme entre deux vocabulaires ouverts n'est pas une faute. Ce qui en est une, c'est le **trafic** : le nombre d'arêtes qui pointent sur une valeur que deux relations se partagent. Seules les paires dépassant 1 000 arêtes d'un côté sont listées.
+
+Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule fois dans leur relation sont écartées, ne pouvant porter qu'une arête.
+
+| relations | valeurs partagées | arêtes douteuses | arêtes à gauche | arêtes à droite | exemples |
+|---|---:|---:|---:|---:|---|
+| `hasCompatibleMaterial` ↔ `hasMaterial` | 32 | **11 289** | 12 577 | 170 582 | `Wood` 2463/3835 · `Metal` 2034/98376 · `Plastic` 1558/32715 · `Glass` 1348/5841 |
+| `hasFinish` ↔ `hasMaterial` | 48 | **10 710** | 24 184 | 170 829 | `Zinc` 7145/2609 · `Metal` 2126/98376 · `Plastic` 1189/32715 · `Copper` 997/4735 |
+| `hasCategory` ↔ `hasFinish` | 15 | **4 636** | 5 208 | 30 408 | `Aluminum` 1625/1326 · `Steel` 936/2460 · `Stainless Steel` 673/9898 · `Brass` 455/6268 |
+| `hasColor` ↔ `hasMaterial` | 52 | **3 302** | 76 478 | 149 011 | `Zinc` 1424/2609 · `Silver` 10629/469 · `Zinc Plated` 293/555 · `Natural` 508/247 |
+| `hasCategory` ↔ `hasIncludedComponent` | 21 | **3 130** | 137 066 | 3 147 | `Fasteners` 43978/1256 · `Hooks` 5247/843 · `Screws` 18759/214 · `Accessories` 11002/142 |
+| `hasCategory` ↔ `hasCompatibleMaterial` | 15 | **2 488** | 13 255 | 6 791 | `Aluminum` 1625/585 · `Rubber` 517/917 · `Stainless Steel` 673/450 · `Wood` 262/2463 |
+| `hasCategory` ↔ `hasMaterial` | 45 | **2 222** | 61 920 | 33 673 | `Rubber` 517/11842 · `Copper` 442/4735 · `Carbon Fiber` 338/302 · `Wood` 262/3835 |
+| `hasCategory` ↔ `hasFastenerType` | 6 | **2 030** | 23 997 | 2 047 | `Wood Screws` 2931/1267 · `Sheet Metal Screws` 1863/585 · `Speed` 317/91 · `Round` 65/82 |
+| `hasCategory` ↔ `hasColor` | 12 | **1 951** | 4 502 | 6 838 | `Stainless Steel` 673/2223 · `Brass` 455/2234 · `Steel` 936/355 · `Aluminum` 1625/261 |
+| `hasCategory` ↔ `hasMetalType` | 9 | **1 924** | 3 341 | 6 210 | `Stainless Steel` 673/3819 · `Aluminum` 1625/487 · `Brass` 455/741 · `Copper` 442/186 |
+| `hasMaterial` ↔ `hasMetalType` | 11 | **1 357** | 146 674 | 1 357 | `Zinc` 2609/657 · `Plastic` 32715/197 · `Copper` 4735/186 · `Bronze` 517/121 |
+| `hasMaterial` ↔ `hasSpecialFeature` | 73 | **1 060** | 160 324 | 11 869 | `Glass` 5841/166 · `HEPA` 111/160 · `Latex Free` 95/321 · `Biodegradable` 156/76 |
 
 ## Le vocabulaire, relation par relation
 

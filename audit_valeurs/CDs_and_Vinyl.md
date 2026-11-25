@@ -43,18 +43,33 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasCategory` ↔ `hasGenre` | 38 | `Alternative`, `Ambient`, `Bluegrass`, `Blues`, `Celtic`, `Children's Music` |
 | `hasCategory` ↔ `hasCountryOfOrigin` | 6 | `Argentina`, `Australia`, `Brazil`, `China`, `Japan`, `Mexico` |
 | `hasItemForm` ↔ `hasReleaseType` | 6 | `Box Set`, `Cast Recording`, `Compilation`, `Import`, `Remastered`, `Single` |
-| `hasCategory` ↔ `hasStyle` | 3 | `Christmas`, `Contemporary`, `Religious` |
 | `hasAgeRange` ↔ `hasTargetAudience` | 3 | `Adult`, `Teen`, `Toddler` |
+| `hasCategory` ↔ `hasStyle` | 3 | `Christmas`, `Contemporary`, `Religious` |
 | `hasCategory` ↔ `hasItemForm` | 2 | `Classical`, `Karaoke` |
 | `hasGenre` ↔ `hasItemForm` | 2 | `Classical`, `Karaoke` |
 | `hasItemForm` ↔ `hasMediaFormat` | 2 | `Blu-ray`, `DVD` |
-| `hasMainCategory` ↔ `hasTargetAudience` | 1 | `Baby` |
 | `hasCategory` ↔ `hasMediaFormat` | 1 | `Vinyl` |
-| `hasGenre` ↔ `hasStyle` | 1 | `Christmas` |
 | `hasGenre` ↔ `hasReleaseType` | 1 | `Soundtrack` |
+| `hasGenre` ↔ `hasStyle` | 1 | `Christmas` |
 | `hasItemForm` ↔ `hasPackSize` | 1 | `Single` |
+| `hasMainCategory` ↔ `hasTargetAudience` | 1 | `Baby` |
 | `hasPackSize` ↔ `hasReleaseType` | 1 | `Single` |
 | `hasReusability` ↔ `hasSpecialFeature` | 1 | `Reusable` |
+
+## F13 — valeurs partagées dans un vocabulaire ouvert
+
+F10 s'arrête à 1 200 valeurs distinctes, parce qu'un homonyme entre deux vocabulaires ouverts n'est pas une faute. Ce qui en est une, c'est le **trafic** : le nombre d'arêtes qui pointent sur une valeur que deux relations se partagent. Seules les paires dépassant 1 000 arêtes d'un côté sont listées.
+
+Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule fois dans leur relation sont écartées, ne pouvant porter qu'une arête.
+
+| relations | valeurs partagées | arêtes douteuses | arêtes à gauche | arêtes à droite | exemples |
+|---|---:|---:|---:|---:|---|
+| `hasBrand` ↔ `hasRecordLabel` | 13 091 | **583 266** | 589 042 | 587 143 | `CD Baby` 34672/34676 · `Sony` 21513/21517 · `Universal` 12249/12253 · `Imports` 9030/9031 |
+| `hasArtist` ↔ `hasBrand` | 3 489 | **25 621** | 161 873 | 105 092 | `Karaoke` 263/192 · `Pink Floyd` 509/146 · `Brainwave Mind Voyages` 143/143 · `100 Hits` 180/131 |
+| `hasBrand` ↔ `hasCategory` | 40 | **11 407** | 36 574 | 387 696 | `Imports` 9030/8489 · `Motown` 1339/644 · `Verve` 1758/493 · `Sony` 21513/232 |
+| `hasCategory` ↔ `hasRecordLabel` | 35 | **11 001** | 305 589 | 36 170 | `Imports` 8489/9031 · `Motown` 644/1336 · `Verve` 493/1761 · `Sony` 232/21517 |
+| `hasArtist` ↔ `hasRecordLabel` | 808 | **5 828** | 12 858 | 85 804 | `100 Hits` 180/129 · `Brainwave Mind Voyages` 143/122 · `Hed Kandi` 125/121 · `Karaoke` 263/103 |
+| `hasRecordLabel` ↔ `hasReleaseType` | 2 | **1 274** | 1 525 | 10 906 | `Import` 1522/1271 · `Soundtrack` 3/9635 |
 
 ## Le vocabulaire, relation par relation
 

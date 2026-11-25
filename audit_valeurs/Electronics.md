@@ -59,20 +59,63 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasFormFactor` ↔ `hasIncludedComponent` | 15 | `Adapter`, `Bag`, `Box`, `Case`, `Cover`, `Desktop` |
 | `hasIncludedComponent` ↔ `hasItemForm` | 13 | `Amplifier`, `Backdrop`, `Bag`, `Black`, `Blu-ray`, `Box` |
 | `hasFormFactor` ↔ `hasMountingType` | 11 | `Built-in`, `Clip-On`, `Foldable`, `Handheld`, `Pocket`, `Portable` |
-| `hasIncludedComponent` ↔ `hasPlatform` | 9 | `Camcorder`, `Camera`, `Desktop`, `Headphones`, `Laptop`, `Speaker` |
 | `hasFormFactor` ↔ `hasItemForm` | 9 | `1 Pack`, `Bag`, `Bar`, `Box`, `Notebook`, `Plastic` |
+| `hasIncludedComponent` ↔ `hasPlatform` | 9 | `Camcorder`, `Camera`, `Desktop`, `Headphones`, `Laptop`, `Speaker` |
 | `hasCategory` ↔ `hasMainCategory` | 6 | `Amazon Devices`, `Car Electronics`, `Computers`, `Musical Instruments`, `Office Products`, `Video Games` |
-| `hasCategory` ↔ `hasPlatform` | 6 | `Camera`, `Headphones`, `Laptops`, `Speakers`, `Television`, `Windows 7 Home Premium` |
-| `hasFormFactor` ↔ `hasPlatform` | 6 | `Chromebook`, `Desktop`, `Headphones`, `Laptop`, `Notebook`, `Smartphone` |
-| `hasPowerSource` ↔ `hasStyle` | 6 | `10`, `Adapter`, `Handheld`, `Manual`, `Rechargeable`, `Wireless` |
 | `hasCategory` ↔ `hasMountingType` | 6 | `Car`, `Car Audio`, `Phone`, `Portable`, `Tabletop`, `Truck` |
+| `hasCategory` ↔ `hasPlatform` | 6 | `Camera`, `Headphones`, `Laptops`, `Speakers`, `Television`, `Windows 7 Home Premium` |
 | `hasFinish` ↔ `hasItemForm` | 6 | `Black`, `Cream`, `Creme`, `Crystal`, `Oil`, `Plastic` |
+| `hasFormFactor` ↔ `hasPlatform` | 6 | `Chromebook`, `Desktop`, `Headphones`, `Laptop`, `Notebook`, `Smartphone` |
 | `hasIncludedComponent` ↔ `hasPowerSource` | 6 | `Adapter`, `Battery Powered`, `Manual`, `Power`, `Power Adapter`, `USB` |
+| `hasPowerSource` ↔ `hasStyle` | 6 | `10`, `Adapter`, `Handheld`, `Manual`, `Rechargeable`, `Wireless` |
 | `hasClosureType` ↔ `hasMountingType` | 5 | `Clip`, `Hook`, `Magnetic`, `Screw`, `Snap` |
 | `hasClosureType` ↔ `hasStyle` | 4 | `Elastic`, `Hook and Loop`, `Magnetic`, `Snap` |
-| `hasStyle` ↔ `hasTargetAudience` | 3 | `Baby`, `Teen`, `Unisex` |
-| `hasPlatform` ↔ `hasStyle` | 3 | `Camera`, `Desktop`, `Laptop` |
+| `hasAgeRange` ↔ `hasTargetAudience` | 3 | `Adult`, `Teen`, `Toddler` |
 | `hasCategory` ↔ `hasItemForm` | 3 | `Car Audio`, `Pyle`, `Tablets` |
+| `hasFinish` ↔ `hasMountingType` | 3 | `Adhesive`, `Clip`, `Magnetic` |
+
+## F13 — valeurs partagées dans un vocabulaire ouvert
+
+F10 s'arrête à 1 200 valeurs distinctes, parce qu'un homonyme entre deux vocabulaires ouverts n'est pas une faute. Ce qui en est une, c'est le **trafic** : le nombre d'arêtes qui pointent sur une valeur que deux relations se partagent. Seules les paires dépassant 1 000 arêtes d'un côté sont listées.
+
+Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule fois dans leur relation sont écartées, ne pouvant porter qu'une arête.
+
+| relations | valeurs partagées | arêtes douteuses | arêtes à gauche | arêtes à droite | exemples |
+|---|---:|---:|---:|---:|---|
+| `hasCategory` ↔ `hasCompatibility` | 96 | **161 425** | 2 262 531 | 164 928 | `Tablets` 57236/40220 · `Television` 113959/34251 · `Laptops` 32943/31696 · `Camera` 252606/26537 |
+| `hasCompatibility` ↔ `hasSpecialFeature` | 465 | **39 878** | 503 239 | 206 864 | `Laptop` 49479/11880 · `Camera` 26537/8703 · `Monitor` 14427/2194 · `GPS` 1781/1894 |
+| `hasCompatibility` ↔ `hasPlatform` | 61 | **26 979** | 320 789 | 125 631 | `PC` 10918/53435 · `Laptop` 49479/7035 · `Tablet` 24922/2778 · `Smartphone` 36813/854 |
+| `hasConnectivity` ↔ `hasSpecialFeature` | 191 | **25 062** | 413 381 | 166 456 | `Wireless` 39422/15699 · `Bluetooth` 43550/4143 · `Plug` 1226/1472 · `Infrared` 22057/827 |
+| `hasOperatingSystem` ↔ `hasPlatform` | 59 | **24 327** | 78 510 | 100 984 | `Android` 12858/9894 · `Windows` 58080/8495 · `Chrome OS` 2651/1381 · `Linux` 1151/4166 |
+| `hasCategory` ↔ `hasSpecialFeature` | 53 | **22 254** | 2 344 277 | 77 543 | `Camera` 252606/8703 · `Car` 68986/2345 · `GPS` 20957/1894 · `Bluetooth` 1837/4143 |
+| `hasSpecialFeature` ↔ `hasStyle` | 213 | **12 443** | 280 153 | 63 544 | `Portable` 35015/2086 · `Travel` 10324/1452 · `Phone` 2437/1135 · `Flat` 7271/1037 |
+| `hasPlatform` ↔ `hasSpecialFeature` | 37 | **11 624** | 114 784 | 27 778 | `Laptop` 7035/11880 · `Android` 9894/1531 · `Tablet` 2778/1115 · `Camera` 532/8703 |
+| `hasFormFactor` ↔ `hasSpecialFeature` | 42 | **9 688** | 186 613 | 113 547 | `Compact` 9905/5537 · `Portable` 2015/35015 · `Laptop` 986/11880 · `Smartphone` 680/147 |
+| `hasCompatibility` ↔ `hasIncludedComponent` | 90 | **9 161** | 225 680 | 43 967 | `Mouse` 1997/4106 · `Keyboard` 7508/1750 · `Monitor` 14427/1289 · `Earphone` 469/456 |
+| `hasIncludedComponent` ↔ `hasSpecialFeature` | 127 | **7 860** | 61 603 | 74 097 | `Microphone` 1773/13265 · `Monitor` 1289/2194 · `Stand` 4682/580 · `Camera` 357/8703 |
+| `hasColor` ↔ `hasFinish` | 50 | **5 210** | 544 619 | 19 528 | `Clear` 11931/1308 · `Black` 266280/1011 · `Gold` 15037/710 · `Silver` 33204/400 |
+| `hasBrand` ↔ `hasProcessorBrand` | 28 | **5 172** | 58 496 | 60 506 | `Intel` 2974/45302 · `AMD` 937/11055 · `Apple` 4071/594 · `NVIDIA` 298/2367 |
+| `hasReusability` ↔ `hasSpecialFeature` | 4 | **3 793** | 13 536 | 33 763 | `Rechargeable` 12080/2588 · `Reusable` 1448/1197 · `Removable` 6/782 · `Waterproof` 2/29196 |
+| `hasBrand` ↔ `hasCompatibility` | 222 | **3 700** | 140 096 | 154 292 | `GoPro` 635/521 · `Sony` 14866/297 · `Universal` 288/215 · `Dell` 11193/153 |
+| `hasCategory` ↔ `hasConnectivity` | 12 | **3 420** | 414 481 | 84 050 | `Bluetooth` 1837/43550 · `Wireless` 665/39422 · `GPS` 20957/477 · `Floppy` 348/508 |
+| `hasBrand` ↔ `hasSpecialFeature` | 156 | **3 380** | 93 214 | 62 871 | `Digital` 753/1671 · `Universal` 288/5599 · `Toshiba` 2856/160 · `Sony` 14866/151 |
+| `hasColor` ↔ `hasStyle` | 215 | **3 327** | 523 918 | 74 952 | `Colorful` 494/336 · `Marble` 167/263 · `Camouflage` 202/157 · `Black` 266280/84 |
+| `hasBrand` ↔ `hasConnectivity` | 49 | **2 859** | 4 680 | 151 114 | `RCA` 1934/10655 · `Ring` 327/181 · `Cable` 197/133 · `DC` 94/85 |
+| `hasCompatibility` ↔ `hasOperatingSystem` | 59 | **2 859** | 72 836 | 81 605 | `Mac` 737/668 · `Android` 608/12858 · `PC` 10918/445 · `Windows` 411/58080 |
+| `hasMountingType` ↔ `hasSpecialFeature` | 51 | **2 672** | 61 304 | 59 150 | `Foldable` 872/6205 · `Portable` 543/35015 · `Phone` 140/2437 · `Speaker` 108/590 |
+| `hasCompatibility` ↔ `hasFormFactor` | 30 | **2 421** | 124 398 | 126 051 | `Laptop` 49479/986 · `Smartphone` 36813/680 · `Notebook` 256/368 · `Watch` 443/92 |
+| `hasOperatingSystem` ↔ `hasSpecialFeature` | 38 | **2 380** | 81 282 | 13 825 | `Android` 12858/1531 · `IOS` 3967/398 · `PC` 445/155 · `Mac` 668/86 |
+| `hasColor` ↔ `hasMaterial` | 73 | **2 172** | 465 251 | 162 182 | `Silver` 33204/955 · `Wood` 200/3871 · `Nickel` 83/594 · `Carbon Fiber` 69/1482 |
+| `hasFinish` ↔ `hasMaterial` | 39 | **2 161** | 15 105 | 187 190 | `Silver` 400/955 · `Nickel` 269/594 · `Plastic` 247/39082 · `Metal` 197/43259 |
+| `hasCompatibility` ↔ `hasStyle` | 89 | **1 890** | 122 586 | 7 606 | `Laptop` 49479/460 · `Phone` 331/1135 · `Smart Watch` 204/114 · `Smartwatch` 487/77 |
+| `hasColor` ↔ `hasSpecialFeature` | 166 | **1 833** | 475 798 | 160 643 | `Image` 199/740 · `Color` 914/103 · `Iphone` 75/161 · `1080p` 47/54 |
+| `hasBrand` ↔ `hasStyle` | 85 | **1 813** | 16 182 | 14 411 | `Digital` 753/356 · `Braided` 85/240 · `Black` 95/84 · `Butterfly` 78/77 |
+| `hasBrand` ↔ `hasColor` | 111 | **1 633** | 17 021 | 354 467 | `Blue` 113/47981 · `Cherry` 160/113 · `Black` 95/266280 · `Epson` 780/94 |
+| `hasConnectivity` ↔ `hasFormFactor` | 17 | **1 624** | 2 047 | 5 904 | `ATX` 1615/1477 · `Portable` 39/2015 · `Adapter` 138/20 · `Ring` 181/18 |
+| `hasCompatibility` ↔ `hasConnectivity` | 144 | **1 585** | 250 299 | 340 824 | `GPS` 1781/477 · `Adapter` 3918/138 · `HDMI` 78/33640 · `Bluetooth` 31/43550 |
+| `hasConnectivity` ↔ `hasMountingType` | 19 | **1 574** | 10 085 | 5 665 | `Coaxial` 7115/790 · `Plug In` 469/1381 · `Play` 110/94 · `Plug` 1226/42 |
+| `hasFinish` ↔ `hasSpecialFeature` | 33 | **1 283** | 15 357 | 28 954 | `Projector` 668/1633 · `Magnetic` 192/3385 · `Scratch Resistant` 48/13692 · `Clear` 1308/33 |
+| `hasBrand` ↔ `hasIncludedComponent` | 34 | **1 282** | 1 449 | 17 747 | `Batteries` 276/473 · `Case` 244/374 · `Cable` 197/927 · `USB` 76/91 |
 
 ## Le vocabulaire, relation par relation
 

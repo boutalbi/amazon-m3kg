@@ -46,28 +46,54 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasConnectivity` ↔ `hasIncludedComponent` | 11 | `Adapter`, `Cable`, `Car Charger`, `Charging Cable`, `Phone`, `Power Cord` |
 | `hasFinish` ↔ `hasStyle` | 10 | `Antique`, `Black`, `Blue`, `Clear`, `Glossy`, `Magnetic` |
 | `hasConnectivity` ↔ `hasMountingType` | 9 | `Car Charger`, `Magnet`, `Magnetic`, `Phones`, `Plug`, `Plug In` |
-| `hasConnectivity` ↔ `hasStyle` | 7 | `Apple`, `Cable`, `Custom`, `IPhone`, `Magnetic`, `Phone` |
 | `hasConnectivity` ↔ `hasOperatingSystem` | 7 | `Apple`, `Hotspot`, `IOS`, `IPhone`, `Magsafe Car Charger`, `Not` |
+| `hasConnectivity` ↔ `hasStyle` | 7 | `Apple`, `Cable`, `Custom`, `IPhone`, `Magnetic`, `Phone` |
 | `hasOperatingSystem` ↔ `hasStyle` | 5 | `Apple`, `IPhone`, `IPhone 8`, `Sparkle`, `Universal` |
-| `hasItemForm` ↔ `hasStyle` | 4 | `Leaves`, `Pouch`, `Solid`, `Strip` |
-| `hasIncludedComponent` ↔ `hasStyle` | 4 | `Battery`, `Cable`, `Holster`, `Phone` |
 | `hasIncludedComponent` ↔ `hasOperatingSystem` | 4 | `Case`, `Cell Phone Case`, `Phone Case`, `Screen Protector` |
+| `hasIncludedComponent` ↔ `hasStyle` | 4 | `Battery`, `Cable`, `Holster`, `Phone` |
+| `hasItemForm` ↔ `hasStyle` | 4 | `Leaves`, `Pouch`, `Solid`, `Strip` |
 | `hasAgeRange` ↔ `hasTargetAudience` | 3 | `Adult`, `Teen`, `Toddler` |
 | `hasClosureType` ↔ `hasMountingType` | 3 | `Clip`, `Hook`, `Magnetic` |
-| `hasMountingType` ↔ `hasStyle` | 3 | `Car`, `Magnetic`, `Portable` |
 | `hasItemForm` ↔ `hasMountingType` | 3 | `Clip`, `Stick`, `Tripod` |
-| `hasMainCategory` ↔ `hasStyle` | 2 | `Baby`, `Video Games` |
+| `hasMountingType` ↔ `hasStyle` | 3 | `Car`, `Magnetic`, `Portable` |
 | `hasCategory` ↔ `hasConnectivity` | 2 | `Cables`, `Verizon Wireless` |
 | `hasCategory` ↔ `hasIncludedComponent` | 2 | `Cases`, `Sleeves` |
-| `hasFinish` ↔ `hasMountingType` | 2 | `Adhesive`, `Magnetic` |
-| `hasItemForm` ↔ `hasOperatingSystem` | 2 | `Pen`, `Screen Protector` |
-| `hasIncludedComponent` ↔ `hasMountingType` | 2 | `Car Charger`, `Stand` |
 | `hasConnectivity` ↔ `hasPowerSource` | 2 | `Corded Electric`, `USB` |
+| `hasFinish` ↔ `hasMountingType` | 2 | `Adhesive`, `Magnetic` |
+| `hasIncludedComponent` ↔ `hasMountingType` | 2 | `Car Charger`, `Stand` |
 | `hasIncludedComponent` ↔ `hasPowerSource` | 2 | `Manual`, `USB` |
-| `hasMainCategory` ↔ `hasTargetAudience` | 1 | `Baby` |
-| `hasStyle` ↔ `hasTargetAudience` | 1 | `Baby` |
-| `hasCategory` ↔ `hasOperatingSystem` | 1 | `BlackBerry` |
+| `hasItemForm` ↔ `hasOperatingSystem` | 2 | `Pen`, `Screen Protector` |
+| `hasMainCategory` ↔ `hasStyle` | 2 | `Baby`, `Video Games` |
 | `hasCategory` ↔ `hasMountingType` | 1 | `Wall Chargers` |
+| `hasCategory` ↔ `hasOperatingSystem` | 1 | `BlackBerry` |
+| `hasClosureType` ↔ `hasConnectivity` | 1 | `Magnetic` |
+| `hasClosureType` ↔ `hasFinish` | 1 | `Magnetic` |
+
+## F13 — valeurs partagées dans un vocabulaire ouvert
+
+F10 s'arrête à 1 200 valeurs distinctes, parce qu'un homonyme entre deux vocabulaires ouverts n'est pas une faute. Ce qui en est une, c'est le **trafic** : le nombre d'arêtes qui pointent sur une valeur que deux relations se partagent. Seules les paires dépassant 1 000 arêtes d'un côté sont listées.
+
+Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule fois dans leur relation sont écartées, ne pouvant porter qu'une arête.
+
+| relations | valeurs partagées | arêtes douteuses | arêtes à gauche | arêtes à droite | exemples |
+|---|---:|---:|---:|---:|---|
+| `hasIncludedComponent` ↔ `hasSpecialFeature` | 32 | **17 370** | 20 858 | 150 368 | `Kickstand` 13093/91746 · `Card Holder` 3688/1908 · `Belt Clip` 1164/791 · `Screen Protector` 639/22688 |
+| `hasCompatibility` ↔ `hasSpecialFeature` | 372 | **9 897** | 433 196 | 120 483 | `Smartphone` 11117/2156 · `Camera` 1492/2063 · `Phone` 486/2305 · `Universal` 450/1772 |
+| `hasConnectivity` ↔ `hasSpecialFeature` | 52 | **6 955** | 47 767 | 102 993 | `Wireless` 6326/11536 · `MagSafe` 735/106 · `Bluetooth` 5837/72 · `Wireless Charging` 66/2828 |
+| `hasColor` ↔ `hasStyle` | 148 | **6 287** | 572 237 | 114 019 | `Flower` 497/713 · `Leopard` 614/472 · `Marble` 433/3071 · `Flowers` 328/337 |
+| `hasColor` ↔ `hasCompatibility` | 262 | **5 421** | 494 464 | 152 101 | `6s` 451/2002 · `6s Plus` 188/1201 · `8 Plus` 151/797 · `Galaxy` 146/393 |
+| `hasColor` ↔ `hasSpecialFeature` | 226 | **4 558** | 619 275 | 249 237 | `Clear` 36268/491 · `Crystal Clear` 1329/396 · `Privacy` 304/715 · `Screen Protector` 282/22688 |
+| `hasBrand` ↔ `hasCompatibility` | 119 | **3 843** | 24 733 | 32 219 | `Apple` 1317/465 · `LG` 2253/433 · `T-Mobile` 273/324 · `HTC` 1147/228 |
+| `hasMaterial` ↔ `hasSpecialFeature` | 133 | **2 304** | 739 664 | 378 093 | `TPU` 88016/356 · `Plastic` 227300/272 · `Leather` 109236/222 · `Rubber` 164940/182 |
+| `hasSpecialFeature` ↔ `hasStyle` | 107 | **2 283** | 137 424 | 104 407 | `Glitter` 445/253 · `Phone` 2305/212 · `Square` 124/570 · `Clear` 491/116 |
+| `hasColor` ↔ `hasMaterial` | 66 | **1 884** | 450 339 | 238 376 | `Marble` 433/452 · `Silver` 18114/312 · `Carbon Fiber` 264/5128 · `Wood` 159/5391 |
+| `hasBrand` ↔ `hasCategory` | 9 | **1 724** | 4 425 | 1 031 871 | `BlackBerry` 2024/758 · `Nokia` 1420/628 · `Cases` 159/580708 · `Plantronics` 230/103 |
+| `hasMountingType` ↔ `hasSpecialFeature` | 28 | **1 702** | 29 563 | 87 303 | `Swappable Top` 13670/727 · `Foldable` 342/4731 · `Portable` 179/5087 · `Magnetic` 90/61576 |
+| `hasBrand` ↔ `hasColor` | 109 | **1 622** | 6 126 | 97 093 | `Green` 173/31509 · `Cat` 137/146 · `Galaxy` 112/146 · `Neutral` 57/81 |
+| `hasBrand` ↔ `hasSpecialFeature` | 91 | **1 587** | 13 549 | 55 568 | `Wireless` 347/11536 · `Pretty` 95/95 · `Universal` 77/1772 · `Cell Phone` 117/75 |
+| `hasCompatibility` ↔ `hasMaterial` | 44 | **1 279** | 87 517 | 318 439 | `PC` 1100/2462 · `TPU` 24/88016 · `Camera` 1492/17 · `Plastic` 12/227300 |
+| `hasFinish` ↔ `hasSpecialFeature` | 29 | **1 149** | 16 167 | 141 773 | `Scratch Resistant` 407/65944 · `Smooth` 398/118 · `Transparent` 108/409 · `Clear` 78/491 |
+| `hasBrand` ↔ `hasStyle` | 41 | **1 089** | 3 683 | 7 460 | `Star` 216/172 · `Retro` 120/249 · `Disney` 707/119 · `Circle` 280/115 |
 
 ## Le vocabulaire, relation par relation
 

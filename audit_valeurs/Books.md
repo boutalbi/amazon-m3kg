@@ -26,6 +26,17 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasEdition` ↔ `hasFormat` | 7 | `Audio CD`, `Board Book`, `Calendar`, `Comic`, `Hardcover`, `Mass Market Paperback` |
 | `hasCategory` ↔ `hasMainCategory` | 3 | `Automotive`, `Computers`, `Software` |
 
+## F13 — valeurs partagées dans un vocabulaire ouvert
+
+F10 s'arrête à 1 200 valeurs distinctes, parce qu'un homonyme entre deux vocabulaires ouverts n'est pas une faute. Ce qui en est une, c'est le **trafic** : le nombre d'arêtes qui pointent sur une valeur que deux relations se partagent. Seules les paires dépassant 1 000 arêtes d'un côté sont listées.
+
+Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule fois dans leur relation sont écartées, ne pouvant porter qu'une arête.
+
+| relations | valeurs partagées | arêtes douteuses | arêtes à gauche | arêtes à droite | exemples |
+|---|---:|---:|---:|---:|---|
+| `hasAuthor` ↔ `hasPublisher` | 5 869 | **53 547** | 90 364 | 504 125 | `Zondervan` 1521/5747 · `Lonely Planet` 1265/2506 · `Thomas Nelson` 1079/7135 · `Hal Leonard` 899/9096 |
+| `hasCategory` ↔ `hasPublisher` | 38 | **4 530** | 1 104 229 | 20 215 | `New` 78543/1790 · `World` 12707/1158 · `International` 15757/516 · `Western` 632/364 |
+
 ## Le vocabulaire, relation par relation
 
 ### `hasCategory` — 998 valeurs distinctes

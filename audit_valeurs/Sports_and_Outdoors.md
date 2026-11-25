@@ -67,23 +67,88 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasPattern` ↔ `hasShape` | 12 | `Animal`, `Arrow`, `Bear`, `Bottle`, `Cartoon`, `Chair` |
 | `hasCategory` ↔ `hasVehicleType` | 10 | `Airsoft`, `BMX`, `Bikes`, `Cycling`, `Equestrian`, `Golf Carts` |
 | `hasSportType` ↔ `hasTargetSpecies` | 10 | `All`, `Bass`, `Catfish`, `Cycling`, `Dog`, `Fishing` |
+| `hasBikeType` ↔ `hasVehicleType` | 9 | `BMX Bike`, `Bicycle`, `Cyclocross Bike`, `Downhill Bike`, `Fat Bike`, `Mountain Bike` |
 | `hasClosureType` ↔ `hasMountingType` | 9 | `Automatic`, `Clip`, `Foldable`, `Hook`, `Hook and Loop`, `Push Button` |
 | `hasItemForm` ↔ `hasShape` | 9 | `Bottle`, `Box`, `Bulb`, `Cone`, `Cube`, `Pen` |
-| `hasBikeType` ↔ `hasVehicleType` | 9 | `BMX Bike`, `Bicycle`, `Cyclocross Bike`, `Downhill Bike`, `Fat Bike`, `Mountain Bike` |
 | `hasCategory` ↔ `hasRoomType` | 8 | `Camping`, `Game Room`, `Garden`, `Home`, `Home Gym`, `Kitchen` |
 | `hasFishingTechnique` ↔ `hasTargetSpecies` | 8 | `All`, `Bass`, `Crappie`, `Fishing`, `Fly`, `Lure` |
-| `hasSeason` ↔ `hasSportType` | 8 | `Any`, `Camping`, `MLB`, `NASCAR`, `NBA`, `NCAA` |
 | `hasLeague` ↔ `hasSeason` | 8 | `MLB`, `MLS`, `NASCAR`, `NBA`, `NCAA`, `NFL` |
+| `hasSeason` ↔ `hasSportType` | 8 | `Any`, `Camping`, `MLB`, `NASCAR`, `NBA`, `NCAA` |
+| `hasFinish` ↔ `hasItemForm` | 7 | `Alloy`, `Aluminum`, `Oil`, `Plastic`, `Powder`, `Sealed` |
 | `hasFishingTechnique` ↔ `hasSportType` | 7 | `All`, `Bass`, `Boating`, `Fishing`, `Freshwater Fishing`, `Ice Fishing` |
 | `hasShape` ↔ `hasTargetSpecies` | 7 | `Bear`, `Bullet`, `Dog`, `Egg`, `Fish`, `Hat` |
-| `hasFinish` ↔ `hasItemForm` | 7 | `Alloy`, `Aluminum`, `Oil`, `Plastic`, `Powder`, `Sealed` |
-| `hasMountingType` ↔ `hasRoomType` | 6 | `Camping`, `Deck`, `Outdoor`, `Rear`, `Window`, `Windshield` |
-| `hasLeague` ↔ `hasSportType` | 6 | `MLB`, `NASCAR`, `NBA`, `NCAA`, `NFL`, `NHL` |
 | `hasItemForm` ↔ `hasMountingType` | 6 | `Instant`, `Pole`, `Stick`, `Sticks`, `Swivel`, `Tape` |
+| `hasLeague` ↔ `hasSportType` | 6 | `MLB`, `NASCAR`, `NBA`, `NCAA`, `NFL`, `NHL` |
+| `hasMountingType` ↔ `hasRoomType` | 6 | `Camping`, `Deck`, `Outdoor`, `Rear`, `Window`, `Windshield` |
+| `hasBikeType` ↔ `hasSportType` | 5 | `Bicycle`, `Cyclocross`, `Mountain Bike`, `Road Racing`, `Scooter` |
 | `hasCategory` ↔ `hasClosureType` | 5 | `Belts`, `Cord`, `Rope`, `Straps`, `Ties` |
-| `hasPattern` ↔ `hasSportType` | 5 | `Beach`, `Chair`, `Harley-Davidson`, `Sports`, `Water Bottle` |
 | `hasCategory` ↔ `hasFishingTechnique` | 5 | `Boating`, `Fishing`, `Ice Fishing`, `Maintenance`, `Safety` |
-| `hasMountingType` ↔ `hasSportType` | 5 | `Bumper`, `Camping`, `Cycling`, `Portable`, `Window` |
+| `hasFinish` ↔ `hasPattern` | 5 | `Black`, `Chair`, `Clear`, `Frosted`, `Mesh` |
+
+## F13 — valeurs partagées dans un vocabulaire ouvert
+
+F10 s'arrête à 1 200 valeurs distinctes, parce qu'un homonyme entre deux vocabulaires ouverts n'est pas une faute. Ce qui en est une, c'est le **trafic** : le nombre d'arêtes qui pointent sur une valeur que deux relations se partagent. Seules les paires dépassant 1 000 arêtes d'un côté sont listées.
+
+Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule fois dans leur relation sont écartées, ne pouvant porter qu'une arête.
+
+| relations | valeurs partagées | arêtes douteuses | arêtes à gauche | arêtes à droite | exemples |
+|---|---:|---:|---:|---:|---|
+| `hasSpecialFeature` ↔ `hasStyle` | 355 | **30 994** | 197 709 | 93 205 | `Adjustable` 15012/6437 · `Portable` 14401/2406 · `Durable` 9020/2167 · `Compact` 2015/10078 |
+| `hasShape` ↔ `hasStyle` | 109 | **27 397** | 103 730 | 42 742 | `Round` 29627/8326 · `Rectangular` 23889/5683 · `Mummy` 2260/1971 · `Square` 4702/1564 |
+| `hasPattern` ↔ `hasStyle` | 74 | **25 422** | 72 545 | 131 470 | `Solid` 36998/16497 · `Cartoon` 6959/1797 · `Letter Print` 10832/1334 · `Striped` 2246/845 |
+| `hasSpecialFeature` ↔ `hasSportType` | 186 | **24 123** | 59 071 | 360 448 | `Camping` 2579/28474 · `Cycling` 2035/36156 · `Hiking` 998/28502 · `Sports` 883/2886 |
+| `hasCategory` ↔ `hasStyle` | 98 | **18 714** | 2 857 190 | 24 110 | `Sports` 581340/5839 · `Resistance Bands` 10477/3171 · `Safety` 11199/1096 · `Tactical` 26530/1078 |
+| `hasColor` ↔ `hasTeamName` | 321 | **15 925** | 402 553 | 24 675 | `Dallas Cowboys` 429/560 · `Pittsburgh Steelers` 428/525 · `Chicago Bears` 325/400 · `New England Patriots` 289/474 |
+| `hasSportType` ↔ `hasStyle` | 152 | **15 859** | 418 286 | 55 050 | `Sports` 2886/5839 · `Military` 1461/2811 · `Tactical` 1363/1078 · `Hiking` 28502/770 |
+| `hasColor` ↔ `hasStyle` | 660 | **15 193** | 785 626 | 123 780 | `Black` 239749/1229 · `White` 61542/548 · `Camouflage` 1236/530 · `Colorful` 1055/376 |
+| `hasCategory` ↔ `hasSpecialFeature` | 63 | **14 390** | 2 348 615 | 14 397 | `Camping` 119147/2579 · `Cycling` 120278/2035 · `Hiking` 119147/998 · `Sports` 581340/883 |
+| `hasIncludedComponent` ↔ `hasStyle` | 384 | **11 756** | 67 917 | 36 005 | `Backpack` 869/1357 · `Black` 638/1229 · `Flag` 339/1903 · `Bag` 1771/221 |
+| `hasIncludedComponent` ↔ `hasSpecialFeature` | 142 | **9 707** | 40 682 | 27 459 | `Manual` 1587/2267 · `Straw` 1219/3232 · `Rainfly` 969/1010 · `Basket` 605/663 |
+| `hasBrand` ↔ `hasStyle` | 323 | **8 289** | 27 065 | 64 887 | `Logo` 568/979 · `American` 742/395 · `Sport` 342/11996 · `Star` 258/362 |
+| `hasCategory` ↔ `hasIncludedComponent` | 68 | **6 832** | 2 123 981 | 6 949 | `Airsoft` 11049/482 · `Paintball` 5765/475 · `Rope` 2139/471 · `Gloves` 9632/462 |
+| `hasColor` ↔ `hasFinish` | 67 | **6 628** | 673 363 | 21 394 | `Black` 239749/1579 · `Stainless Steel` 3706/1113 · `Matte` 595/1882 · `Aluminum` 327/902 |
+| `hasSpecialFeature` ↔ `hasStrapType` | 8 | **6 483** | 16 140 | 10 540 | `Adjustable` 15012/5507 · `Removable` 728/1716 · `Detachable` 89/1835 · `Shoulder Strap` 65/1059 |
+| `hasColor` ↔ `hasMaterial` | 202 | **6 419** | 686 144 | 590 839 | `Wood` 991/24783 · `Graphite` 602/9729 · `Silver` 31436/595 · `Carbon` 558/2343 |
+| `hasStrapType` ↔ `hasStyle` | 10 | **5 996** | 7 896 | 7 374 | `Adjustable` 5507/6437 · `Detachable` 1835/189 · `Single` 73/318 · `Drawstring` 67/132 |
+| `hasBrand` ↔ `hasTeamName` | 438 | **5 139** | 132 904 | 7 607 | `Dallas Cowboys` 679/560 · `Igloo` 798/329 · `Coleman` 2837/138 · `SABRE` 221/130 |
+| `hasStyle` ↔ `hasVehicleType` | 30 | **4 896** | 12 201 | 24 637 | `Car` 3964/4357 · `Truck` 355/1312 · `Bicycle` 93/7776 · `Bike` 57/181 |
+| `hasBrand` ↔ `hasColor` | 305 | **4 806** | 30 845 | 182 251 | `Dallas Cowboys` 679/429 · `Classic` 159/275 · `Royal` 142/1957 · `Silver` 131/31436 |
+| `hasReusability` ↔ `hasSpecialFeature` | 10 | **4 708** | 55 931 | 13 807 | `Reusable` 20523/3011 · `Rechargeable` 2448/828 · `Single Use` 32896/805 · `可充电` 17/24 |
+| `hasCareInstruction` ↔ `hasSpecialFeature` | 8 | **4 325** | 81 533 | 4 425 | `Dishwasher Safe` 3302/3068 · `Microwave Safe` 2383/1034 · `Water` 697/111 · `Machine Washable` 51/151 |
+| `hasMaterial` ↔ `hasSpecialFeature` | 129 | **4 323** | 269 105 | 127 597 | `Insulated` 2936/7356 · `Adjustable` 144/15012 · `Straw` 111/3232 · `Stainless` 565/91 |
+| `hasBrand` ↔ `hasLeague` | 23 | **4 262** | 6 199 | 65 906 | `NFL` 1477/7558 · `NCAA` 964/46671 · `NBA` 505/1680 · `MLB` 442/3455 |
+| `hasFinish` ↔ `hasMaterial` | 57 | **4 040** | 31 519 | 611 597 | `Metal` 1615/189087 · `Chrome` 1852/452 · `Zinc` 376/1107 · `Silver` 199/595 |
+| `hasIncludedComponent` ↔ `hasSportType` | 43 | **3 604** | 5 610 | 164 009 | `Airsoft` 482/4313 · `Paintball` 475/1706 · `Hunting` 272/27565 · `Scooter` 215/704 |
+| `hasStyle` ↔ `hasTeamName` | 246 | **3 483** | 122 631 | 24 139 | `Soccer` 205/118 · `Green Bay Packers` 73/527 · `Baseball` 729/69 · `Chicago Bears` 66/400 |
+| `hasColor` ↔ `hasIncludedComponent` | 130 | **3 446** | 681 759 | 25 368 | `Black` 239749/638 · `White` 61542/144 · `Red` 58481/126 · `Blue` 93820/103 |
+| `hasBrand` ↔ `hasSeason` | 11 | **3 207** | 4 334 | 3 715 | `NFL` 1477/1208 · `NCAA` 964/1217 · `MLB` 442/539 · `NHL` 428/273 |
+| `hasMaterial` ↔ `hasStyle` | 268 | **3 118** | 712 796 | 59 810 | `Leather` 40358/199 · `Silver` 595/196 · `Adjustable` 144/6437 · `Mesh` 1321/117 |
+| `hasColor` ↔ `hasSpecialFeature` | 130 | **3 031** | 283 975 | 68 848 | `Stainless Steel` 3706/1533 · `Reflective` 143/2060 · `Stainless` 292/91 · `Light` 49/365 |
+| `hasFinish` ↔ `hasStyle` | 62 | **2 983** | 19 965 | 5 670 | `Black` 1579/1229 · `Brass` 204/256 · `Silver` 199/196 · `White` 151/548 |
+| `hasBrand` ↔ `hasSportType` | 50 | **2 758** | 7 090 | 124 613 | `NFL` 1477/512 · `Airsoft` 232/4313 · `Combat` 322/198 · `Track` 166/209 |
+| `hasRoomType` ↔ `hasSpecialFeature` | 27 | **2 638** | 34 389 | 22 199 | `Outdoor` 1444/2383 · `Indoor` 1339/702 · `Garden` 112/106 · `Adjustable` 88/15012 |
+| `hasIncludedComponent` ↔ `hasMaterial` | 123 | **2 582** | 24 105 | 635 146 | `Not Null` 658/341 · `End Product` 587/126 · `Information` 564/126 · `Plastic` 113/97861 |
+| `hasBrand` ↔ `hasIncludedComponent` | 82 | **2 462** | 5 549 | 13 318 | `Airsoft` 232/482 · `Bike` 365/216 · `Grip` 145/541 · `Blade` 117/1243 |
+| `hasPowerSource` ↔ `hasSpecialFeature` | 7 | **2 364** | 6 523 | 3 339 | `Manual` 5785/2267 · `Rechargeable` 58/828 · `Led` 10/31 · `Wood` 23/9 |
+| `hasStyle` ↔ `hasTargetSpecies` | 68 | **2 273** | 6 678 | 36 289 | `Dog` 1038/6364 · `Fish` 283/1377 · `Horse` 141/1032 · `Deer` 105/236 |
+| `hasBrand` ↔ `hasSpecialFeature` | 82 | **2 132** | 5 004 | 13 152 | `Electric` 219/1103 · `Home` 155/773 · `Fitness` 146/662 · `Baseball` 123/183 |
+| `hasSpecialFeature` ↔ `hasVehicleType` | 26 | **2 109** | 4 718 | 23 391 | `Mountain Bike` 860/2612 · `Bicycle` 359/7776 · `Scooter` 272/2798 · `BMX` 261/424 |
+| `hasSpecialFeature` ↔ `hasUsage` | 23 | **1 919** | 23 944 | 1 938 | `Outdoor` 2383/1129 · `Indoor` 702/650 · `Personal` 43/47 · `Cycling` 2035/16 |
+| `hasBrand` ↔ `hasMaterial` | 136 | **1 860** | 10 252 | 178 554 | `Tagua` 591/360 · `Oxford` 235/2196 · `Silver` 131/595 · `Fabric` 96/3732 |
+| `hasIncludedComponent` ↔ `hasPowerSource` | 6 | **1 842** | 1 879 | 6 173 | `Manual` 1587/5785 · `Adapter` 109/153 · `Hand Pump` 104/193 · `Wood` 34/23 |
+| `hasColor` ↔ `hasPattern` | 47 | **1 807** | 253 567 | 54 152 | `Camo` 2089/866 · `Stars` 69/140 · `Skull` 64/120 · `Plaid` 46/466 |
+| `hasBrand` ↔ `hasCategory` | 49 | **1 798** | 17 425 | 1 203 005 | `Decals` 370/35455 · `Airsoft` 232/11049 · `Home` 155/50514 · `Fitness` 146/130513 |
+| `hasFinish` ↔ `hasIncludedComponent` | 28 | **1 750** | 6 876 | 2 431 | `Black` 1579/638 · `White` 151/144 · `Plastic` 149/113 · `Steel` 220/82 |
+| `hasClosureType` ↔ `hasIncludedComponent` | 19 | **1 745** | 37 342 | 13 945 | `Lock` 422/1950 · `Strap` 643/242 · `Screw` 187/712 · `Hook` 22369/160 |
+| `hasFinish` ↔ `hasSpecialFeature` | 30 | **1 447** | 6 758 | 24 969 | `Stainless Steel` 1113/1533 · `Non Stick` 134/50 · `Laminated` 219/34 · `Waterproof` 27/19080 |
+| `hasRoomType` ↔ `hasStyle` | 22 | **1 338** | 9 821 | 10 204 | `Outdoor` 1444/725 · `Indoor` 1339/142 · `Garden` 112/871 · `Adjustable` 88/6437 |
+| `hasSize` ↔ `hasStyle` | 90 | **1 305** | 88 738 | 1 408 | `14-ounce` 137/79 · `16oz` 205/76 · `24oz` 104/76 · `20oz` 164/71 |
+| `hasClosureType` ↔ `hasStyle` | 34 | **1 284** | 49 268 | 12 009 | `Snap` 4165/331 · `Traditional` 150/2091 · `Drawstring` 2519/132 · `Belt` 1011/111 |
+| `hasIncludedComponent` ↔ `hasMountingType` | 27 | **1 209** | 2 963 | 11 475 | `Strap` 242/341 · `Hook` 160/741 · `Rack` 108/133 · `Pole` 896/69 |
+| `hasCategory` ↔ `hasMaterial` | 17 | **1 055** | 317 031 | 4 145 | `Fabric` 642/3732 · `Paracord` 3860/315 · `Webbing` 2139/26 · `Rope` 2139/19 |
+| `hasMountingType` ↔ `hasSpecialFeature` | 26 | **1 052** | 18 259 | 35 173 | `Pop Up` 508/752 · `Easy Setup` 679/137 · `Foldable` 127/12115 · `Loop` 450/48 |
+| `hasSportType` ↔ `hasTeamName` | 55 | **1 040** | 274 949 | 1 076 | `Soccer` 10360/118 · `Baseball` 23526/69 · `Pickleball` 2185/68 · `Hunting` 27565/57 |
+| `hasBikeType` ↔ `hasIncludedComponent` | 4 | **1 037** | 1 844 | 1 437 | `Electric Bike` 1505/998 · `Balance Bike` 327/27 · `Bicycle` 6/197 · `Scooter` 6/215 |
 
 ## Le vocabulaire, relation par relation
 

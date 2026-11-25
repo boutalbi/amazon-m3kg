@@ -55,19 +55,57 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasClosureType` ↔ `hasIncludedComponent` | 5 | `Clip`, `Hook`, `Latch`, `Lid`, `Screw` |
 | `hasCategory` ↔ `hasFinish` | 4 | `Exterior`, `Interior`, `Polishing`, `Valve Cover` |
 | `hasFitType` ↔ `hasItemForm` | 4 | `Car`, `Custom`, `Standard`, `Universal` |
-| `hasFinish` ↔ `hasFitType` | 3 | `Direct Fit`, `Sleek`, `Standard` |
-| `hasFinish` ↔ `hasMountingType` | 3 | `Adhesive`, `Easy Installation`, `Latch` |
 | `hasAgeRange` ↔ `hasTargetAudience` | 3 | `Adult`, `Teen`, `Toddler` |
 | `hasClosureType` ↔ `hasItemForm` | 3 | `Clip`, `Foldable`, `Roll` |
+| `hasFinish` ↔ `hasFitType` | 3 | `Direct Fit`, `Sleek`, `Standard` |
+| `hasFinish` ↔ `hasMountingType` | 3 | `Adhesive`, `Easy Installation`, `Latch` |
 | `hasCategory` ↔ `hasClosureType` | 2 | `Magnets`, `Ring` |
 | `hasClosureType` ↔ `hasFinish` | 2 | `Latch`, `Magnetic` |
 | `hasFinish` ↔ `hasPowerSource` | 2 | `Charcoal`, `Oil` |
 | `hasFitType` ↔ `hasMountingType` | 2 | `Direct Replacement`, `Universal` |
+| `hasIncludedComponent` ↔ `hasPowerSource` | 2 | `Adapter`, `Manual` |
 | `hasLightSource` ↔ `hasMountingType` | 2 | `Universal`, `Universal Fit` |
 | `hasMountingType` ↔ `hasPowerSource` | 2 | `Found in Image`, `Plug and Play` |
-| `hasIncludedComponent` ↔ `hasPowerSource` | 2 | `Adapter`, `Manual` |
-| `hasCategory` ↔ `hasMainCategory` | 1 | `Car Electronics` |
-| `hasMainCategory` ↔ `hasTargetAudience` | 1 | `Baby` |
+| `hasBatteryInclusion` ↔ `hasIncludedComponent` | 1 | `Batteries Included` |
+| `hasCategory` ↔ `hasFitType` | 1 | `Car` |
+
+## F13 — valeurs partagées dans un vocabulaire ouvert
+
+F10 s'arrête à 1 200 valeurs distinctes, parce qu'un homonyme entre deux vocabulaires ouverts n'est pas une faute. Ce qui en est une, c'est le **trafic** : le nombre d'arêtes qui pointent sur une valeur que deux relations se partagent. Seules les paires dépassant 1 000 arêtes d'un côté sont listées.
+
+Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule fois dans leur relation sont écartées, ne pouvant porter qu'une arête.
+
+| relations | valeurs partagées | arêtes douteuses | arêtes à gauche | arêtes à droite | exemples |
+|---|---:|---:|---:|---:|---|
+| `hasPartPosition` ↔ `hasVehicleFitment` | 63 | **146 257** | 429 256 | 146 257 | `Front` 152944/53403 · `Rear` 125655/44714 · `Right` 51628/16450 · `Left` 29213/9147 |
+| `hasCategory` ↔ `hasVehicleFitment` | 24 | **55 069** | 609 777 | 346 933 | `Motorcycle` 264433/32620 · `Passenger Car` 9451/36410 · `Car` 6507/189522 · `SUV` 5157/21548 |
+| `hasColor` ↔ `hasFinish` | 103 | **50 027** | 493 896 | 422 638 | `Black` 202020/24110 · `Silver` 63223/5293 · `Stainless Steel` 2007/10902 · `Primed` 1925/2391 |
+| `hasFinish` ↔ `hasMaterial` | 104 | **41 756** | 437 224 | 516 295 | `Metal` 13866/201583 · `Plastic` 7237/112108 · `Chrome` 28909/5215 · `Zinc` 8807/3633 |
+| `hasStyle` ↔ `hasVehicleFitment` | 108 | **18 789** | 57 251 | 503 721 | `Car` 12165/189522 · `Cars` 3057/9130 · `Truck` 687/61029 · `Trucks` 272/5167 |
+| `hasCategory` ↔ `hasSpecialFeature` | 106 | **17 392** | 2 978 036 | 20 118 | `Car` 6507/3122 · `Exterior` 5879/2176 · `Motorcycle` 264433/1755 · `Heavy Duty` 4764/1310 |
+| `hasSpecialFeature` ↔ `hasVehicleFitment` | 450 | **17 288** | 26 882 | 575 910 | `Car` 3122/189522 · `Motorcycle` 1755/32620 · `Front` 1579/53403 · `Truck` 1411/61029 |
+| `hasSpecialFeature` ↔ `hasStyle` | 274 | **15 868** | 72 061 | 210 217 | `Car` 3122/12165 · `Adjustable` 7459/1487 · `Portable` 7051/1318 · `Heavy Duty` 1310/2148 |
+| `hasCategory` ↔ `hasStyle` | 30 | **12 623** | 802 030 | 18 584 | `Car` 6507/12165 · `Heavy Duty` 4764/2148 · `Safety` 7449/1251 · `Body` 217624/883 |
+| `hasFitType` ↔ `hasStyle` | 14 | **6 511** | 63 829 | 108 561 | `Custom` 11308/5938 · `Universal` 47657/191 · `Standard` 4469/124 · `Classic` 76/9375 |
+| `hasColor` ↔ `hasMaterial` | 98 | **4 849** | 448 908 | 464 921 | `Silver` 63223/1361 · `Carbon Fiber` 1073/7134 · `Black` 202020/311 · `Stainless` 267/1367 |
+| `hasColor` ↔ `hasSpecialFeature` | 165 | **3 791** | 469 697 | 93 773 | `Clear Lens` 1737/374 · `Steel` 206/170 · `Front` 165/1579 · `Aluminized Steel` 505/153 |
+| `hasFinish` ↔ `hasSpecialFeature` | 98 | **3 787** | 372 039 | 94 204 | `Clear Lens` 2287/374 · `Reflective` 366/2715 · `Plastic` 7237/216 · `Steel` 3081/170 |
+| `hasColor` ↔ `hasStyle` | 159 | **3 368** | 461 670 | 69 839 | `Colorful` 999/447 · `Silver` 63223/388 · `Regular` 3554/125 · `Custom` 121/5938 |
+| `hasClosureType` ↔ `hasSpecialFeature` | 10 | **3 119** | 8 081 | 11 740 | `Foldable` 2499/3698 · `Adjustable` 260/7459 · `Magnetic` 404/189 · `Locking` 909/63 |
+| `hasBrand` ↔ `hasSpecialFeature` | 168 | **3 064** | 88 808 | 11 485 | `Car` 291/3122 · `New` 241/771 · `Aftermarket` 3136/183 · `Jeep` 562/131 |
+| `hasBrand` ↔ `hasVehicleFitment` | 141 | **2 803** | 71 579 | 233 988 | `Jeep` 562/4036 · `Car` 291/189522 · `Polaris` 3311/287 · `Universal` 120/390 |
+| `hasBrand` ↔ `hasCategory` | 30 | **2 611** | 25 334 | 792 971 | `Decals` 1514/87576 · `Fuel` 356/478 · `Car` 291/6507 · `Body Armor` 105/601 |
+| `hasBrand` ↔ `hasStyle` | 106 | **2 590** | 13 174 | 32 675 | `Car` 291/12165 · `Stickers` 274/347 · `Universal` 120/191 · `Diamond` 107/424 |
+| `hasPartPosition` ↔ `hasSpecialFeature` | 12 | **2 499** | 403 447 | 2 499 | `Front` 152944/1579 · `Rear` 125655/391 · `Inner` 4690/157 · `Outer` 3674/141 |
+| `hasMaterial` ↔ `hasSpecialFeature` | 172 | **2 210** | 467 253 | 111 648 | `Plastic` 112108/216 · `Elastic` 146/261 · `Black` 311/131 · `Chrome` 5215/120 |
+| `hasFinish` ↔ `hasStyle` | 49 | **2 192** | 182 162 | 13 308 | `Silver` 5293/388 · `Reflective` 366/224 · `Sleek` 198/893 · `Solid` 148/9408 |
+| `hasMountingType` ↔ `hasSpecialFeature` | 40 | **1 878** | 31 840 | 15 138 | `Window` 9842/461 · `Foldable` 266/3698 · `Door` 218/1017 · `Engine` 486/155 |
+| `hasIncludedComponent` ↔ `hasSpecialFeature` | 68 | **1 781** | 10 190 | 7 803 | `Mirror` 616/205 · `Window Regulator` 227/108 · `Motorcycle` 93/1755 · `Power` 80/448 |
+| `hasIncludedComponent` ↔ `hasStyle` | 25 | **1 594** | 5 125 | 2 096 | `Body` 847/883 · `Manual` 198/263 · `Motorcycle` 93/173 · `Auto Part` 82/70 |
+| `hasMaterial` ↔ `hasStyle` | 76 | **1 583** | 75 185 | 33 287 | `Silver` 1361/388 · `Diamond` 193/424 · `Magnet` 157/232 · `Leather` 21126/141 |
+| `hasItemForm` ↔ `hasMaterial` | 25 | **1 507** | 19 646 | 320 404 | `Foam` 455/3005 · `Gel` 628/281 · `Oil` 1818/222 · `Aerosol` 5925/192 |
+| `hasReusability` ↔ `hasSpecialFeature` | 3 | **1 424** | 57 909 | 1 853 | `Reusable` 883/1312 · `Rechargeable` 514/297 · `Single Use` 56512/244 |
+| `hasLightSource` ↔ `hasSpecialFeature` | 26 | **1 408** | 63 621 | 6 843 | `Halogen` 11367/886 · `Low Beam` 243/134 · `High` 92/103 · `LED` 50837/68 |
 
 ## Le vocabulaire, relation par relation
 

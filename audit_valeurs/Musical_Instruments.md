@@ -69,12 +69,26 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasColor` ↔ `hasSpecialFeature` | 9 | `1-pack`, `Brass`, `Clear`, `Colorful`, `Electric`, `Guitar` |
 | `hasFretboardMaterial` ↔ `hasStringMaterial` | 9 | `All`, `Alloy`, `Brass`, `Carbon`, `Metal`, `Nylon` |
 | `hasCategory` ↔ `hasCompatibleDevice` | 8 | `Amplifiers`, `Electric Guitars`, `Guitar`, `Headphone`, `Microphones`, `Monitors` |
+| `hasConnectorType` ↔ `hasSpecialFeature` | 8 | `3.5mm Jack`, `Bluetooth`, `Plug and Play`, `RCA`, `Stereo`, `USB` |
 | `hasIncludedComponent` ↔ `hasSpecialFeature` | 8 | `Amplifier`, `Handle`, `Manual`, `Microphone`, `Pop Filter`, `Remote Control` |
 | `hasIncludedComponent` ↔ `hasStyle` | 8 | `10-Pack`, `Bag`, `Black`, `Bulb`, `Case`, `Guitar Picks` |
-| `hasConnectorType` ↔ `hasSpecialFeature` | 8 | `3.5mm Jack`, `Bluetooth`, `Plug and Play`, `RCA`, `Stereo`, `USB` |
-| `hasFinish` ↔ `hasStyle` | 7 | `Antique`, `Black`, `Brass`, `Gold`, `Rustic`, `Silver` |
 | `hasColor` ↔ `hasIncludedComponent` | 7 | `Black`, `Cable`, `Case`, `Microphone`, `Pop Filter`, `Power Supply` |
+| `hasFinish` ↔ `hasStyle` | 7 | `Antique`, `Black`, `Brass`, `Gold`, `Rustic`, `Silver` |
 | `hasColor` ↔ `hasCompatibleDevice` | 6 | `Bass`, `Electric`, `Guitar`, `Microphone`, `Ukulele`, `Violin` |
+
+## F13 — valeurs partagées dans un vocabulaire ouvert
+
+F10 s'arrête à 1 200 valeurs distinctes, parce qu'un homonyme entre deux vocabulaires ouverts n'est pas une faute. Ce qui en est une, c'est le **trafic** : le nombre d'arêtes qui pointent sur une valeur que deux relations se partagent. Seules les paires dépassant 1 000 arêtes d'un côté sont listées.
+
+Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule fois dans leur relation sont écartées, ne pouvant porter qu'une arête.
+
+| relations | valeurs partagées | arêtes douteuses | arêtes à gauche | arêtes à droite | exemples |
+|---|---:|---:|---:|---:|---|
+| `hasBodyMaterial` ↔ `hasMaterial` | 92 | **24 037** | 27 660 | 94 108 | `Wood` 8420/25298 · `Mahogany` 4441/3754 · `Maple` 3048/2802 · `Metal` 1890/25223 |
+| `hasMaterial` ↔ `hasStringMaterial` | 32 | **6 174** | 71 515 | 7 435 | `Nylon` 3210/3159 · `Nickel` 1473/2193 · `Bronze` 1220/594 · `Phosphor Bronze` 388/820 |
+| `hasColor` ↔ `hasMaterial` | 60 | **3 127** | 61 613 | 82 371 | `Nickel` 970/1473 · `Silver` 8855/868 · `Mahogany` 174/3754 · `Ebony` 169/1012 |
+| `hasFretboardMaterial` ↔ `hasMaterial` | 32 | **1 704** | 1 978 | 74 145 | `Ebony` 590/1012 · `Mahogany` 382/3754 · `Maple` 261/2802 · `Wood` 91/25298 |
+| `hasFinish` ↔ `hasMaterial` | 19 | **1 609** | 1 835 | 72 715 | `Metal` 557/25223 · `Alloy` 185/404 · `Chrome` 174/594 · `Copper` 157/1808 |
 
 ## Le vocabulaire, relation par relation
 

@@ -40,8 +40,8 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | relations | valeurs en commun | exemples |
 |---|---:|---|
 | `hasMaterial` ↔ `hasSpecialFeature` | 25 | `Acne`, `Antibacterial`, `Antioxidant`, `Biodegradable`, `Cruelty Free`, `Disposable` |
-| `hasSkinType` ↔ `hasSpecialFeature` | 20 | `Acne`, `Adjustable`, `All Hair Types`, `Body`, `Curling`, `Curly` |
 | `hasMaterial` ↔ `hasScent` | 20 | `Aloe Vera`, `Amber`, `Black`, `Cotton`, `Flower`, `Fragrance Free` |
+| `hasSkinType` ↔ `hasSpecialFeature` | 20 | `Acne`, `Adjustable`, `All Hair Types`, `Body`, `Curling`, `Curly` |
 | `hasItemForm` ↔ `hasMaterial` | 17 | `Bulk`, `Clay`, `Elastic`, `Foam`, `Foil`, `Gel` |
 | `hasMaterial` ↔ `hasSkinType` | 16 | `Acne`, `All`, `Cork`, `Faux`, `Human`, `Human Hair` |
 | `hasItemForm` ↔ `hasSpecialFeature` | 13 | `Cleanser`, `Comb`, `Conditioner`, `Glow`, `Hydrating`, `Lip` |
@@ -50,20 +50,20 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasSpecialFeature` ↔ `hasStyle` | 11 | `Comb`, `Compact`, `Curly`, `Durable`, `Natural`, `Party` |
 | `hasItemForm` ↔ `hasStyle` | 9 | `Bow`, `Butterfly`, `Comb`, `Glove`, `Leaf`, `Oval` |
 | `hasItemForm` ↔ `hasSkinType` | 8 | `Hair Removal Cream`, `Loose`, `Oil`, `Shampoo`, `Straight`, `Volume` |
-| `hasFinish` ↔ `hasItemForm` | 7 | `Cream`, `Creme`, `Glossy`, `Lustre`, `Matte`, `Oil` |
-| `hasScent` ↔ `hasSpecialFeature` | 7 | `Clean`, `Exfoliating`, `Hydrating`, `Moisturizing`, `Natural`, `Peel Off` |
-| `hasFinish` ↔ `hasMaterial` | 7 | `Glitter`, `Matte`, `Natural`, `Opaque`, `Pearl`, `Shimmery` |
 | `hasColor` ↔ `hasMaterial` | 7 | `Amber`, `Black`, `Gold`, `Natural`, `Pink`, `Silver` |
 | `hasColor` ↔ `hasScent` | 7 | `Amber`, `Black`, `Blue`, `Natural`, `Orange`, `Pink` |
+| `hasFinish` ↔ `hasItemForm` | 7 | `Cream`, `Creme`, `Glossy`, `Lustre`, `Matte`, `Oil` |
+| `hasFinish` ↔ `hasMaterial` | 7 | `Glitter`, `Matte`, `Natural`, `Opaque`, `Pearl`, `Shimmery` |
+| `hasScent` ↔ `hasSpecialFeature` | 7 | `Clean`, `Exfoliating`, `Hydrating`, `Moisturizing`, `Natural`, `Peel Off` |
 | `hasColor` ↔ `hasSkinType` | 5 | `Deep`, `Fair`, `Grey`, `Light`, `Natural` |
 | `hasColor` ↔ `hasStyle` | 5 | `3 Bundle`, `Closure`, `Colorful`, `Natural`, `Silver` |
 | `hasScent` ↔ `hasStyle` | 5 | `Almond`, `Floral`, `Flower`, `Natural`, `Rustic` |
-| `hasItemForm` ↔ `hasScent` | 4 | `Hydrating`, `Mask`, `Milk`, `Sheet` |
 | `hasFinish` ↔ `hasSpecialFeature` | 4 | `Glitter`, `Matte`, `Natural`, `Radiant` |
-| `hasFinish` ↔ `hasSkinType` | 3 | `Natural`, `Oil`, `Textured` |
+| `hasItemForm` ↔ `hasScent` | 4 | `Hydrating`, `Mask`, `Milk`, `Sheet` |
 | `hasAgeRange` ↔ `hasTargetAudience` | 3 | `Adult`, `Teen`, `Toddler` |
-| `hasSkinType` ↔ `hasTargetAudience` | 3 | `Adult`, `Baby`, `Kids` |
+| `hasFinish` ↔ `hasSkinType` | 3 | `Natural`, `Oil`, `Textured` |
 | `hasScent` ↔ `hasSkinType` | 3 | `Natural`, `Regular`, `Sage` |
+| `hasSkinType` ↔ `hasTargetAudience` | 3 | `Adult`, `Baby`, `Kids` |
 
 ## Le vocabulaire, relation par relation
 

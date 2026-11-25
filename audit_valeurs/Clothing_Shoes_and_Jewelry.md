@@ -54,20 +54,54 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasProductSubtype` ↔ `hasSpecialFeature` | 8 | `Bangle`, `Bracelet`, `Earring`, `Heel`, `Necklace`, `Ring` |
 | `hasIncludedComponent` ↔ `hasProductSubtype` | 7 | `Bracelet`, `Clutch`, `Messenger Bag`, `Necklace`, `Pendant`, `Shoulder Bag` |
 | `hasIncludedComponent` ↔ `hasItemForm` | 6 | `Bag`, `Box`, `Glove`, `Mask`, `Pants`, `Sticker` |
-| `hasProductType` ↔ `hasSpecialFeature` | 5 | `Hoodie`, `Jewelry`, `Keychain`, `Wallet`, `Watch` |
-| `hasMaterial` ↔ `hasSpecialFeature` | 5 | `Crystal`, `Faux Fur`, `Genuine Leather`, `Leather`, `Stainless Steel` |
 | `hasFinish` ↔ `hasItemForm` | 5 | `Adhesive`, `Oil`, `Powder`, `Rubber`, `Wax` |
-| `hasSpecialFeature` ↔ `hasTargetAudience` | 4 | `Girls`, `Men`, `Unisex`, `Women` |
-| `hasItemForm` ↔ `hasProductSubtype` | 4 | `Earring`, `Loafer`, `Ring`, `Sandal` |
+| `hasMaterial` ↔ `hasSpecialFeature` | 5 | `Crystal`, `Faux Fur`, `Genuine Leather`, `Leather`, `Stainless Steel` |
+| `hasProductType` ↔ `hasSpecialFeature` | 5 | `Hoodie`, `Jewelry`, `Keychain`, `Wallet`, `Watch` |
 | `hasClosureType` ↔ `hasItemForm` | 4 | `Band`, `Elastic`, `Lobster Clasp`, `Ring` |
+| `hasItemForm` ↔ `hasProductSubtype` | 4 | `Earring`, `Loafer`, `Ring`, `Sandal` |
 | `hasReusability` ↔ `hasSpecialFeature` | 4 | `Rechargeable`, `Recycled`, `Reusable`, `Zipper` |
+| `hasSpecialFeature` ↔ `hasTargetAudience` | 4 | `Girls`, `Men`, `Unisex`, `Women` |
 | `hasAgeRange` ↔ `hasTargetAudience` | 3 | `Adult`, `Teen`, `Toddler` |
+| `hasClosureType` ↔ `hasMountingType` | 3 | `Clip`, `Hook`, `Hook and Loop` |
 | `hasClosureType` ↔ `hasProductType` | 3 | `Belt`, `Keychain`, `Tie` |
-| `hasItemForm` ↔ `hasProductType` | 3 | `Bag`, `Mask`, `Pants` |
 | `hasFinish` ↔ `hasIncludedComponent` | 3 | `Black`, `Ceramic`, `Handbag` |
 | `hasItemForm` ↔ `hasMaterial` | 3 | `Crystal`, `Pearl`, `Rubber` |
-| `hasClosureType` ↔ `hasMountingType` | 3 | `Clip`, `Hook`, `Hook and Loop` |
-| `hasMainCategory` ↔ `hasSpecialFeature` | 2 | `Gifts`, `Handmade` |
+| `hasItemForm` ↔ `hasProductType` | 3 | `Bag`, `Mask`, `Pants` |
+| `hasCareInstruction` ↔ `hasSpecialFeature` | 2 | `Dishwasher Safe`, `Machine Washable` |
+
+## F13 — valeurs partagées dans un vocabulaire ouvert
+
+F10 s'arrête à 1 200 valeurs distinctes, parce qu'un homonyme entre deux vocabulaires ouverts n'est pas une faute. Ce qui en est une, c'est le **trafic** : le nombre d'arêtes qui pointent sur une valeur que deux relations se partagent. Seules les paires dépassant 1 000 arêtes d'un côté sont listées.
+
+Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule fois dans leur relation sont écartées, ne pouvant porter qu'une arête.
+
+| relations | valeurs partagées | arêtes douteuses | arêtes à gauche | arêtes à droite | exemples |
+|---|---:|---:|---:|---:|---|
+| `hasCategory` ↔ `hasTargetAudience` | 6 | **6 278 210** | 6 278 210 | 7 301 818 | `Women` 4027065/4270848 · `Men` 1572426/1854457 · `Girls` 297883/471307 · `Baby` 177533/193739 |
+| `hasCategory` ↔ `hasProductType` | 14 | **2 690 073** | 3 260 314 | 3 244 759 | `Shoes` 1749357/1505304 · `Jewelry` 804323/762025 · `Sunglasses` 107262/73313 · `Jeans` 62283/61750 |
+| `hasClosureType` ↔ `hasFitType` | 128 | **54 477** | 67 041 | 55 820 | `Pull On` 22186/20952 · `Zipper` 10648/8938 · `Ear Loop` 5174/4920 · `Snap` 3648/2835 |
+| `hasProductSubtype` ↔ `hasStyle` | 36 | **25 374** | 2 072 166 | 25 374 | `Bangle` 23892/13013 · `Charm` 70343/8682 · `Sneaker` 345943/1084 · `Brooch` 11764/407 |
+| `hasBrand` ↔ `hasStyle` | 271 | **12 092** | 73 479 | 98 485 | `Fashion` 1599/1473 · `Simple` 1473/1594 · `Vintage` 884/4469 · `Halloween` 521/1015 |
+| `hasCategory` ↔ `hasStyle` | 94 | **10 676** | 13 828 907 | 24 596 | `Wedding` 13933/2214 · `Fashion` 106936/1473 · `Engagement` 13933/1352 · `Athletic` 331763/828 |
+| `hasSpecialFeature` ↔ `hasStyle` | 151 | **7 845** | 69 398 | 57 206 | `Compact` 1618/4303 · `Lightweight` 13778/736 · `Adjustable` 3690/676 · `Thermal` 3542/596 |
+| `hasCategory` ↔ `hasMainCategory` | 1 | **6 188** | 177 533 | 6 188 | `Baby` 177533/6188 |
+| `hasBrand` ↔ `hasCategory` | 88 | **6 013** | 97 932 | 14 116 999 | `Fashion` 1599/106936 · `Jewelry` 1351/804323 · `Outdoor` 229/104095 · `Men` 203/1572426 |
+| `hasFitType` ↔ `hasStyle` | 82 | **5 018** | 46 505 | 68 552 | `Comfortable` 1104/2963 · `Fitted` 889/1020 · `Crew Neck` 780/514 · `Adjustable` 425/676 |
+| `hasBrand` ↔ `hasCountryOfOrigin` | 24 | **3 275** | 6 770 | 78 071 | `China` 1894/58967 · `Thailand` 314/2704 · `India` 244/4744 · `Bangladesh` 134/452 |
+| `hasBrand` ↔ `hasSize` | 7 | **3 213** | 3 213 | 1 434 578 | `M` 2242/428833 · `L` 443/275402 · `S` 286/247973 · `Plus Size` 192/167619 |
+| `hasMaterial` ↔ `hasStyle` | 21 | **3 163** | 1 519 494 | 3 163 | `Gold Plated` 30985/2577 · `Leather` 247613/117 · `Rhinestone` 44092/116 · `Diamond` 55683/100 |
+| `hasProductType` ↔ `hasStyle` | 30 | **2 912** | 5 013 824 | 2 912 | `Hoodie` 56098/889 · `Backpack` 28577/554 · `Leggings` 60249/351 · `Top` 224562/252 |
+| `hasColor` ↔ `hasStyle` | 27 | **2 405** | 3 051 982 | 2 405 | `Silver` 324336/966 · `Black` 747517/264 · `Clear` 32854/181 · `White` 295365/168 |
+| `hasBrand` ↔ `hasProductType` | 23 | **2 044** | 2 044 | 2 720 970 | `Jewelry` 1351/762025 · `Dress` 114/395336 · `Watch` 86/153111 · `Cap` 64/47973 |
+| `hasFitType` ↔ `hasSpecialFeature` | 35 | **1 964** | 20 399 | 17 364 | `Elastic` 998/486 · `Adjustable` 425/3690 · `Bifold` 421/2864 · `Magnetic` 918/106 |
+| `hasBrand` ↔ `hasMaterial` | 13 | **1 947** | 1 947 | 985 159 | `Leather` 379/247613 · `Tungsten` 332/7277 · `Crystal` 269/78738 · `Diamond` 213/55683 |
+| `hasBrand` ↔ `hasColor` | 11 | **1 794** | 1 794 | 1 845 732 | `Black` 758/747517 · `Silver` 517/324336 · `Gold` 197/203297 · `Rose` 109/34263 |
+| `hasFinish` ↔ `hasStyle` | 31 | **1 348** | 2 566 | 3 798 | `Black` 263/264 · `Antique` 161/735 · `Glossy` 158/258 · `White` 127/168 |
+| `hasStyle` ↔ `hasTargetAudience` | 9 | **1 321** | 1 321 | 8 044 092 | `Unisex` 1186/538939 · `Adult` 45/383037 · `Women` 25/4270848 · `Kids` 22/240344 |
+| `hasClosureType` ↔ `hasStyle` | 31 | **1 319** | 24 455 | 6 413 | `Adjustable` 457/676 · `Snap` 3648/211 · `Drawstring` 1601/186 · `Bifold` 630/124 |
+| `hasIncludedComponent` ↔ `hasStyle` | 42 | **1 309** | 4 423 | 12 248 | `Bowling Shoes` 408/250 · `Backpack` 231/554 · `Wallet` 125/223 · `Hat` 60/61 |
+| `hasBrand` ↔ `hasSpecialFeature` | 57 | **1 173** | 11 153 | 5 486 | `Handmade` 677/209 · `Outdoor` 229/129 · `Premium` 118/120 · `Ultra` 98/214 |
+| `hasCategory` ↔ `hasIncludedComponent` | 12 | **1 060** | 5 350 150 | 1 060 | `Boots` 149402/182 · `Shoes` 1749357/151 · `Pants` 57599/114 · `Clothing` 2958000/109 |
 
 ## Le vocabulaire, relation par relation
 

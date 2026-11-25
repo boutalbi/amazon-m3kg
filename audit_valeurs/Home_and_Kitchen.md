@@ -51,8 +51,8 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasFinish` ↔ `hasFrameMaterial` | 81 | `Abs`, `Acacia Wood`, `Acrylic`, `Alloy`, `Aluminum`, `Bamboo` |
 | `hasFinish` ↔ `hasItemForm` | 34 | `Acrylic`, `Birch`, `Bottle`, `Cedar`, `Ceramic`, `Chocolate` |
 | `hasMountingType` ↔ `hasRoomType` | 32 | `Bathroom`, `Cabinet`, `Centerpiece`, `Coffee`, `Coffee Table`, `Counter` |
-| `hasFrameMaterial` ↔ `hasItemForm` | 22 | `Acrylic`, `Birch`, `Brick`, `Cedar`, `Ceramic`, `Cloth` |
 | `hasClosureType` ↔ `hasItemForm` | 22 | `Bag`, `Ball`, `Band`, `Basket`, `Clip`, `Cover` |
+| `hasFrameMaterial` ↔ `hasItemForm` | 22 | `Acrylic`, `Birch`, `Brick`, `Cedar`, `Ceramic`, `Cloth` |
 | `hasFinish` ↔ `hasTopStyle` | 21 | `Burgundy`, `Cartoon`, `Fabric`, `Foam`, `Folding`, `Mesh` |
 | `hasClosureType` ↔ `hasTopStyle` | 20 | `Adjustable`, `Checkered`, `Flip`, `Foam`, `Foldable`, `Folding` |
 | `hasItemForm` ↔ `hasTopStyle` | 20 | `Arm Rest`, `Bar`, `Bird`, `Bun`, `Burlap`, `Cushion` |
@@ -63,16 +63,99 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasFinish` ↔ `hasRoomType` | 13 | `Cappuccino`, `Chair`, `Coat`, `Coffee`, `Decor`, `Foam` |
 | `hasMountingType` ↔ `hasTopStyle` | 11 | `Base`, `Cross`, `Fixed`, `Foldable`, `Hook`, `Pedestal` |
 | `hasClosureType` ↔ `hasFrameMaterial` | 10 | `Cotton`, `Foam`, `Linen`, `Magnetic`, `Not Relevant for This Product`, `Polyester` |
-| `hasFrameMaterial` ↔ `hasTopStyle` | 10 | `Base`, `Fabric`, `Foam`, `Legs`, `Mesh`, `Metal` |
-| `hasFrameMaterial` ↔ `hasFrameType` | 10 | `Canvas`, `Frame Not Included`, `Framed`, `Glass`, `Matted`, `Metal` |
 | `hasFinish` ↔ `hasFrameType` | 10 | `Beveled`, `Canvas`, `Embossed`, `Gilded`, `Glass`, `Matted` |
+| `hasFrameMaterial` ↔ `hasFrameType` | 10 | `Canvas`, `Frame Not Included`, `Framed`, `Glass`, `Matted`, `Metal` |
+| `hasFrameMaterial` ↔ `hasTopStyle` | 10 | `Base`, `Fabric`, `Foam`, `Legs`, `Mesh`, `Metal` |
 | `hasFrameType` ↔ `hasTopStyle` | 10 | `Adjustable`, `Beaded`, `Classic`, `Metal`, `Oval`, `Rectangular` |
 | `hasItemForm` ↔ `hasMountingType` | 10 | `Candle`, `Clip`, `Ground`, `Hanging`, `Loop`, `Paste` |
 | `hasFinish` ↔ `hasMountingType` | 8 | `Accent`, `Adhesive`, `Clip-in`, `Coffee`, `Decor`, `Diy` |
 | `hasRoomType` ↔ `hasTopStyle` | 8 | `Christmas`, `Farmhouse`, `Fish`, `Foam`, `Lodge`, `Memory Foam` |
-| `hasFrameType` ↔ `hasItemForm` | 7 | `Glass`, `Oval`, `Rectangle`, `Rectangular`, `Round`, `Square` |
 | `hasFinish` ↔ `hasPowerSource` | 7 | `Charcoal`, `Hand`, `Led`, `Non`, `Oil`, `Wax` |
+| `hasFrameType` ↔ `hasItemForm` | 7 | `Glass`, `Oval`, `Rectangle`, `Rectangular`, `Round`, `Square` |
 | `hasItemForm` ↔ `hasPowerSource` | 7 | `Candle`, `Oil`, `Pellet`, `Plug`, `Standard`, `Wax` |
+
+## F13 — valeurs partagées dans un vocabulaire ouvert
+
+F10 s'arrête à 1 200 valeurs distinctes, parce qu'un homonyme entre deux vocabulaires ouverts n'est pas une faute. Ce qui en est une, c'est le **trafic** : le nombre d'arêtes qui pointent sur une valeur que deux relations se partagent. Seules les paires dépassant 1 000 arêtes d'un côté sont listées.
+
+Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule fois dans leur relation sont écartées, ne pouvant porter qu'une arête.
+
+| relations | valeurs partagées | arêtes douteuses | arêtes à gauche | arêtes à droite | exemples |
+|---|---:|---:|---:|---:|---|
+| `hasFrameMaterial` ↔ `hasMaterial` | 99 | **199 227** | 211 685 | 2 291 401 | `Wood` 90864/254288 · `Metal` 50766/484350 · `Plastic` 26021/321291 · `Glass` 18871/138482 |
+| `hasRoomType` ↔ `hasSpecialFeature` | 480 | **120 117** | 901 557 | 290 242 | `Home` 30076/18009 · `Office` 108818/9076 · `Kitchen` 79655/5616 · `Garden` 5671/4659 |
+| `hasSpecialFeature` ↔ `hasStyle` | 1 214 | **119 787** | 1 054 169 | 1 925 346 | `Party` 9653/12014 · `Wedding` 9214/62045 · `Durable` 128684/8286 · `Adjustable` 35983/7087 |
+| `hasCategory` ↔ `hasRoomType` | 54 | **97 575** | 4 187 466 | 257 562 | `Kitchen` 1172493/79655 · `Travel` 37511/7099 · `Storage` 267455/3258 · `Dining` 1172582/2239 |
+| `hasColor` ↔ `hasFinish` | 231 | **89 857** | 1 913 252 | 287 644 | `Stainless Steel` 25000/13047 · `Black` 270346/12755 · `White` 326944/9081 · `Gold` 69860/8211 |
+| `hasCareInstruction` ↔ `hasSpecialFeature` | 50 | **76 707** | 980 795 | 162 125 | `Dishwasher Safe` 64825/34067 · `Microwave Safe` 29553/54051 · `Oven Safe` 8344/8534 · `Machine Washable` 1334/2155 |
+| `hasFinish` ↔ `hasMaterial` | 184 | **62 900** | 242 163 | 2 296 546 | `Wood` 21931/254288 · `Metal` 12199/484350 · `Silver` 4909/6247 · `Bronze` 2371/2379 |
+| `hasCategory` ↔ `hasSpecialFeature` | 163 | **56 468** | 6 995 985 | 150 864 | `Storage` 267455/26325 · `Window Treatments` 74777/6360 · `Kitchen` 1172493/5616 · `Portable` 4314/49099 |
+| `hasColor` ↔ `hasStyle` | 1 606 | **53 768** | 1 975 592 | 1 779 054 | `Wood` 4063/3227 · `Silver` 106197/2605 · `Colorful` 4603/1149 · `Grey` 129376/1147 |
+| `hasBrand` ↔ `hasStyle` | 759 | **43 160** | 112 004 | 1 386 362 | `Unique` 3858/8161 · `Home` 5163/3553 · `Disney` 6259/2735 · `Kitchen` 1950/2152 |
+| `hasRoomType` ↔ `hasStyle` | 262 | **39 981** | 816 727 | 315 110 | `Office` 108818/6205 · `Garden` 5671/6482 · `Home` 30076/3553 · `Cooking` 3138/2283 |
+| `hasCategory` ↔ `hasStyle` | 133 | **37 196** | 6 062 815 | 113 949 | `Novelty` 62235/9680 · `Tableware` 9395/5037 · `Flowers` 49006/4577 · `Portable` 4314/4881 |
+| `hasDishwasherSafety` ↔ `hasSpecialFeature` | 1 | **34 067** | 164 329 | 34 067 | `Dishwasher Safe` 164329/34067 |
+| `hasColor` ↔ `hasMaterial` | 692 | **33 310** | 1 906 715 | 2 408 974 | `Silver` 106197/6247 · `Wood` 4063/254288 · `Stainless` 2065/1553 · `Glass` 1477/138482 |
+| `hasIncludedComponent` ↔ `hasSpecialFeature` | 560 | **30 826** | 408 113 | 327 813 | `Handle` 40447/2568 · `Manual` 2291/6767 · `Chair` 2249/3850 · `Remote Control` 2531/1354 |
+| `hasIncludedComponent` ↔ `hasStyle` | 579 | **26 493** | 374 147 | 196 532 | `Handle` 40447/832 · `Bowl` 822/1673 · `Box` 799/2487 · `Cup` 553/868 |
+| `hasMaterial` ↔ `hasSpecialFeature` | 664 | **26 145** | 2 416 355 | 841 089 | `Insulated` 10498/14863 · `BPA Free` 2546/4737 · `HEPA` 1991/2096 · `Nonstick` 804/5464 |
+| `hasFinish` ↔ `hasStyle` | 170 | **23 051** | 258 151 | 876 496 | `Antique` 3865/9763 · `Rustic` 3611/27962 · `Wood` 21931/3227 · `Silver` 4909/2605 |
+| `hasCategory` ↔ `hasIncludedComponent` | 117 | **20 776** | 5 601 640 | 26 318 | `Shelves` 7599/9875 · `Cups` 1287/3486 · `Hooks` 49240/1155 · `Desk` 2888/787 |
+| `hasMaterial` ↔ `hasStyle` | 663 | **19 772** | 2 356 437 | 1 447 408 | `Wood` 254288/3227 · `Silver` 6247/2605 · `Marble` 3235/1948 · `Memory Foam` 14548/977 |
+| `hasColor` ↔ `hasFrameMaterial` | 106 | **18 384** | 57 449 | 238 089 | `Wood` 4063/90864 · `Stainless Steel` 25000/2827 · `Glass` 1477/18871 · `Aluminum` 956/6744 |
+| `hasReusability` ↔ `hasSpecialFeature` | 10 | **18 068** | 30 523 | 19 465 | `Reusable` 29315/17008 · `Rechargeable` 565/1586 · `Resealable` 521/433 · `Zipper` 89/29 |
+| `hasBrand` ↔ `hasColor` | 734 | **17 759** | 80 202 | 1 254 965 | `Poster` 805/1271 · `Green` 646/100987 · `Vintage` 463/499 · `Crystal` 695/446 |
+| `hasBrand` ↔ `hasSpecialFeature` | 388 | **16 742** | 58 301 | 318 763 | `Home` 5163/18009 · `Kitchen` 1950/5616 · `Handmade` 606/2714 · `Premium` 556/15485 |
+| `hasIncludedComponent` ↔ `hasTopStyle` | 33 | **14 557** | 60 383 | 79 001 | `Grommet` 13483/45937 · `Rod` 544/4240 · `Rod Pocket` 100/28394 · `Cushion` 1815/71 |
+| `hasColor` ↔ `hasSpecialFeature` | 699 | **13 429** | 1 924 683 | 430 377 | `Stainless Steel` 25000/751 · `Unframed` 741/725 · `Christmas` 475/3583 · `Frosted` 402/558 |
+| `hasMountingType` ↔ `hasSpecialFeature` | 102 | **11 553** | 479 742 | 124 277 | `Foldable` 2137/23381 · `Decorative` 2036/1777 · `Decor` 1573/3416 · `Home Decor` 1300/11785 |
+| `hasColor` ↔ `hasIncludedComponent` | 332 | **10 724** | 1 889 698 | 347 073 | `Glass` 1477/1864 · `Mirror` 385/1277 · `Wood` 4063/376 · `Black` 270346/375 |
+| `hasIncludedComponent` ↔ `hasRoomType` | 88 | **10 618** | 33 225 | 164 064 | `Chair` 2249/11853 · `Table` 1311/2250 · `Sofa` 1238/12644 · `Drawer` 1426/1035 |
+| `hasIncludedComponent` ↔ `hasMaterial` | 294 | **10 280** | 300 169 | 2 144 810 | `Glass` 1864/138482 · `Not Null` 1317/1297 · `Straw` 4351/680 · `Wood` 376/254288 |
+| `hasBrand` ↔ `hasRoomType` | 79 | **10 018** | 13 181 | 254 217 | `Home` 5163/30076 · `Kitchen` 1950/79655 · `Decor` 310/3772 · `Holiday` 653/285 |
+| `hasMountingType` ↔ `hasStyle` | 86 | **9 021** | 474 308 | 24 142 | `Hanging` 40177/1341 · `Decor` 1573/1149 · `Foldable` 2137/1121 · `Home Decor` 1300/1062 |
+| `hasBrand` ↔ `hasIncludedComponent` | 196 | **8 191** | 26 878 | 151 439 | `Manual` 477/2291 · `Shower Curtain` 443/3183 · `Black` 378/375 · `Coffee Mug` 571/371 |
+| `hasClosureType` ↔ `hasIncludedComponent` | 50 | **7 523** | 144 277 | 169 802 | `Lid` 3119/40100 · `Hook` 1192/22960 · `Fitted Sheet` 941/16212 · `Screw` 983/645 |
+| `hasClosureType` ↔ `hasSpecialFeature` | 95 | **7 341** | 187 929 | 175 356 | `Cordless` 1384/4841 · `Magnetic` 1204/1387 · `Foldable` 852/23381 · `Open Top` 4057/746 |
+| `hasFinish` ↔ `hasIncludedComponent` | 66 | **7 171** | 143 157 | 18 705 | `Glass` 1524/1864 · `Mirror` 2282/1277 · `Wood` 21931/376 · `Black` 12755/375 |
+| `hasFinish` ↔ `hasSpecialFeature` | 167 | **7 119** | 302 140 | 307 216 | `Stainless Steel` 13047/751 · `Enameled` 1497/534 · `Matted` 436/3513 · `Coffee` 371/317 |
+| `hasStyle` ↔ `hasTopStyle` | 165 | **6 619** | 1 206 575 | 97 677 | `Square` 26222/1617 · `Straight` 835/1441 · `Rod Pocket` 439/28394 · `Round` 68714/283 |
+| `hasIncludedComponent` ↔ `hasItemForm` | 45 | **6 071** | 23 475 | 10 455 | `Bag` 3281/3043 · `Liner` 6482/1615 · `Box` 799/1393 · `Bar` 81/413 |
+| `hasFrameMaterial` ↔ `hasStyle` | 64 | **5 707** | 229 509 | 127 424 | `Wood` 90864/3227 · `Brass` 812/389 · `Polyester` 314/226 · `Leather` 564/216 |
+| `hasIncludedComponent` ↔ `hasMountingType` | 53 | **5 540** | 47 894 | 377 215 | `Tabletop` 2027/62937 · `Table` 1311/599 · `Headboard` 6316/532 · `Hook` 22960/355 |
+| `hasBrand` ↔ `hasMaterial` | 333 | **5 138** | 50 890 | 1 341 590 | `China` 415/298 · `Mahogany` 229/509 · `Cotton` 213/194246 · `Diamond` 469/205 |
+| `hasBrand` ↔ `hasCategory` | 106 | **4 851** | 26 241 | 3 888 857 | `Kitchen` 1950/1172493 · `Bar` 330/23540 · `Incense` 208/13764 · `Travel` 166/37511 |
+| `hasCategory` ↔ `hasItemForm` | 11 | **4 623** | 275 937 | 4 634 | `Liners` 49238/2118 · `Sheets` 56346/2035 · `Bar` 23540/413 · `Candles` 63428/14 |
+| `hasFrameMaterial` ↔ `hasIncludedComponent` | 43 | **4 549** | 211 128 | 8 134 | `Glass` 18871/1864 · `Wood` 90864/376 · `Plastic` 26021/264 · `Canvas` 329/226 |
+| `hasBrand` ↔ `hasFinish` | 62 | **3 973** | 11 869 | 99 438 | `Green` 646/424 · `White` 383/9081 · `Black` 378/12755 · `Rustic` 318/3611 |
+| `hasClosureType` ↔ `hasStyle` | 76 | **3 930** | 193 047 | 114 862 | `Magnetic` 1204/967 · `Foldable` 852/1121 · `Wrap` 810/455 · `Lid` 3119/418 |
+| `hasCategory` ↔ `hasMountingType` | 13 | **3 900** | 1 277 102 | 8 857 | `Floor` 1399/2873 · `Portable` 4314/949 · `Window` 548/635 · `Centerpieces` 2391/398 |
+| `hasBrand` ↔ `hasSize` | 19 | **3 853** | 4 703 | 64 160 | `M` 1600/10860 · `S` 1295/17736 · `L` 871/33239 · `XL` 18/2163 |
+| `hasSeason` ↔ `hasStyle` | 20 | **3 843** | 204 474 | 169 989 | `Winter` 28486/1470 · `Summer` 12337/949 · `Holiday` 398/11343 · `Spring` 10049/290 |
+| `hasColor` ↔ `hasRoomType` | 123 | **3 399** | 35 644 | 563 840 | `Cappuccino` 798/1136 · `Christmas Tree` 244/7724 · `Spice` 207/395 · `Christmas` 475/169 |
+| `hasStyle` ↔ `hasTargetAudience` | 10 | **3 378** | 3 378 | 603 588 | `Women` 1245/100951 · `Baby` 1002/40292 · `Kids` 836/115084 · `Teen` 204/12725 |
+| `hasFrameMaterial` ↔ `hasSpecialFeature` | 72 | **3 141** | 254 684 | 15 758 | `Stainless Steel` 2827/751 · `Unframed` 11996/725 · `Frameless` 152/941 · `Solid Wood` 451/146 |
+| `hasSpecialFeature` ↔ `hasTopStyle` | 98 | **3 060** | 145 025 | 87 407 | `Rod Pocket` 1314/28394 · `Padded` 377/1072 · `Adjustable` 35983/99 · `Grommet` 78/45937 |
+| `hasMainCategory` ↔ `hasSpecialFeature` | 4 | **2 801** | 24 191 | 2 802 | `Handmade` 14597/2714 · `Baby` 9434/64 · `Books` 18/19 · `Entertainment` 142/5 |
+| `hasItemForm` ↔ `hasStyle` | 87 | **2 545** | 82 179 | 293 840 | `Box` 1393/2487 · `Solid` 95/117598 · `Sticks` 5227/80 · `Bar` 413/67 |
+| `hasCategory` ↔ `hasFinish` | 5 | **2 542** | 65 740 | 25 689 | `Espresso` 29719/2080 · `Coffee` 35873/371 · `Decor` 142/85 · `Brass` 4/1222 |
+| `hasColor` ↔ `hasTopStyle` | 120 | **2 380** | 342 208 | 80 876 | `Square` 302/1617 · `Round` 350/283 · `Owl` 196/115 · `Gnome` 98/434 |
+| `hasFrameType` ↔ `hasSpecialFeature` | 26 | **2 020** | 108 432 | 42 144 | `Unframed` 55326/725 · `Framed` 50454/631 · `Beveled` 852/285 · `Wood` 55/73 |
+| `hasBrand` ↔ `hasCountryOfOrigin` | 23 | **1 981** | 1 983 | 366 454 | `USA` 835/74280 · `China` 415/249260 · `Thailand` 282/1984 · `Japan` 157/909 |
+| `hasPowerSource` ↔ `hasStyle` | 17 | **1 821** | 119 730 | 10 575 | `Handheld` 1483/1297 · `Manual` 1139/243 · `Candle` 59/70 · `Wood` 40/3227 |
+| `hasPowerSource` ↔ `hasSpecialFeature` | 27 | **1 756** | 122 462 | 14 644 | `Manual` 1139/6767 · `Battery Powered` 69738/109 · `Hand Pump` 54/255 · `Wood` 40/73 |
+| `hasIncludedComponent` ↔ `hasPowerSource` | 12 | **1 749** | 8 028 | 71 677 | `Manual` 2291/1139 · `Battery Powered` 269/69738 · `Adapter` 128/117 · `Candle` 511/59 |
+| `hasReusability` ↔ `hasStyle` | 6 | **1 645** | 29 977 | 1 711 | `Reusable` 29315/1324 · `Rechargeable` 565/288 · `Zipper` 89/25 · `Reuseable` 4/14 |
+| `hasBrand` ↔ `hasFrameMaterial` | 27 | **1 532** | 2 576 | 168 682 | `Bamboo` 310/816 · `Cotton` 213/1481 · `Glass` 157/18871 · `Wood` 147/90864 |
+| `hasItemForm` ↔ `hasMaterial` | 80 | **1 518** | 19 560 | 582 695 | `Oil` 409/800 · `Gel` 234/586 · `Wax` 193/12300 · `Solid` 95/236 |
+| `hasMaterial` ↔ `hasRoomType` | 77 | **1 427** | 350 439 | 412 279 | `Foam` 13249/727 · `Memory Foam` 14548/215 · `Blend` 380/52 · `Water` 42/367 |
+| `hasItemForm` ↔ `hasSpecialFeature` | 64 | **1 358** | 10 476 | 4 661 | `Bag` 3043/541 · `Cream` 196/111 · `Spray` 1473/83 · `Foam` 76/191 |
+| `hasClosureType` ↔ `hasMaterial` | 51 | **1 289** | 170 320 | 575 321 | `Elastic` 16126/415 · `Cork` 222/3671 · `Magnetic` 1204/93 · `Rope` 555/82 |
+| `hasColor` ↔ `hasFrameType` | 18 | **1 263** | 8 803 | 126 224 | `Unframed` 741/55326 · `Framed` 162/50454 · `Wrapped Canvas` 111/18972 · `Wood` 4063/55 |
+| `hasMainCategory` ↔ `hasStyle` | 7 | **1 131** | 31 410 | 1 830 | `Baby` 9434/1002 · `Video Games` 248/74 · `Handmade` 14597/27 · `Automotive` 4897/12 |
+| `hasOrientation` ↔ `hasStyle` | 11 | **1 108** | 132 152 | 37 161 | `Landscape` 72098/923 · `Square` 45/26222 · `Reversible` 42/54 · `Vertical` 2197/31 |
+| `hasCareInstruction` ↔ `hasIncludedComponent` | 11 | **1 025** | 81 291 | 7 142 | `Brush` 701/6668 · `Iron` 976/128 · `Laundry` 1235/34 · `Care Instructions` 40/33 |
+| `hasBrand` ↔ `hasSeason` | 18 | **1 008** | 1 954 | 87 778 | `Holiday` 653/398 · `Spring` 207/10049 · `NCAA` 82/82 · `Christmas` 339/58 |
 
 ## Le vocabulaire, relation par relation
 

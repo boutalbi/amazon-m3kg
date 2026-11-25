@@ -34,6 +34,17 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasAgeRange` ↔ `hasTargetAudience` | 3 | `Adult`, `Teen`, `Toddler` |
 | `hasApplicationPermission` ↔ `hasCategory` | 1 | `Internet` |
 
+## F13 — valeurs partagées dans un vocabulaire ouvert
+
+F10 s'arrête à 1 200 valeurs distinctes, parce qu'un homonyme entre deux vocabulaires ouverts n'est pas une faute. Ce qui en est une, c'est le **trafic** : le nombre d'arêtes qui pointent sur une valeur que deux relations se partagent. Seules les paires dépassant 1 000 arêtes d'un côté sont listées.
+
+Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule fois dans leur relation sont écartées, ne pouvant porter qu'une arête.
+
+| relations | valeurs partagées | arêtes douteuses | arêtes à gauche | arêtes à droite | exemples |
+|---|---:|---:|---:|---:|---|
+| `hasBrand` ↔ `hasDeveloper` | 4 942 | **42 543** | 43 199 | 42 543 | `PlayHOG` 283/283 · `Developer` 264/258 · `Subsplash Inc` 240/240 · `DifferenceGames LLC` 226/225 |
+| `hasBrand` ↔ `hasCategory` | 19 | **2 120** | 3 748 | 3 067 | `Corel` 485/494 · `Intuit` 358/519 · `Microsoft` 290/839 · `The Learning Company` 216/332 |
+
 ## Le vocabulaire, relation par relation
 
 ### `hasApplicationPermission` — 165 valeurs distinctes

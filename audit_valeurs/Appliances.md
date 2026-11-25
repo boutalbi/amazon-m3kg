@@ -60,17 +60,17 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasCertification` ↔ `hasSpecialFeature` | 5 | `ADA Compliant`, `AMC-goods`, `Energy Star`, `Maytag`, `UL` |
 | `hasMountingType` ↔ `hasSpecialFeature` | 5 | `Built-in`, `Countertop`, `Door`, `Easy to Install`, `Portable` |
 | `hasColor` ↔ `hasStyle` | 4 | `Brass`, `Flower`, `Stainless Steel`, `White` |
-| `hasFinish` ↔ `hasStyle` | 4 | `Brass`, `Rustic`, `Stainless Steel`, `White` |
 | `hasCompatibleDevice` ↔ `hasMaterial` | 4 | `All`, `Breville`, `Dryer`, `Furnace` |
-| `hasFormFactor` ↔ `hasIncludedComponent` | 4 | `Adapter`, `Case`, `Cover`, `Dishwasher` |
 | `hasControlType` ↔ `hasSpecialFeature` | 4 | `Full Console`, `Remote Control`, `Touch`, `Touch Control` |
+| `hasFinish` ↔ `hasStyle` | 4 | `Brass`, `Rustic`, `Stainless Steel`, `White` |
+| `hasFormFactor` ↔ `hasIncludedComponent` | 4 | `Adapter`, `Case`, `Cover`, `Dishwasher` |
+| `hasAgeRange` ↔ `hasTargetAudience` | 3 | `Adult`, `Teen`, `Toddler` |
 | `hasCategory` ↔ `hasIncludedComponent` | 3 | `Accessories`, `Filters`, `Handles` |
-| `hasFinish` ↔ `hasSpecialFeature` | 3 | `Magnetic`, `Non Stick`, `Stainless Steel` |
-| `hasItemForm` ↔ `hasMaterial` | 3 | `Gel`, `Plastic`, `Pods` |
-| `hasFuelType` ↔ `hasMaterial` | 3 | `Charcoal`, `Propane`, `Wood` |
 | `hasCompatibleDevice` ↔ `hasIncludedComponent` | 3 | `Dryer`, `Range Hood`, `Refrigerator` |
-| `hasFormFactor` ↔ `hasStyle` | 3 | `Compact`, `Handheld`, `Top Load` |
+| `hasCompatibleDevice` ↔ `hasSpecialFeature` | 3 | `Refrigerator`, `Washer`, `Washing Machine` |
 | `hasControlType` ↔ `hasIncludedComponent` | 3 | `Knob`, `Remote`, `Remote Control` |
+| `hasFinish` ↔ `hasSpecialFeature` | 3 | `Magnetic`, `Non Stick`, `Stainless Steel` |
+| `hasFormFactor` ↔ `hasMountingType` | 3 | `Door`, `Freestanding`, `Under Cabinet` |
 
 ## Le vocabulaire, relation par relation
 

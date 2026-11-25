@@ -59,21 +59,21 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasOperatingSystem` ↔ `hasSpecialFeature` | 6 | `Android`, `Mac`, `Meta Quest 2`, `Playstation`, `Windows`, `Xbox` |
 | `hasItemForm` ↔ `hasItemType` | 5 | `Blu-ray`, `CD-ROM`, `DVD`, `DVD-ROM`, `UMD for PSP` |
 | `hasCategory` ↔ `hasSpecialFeature` | 4 | `Games`, `Mac`, `Storage`, `Xbox` |
-| `hasItemType` ↔ `hasPlatform` | 4 | `Camera`, `Console`, `PlayStation`, `Video Game` |
-| `hasColor` ↔ `hasSpecialFeature` | 4 | `Backlit`, `Game`, `Wireless`, `Xbox` |
 | `hasColor` ↔ `hasFinish` | 4 | `Black`, `Green`, `Metallic`, `Silver` |
 | `hasColor` ↔ `hasMaterial` | 4 | `Black`, `Gold`, `Red`, `Silver` |
-| `hasColor` ↔ `hasPlatform` | 3 | `Keyboard`, `Switch`, `Xbox` |
-| `hasItemType` ↔ `hasStyle` | 3 | `Game`, `Sports`, `Video Game` |
+| `hasColor` ↔ `hasSpecialFeature` | 4 | `Backlit`, `Game`, `Wireless`, `Xbox` |
+| `hasItemType` ↔ `hasPlatform` | 4 | `Camera`, `Console`, `PlayStation`, `Video Game` |
 | `hasAgeRange` ↔ `hasTargetAudience` | 3 | `Adult`, `Teen`, `Toddler` |
+| `hasColor` ↔ `hasPlatform` | 3 | `Keyboard`, `Switch`, `Xbox` |
 | `hasFinish` ↔ `hasMaterial` | 3 | `Black`, `Oled`, `Silver` |
-| `hasItemType` ↔ `hasMainCategory` | 2 | `Software`, `Tools & Home Improvement` |
+| `hasItemType` ↔ `hasStyle` | 3 | `Game`, `Sports`, `Video Game` |
 | `hasCategory` ↔ `hasStyle` | 2 | `Adventure`, `Games` |
-| `hasPlatform` ↔ `hasStyle` | 2 | `Keyboard`, `Video Game` |
-| `hasItemType` ↔ `hasSpecialFeature` | 2 | `Camera`, `Game` |
+| `hasControlType` ↔ `hasPlatform` | 2 | `Remote`, `Windows` |
+| `hasFormFactor` ↔ `hasMaterial` | 2 | `Bag`, `Matte Finish` |
+| `hasFormFactor` ↔ `hasSpecialFeature` | 2 | `Compact`, `Portable` |
+| `hasFormFactor` ↔ `hasStyle` | 2 | `Compact`, `Portable` |
+| `hasIncludedComponent` ↔ `hasMaterial` | 2 | `Cards`, `Not Null` |
 | `hasIncludedComponent` ↔ `hasPlatform` | 2 | `Controller`, `Keyboard` |
-| `hasMaterial` ↔ `hasStyle` | 2 | `Black`, `Military` |
-| `hasItemForm` ↔ `hasPlatform` | 2 | `Nintendo`, `Tablet` |
 
 ## Le vocabulaire, relation par relation
 

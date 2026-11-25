@@ -50,23 +50,34 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasFinish` ↔ `hasStyle` | 24 | `Adhesive`, `Antique`, `Beige`, `Black`, `Blue`, `Brown` |
 | `hasCategory` ↔ `hasStyle` | 19 | `Baby`, `Baby Bedding`, `Backpacks`, `Convertible`, `Cups`, `Door` |
 | `hasIncludedComponent` ↔ `hasStyle` | 18 | `Bag`, `Basket`, `Blanket`, `Bowl`, `Changing Pad Cover`, `Crib` |
-| `hasMountingType` ↔ `hasStyle` | 8 | `Adhesive`, `Door`, `Foldable`, `Hanging`, `Hardware Mount`, `Portable` |
 | `hasClosureType` ↔ `hasStyle` | 8 | `Elastic`, `Foldable`, `Folding`, `Lid`, `Magnetic`, `Snap` |
+| `hasMountingType` ↔ `hasStyle` | 8 | `Adhesive`, `Door`, `Foldable`, `Hanging`, `Hardware Mount`, `Portable` |
 | `hasStyle` ↔ `hasTargetAudience` | 7 | `Baby`, `Boys`, `Girls`, `Kids`, `Teen`, `Toddler` |
-| `hasItemForm` ↔ `hasStyle` | 6 | `Bag`, `Box`, `Elastic`, `Solid`, `Wipes`, `Wrap` |
 | `hasCareInstruction` ↔ `hasSafetyFeature` | 6 | `Dishwasher Safe`, `Easy to Clean`, `Freezer Safe`, `Machine Washable`, `Microwave Safe`, `Washable` |
-| `hasRoomType` ↔ `hasStyle` | 5 | `Baby`, `Garden`, `Indoor`, `Kitchen`, `Nursery` |
+| `hasItemForm` ↔ `hasStyle` | 6 | `Bag`, `Box`, `Elastic`, `Solid`, `Wipes`, `Wrap` |
+| `hasCareInstruction` ↔ `hasSpecialFeature` | 5 | `Dishwasher Safe`, `Freezer Safe`, `Machine Washable`, `Microwave Safe`, `Washable` |
 | `hasCategory` ↔ `hasSafetyFeature` | 5 | `Aromatherapy`, `Convertible`, `Lightweight`, `Storage`, `Sun Protection` |
 | `hasIncludedComponent` ↔ `hasItemForm` | 5 | `Bag`, `Bottle`, `Comforter`, `Quilt`, `Sheet` |
-| `hasCareInstruction` ↔ `hasSpecialFeature` | 5 | `Dishwasher Safe`, `Freezer Safe`, `Machine Washable`, `Microwave Safe`, `Washable` |
-| `hasColor` ↔ `hasTargetAudience` | 4 | `Baby`, `Boys`, `Girls`, `Unisex` |
-| `hasCategory` ↔ `hasSpecialFeature` | 4 | `Convertible`, `Lightweight`, `Storage`, `Sun Protection` |
+| `hasRoomType` ↔ `hasStyle` | 5 | `Baby`, `Garden`, `Indoor`, `Kitchen`, `Nursery` |
 | `hasAgeRange` ↔ `hasStyle` | 4 | `Infant`, `Newborn`, `Teen`, `Toddler` |
-| `hasColor` ↔ `hasSafetyFeature` | 4 | `Glow in the Dark`, `Large`, `Light`, `Watercolor` |
+| `hasCategory` ↔ `hasSpecialFeature` | 4 | `Convertible`, `Lightweight`, `Storage`, `Sun Protection` |
+| `hasClosureType` ↔ `hasIncludedComponent` | 4 | `Cord`, `Hook`, `Lid`, `Screw` |
 | `hasClosureType` ↔ `hasSafetyFeature` | 4 | `Foldable`, `Folding`, `Magnetic`, `Waterproof` |
 | `hasClosureType` ↔ `hasSpecialFeature` | 4 | `Foldable`, `Folding`, `Magnetic`, `Waterproof` |
+| `hasColor` ↔ `hasSafetyFeature` | 4 | `Glow in the Dark`, `Large`, `Light`, `Watercolor` |
+| `hasColor` ↔ `hasTargetAudience` | 4 | `Baby`, `Boys`, `Girls`, `Unisex` |
 | `hasIncludedComponent` ↔ `hasSafetyFeature` | 4 | `Handle`, `Manual`, `Remote Control`, `Straw` |
-| `hasIncludedComponent` ↔ `hasSpecialFeature` | 4 | `Handle`, `Handles`, `Manual`, `Straw` |
+
+## F13 — valeurs partagées dans un vocabulaire ouvert
+
+F10 s'arrête à 1 200 valeurs distinctes, parce qu'un homonyme entre deux vocabulaires ouverts n'est pas une faute. Ce qui en est une, c'est le **trafic** : le nombre d'arêtes qui pointent sur une valeur que deux relations se partagent. Seules les paires dépassant 1 000 arêtes d'un côté sont listées.
+
+Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule fois dans leur relation sont écartées, ne pouvant porter qu'une arête.
+
+| relations | valeurs partagées | arêtes douteuses | arêtes à gauche | arêtes à droite | exemples |
+|---|---:|---:|---:|---:|---|
+| `hasBrand` ↔ `hasStyle` | 38 | **1 416** | 6 260 | 2 889 | `Baby` 907/1830 · `Disney` 1551/143 · `Kids` 65/72 · `Unique` 38/169 |
+| `hasColor` ↔ `hasMaterial` | 35 | **1 055** | 24 631 | 47 050 | `Natural` 483/618 · `Cherry` 172/407 · `Silver` 1004/105 · `Wood` 38/8171 |
 
 ## Le vocabulaire, relation par relation
 

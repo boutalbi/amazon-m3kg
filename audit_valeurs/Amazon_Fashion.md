@@ -47,26 +47,26 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 | `hasFitType` ↔ `hasStyle` | 16 | `Adjustable`, `Athletic`, `Casual`, `Classic`, `Comfortable`, `Crew Neck` |
 | `hasFitType` ↔ `hasSpecialFeature` | 9 | `Adjustable`, `Bifold`, `Comfortable`, `Durable`, `Elastic`, `Elastic Band` |
 | `hasProductSubtype` ↔ `hasStyle` | 8 | `Bangle`, `Beanie`, `Bracelet`, `Brooch`, `Charm`, `Crewneck` |
-| `hasColor` ↔ `hasStyle` | 5 | `Black`, `Blue`, `Gold`, `Grey`, `Silver` |
-| `hasStyle` ↔ `hasTargetAudience` | 5 | `Adult`, `Kids`, `Men`, `Unisex`, `Women` |
-| `hasMaterial` ↔ `hasStyle` | 5 | `Brass`, `Cotton`, `Diamond`, `Gold Plated`, `Rhinestone` |
 | `hasClosureType` ↔ `hasSpecialFeature` | 5 | `Adjustable`, `Bifold`, `Elastic`, `Elastic Band`, `Magnetic` |
+| `hasColor` ↔ `hasStyle` | 5 | `Black`, `Blue`, `Gold`, `Grey`, `Silver` |
+| `hasMaterial` ↔ `hasStyle` | 5 | `Brass`, `Cotton`, `Diamond`, `Gold Plated`, `Rhinestone` |
+| `hasStyle` ↔ `hasTargetAudience` | 5 | `Adult`, `Kids`, `Men`, `Unisex`, `Women` |
 | `hasAgeRange` ↔ `hasTargetAudience` | 3 | `Adult`, `Teen`, `Toddler` |
+| `hasClosureType` ↔ `hasStyle` | 3 | `Adjustable`, `Fitted`, `Snap` |
 | `hasFitType` ↔ `hasProductType` | 3 | `Belt`, `Keychain`, `Tie` |
 | `hasProductType` ↔ `hasStyle` | 3 | `Backpack`, `Hoodie`, `Top` |
-| `hasClosureType` ↔ `hasStyle` | 3 | `Adjustable`, `Fitted`, `Snap` |
-| `hasColor` ↔ `hasMaterial` | 2 | `Copper`, `Turquoise` |
-| `hasItemForm` ↔ `hasProductType` | 2 | `Bag`, `Mask` |
-| `hasFitType` ↔ `hasMaterial` | 2 | `Stainless Steel`, `Velvet` |
-| `hasItemForm` ↔ `hasStyle` | 2 | `Bead`, `Wrap` |
 | `hasClosureType` ↔ `hasItemForm` | 2 | `Clip`, `Elastic` |
+| `hasColor` ↔ `hasMaterial` | 2 | `Copper`, `Turquoise` |
 | `hasFitType` ↔ `hasItemForm` | 2 | `Clip`, `Elastic` |
+| `hasFitType` ↔ `hasMaterial` | 2 | `Stainless Steel`, `Velvet` |
+| `hasItemForm` ↔ `hasProductType` | 2 | `Bag`, `Mask` |
 | `hasItemForm` ↔ `hasSpecialFeature` | 2 | `Elastic`, `Polarized` |
-| `hasColor` ↔ `hasItemForm` | 1 | `Cream` |
+| `hasItemForm` ↔ `hasStyle` | 2 | `Bead`, `Wrap` |
 | `hasAgeRange` ↔ `hasStyle` | 1 | `Adult` |
 | `hasClosureType` ↔ `hasProductType` | 1 | `Tie` |
-| `hasProductType` ↔ `hasSpecialFeature` | 1 | `Watch` |
-| `hasFitType` ↔ `hasSize` | 1 | `One Size` |
+| `hasColor` ↔ `hasItemForm` | 1 | `Cream` |
+| `hasFitType` ↔ `hasIncludedComponent` | 1 | `Strap` |
+| `hasFitType` ↔ `hasProductSubtype` | 1 | `Ring` |
 
 ## Le vocabulaire, relation par relation
 
