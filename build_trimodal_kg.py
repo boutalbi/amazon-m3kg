@@ -3359,12 +3359,39 @@ def cmd_build(args: argparse.Namespace) -> int:
             gzip_out=args.gzip, homonyms=args.homonyms,
             counter_cap=args.counter_cap,
         ))
-    summary = os.path.join(args.out, "build_summary.json")
     os.makedirs(args.out, exist_ok=True)
-    with open(summary, "w", encoding="utf-8") as fh:
-        json.dump(reports, fh, ensure_ascii=False, indent=2)
+    _write_build_summary(os.path.join(args.out, "build_summary.json"), reports)
     print(_format_summary(reports))
     return 0
+
+
+def _write_build_summary(path: str, reports: List[dict]) -> None:
+    """Merge this run's reports into build_summary.json, keyed by category.
+
+    The file is the summary of the whole corpus, not of one invocation: a build
+    of a single category used to truncate it to that one category, because the
+    list was dumped as-is over the existing file. Entries of this run supersede
+    the stored ones; the rest are kept. Written in alphabetical order so two
+    runs over the same categories give the same file."""
+    merged: Dict[str, dict] = {}
+    if os.path.exists(path):
+        try:
+            with open(path, encoding="utf-8") as fh:
+                stored = json.load(fh)
+        except (ValueError, OSError) as exc:
+            log("WARNING: %s is unreadable (%s), rewritten from this run only." % (path, exc))
+            stored = []
+        if isinstance(stored, list):
+            for r in stored:
+                if isinstance(r, dict) and r.get("category"):
+                    merged[r["category"]] = r
+        else:
+            log("WARNING: %s is not a list, rewritten from this run only." % path)
+    for r in reports:
+        merged[r["category"]] = r
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump([merged[c] for c in sorted(merged)], fh, ensure_ascii=False, indent=2)
+    log("build_summary.json: %d categories (%d from this run)" % (len(merged), len(reports)))
 
 
 def _format_summary(reports: List[dict]) -> str:

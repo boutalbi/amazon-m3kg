@@ -6,8 +6,10 @@ Contenu :
   <CAT>.zip x 33            extraits de l archive globale (membres STORED, donc
                             copie sans recompression ; le CRC est verifie a la
                             lecture, puis testzip sur chaque zip extrait)
-  overlap.json, shared_users.json, dead_links.json, build_summary.json
+  overlap.json, shared_users.json, dead_links.json
                             sorties d analyse, noms anglais (copie de out_final/)
+  build_summary.json        un enregistrement par categorie, reassemble depuis les
+                            <CAT>.report.json livres dans les zips (alphabetique)
   head_to_head_subsets.zip  nos deux graphes sur les items d Amazon-KG v2.0
   Amazon-M3KG_supplement.pdf, full_vocabulary.md
   README.md                 fiche du jeu de donnees, table par categorie
@@ -16,6 +18,8 @@ Contenu :
   zenodo_metadata.json      metadonnees du depot (a completer : auteurs, DOI code)
 
     python prepare_zenodo.py [--dest archives/zenodo] [--sans-categories]
+    python prepare_zenodo.py --dest <version>/zenodo --archives <version>/zenodo \
+                             --seulement-build-summary
 """
 import argparse
 import datetime
@@ -36,11 +40,17 @@ EXP = chemins.jeux_exp()
 PAPER = os.path.join(ICI, "paper")
 DEPOT_GIT = "https://github.com/boutalbi/amazon-m3kg"
 
-ANALYSES = ["overlap.json", "shared_users.json", "dead_links.json", "build_summary.json"]
+# build_summary.json n est volontairement PAS dans cette liste. Il n est pas une
+# sortie d analyse a copier : out_final/build_summary.json est reecrit par
+# build_trimodal_kg.py a chaque appel de « build » avec les seules categories de
+# cet appel, et avant finalize_outputs.py, donc le copier publiait le dernier lot
+# construit, avec les comptes d avant le filtre tri-modal. Il est reassemble ici
+# depuis les <CAT>.report.json livres dans les zips : assembler_build_summary().
+ANALYSES = ["overlap.json", "shared_users.json", "dead_links.json"]
 # users_per_category.json est le cache des identifiants (7 GB), pas une sortie a publier
 # anciens noms des memes fichiers a la racine de l archive globale
 ANCIENS = {"overlap.json": "recouvrement.json", "shared_users.json": "utilisateurs_partages.json",
-           "dead_links.json": "liens_morts.json", "build_summary.json": "build_summary.json"}
+           "dead_links.json": "liens_morts.json"}
 
 LICENCE = """Amazon-M3KG -- terms of use
 
@@ -121,6 +131,53 @@ def copier_analyses(dest):
                                   % ((ancien,) + zi.date_time[:3])))
         else:
             print("  %-28s copie" % nom)
+
+
+def assembler_build_summary(dest, archives=None):
+    """Reecrit build_summary.json : un enregistrement par categorie, lu dans le
+    <CAT>.report.json livre a l interieur de <CAT>.zip, en ordre alphabetique.
+
+    Les zips sont lus dans `archives` (defaut : dest). archives/zenodo du depot
+    est une jonction vers la version publiee et gelee : pour une version en
+    chantier, passer explicitement son dossier zenodo.
+
+    Rien n est imprime qui vienne des donnees (la console est en cp1252) : les
+    categories en defaut sont designees par leur rang dans la liste triee."""
+    src = archives or dest
+    zips = sorted(f for f in os.listdir(src)
+                  if f.endswith(".zip") and f != "head_to_head_subsets.zip")
+    if not zips:
+        sys.exit("aucun <CAT>.zip dans %s" % src)
+    rapports, manquants = [], []
+    for rang, nom in enumerate(zips, 1):
+        cat = nom[:-len(".zip")]
+        membre = cat + ".report.json"
+        with zipfile.ZipFile(os.path.join(src, nom)) as z:
+            if membre not in z.namelist():
+                manquants.append(rang)
+                continue
+            r = json.loads(z.read(membre).decode("utf-8"))
+        if r.get("category") != cat:
+            sys.exit("champ category incoherent dans le rapport du zip de rang %d" % rang)
+        rapports.append(r)
+    if manquants:
+        sys.exit("%d zip(s) sans <CAT>.report.json (rangs %s) : build_summary.json non ecrit"
+                 % (len(manquants), ", ".join(str(r) for r in manquants)))
+    rapports.sort(key=lambda r: r["category"])
+    cible = os.path.join(dest, "build_summary.json")
+    avant = None
+    if os.path.exists(cible):
+        try:
+            avant = len(json.load(io.open(cible, encoding="utf-8")))
+        except (ValueError, OSError):
+            avant = None
+    # meme forme que les autres JSON a la racine du depot : CRLF, pas de saut final
+    with open(cible, "w", encoding="utf-8") as fh:
+        json.dump(rapports, fh, ensure_ascii=False, indent=2)
+    print("  build_summary.json           %s -> %d categories, %s triplets"
+          % ("?" if avant is None else str(avant), len(rapports),
+             "{:,}".format(sum(r["triples"] for r in rapports))))
+    return rapports
 
 
 def zipper_sous_ensembles(dest):
@@ -264,9 +321,23 @@ def ecrire_metadonnees(dest, lignes):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dest", default=os.path.join(ICI, "archives", "zenodo"))
+    ap.add_argument("--archives", default=None,
+                    help="dossier ou lire les <CAT>.zip (defaut : --dest). "
+                         "archives/zenodo est une jonction vers la version gelee, "
+                         "donc pour une version en chantier le passer explicitement")
     ap.add_argument("--sans-categories", action="store_true", help="tout sauf les 33 zips (test rapide)")
+    ap.add_argument("--seulement-build-summary", "--only-build-summary",
+                    dest="seulement_bs", action="store_true",
+                    help="ne reecrire que build_summary.json dans --dest ; ne touche "
+                         "ni aux zips, ni au README, ni a SHA256SUMS.txt")
     args = ap.parse_args()
     os.makedirs(args.dest, exist_ok=True)
+
+    if args.seulement_bs:
+        print("== build_summary.json seul")
+        assembler_build_summary(args.dest, args.archives)
+        print("== SHA256SUMS.txt n a PAS ete recalcule : il couvre build_summary.json")
+        return 0
 
     print("== categories")
     if args.sans_categories:
@@ -275,6 +346,7 @@ def main():
         cats = extraire_categories(args.dest)
     print("== analyses")
     copier_analyses(args.dest)
+    assembler_build_summary(args.dest, args.archives)
     print("== face-a-face")
     zipper_sous_ensembles(args.dest)
     print("== documents")
