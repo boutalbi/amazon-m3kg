@@ -101,9 +101,19 @@ TOP_GLOBAL = 500
 CAP_LISTE = 1000        # valeurs ecrites au plus par relation dans listes/
 EXEMPLES = 8            # exemples fautifs montres par drapeau
 
-# Relations dont la valeur EST une mesure : y trouver du numerique est normal.
+# Relations dont la valeur EST une mesure, ou un code numerique legitime : y
+# trouver du numerique est normal.
+#
+# Les cinq derniers mots ont ete ajoutes apres arbitrage de F7 : le motif
+# d'origine signalait `hasResolution` (« 1024 x 600 »), `hasHardinessZone`
+# (une zone de rusticite USDA EST un nombre), `hasGradeLevel` (« 7 - 9 »),
+# `hasNumberOfStrings` (6 cordes) et `hasEra` (« 1980s »), soit 1 033 valeurs
+# sur 11 830, alors que le numerique y est la bonne valeur. Mesure faite avant
+# la modification : ces cinq mots n'exemptent aucune relation autre que ces
+# cinq-la, donc aucun signalement legitime n'est eteint au passage.
 MESURE = re.compile(r"(Weight|Volume|Capacity|Size|Range|Count|Age|Load|"
-                    r"Length|Year|Pack|Page|Runtime|Player|Voltage)")
+                    r"Length|Year|Pack|Page|Runtime|Player|Voltage|"
+                    r"Zone|Number|Resolution|Era|Grade)")
 
 SEPARATEURS = re.compile(r"[;|]|,\s|\s/\s|\s&\s")
 # Artefact propre a Amazon : la fiche tronque une liste de contributeurs et

@@ -1,13 +1,13 @@
 # Amazon Fashion — vocabulaire des relations
 
-31 relations, 5368693 triplets, 37628 valeurs distinctes au total. **12 relations portent au moins un drapeau.**
+31 relations, 5368670 triplets, 37626 valeurs distinctes au total. **12 relations portent au moins un drapeau.**
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasMainCategory` | 826 006 | 1 | 33 | 0% | 0.00 | F12 effondrement /33 |
+| `hasMainCategory` | 826 006 | 1 | 34 | 0% | 0.00 | F12 effondrement /34 |
 | `hasTargetAudience` | 778 413 | 12 | 31 | 0% | 0.00 | — |
 | `hasProductType` | 759 856 | 56 | 19 | 0% | 0.00 | — |
-| `hasBrand` | 734 622 | 35 519 | 26097 | 0% | 0.05 | F1 ouverte, F9 artefacts 4 |
+| `hasBrand` | 734 599 | 35 517 | 26099 | 0% | 0.05 | F1 ouverte |
 | `hasColor` | 660 815 | 49 | 1265 | 0% | 0.00 | F12 effondrement /26 |
 | `hasSize` | 459 319 | 757 | 26044 | 29% | 0.00 | F1 ouverte, F12 effondrement /34 |
 | `hasProductSubtype` | 446 213 | 131 | 45 | 0% | 0.00 | F1 ouverte |
@@ -72,7 +72,7 @@ La même valeur sous deux relations de cette catégorie. Au moins une des deux e
 
 ### `hasMainCategory` — 1 valeurs distinctes
 
-**Drapeaux : F12 effondrement /33**
+**Drapeaux : F12 effondrement /34**
 
 Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
@@ -90,22 +90,15 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 > `Jewelry` ×119438 · `Dress` ×96860 · `Shoes` ×48703 · `T-Shirt` ×40001 · `Top` ×31696 · `Pants` ×30315 · `Shirt` ×24736 · `Shorts` ×22595 · `Bag` ×20202 · `Hat` ×18563 · `Sunglasses` ×16457 · `Watch` ×16156 · `Swimwear` ×15696 · `Sleepwear` ×15311 · `Sweater` ×14101 · `Socks` ×13893 · `Jacket` ×13058 · `Glasses` ×12063 · `Bra` ×11789 · `Belt` ×11030 · `Skirt` ×10618 · `Blouse` ×9167 · `Mask` ×9109 · `Cap` ×8528 · `Underwear` ×8066 · `Scarf` ×7978 · `Leggings` ×7610 · `Tank Top` ×7447 · `Watch Band` ×7379 · `Sweatshirt` ×7245 · `Gloves` ×6198 · `Coat` ×6005 · `Hoodie` ×5767 · `Tie` ×5766 · `Costume` ×5706 · `Jeans` ×5309 · `Cardigan` ×4756 · `Keychain` ×4582 · `Suit` ×4555 · `Hair Accessory` ×4340 · `Jumpsuit` ×3878 · `Tights` ×3778 · `Romper` ×3615 · `Vest` ×3473 · `Wallet` ×3353 · `Robe` ×2385 · `Bodysuit` ×2211 · `Tunic` ×1979 · `Apron` ×1706 · `Backpack` ×1223 · `Lingerie` ×839 · `Cape` ×678 · `Overalls` ×651 · `Shapewear` ×461 · `Kimono` ×443 · `Poncho` ×389
 
-### `hasBrand` — 35 519 valeurs distinctes
+### `hasBrand` — 35 517 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F9 artefacts 4**
+**Drapeaux : F1 ouverte**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
 > `Nike` ×5187 · `Romwe` ×4156 · `GRACE KARIN` ×3834 · `Verdusa` ×3723 · `Floerns` ×3440 · `SheIn` ×3066 · `Disney` ×2937 · `Ekouaer` ×2763 · `SweatyRocks` ×2661 · `Milumia` ×2186
 
 Liste complète : `listes/Amazon_Fashion.txt`.
-
-*F9 artefacts* — exemples :
-
-- `www.indianfashionmart.com`
-- `💗 Orcbee 💗 _Jewelry & Watches`
-- `FEISI22 ❤️ BLACK FRIDAY SALE`
-- `www.Beadingsupplys.com`
 
 ### `hasColor` — 49 valeurs distinctes
 

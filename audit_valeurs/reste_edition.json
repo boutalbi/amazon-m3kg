@@ -1,0 +1,1115 @@
+{
+ "All_Beauty": {
+  "hasBrand": {
+   "pluriel_tete": [],
+   "pluriel_triplets": 0,
+   "pluriel_valeurs": 0,
+   "reste_tete": [
+    [
+     3,
+     "Limited Edition"
+    ]
+   ],
+   "reste_triplets": 3,
+   "reste_valeurs": 1,
+   "traite_par_d7": false,
+   "triplets_relation": 74042,
+   "valeurs_relation": 7471,
+   "vise_triplets": 0,
+   "vise_valeurs": 0
+  }
+ },
+ "Amazon_Fashion": {
+  "hasBrand": {
+   "pluriel_tete": [
+    [
+     10,
+     "Rare Editions"
+    ]
+   ],
+   "pluriel_triplets": 10,
+   "pluriel_valeurs": 1,
+   "reste_tete": [
+    [
+     3,
+     "Eastland 1955 Edition"
+    ]
+   ],
+   "reste_triplets": 3,
+   "reste_valeurs": 1,
+   "traite_par_d7": false,
+   "triplets_relation": 734599,
+   "valeurs_relation": 35517,
+   "vise_triplets": 0,
+   "vise_valeurs": 0
+  }
+ },
+ "Appliances": {},
+ "Arts_Crafts_and_Sewing": {
+  "hasBrand": {
+   "pluriel_tete": [
+    [
+     72,
+     "Wistyria Editions"
+    ],
+    [
+     37,
+     "Fabric Editions"
+    ],
+    [
+     3,
+     "Insight Editions"
+    ]
+   ],
+   "pluriel_triplets": 112,
+   "pluriel_valeurs": 3,
+   "reste_tete": [
+    [
+     58,
+     "Turner Moore Edition"
+    ],
+    [
+     11,
+     "First Edition"
+    ],
+    [
+     3,
+     "Japanese Edition"
+    ]
+   ],
+   "reste_triplets": 72,
+   "reste_valeurs": 3,
+   "traite_par_d7": false,
+   "triplets_relation": 706309,
+   "valeurs_relation": 30329,
+   "vise_triplets": 0,
+   "vise_valeurs": 0
+  }
+ },
+ "Automotive": {},
+ "Baby_Products": {},
+ "Beauty_and_Personal_Care": {
+  "hasBrand": {
+   "pluriel_tete": [],
+   "pluriel_triplets": 0,
+   "pluriel_valeurs": 0,
+   "reste_tete": [
+    [
+     11,
+     "Limited Edition"
+    ],
+    [
+     3,
+     "Rouge Edition"
+    ],
+    [
+     3,
+     "Salon Edition"
+    ]
+   ],
+   "reste_triplets": 17,
+   "reste_valeurs": 3,
+   "traite_par_d7": false,
+   "triplets_relation": 912831,
+   "valeurs_relation": 45091,
+   "vise_triplets": 0,
+   "vise_valeurs": 0
+  }
+ },
+ "Books": {
+  "hasAuthor": {
+   "pluriel_tete": [
+    [
+     363,
+     "Insight Editions"
+    ],
+    [
+     9,
+     "Clorophyl Editions"
+    ],
+    [
+     4,
+     "Centaur Editions"
+    ],
+    [
+     3,
+     "D.P. Painter's Editions"
+    ],
+    [
+     3,
+     "Telemly Editions"
+    ],
+    [
+     2,
+     "White Brook Editions"
+    ],
+    [
+     2,
+     "Skyline Editions"
+    ],
+    [
+     2,
+     "Oregstatparkaa Editions"
+    ]
+   ],
+   "pluriel_triplets": 510,
+   "pluriel_valeurs": 120,
+   "reste_tete": [
+    [
+     98,
+     "Chinese Edition"
+    ],
+    [
+     26,
+     "Smart Edition"
+    ],
+    [
+     15,
+     "Scraft Key Edition"
+    ],
+    [
+     13,
+     "Castilian Edition"
+    ],
+    [
+     12,
+     "Mandarin Chinese Edition"
+    ],
+    [
+     8,
+     "Traditional Chinese Edition"
+    ],
+    [
+     7,
+     "Grund Edition"
+    ],
+    [
+     6,
+     "Workbook Edition"
+    ],
+    [
+     6,
+     "Unknown Edition"
+    ],
+    [
+     5,
+     "Enginebookmarket Edition"
+    ],
+    [
+     5,
+     "Sammabu Edition"
+    ],
+    [
+     4,
+     "Simplified Chinese Edition"
+    ]
+   ],
+   "reste_triplets": 366,
+   "reste_valeurs": 137,
+   "traite_par_d7": true,
+   "triplets_relation": 3586978,
+   "valeurs_relation": 1312400,
+   "vise_triplets": 6328,
+   "vise_valeurs": 98
+  },
+  "hasPublisher": {
+   "pluriel_tete": [
+    [
+     504,
+     "Insight Editions"
+    ],
+    [
+     381,
+     "Disney Editions"
+    ],
+    [
+     361,
+     "Europa Editions"
+    ],
+    [
+     303,
+     "Milkweed Editions"
+    ],
+    [
+     301,
+     "Booktrope Editions"
+    ],
+    [
+     297,
+     "Periplus Editions"
+    ],
+    [
+     277,
+     "History Press Library Editions"
+    ],
+    [
+     273,
+     "Threshold Editions"
+    ]
+   ],
+   "pluriel_triplets": 6228,
+   "pluriel_valeurs": 496,
+   "reste_tete": [
+    [
+     43,
+     "First Edition"
+    ],
+    [
+     36,
+     "Universal Edition"
+    ],
+    [
+     36,
+     "Performer's Edition"
+    ],
+    [
+     25,
+     "PWM Edition"
+    ],
+    [
+     21,
+     "4th Edition"
+    ],
+    [
+     19,
+     "Ars Edition"
+    ],
+    [
+     17,
+     "Smart Edition"
+    ],
+    [
+     13,
+     "5th Edition"
+    ],
+    [
+     10,
+     "3rd Edition"
+    ],
+    [
+     9,
+     "Unabridged Library Edition"
+    ],
+    [
+     9,
+     "8th Edition"
+    ],
+    [
+     8,
+     "6th Edition"
+    ]
+   ],
+   "reste_triplets": 400,
+   "reste_valeurs": 114,
+   "traite_par_d7": false,
+   "triplets_relation": 2761403,
+   "valeurs_relation": 209081,
+   "vise_triplets": 1,
+   "vise_valeurs": 1
+  }
+ },
+ "CDs_and_Vinyl": {
+  "hasArtist": {
+   "pluriel_tete": [],
+   "pluriel_triplets": 0,
+   "pluriel_valeurs": 0,
+   "reste_tete": [
+    [
+     41,
+     "New Edition"
+    ],
+    [
+     7,
+     "Reference Sound Edition"
+    ],
+    [
+     6,
+     "Kenny Rogers & The First Edition"
+    ],
+    [
+     6,
+     "Bob Florence The Bob Florence Limited Edition"
+    ],
+    [
+     3,
+     "Kenny Rogers And The First Edition"
+    ],
+    [
+     2,
+     "Va-Evejim Collectors Edition"
+    ],
+    [
+     2,
+     "French Edition"
+    ],
+    [
+     1,
+     "High School Musical Special Edition"
+    ],
+    [
+     1,
+     "Pulp Fusion-15th Anniversary Crystal Edition"
+    ],
+    [
+     1,
+     "Strong Woman Do Bong Soon: Deluxe Edition"
+    ],
+    [
+     1,
+     "Bobby Brown New Edition"
+    ],
+    [
+     1,
+     "Smith,steve & Vital Information Nyc Edition"
+    ]
+   ],
+   "reste_triplets": 85,
+   "reste_valeurs": 25,
+   "traite_par_d7": false,
+   "triplets_relation": 613678,
+   "valeurs_relation": 189704,
+   "vise_triplets": 0,
+   "vise_valeurs": 0
+  },
+  "hasBrand": {
+   "pluriel_tete": [
+    [
+     4,
+     "Brubeck Editions"
+    ],
+    [
+     4,
+     "Black Editions"
+    ]
+   ],
+   "pluriel_triplets": 8,
+   "pluriel_valeurs": 2,
+   "reste_tete": [
+    [
+     34,
+     "First Edition"
+    ],
+    [
+     4,
+     "New Edition"
+    ],
+    [
+     3,
+     "Collector's Edition"
+    ]
+   ],
+   "reste_triplets": 41,
+   "reste_valeurs": 3,
+   "traite_par_d7": false,
+   "triplets_relation": 616256,
+   "valeurs_relation": 16328,
+   "vise_triplets": 0,
+   "vise_valeurs": 0
+  },
+  "hasRecordLabel": {
+   "pluriel_tete": [
+    [
+     4,
+     "Brubeck Editions"
+    ],
+    [
+     4,
+     "Black Editions"
+    ]
+   ],
+   "pluriel_triplets": 8,
+   "pluriel_valeurs": 2,
+   "reste_tete": [
+    [
+     34,
+     "First Edition"
+    ],
+    [
+     3,
+     "Collector's Edition"
+    ]
+   ],
+   "reste_triplets": 37,
+   "reste_valeurs": 2,
+   "traite_par_d7": false,
+   "triplets_relation": 591621,
+   "valeurs_relation": 13414,
+   "vise_triplets": 0,
+   "vise_valeurs": 0
+  }
+ },
+ "Cell_Phones_and_Accessories": {},
+ "Clothing_Shoes_and_Jewelry": {
+  "hasBrand": {
+   "pluriel_tete": [
+    [
+     249,
+     "Rare Editions"
+    ]
+   ],
+   "pluriel_triplets": 249,
+   "pluriel_valeurs": 1,
+   "reste_tete": [
+    [
+     18,
+     "Swiss Edition"
+    ]
+   ],
+   "reste_triplets": 18,
+   "reste_valeurs": 1,
+   "traite_par_d7": false,
+   "triplets_relation": 6973959,
+   "valeurs_relation": 117178,
+   "vise_triplets": 0,
+   "vise_valeurs": 0
+  }
+ },
+ "Digital_Music": {
+  "hasArtist": {
+   "pluriel_tete": [],
+   "pluriel_triplets": 0,
+   "pluriel_valeurs": 0,
+   "reste_tete": [
+    [
+     1,
+     "New Edition"
+    ],
+    [
+     1,
+     "10th Anniversary Edition"
+    ],
+    [
+     1,
+     "Kenny Rogers The First Edition"
+    ],
+    [
+     1,
+     "Kenny Rogers , Kenny Rogers & The First Edition"
+    ]
+   ],
+   "reste_triplets": 4,
+   "reste_valeurs": 4,
+   "traite_par_d7": false,
+   "triplets_relation": 48649,
+   "valeurs_relation": 28562,
+   "vise_triplets": 0,
+   "vise_valeurs": 0
+  },
+  "hasBrand": {
+   "pluriel_tete": [
+    [
+     3,
+     "Timeroom Editions"
+    ]
+   ],
+   "pluriel_triplets": 3,
+   "pluriel_valeurs": 1,
+   "reste_tete": [],
+   "reste_triplets": 0,
+   "reste_valeurs": 0,
+   "traite_par_d7": false,
+   "triplets_relation": 27606,
+   "valeurs_relation": 2384,
+   "vise_triplets": 0,
+   "vise_valeurs": 0
+  },
+  "hasRecordLabel": {
+   "pluriel_tete": [
+    [
+     3,
+     "Timeroom Editions"
+    ]
+   ],
+   "pluriel_triplets": 3,
+   "pluriel_valeurs": 1,
+   "reste_tete": [],
+   "reste_triplets": 0,
+   "reste_valeurs": 0,
+   "traite_par_d7": false,
+   "triplets_relation": 20151,
+   "valeurs_relation": 1269,
+   "vise_triplets": 0,
+   "vise_valeurs": 0
+  }
+ },
+ "Electronics": {
+  "hasBrand": {
+   "pluriel_tete": [],
+   "pluriel_triplets": 0,
+   "pluriel_valeurs": 0,
+   "reste_tete": [
+    [
+     2,
+     "Spanish Edition"
+    ]
+   ],
+   "reste_triplets": 2,
+   "reste_valeurs": 1,
+   "traite_par_d7": false,
+   "triplets_relation": 1486275,
+   "valeurs_relation": 51771,
+   "vise_triplets": 0,
+   "vise_valeurs": 0
+  }
+ },
+ "Gift_Cards": {},
+ "Grocery_and_Gourmet_Food": {
+  "hasBrand": {
+   "pluriel_tete": [],
+   "pluriel_triplets": 0,
+   "pluriel_valeurs": 0,
+   "reste_tete": [
+    [
+     8,
+     "Limited Edition"
+    ]
+   ],
+   "reste_triplets": 8,
+   "reste_valeurs": 1,
+   "traite_par_d7": false,
+   "triplets_relation": 523066,
+   "valeurs_relation": 26249,
+   "vise_triplets": 0,
+   "vise_valeurs": 0
+  }
+ },
+ "Handmade_Products": {
+  "hasBrand": {
+   "pluriel_tete": [
+    [
+     22,
+     "Windstone Editions"
+    ]
+   ],
+   "pluriel_triplets": 22,
+   "pluriel_valeurs": 1,
+   "reste_tete": [],
+   "reste_triplets": 0,
+   "reste_valeurs": 0,
+   "traite_par_d7": false,
+   "triplets_relation": 113037,
+   "valeurs_relation": 5926,
+   "vise_triplets": 0,
+   "vise_valeurs": 0
+  }
+ },
+ "Health_and_Household": {},
+ "Health_and_Personal_Care": {},
+ "Home_and_Kitchen": {
+  "hasBrand": {
+   "pluriel_tete": [
+    [
+     37,
+     "Gango Editions"
+    ],
+    [
+     19,
+     "Limited Editions"
+    ],
+    [
+     13,
+     "Insight Editions"
+    ],
+    [
+     8,
+     "Allport Editions"
+    ],
+    [
+     8,
+     "Fabric Editions"
+    ],
+    [
+     7,
+     "Natuzzi Editions"
+    ],
+    [
+     5,
+     "Windstone Editions"
+    ]
+   ],
+   "pluriel_triplets": 97,
+   "pluriel_valeurs": 7,
+   "reste_tete": [
+    [
+     3,
+     "Omnie Edition"
+    ]
+   ],
+   "reste_triplets": 3,
+   "reste_valeurs": 1,
+   "traite_par_d7": false,
+   "triplets_relation": 3380880,
+   "valeurs_relation": 139310,
+   "vise_triplets": 0,
+   "vise_valeurs": 0
+  }
+ },
+ "Industrial_and_Scientific": {
+  "hasBrand": {
+   "pluriel_tete": [],
+   "pluriel_triplets": 0,
+   "pluriel_valeurs": 0,
+   "reste_tete": [
+    [
+     4,
+     "Turner Moore Edition"
+    ]
+   ],
+   "reste_triplets": 4,
+   "reste_valeurs": 1,
+   "traite_par_d7": false,
+   "triplets_relation": 363164,
+   "valeurs_relation": 20844,
+   "vise_triplets": 0,
+   "vise_valeurs": 0
+  }
+ },
+ "Kindle_Store": {
+  "hasAuthor": {
+   "pluriel_tete": [
+    [
+     4,
+     "Insight Editions"
+    ],
+    [
+     4,
+     "Cascais Classic Editions"
+    ],
+    [
+     3,
+     "Centaur Editions"
+    ],
+    [
+     1,
+     "Skyline Editions"
+    ],
+    [
+     1,
+     "Dover Thrift Editions"
+    ],
+    [
+     1,
+     "Cynthia Doucette Candice Editions"
+    ]
+   ],
+   "pluriel_triplets": 14,
+   "pluriel_valeurs": 6,
+   "reste_tete": [
+    [
+     1,
+     "New 2019 Edition"
+    ],
+    [
+     1,
+     "Steve White And The Great Mastery Book Edition"
+    ],
+    [
+     1,
+     "Jess Thomas 2nd Edition"
+    ],
+    [
+     1,
+     "Steve White The Great Mastery Book Edition"
+    ],
+    [
+     1,
+     "Kjv Pure Cambridge Edition"
+    ],
+    [
+     1,
+     "Lebooks Edition"
+    ],
+    [
+     1,
+     "Spa Edition"
+    ],
+    [
+     1,
+     "Second Edition"
+    ],
+    [
+     1,
+     "Kateigaho International Japan Edition"
+    ],
+    [
+     1,
+     "Aadam Youcha Edition"
+    ]
+   ],
+   "reste_triplets": 10,
+   "reste_valeurs": 10,
+   "traite_par_d7": false,
+   "triplets_relation": 1306984,
+   "valeurs_relation": 501147,
+   "vise_triplets": 7,
+   "vise_valeurs": 3
+  },
+  "hasPublisher": {
+   "pluriel_tete": [
+    [
+     125,
+     "Europa Editions"
+    ],
+    [
+     82,
+     "Threshold Editions"
+    ],
+    [
+     54,
+     "Black Heath Editions"
+    ],
+    [
+     49,
+     "North Star Editions"
+    ],
+    [
+     49,
+     "Milkweed Editions"
+    ],
+    [
+     48,
+     "Excelsior Editions"
+    ],
+    [
+     38,
+     "Calumet Editions"
+    ],
+    [
+     37,
+     "Viva Editions"
+    ]
+   ],
+   "pluriel_triplets": 1274,
+   "pluriel_valeurs": 209,
+   "reste_tete": [
+    [
+     201,
+     "Silhouette Special Edition"
+    ],
+    [
+     14,
+     "Niche Edition"
+    ],
+    [
+     8,
+     "JustFiction Edition"
+    ],
+    [
+     7,
+     "Best Inspirational Ebooks - 2015 Premium Edition"
+    ],
+    [
+     7,
+     "Best-Selling Inspirational eBooks - 2015 Premium Edition"
+    ],
+    [
+     7,
+     "New Century Edition"
+    ],
+    [
+     6,
+     "Elite Edition"
+    ],
+    [
+     5,
+     "Shueisha/Shueisha English Edition"
+    ],
+    [
+     4,
+     "Erania Pinnera Ed."
+    ],
+    [
+     3,
+     "Urbanum Edition"
+    ],
+    [
+     3,
+     "Ducasse Edition"
+    ],
+    [
+     2,
+     "Beth Kery Smashwords Edition"
+    ]
+   ],
+   "reste_triplets": 297,
+   "reste_valeurs": 38,
+   "traite_par_d7": false,
+   "triplets_relation": 725596,
+   "valeurs_relation": 131880,
+   "vise_triplets": 0,
+   "vise_valeurs": 0
+  }
+ },
+ "Magazine_Subscriptions": {},
+ "Movies_and_TV": {
+  "hasActor": {
+   "pluriel_tete": [],
+   "pluriel_triplets": 0,
+   "pluriel_valeurs": 0,
+   "reste_tete": [
+    [
+     3,
+     "New Edition"
+    ],
+    [
+     1,
+     "James Bond Ultimate Edition"
+    ],
+    [
+     1,
+     "Genesis: Afterglow Collector's Edition"
+    ],
+    [
+     1,
+     "Zulu: Paramount Centenary Edition"
+    ],
+    [
+     1,
+     "Kenny Rogers And The First Edition"
+    ],
+    [
+     1,
+     "Sympathy For Lady Vengeance-Deluxe Edition"
+    ],
+    [
+     1,
+     "Jojo---Special Teacher's Edition"
+    ],
+    [
+     1,
+     "Ai Wo Tsumu Hito Special Edition"
+    ]
+   ],
+   "reste_triplets": 10,
+   "reste_valeurs": 8,
+   "traite_par_d7": false,
+   "triplets_relation": 876406,
+   "valeurs_relation": 191794,
+   "vise_triplets": 0,
+   "vise_valeurs": 0
+  },
+  "hasContributor": {
+   "pluriel_tete": [],
+   "pluriel_triplets": 0,
+   "pluriel_valeurs": 0,
+   "reste_tete": [
+    [
+     1,
+     "New Edition"
+    ],
+    [
+     1,
+     "National Parks Collection: Expanded Edition"
+    ],
+    [
+     1,
+     "Rat Pack Ultimate Collector's Edition"
+    ]
+   ],
+   "reste_triplets": 3,
+   "reste_valeurs": 3,
+   "traite_par_d7": false,
+   "triplets_relation": 169746,
+   "valeurs_relation": 76237,
+   "vise_triplets": 1,
+   "vise_valeurs": 1
+  },
+  "hasDirector": {
+   "pluriel_tete": [],
+   "pluriel_triplets": 0,
+   "pluriel_valeurs": 0,
+   "reste_tete": [
+    [
+     1,
+     "Guidepost Edition"
+    ]
+   ],
+   "reste_triplets": 1,
+   "reste_valeurs": 1,
+   "traite_par_d7": false,
+   "triplets_relation": 230990,
+   "valeurs_relation": 57506,
+   "vise_triplets": 0,
+   "vise_valeurs": 0
+  },
+  "hasProducer": {
+   "pluriel_tete": [],
+   "pluriel_triplets": 0,
+   "pluriel_valeurs": 0,
+   "reste_tete": [
+    [
+     1,
+     "Excelsior Collectors Edition"
+    ]
+   ],
+   "reste_triplets": 1,
+   "reste_valeurs": 1,
+   "traite_par_d7": false,
+   "triplets_relation": 158232,
+   "valeurs_relation": 61628,
+   "vise_triplets": 0,
+   "vise_valeurs": 0
+  },
+  "hasStudio": {
+   "pluriel_tete": [],
+   "pluriel_triplets": 0,
+   "pluriel_valeurs": 0,
+   "reste_tete": [
+    [
+     18,
+     "Unitel Edition"
+    ]
+   ],
+   "reste_triplets": 18,
+   "reste_valeurs": 1,
+   "traite_par_d7": false,
+   "triplets_relation": 206942,
+   "valeurs_relation": 2869,
+   "vise_triplets": 0,
+   "vise_valeurs": 0
+  }
+ },
+ "Musical_Instruments": {},
+ "Office_Products": {
+  "hasBrand": {
+   "pluriel_tete": [
+    [
+     41,
+     "Allport Editions"
+    ],
+    [
+     6,
+     "Insight Editions"
+    ],
+    [
+     4,
+     "Michel Hasson Editions"
+    ]
+   ],
+   "pluriel_triplets": 51,
+   "pluriel_valeurs": 3,
+   "reste_tete": [
+    [
+     73,
+     "Spanish Edition"
+    ],
+    [
+     12,
+     "German Edition"
+    ],
+    [
+     4,
+     "French Edition"
+    ],
+    [
+     4,
+     "Japanese Edition"
+    ],
+    [
+     4,
+     "Vintage Edition"
+    ]
+   ],
+   "reste_triplets": 97,
+   "reste_valeurs": 5,
+   "traite_par_d7": false,
+   "triplets_relation": 613156,
+   "valeurs_relation": 29951,
+   "vise_triplets": 0,
+   "vise_valeurs": 0
+  }
+ },
+ "Patio_Lawn_and_Garden": {
+  "hasBrand": {
+   "pluriel_tete": [
+    [
+     4,
+     "First Editions"
+    ]
+   ],
+   "pluriel_triplets": 4,
+   "pluriel_valeurs": 1,
+   "reste_tete": [
+    [
+     9,
+     "First Edition"
+    ],
+    [
+     3,
+     "Highfield Edition"
+    ]
+   ],
+   "reste_triplets": 12,
+   "reste_valeurs": 2,
+   "traite_par_d7": false,
+   "triplets_relation": 736743,
+   "valeurs_relation": 39536,
+   "vise_triplets": 0,
+   "vise_valeurs": 0
+  }
+ },
+ "Pet_Supplies": {},
+ "Software": {},
+ "Sports_and_Outdoors": {
+  "hasBrand": {
+   "pluriel_tete": [],
+   "pluriel_triplets": 0,
+   "pluriel_valeurs": 0,
+   "reste_tete": [
+    [
+     132,
+     "College Edition"
+    ],
+    [
+     7,
+     "Limited Edition"
+    ]
+   ],
+   "reste_triplets": 139,
+   "reste_valeurs": 2,
+   "traite_par_d7": false,
+   "triplets_relation": 1429459,
+   "valeurs_relation": 54720,
+   "vise_triplets": 0,
+   "vise_valeurs": 0
+  }
+ },
+ "Subscription_Boxes": {},
+ "Tools_and_Home_Improvement": {},
+ "Toys_and_Games": {
+  "hasBrand": {
+   "pluriel_tete": [
+    [
+     16,
+     "Insight Editions"
+    ]
+   ],
+   "pluriel_triplets": 16,
+   "pluriel_valeurs": 1,
+   "reste_tete": [
+    [
+     24,
+     "CGE Czech Games Edition"
+    ]
+   ],
+   "reste_triplets": 24,
+   "reste_valeurs": 1,
+   "traite_par_d7": false,
+   "triplets_relation": 795859,
+   "valeurs_relation": 34061,
+   "vise_triplets": 0,
+   "vise_valeurs": 0
+  }
+ },
+ "Video_Games": {},
+ "_totaux": {
+  "categories": 33,
+  "couple_traite_reste_triplets": 366,
+  "couple_traite_reste_valeurs": 137,
+  "couple_traite_vise_triplets": 6328,
+  "hors_portee_reste_triplets": 1309,
+  "hors_portee_vise_triplets": 9,
+  "pluriel_triplets": 8609,
+  "pluriel_valeurs": 855
+ }
+}

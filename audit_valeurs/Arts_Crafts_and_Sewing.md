@@ -1,14 +1,14 @@
 # Arts Crafts and Sewing — vocabulaire des relations
 
-30 relations, 7617168 triplets, 62002 valeurs distinctes au total. **15 relations portent au moins un drapeau.**
+30 relations, 7616340 triplets, 61998 valeurs distinctes au total. **15 relations portent au moins un drapeau.**
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 2 663 292 | 601 | 717 | 3% | 0.00 | F1 ouverte |
-| `hasMainCategory` | 720 785 | 38 | 30 | 5% | 0.00 | F6 separateurs 13 |
-| `hasBrand` | 707 137 | 30 333 | 25604 | 0% | 0.04 | F1 ouverte, F6 separateurs 401, F9 artefacts 4 |
+| `hasCategory` | 2 663 292 | 601 | 729 | 3% | 0.00 | F1 ouverte |
+| `hasMainCategory` | 720 785 | 38 | 31 | 5% | 0.00 | F6 separateurs 13 |
+| `hasBrand` | 706 309 | 30 329 | 25592 | 0% | 0.04 | F1 ouverte, F6 separateurs 401 |
 | `hasWeightCategory` | 607 428 | 15 | 29 | 0% | 0.00 | — |
-| `hasMaterial` | 480 381 | 4 994 | 3891 | 62% | 0.01 | F1 ouverte, F3 hapax 62%, F7 numeriques 526, F9 artefacts 2 |
+| `hasMaterial` | 480 381 | 4 994 | 3891 | 62% | 0.01 | F1 ouverte, F3 hapax 62%, F7 numeriques 526 |
 | `hasPriceRange` | 374 130 | 6 | 8 | 0% | 0.00 | — |
 | `hasVolumeCategory` | 315 087 | 15 | 21 | 0% | 0.00 | — |
 | `hasColor` | 310 502 | 1 596 | 813 | 0% | 0.01 | F1 ouverte, F7 numeriques 139 |
@@ -16,7 +16,7 @@
 | `hasPackSize` | 264 121 | 5 | 9 | 0% | 0.00 | — |
 | `hasAgeRange` | 156 201 | 8 | 22 | 0% | 0.00 | — |
 | `hasTargetAudience` | 149 291 | 12 | 14 | 0% | 0.00 | — |
-| `hasSize` | 102 017 | 18 824 | 11704 | 73% | 0.18 | F1 ouverte, F3 hapax 73%, F6 separateurs 580, F9 artefacts 2 |
+| `hasSize` | 102 017 | 18 824 | 11704 | 73% | 0.18 | F1 ouverte, F3 hapax 73%, F6 separateurs 580 |
 | `hasCraftType` | 86 693 | 2 601 | — | 0% | 0.03 | F1 ouverte, F6 separateurs 65 |
 | `hasCountryOfOrigin` | 76 251 | 77 | 63 | 0% | 0.00 | F1 ouverte, F6 separateurs 2 |
 | `hasItemForm` | 68 560 | 528 | 611 | 57% | 0.01 | F1 ouverte, F3 hapax 57%, F6 separateurs 26 |
@@ -132,9 +132,9 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 - `Camera & Photo`
 - `Sports & Outdoors`
 
-### `hasBrand` — 30 333 valeurs distinctes
+### `hasBrand` — 30 329 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F6 separateurs 401, F9 artefacts 4**
+**Drapeaux : F1 ouverte, F6 separateurs 401**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -153,13 +153,6 @@ Liste complète : `listes/Arts_Crafts_and_Sewing.txt`.
 - `FABRI-QUILT, INC`
 - `Provo Craft & Novelty`
 
-*F9 artefacts* — exemples :
-
-- `www.Beadingsupplys.com`
-- `www.embellishmentworld.com`
-- `www.bangkokthaisilk.com`
-- `SOCWELL LLC aka www.4clay.com`
-
 ### `hasWeightCategory` — 15 valeurs distinctes
 
 Vocabulaire fermé, donné en entier (valeur ×fréquence) :
@@ -168,7 +161,7 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 ### `hasMaterial` — 4 994 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F3 hapax 62%, F7 numeriques 526, F9 artefacts 2**
+**Drapeaux : F1 ouverte, F3 hapax 62%, F7 numeriques 526**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -197,11 +190,6 @@ Liste complète : `listes/Arts_Crafts_and_Sewing.txt`.
 - `229`
 - `203`
 - `27`
-
-*F9 artefacts* — exemples :
-
-- `💯【100% MONEY BACK`
-- `BTB Tape Sticker 🌈`
 
 ### `hasPriceRange` — 6 valeurs distinctes
 
@@ -266,7 +254,7 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 ### `hasSize` — 18 824 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F3 hapax 73%, F6 separateurs 580, F9 artefacts 2**
+**Drapeaux : F1 ouverte, F3 hapax 73%, F6 separateurs 580**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -295,11 +283,6 @@ Liste complète : `listes/Arts_Crafts_and_Sewing.txt`.
 - `'12mm, 45pcs`
 - `0.95 inches, 1 inches`
 - `size e, 3.5 mm, 6`
-
-*F9 artefacts* — exemples :
-
-- `🌺30×40cm`
-- `🌺30×30cm`
 
 ### `hasCraftType` — 2 601 valeurs distinctes
 

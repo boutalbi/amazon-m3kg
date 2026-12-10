@@ -1,31 +1,31 @@
 # Tools and Home Improvement — vocabulaire des relations
 
-40 relations, 18774576 triplets, 163632 valeurs distinctes au total. **30 relations portent au moins un drapeau.**
+40 relations, 18774546 triplets, 163628 valeurs distinctes au total. **30 relations portent au moins un drapeau.**
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 5 243 249 | 950 | 1006 | 8% | 0.00 | F1 ouverte |
-| `hasMainCategory` | 1 441 464 | 37 | 44 | 3% | 0.00 | F6 separateurs 12 |
-| `hasBrand` | 1 316 820 | 63 521 | 34939 | 0% | 0.05 | F1 ouverte, F6 separateurs 636, F9 artefacts 1 |
+| `hasCategory` | 5 243 249 | 950 | 1023 | 8% | 0.00 | F1 ouverte |
+| `hasMainCategory` | 1 441 464 | 37 | 45 | 3% | 0.00 | F6 separateurs 12 |
+| `hasBrand` | 1 316 815 | 63 520 | 34943 | 0% | 0.05 | F1 ouverte, F6 separateurs 636 |
 | `hasWeightCategory` | 1 189 076 | 15 | 41 | 0% | 0.00 | — |
-| `hasMaterial` | 1 069 490 | 10 155 | 5806 | 65% | 0.01 | F1 ouverte, F3 hapax 65%, F7 numeriques 832, F9 artefacts 23 |
+| `hasMaterial` | 1 069 490 | 10 155 | 5806 | 65% | 0.01 | F1 ouverte, F3 hapax 65%, F7 numeriques 832 |
 | `hasColor` | 833 350 | 2 772 | 1331 | 0% | 0.00 | F1 ouverte, F7 numeriques 349 |
 | `hasPackSize` | 828 620 | 5 | 16 | 0% | 0.00 | — |
-| `hasStyle` | 665 282 | 4 657 | 1584 | 0% | 0.01 | F1 ouverte, F7 numeriques 642, F9 artefacts 1 |
+| `hasStyle` | 665 282 | 4 657 | 1584 | 0% | 0.01 | F1 ouverte, F7 numeriques 642 |
 | `hasVolumeCategory` | 633 801 | 15 | 29 | 0% | 0.00 | — |
 | `hasPriceRange` | 625 497 | 6 | 10 | 0% | 0.00 | — |
-| `hasSpecialFeature` | 608 442 | 8 675 | 2205 | 6% | 0.01 | F1 ouverte, F6 separateurs 142, F9 artefacts 67 |
+| `hasSpecialFeature` | 608 442 | 8 675 | 2205 | 6% | 0.01 | F1 ouverte, F6 separateurs 142 |
 | `hasFinish` | 459 643 | 752 | 517 | 0% | 0.00 | F1 ouverte |
 | `hasIncludedComponent` | 369 013 | 1 930 | 519 | 0% | 0.01 | F1 ouverte, F7 numeriques 124 |
-| `hasPowerSource` | 348 960 | 362 | 158 | 2% | 0.00 | F1 ouverte, F6 separateurs 24 |
+| `hasPowerSource` | 348 952 | 361 | 158 | 2% | 0.00 | F1 ouverte, F6 separateurs 24 |
 | `hasMountingType` | 348 133 | 672 | 360 | 3% | 0.00 | F1 ouverte, F6 separateurs 37 |
-| `hasSize` | 330 010 | 64 581 | 21050 | 77% | 0.20 | F1 ouverte, F3 hapax 77%, F6 separateurs 1884, F9 artefacts 6 |
+| `hasSize` | 330 010 | 64 581 | 21050 | 77% | 0.20 | F1 ouverte, F3 hapax 77%, F6 separateurs 1884 |
 | `hasVoltage` | 283 106 | 427 | 262 | 0% | 0.00 | F1 ouverte, F6 separateurs 39 |
 | `hasRoomType` | 250 039 | 167 | 172 | 7% | 0.00 | F1 ouverte, F6 separateurs 21 |
-| `hasLightSourceType` | 213 537 | 531 | — | 0% | 0.00 | F1 ouverte, F6 separateurs 175, F9 artefacts 1 |
+| `hasLightSourceType` | 213 537 | 531 | — | 0% | 0.00 | F1 ouverte, F6 separateurs 175 |
 | `hasControlType` | 208 815 | 64 | 167 | 0% | 0.00 | F1 ouverte, F6 separateurs 8 |
 | `hasCountryOfOrigin` | 187 295 | 74 | 110 | 0% | 0.00 | F1 ouverte, F6 separateurs 1 |
-| `hasShadeMaterial` | 164 218 | 973 | — | 0% | 0.01 | F1 ouverte, F6 separateurs 566, F9 artefacts 1 |
+| `hasShadeMaterial` | 164 201 | 971 | — | 0% | 0.01 | F1 ouverte, F6 separateurs 564 |
 | `hasTargetAudience` | 155 556 | 12 | 14 | 0% | 0.00 | — |
 | `hasSwitchType` | 136 315 | 676 | — | 0% | 0.00 | F1 ouverte, F6 separateurs 65 |
 | `hasUsageLocation` | 114 299 | 3 | 5 | 0% | 0.00 | F6 separateurs 1 |
@@ -85,9 +85,9 @@ Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule
 
 | relations | valeurs partagées | arêtes douteuses | arêtes à gauche | arêtes à droite | exemples |
 |---|---:|---:|---:|---:|---|
-| `hasMaterial` ↔ `hasShadeMaterial` | 118 | **93 259** | 971 183 | 95 231 | `Glass` 85162/38383 · `Plastic` 161679/20499 · `Metal` 436912/17590 · `Fabric` 4338/5707 |
+| `hasMaterial` ↔ `hasShadeMaterial` | 119 | **93 261** | 971 185 | 95 237 | `Glass` 85162/38383 · `Plastic` 161679/20499 · `Metal` 436912/17590 · `Fabric` 4338/5707 |
 | `hasColor` ↔ `hasFinish` | 294 | **85 288** | 694 478 | 352 035 | `Black` 154704/15948 · `White` 156917/11887 · `Clear` 20252/9812 · `Brass` 7000/11694 |
-| `hasSpecialFeature` ↔ `hasStyle` | 933 | **41 411** | 375 819 | 453 093 | `Adjustable` 16695/5072 · `Heavy Duty` 4969/4221 · `Portable` 11179/2476 · `Durable` 15406/2405 |
+| `hasSpecialFeature` ↔ `hasStyle` | 936 | **41 455** | 376 117 | 453 304 | `Adjustable` 16695/5072 · `Heavy Duty` 4969/4221 · `Portable` 11179/2476 · `Durable` 15406/2405 |
 | `hasFinish` ↔ `hasMaterial` | 167 | **41 271** | 304 129 | 901 929 | `Metal` 8196/436912 · `Bronze` 11734/6172 · `Nickel` 8172/5615 · `Chrome` 21981/3113 |
 | `hasHandleMaterial` ↔ `hasMaterial` | 62 | **31 696** | 31 883 | 943 236 | `Zinc` 5408/12121 · `Metal` 5270/436912 · `Plastic` 4488/161679 · `Bronze` 3857/6172 |
 | `hasColor` ↔ `hasFinishType` | 152 | **25 146** | 721 270 | 75 646 | `Clear` 20252/4899 · `White` 156917/2329 · `Black` 154704/1826 · `Nickel` 3649/1168 |
@@ -99,7 +99,7 @@ Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule
 | `hasFinishType` ↔ `hasMaterial` | 108 | **14 759** | 64 197 | 846 537 | `Metal` 3350/436912 · `Bronze` 2966/6172 · `Chrome` 2476/3113 · `Nickel` 1168/5615 |
 | `hasControlType` ↔ `hasIncludedComponent` | 11 | **14 291** | 122 484 | 32 877 | `Remote Control` 18868/8640 · `Remote` 54585/5435 · `Pull Chain` 127/80 · `Push Button` 47674/44 |
 | `hasColor` ↔ `hasStyle` | 639 | **14 287** | 775 265 | 390 214 | `Brass` 7000/1331 · `Colorful` 1419/425 · `Black` 154704/403 · `Satin` 656/282 |
-| `hasColor` ↔ `hasMaterial` | 270 | **13 173** | 724 656 | 881 339 | `Nickel` 3649/5615 · `Wood` 1310/38834 · `Silver` 75308/1011 · `Stainless` 1066/973 |
+| `hasColor` ↔ `hasMaterial` | 271 | **13 175** | 724 665 | 881 341 | `Nickel` 3649/5615 · `Wood` 1310/38834 · `Silver` 75308/1011 · `Stainless` 1066/973 |
 | `hasReusability` ↔ `hasSpecialFeature` | 8 | **12 873** | 47 862 | 21 019 | `Reusable` 14390/10344 · `Rechargeable` 2468/10244 · `Resealable` 41/92 · `Single Use` 30949/6 |
 | `hasFinishType` ↔ `hasStyle` | 126 | **11 233** | 69 307 | 236 293 | `Antique` 4797/10826 · `Brass` 1067/1331 · `Rustic` 517/5056 · `Black` 1826/403 |
 | `hasCategory` ↔ `hasSpecialFeature` | 80 | **9 861** | 2 466 819 | 12 509 | `Interior` 3040/1708 · `Cabinets` 1609/2013 · `Lamps` 46907/890 · `Lighting` 280470/783 |
@@ -110,12 +110,12 @@ Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule
 | `hasColor` ↔ `hasSpecialFeature` | 321 | **6 613** | 653 287 | 187 528 | `Color` 840/1428 · `Stainless Steel` 8593/762 · `Frosted` 469/1818 · `Colorful` 1419/268 |
 | `hasFinish` ↔ `hasSpecialFeature` | 138 | **5 979** | 241 281 | 66 964 | `Frosted` 2317/1818 · `Stainless Steel` 6479/762 · `Corrosion Resistant` 574/412 · `Premium` 251/607 |
 | `hasRoomType` ↔ `hasStyle` | 43 | **5 688** | 210 105 | 11 025 | `Garden` 2959/6656 · `Baby` 1200/1188 · `Outdoor` 3221/460 · `Indoor` 407/940 |
-| `hasMaterial` ↔ `hasStyle` | 364 | **5 432** | 958 499 | 301 531 | `Marble` 2224/564 · `Diamond` 2376/427 · `LED` 648/290 · `Wood` 38834/185 |
+| `hasMaterial` ↔ `hasStyle` | 365 | **5 434** | 958 501 | 303 814 | `Marble` 2224/564 · `Diamond` 2376/427 · `LED` 648/290 · `Wood` 38834/185 |
 | `hasControlType` ↔ `hasSpecialFeature` | 27 | **4 987** | 151 993 | 7 331 | `Remote Control` 18868/3810 · `Remote` 54585/329 · `Touch Control` 166/369 · `App Control` 131/242 |
 | `hasBatteryInclusion` ↔ `hasIncludedComponent` | 1 | **4 892** | 51 496 | 4 892 | `Batteries Included` 51496/4892 |
 | `hasIncludedComponent` ↔ `hasMountingType` | 75 | **4 475** | 40 538 | 128 524 | `Deck Plate` 2078/464 · `Door` 689/435 · `Countertop` 371/2615 · `Screw` 18961/218 |
 | `hasBrand` ↔ `hasCategory` | 117 | **4 387** | 39 561 | 1 061 491 | `Stanley` 3910/823 · `Kohler` 5471/682 · `Delta` 1571/360 · `Milwaukee` 4055/248 |
-| `hasMaterial` ↔ `hasSpecialFeature` | 352 | **4 339** | 902 817 | 225 792 | `LED` 648/554 · `Electrical` 154/182 · `Lead Free` 154/4370 · `Glass` 85162/139 |
+| `hasMaterial` ↔ `hasSpecialFeature` | 355 | **4 347** | 902 826 | 226 948 | `LED` 648/554 · `Electrical` 154/182 · `Lead Free` 154/4370 · `Glass` 85162/139 |
 | `hasMountingType` ↔ `hasSpecialFeature` | 122 | **4 307** | 241 250 | 79 263 | `Decoration` 568/756 · `Door` 435/1561 · `Kitchen` 229/545 · `Pendant` 167/222 |
 | `hasCategory` ↔ `hasStyle` | 58 | **4 004** | 1 516 843 | 5 268 | `Safety` 97608/2578 · `Knobs` 13280/376 · `Hand` 18180/115 · `Lighting` 280470/69 |
 | `hasFinishType` ↔ `hasSpecialFeature` | 112 | **3 937** | 56 761 | 20 017 | `Frosted` 1129/1818 · `Stainless Steel` 876/762 · `Glass` 374/139 · `Clear` 4899/84 |
@@ -135,7 +135,7 @@ Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule
 | `hasBrand` ↔ `hasSpecialFeature` | 139 | **2 570** | 12 065 | 13 544 | `Home` 384/1289 · `Universal` 559/328 · `Premium` 206/607 · `Creative` 163/117 |
 | `hasLightSourceType` ↔ `hasStyle` | 77 | **2 393** | 189 607 | 20 296 | `A19` 419/2829 · `LED` 158131/290 · `Bulb` 193/5214 · `E26` 184/153 |
 | `hasPowerSource` ↔ `hasStyle` | 38 | **1 854** | 324 880 | 9 128 | `Manual` 16471/593 · `Rechargeable` 431/292 · `Cordless` 403/184 · `Wood` 103/185 |
-| `hasShadeMaterial` ↔ `hasSpecialFeature` | 64 | **1 785** | 110 414 | 5 577 | `Stainless Steel` 1325/762 · `Glass` 38383/139 · `Metal` 17590/78 · `Wood` 3219/65 |
+| `hasShadeMaterial` ↔ `hasSpecialFeature` | 65 | **1 788** | 110 420 | 5 580 | `Stainless Steel` 1325/762 · `Glass` 38383/139 · `Metal` 17590/78 · `Wood` 3219/65 |
 | `hasSpecialFeature` ↔ `hasUsageLocation` | 2 | **1 654** | 1 654 | 88 563 | `Indoor` 829/44783 · `Outdoor` 825/43780 |
 | `hasBrand` ↔ `hasIncludedComponent` | 86 | **1 539** | 2 608 | 45 676 | `Tool` 103/231 · `Safe` 98/94 · `Case` 84/2762 · `Hardware` 75/3367 |
 | `hasBrand` ↔ `hasMaterial` | 110 | **1 531** | 6 261 | 174 022 | `Diamond` 274/2376 · `China` 215/137 · `PS` 80/113 · `Kobalt` 580/76 |
@@ -184,9 +184,9 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 - `Camera & Photo`
 - `Toys & Games`
 
-### `hasBrand` — 63 521 valeurs distinctes
+### `hasBrand` — 63 520 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F6 separateurs 636, F9 artefacts 1**
+**Drapeaux : F1 ouverte, F6 separateurs 636**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -205,10 +205,6 @@ Liste complète : `listes/Tools_and_Home_Improvement.txt`.
 - `Midwest Gloves & Gear`
 - `Century Drill & Tool`
 
-*F9 artefacts* — exemples :
-
-- `www.loopcheckphones.com`
-
 ### `hasWeightCategory` — 15 valeurs distinctes
 
 Vocabulaire fermé, donné en entier (valeur ×fréquence) :
@@ -217,7 +213,7 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 ### `hasMaterial` — 10 155 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F3 hapax 65%, F7 numeriques 832, F9 artefacts 23**
+**Drapeaux : F1 ouverte, F3 hapax 65%, F7 numeriques 832**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -246,17 +242,6 @@ Liste complète : `listes/Tools_and_Home_Improvement.txt`.
 - `1.4034 Blade`
 - `10 Inch`
 - `18 Oz`
-
-*F9 artefacts* — exemples :
-
-- `✔️IP65 Waterproof`
-- `👍 1 Year Warranty`
-- `🦁 UL Listed Wires`
-- `👍 Adjustable Height`
-- `☀✔️Yellow Wire--ground Wire☀✔️`
-- `📢🌟🌟🔥solar Gutter Lights🛍️`
-- `✔️PU Headband`
-- `✔️Soft Cushion Foam`
 
 ### `hasColor` — 2 772 valeurs distinctes
 
@@ -287,7 +272,7 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 ### `hasStyle` — 4 657 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F7 numeriques 642, F9 artefacts 1**
+**Drapeaux : F1 ouverte, F7 numeriques 642**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -306,10 +291,6 @@ Liste complète : `listes/Tools_and_Home_Improvement.txt`.
 - `2 Pack`
 - `11-Piece`
 
-*F9 artefacts* — exemples :
-
-- `💡3-Way Dimmable`
-
 ### `hasVolumeCategory` — 15 valeurs distinctes
 
 Vocabulaire fermé, donné en entier (valeur ×fréquence) :
@@ -324,7 +305,7 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 ### `hasSpecialFeature` — 8 675 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F6 separateurs 142, F9 artefacts 67**
+**Drapeaux : F1 ouverte, F6 separateurs 142**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -342,17 +323,6 @@ Liste complète : `listes/Tools_and_Home_Improvement.txt`.
 - `Sturdy & Durable`
 - `Remote & Touch Control`
 - `✔ Instant on & Flicker-Free`
-
-*F9 artefacts* — exemples :
-
-- `✔️Plug and Use`
-- `✔️With Dimmable Switch`
-- `Stylish 😎`
-- `Decorative Lights 😊`
-- `‎⭐️Forward and Reverse Function`
-- `No UV & IR ⭐️Shock`
-- `💚Retro Decor`
-- `💦Compatible with All E26 Bulbs`
 
 ### `hasFinish` — 752 valeurs distinctes
 
@@ -385,7 +355,7 @@ Liste complète : `listes/Tools_and_Home_Improvement.txt`.
 - `1/4"`
 - `1 Gallon`
 
-### `hasPowerSource` — 362 valeurs distinctes
+### `hasPowerSource` — 361 valeurs distinctes
 
 **Drapeaux : F1 ouverte, F6 separateurs 24**
 
@@ -429,7 +399,7 @@ Liste complète : `listes/Tools_and_Home_Improvement.txt`.
 
 ### `hasSize` — 64 581 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F3 hapax 77%, F6 separateurs 1884, F9 artefacts 6**
+**Drapeaux : F1 ouverte, F3 hapax 77%, F6 separateurs 1884**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -458,15 +428,6 @@ Liste complète : `listes/Tools_and_Home_Improvement.txt`.
 - `22.3" | 4 pack`
 - `35 mm, 5-pack`
 - `60 grit, 10pk`
-
-*F9 artefacts* — exemples :
-
-- `17.7"✖️393.7`
-- `🇺🇸 made in usa`
-- `❤️55×25cm`
-- `🔥17.7”x120”(10ft)`
-- `🔥15.5"x196.8"(21ft)`
-- `5.1 ✖️ 2.1 ✖️ 1.6 inches`
 
 ### `hasVoltage` — 427 valeurs distinctes
 
@@ -512,7 +473,7 @@ Liste complète : `listes/Tools_and_Home_Improvement.txt`.
 
 ### `hasLightSourceType` — 531 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F6 separateurs 175, F9 artefacts 1**
+**Drapeaux : F1 ouverte, F6 separateurs 175**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -530,10 +491,6 @@ Liste complète : `listes/Tools_and_Home_Improvement.txt`.
 - `Incandescent, CFL, LED`
 - `Incandescent, LED`
 - `Incandescent, LED, CFL`
-
-*F9 artefacts* — exemples :
-
-- `LED/Incandescent/Halogen/CFL(⚠️Bulb NOT Included)`
 
 ### `hasControlType` — 64 valeurs distinctes
 
@@ -570,9 +527,9 @@ Liste complète : `listes/Tools_and_Home_Improvement.txt`.
 
 - `Korea, Republic Of`
 
-### `hasShadeMaterial` — 973 valeurs distinctes
+### `hasShadeMaterial` — 971 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F6 separateurs 566, F9 artefacts 1**
+**Drapeaux : F1 ouverte, F6 separateurs 564**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -590,10 +547,6 @@ Liste complète : `listes/Tools_and_Home_Improvement.txt`.
 - `Wood, Iron`
 - `Acrylonitrile Butadiene Styrene, Acrylic`
 - `Plastic, Wood`
-
-*F9 artefacts* — exemples :
-
-- `👍Cast Aluminum,Clear Glass`
 
 ### `hasTargetAudience` — 12 valeurs distinctes
 

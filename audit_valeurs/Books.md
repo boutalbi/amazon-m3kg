@@ -1,20 +1,20 @@
 # Books — vocabulaire des relations
 
-11 relations, 26148055 triplets, 1524426 valeurs distinctes au total. **9 relations portent au moins un drapeau.**
+11 relations, 26147455 triplets, 1524169 valeurs distinctes au total. **9 relations portent au moins un drapeau.**
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
 | `hasCategory` | 8 069 536 | 998 | 1248 | 21% | 0.00 | F1 ouverte |
-| `hasAuthor` | 3 586 991 | 1 312 433 | 830299 | 65% | 0.37 | F1 ouverte, F3 hapax 65%, F8 casse 21, F9 artefacts 3, F11 troncature 7 |
-| `hasMainCategory` | 3 045 378 | 23 | 64 | 9% | 0.00 | F6 separateurs 9 |
-| `hasLanguage` | 2 820 179 | 865 | 1241 | 50% | 0.00 | F1 ouverte, F3 hapax 50%, F5 longues 27, F6 separateurs 673 |
-| `hasPublisher` | 2 761 959 | 209 278 | 258173 | 66% | 0.08 | F1 ouverte, F3 hapax 66%, F6 separateurs 20144, F8 casse 1, F9 artefacts 189, F11 troncature 9 |
+| `hasAuthor` | 3 586 978 | 1 312 400 | 1125626 | 65% | 0.37 | F1 ouverte, F3 hapax 65% |
+| `hasMainCategory` | 3 045 378 | 23 | 65 | 9% | 0.00 | F6 separateurs 9 |
+| `hasLanguage` | 2 820 148 | 838 | 1241 | 49% | 0.00 | F1 ouverte, F6 separateurs 646 |
+| `hasPublisher` | 2 761 403 | 209 081 | 338059 | 66% | 0.08 | F1 ouverte, F3 hapax 66%, F6 separateurs 20137 |
 | `hasPageRange` | 2 484 189 | 5 | 7 | 0% | 0.00 | — |
 | `hasFormat` | 2 410 169 | 13 | 3 | 0% | 0.00 | — |
 | `hasReadingAge` | 338 467 | 263 | — | 0% | 0.00 | F1 ouverte, F6 separateurs 95 |
-| `hasGradeLevel` | 240 193 | 128 | — | 0% | 0.00 | F1 ouverte, F7 numeriques 87 |
+| `hasGradeLevel` | 240 193 | 128 | — | 0% | 0.00 | F1 ouverte |
 | `hasEdition` | 202 691 | 322 | 150 | 0% | 0.00 | F1 ouverte, F6 separateurs 42 |
-| `hasPublicationYear` | 188 303 | 98 | 65 | 28% | 0.00 | F1 ouverte |
+| `hasPublicationYear` | 188 303 | 98 | 68 | 28% | 0.00 | F1 ouverte |
 
 ## F10 — valeurs partagées entre relations
 
@@ -49,25 +49,15 @@ Vocabulaire ouvert. Les 10 plus fréquentes :
 
 Liste complète : `listes/Books.txt`.
 
-### `hasAuthor` — 1 312 433 valeurs distinctes
+### `hasAuthor` — 1 312 400 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F3 hapax 65%, F8 casse 21, F9 artefacts 3, F11 troncature 7**
+**Drapeaux : F1 ouverte, F3 hapax 65%**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
 > `James Patterson` ×2089 · `William Shakespeare` ×1550 · `Nora Roberts` ×1535 · `Zondervan` ×1521 · `Stephen King` ×1472 · `Agatha Christie` ×1372 · `German Edition` ×1308 · `Lonely Planet` ×1265 · `Spanish Edition` ×1152 · `Japanese Edition` ×1126
 
 Liste complète : `listes/Books.txt`.
-
-*F11 troncature* — exemples :
-
-- `By Chip Zdarsky , Adam Kubert , Joe Quinones (Cover Art, Artist) & 0 More`
-- `By Fujino Omori , Takashi Yagi , Kiyotaka Haimura , Suzuhito Yasuda & 1 More`
-- `By Marc Sumerak , Mike Hawthorne , James Jean (Cover Art) & 0 More`
-- `By Skottie Young (Author, Cover Art), Filipe Andrade , Jake Parker & 0 More`
-- `By Marc Sumerak , Carlo Barberi , Mark Brooks (Cover Art) & 0 More`
-- `By Jeff Yang , Parry Shen , Keith Chow , Jerry Ma & 1 More`
-- `By Shiden Kanzaki , Morinohon , Saki Ukai & 0 More`
 
 *F3 hapax* — exemples :
 
@@ -79,23 +69,6 @@ Liste complète : `listes/Books.txt`.
 - `Georgeann Wilcoxson`
 - `Hedibert F. Lopes`
 - `Zeb Beck`
-
-*F8 casse* — exemples :
-
-- `Hartmut Aufderstrasse / Hartmut Aufderstraße`
-- `Gabriel Ba / Gabriel Bá`
-- `Ernst Weiss / Ernst Weiß`
-- `Maria Eugenia Caseiro / María Eugenia Caseiro`
-- `Otfried Preussler / Otfried Preußler`
-- `German Edition Otfried Preussler / German Edition Otfried Preußler`
-- `Adrian / Adrián`
-- `Uwe Geissler / Uwe Geißler`
-
-*F9 artefacts* — exemples :
-
-- `Carolina Love💕`
-- `Cameron McKenzie ( Http://www.portorials.com )`
-- `☸︎ Üriel von Hollenweger`
 
 ### `hasMainCategory` — 23 valeurs distinctes
 
@@ -116,37 +89,15 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 - `Health & Personal Care`
 - `Cell Phones & Accessories`
 
-### `hasLanguage` — 865 valeurs distinctes
+### `hasLanguage` — 838 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F3 hapax 50%, F5 longues 27, F6 separateurs 673**
+**Drapeaux : F1 ouverte, F6 separateurs 646**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
 > `English` ×2741808 · `Spanish` ×36191 · `French` ×8980 · `German` ×6102 · `Japanese` ×3026 · `Mandarin` ×1993 · `Italian` ×1927 · `English, Spanish` ×1753 · `Russian` ×1175 · `Middle English` ×1000
 
 Liste complète : `listes/Books.txt`.
-
-*F3 hapax* — exemples :
-
-- `French Canadian`
-- `English, Italian, German, French, Spanish`
-- `English, Catalan, Spanish`
-- `Dutch, English, French`
-- `Swedish, Spanish`
-- `North-American Indian Languages`
-- `German, English, Russian`
-- `English, English, English, English, English, English, English`
-
-*F5 longues* — exemples :
-
-- `English, German, Italian, Portuguese, Japanese, Spanish, Chinese, English, Czech, French, German, Danish, Dutch, Finnish, Japanese, Greek, Icelandic, Polish, Po`
-- `English, German, Italian, Japanese, Polish, Spanish, English, French, German, Italian, Japanese, Polish, Spanish, Chinese, Czech, Danish, Dutch, English, Finnis`
-- `English, German, Italian, Spanish, English, French, German, Italian, Spanish, Danish, Dutch, English, Finnish, French, German, Greek, Icelandic, Korean, Norwegi`
-- `English, German, Italian, English, German, Italian, Arabic, English, German, Czech, Danish, Finnish, Greek, Hebrew, Hindi, Hungarian, Icelandic, Norwegian, Poli`
-- `English, German, Italian, Portuguese, Spanish, English, French, German, Italian, Portuguese, Spanish, Chinese, English, Greek, Japanese, Korean, Portuguese, Spa`
-- `Hindi, Tamil, English, Spanish, French, Italian, German, Japanese, Russian, Ukrainian, Chinese, Telugu, Kannada, Malayalam, Marathi, Punjabi, Gujarati, Bengali,`
-- `English, Spanish, French, Italian, German, Japanese, Russian, Hindi, Tamil, Ukrainian, Telugu, Chinese, Marathi, Malayalam, Korean, Bengali, Kannada, Punjabi, G`
-- `English, Spanish, French, Italian, German, Japanese, Russian, Ukrainian, Chinese, Hindi, Tamil, Telugu, Kannada, Malayalam, Korean, Bengali, Marathi, Gujarati, `
 
 *F6 separateurs* — exemples :
 
@@ -159,26 +110,15 @@ Liste complète : `listes/Books.txt`.
 - `English, French`
 - `English, French, Spanish`
 
-### `hasPublisher` — 209 278 valeurs distinctes
+### `hasPublisher` — 209 081 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F3 hapax 66%, F6 separateurs 20144, F8 casse 1, F9 artefacts 189, F11 troncature 9**
+**Drapeaux : F1 ouverte, F3 hapax 66%, F6 separateurs 20137**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
 > `Independently published` ×396701 · `Penguin Random House` ×116134 · `HarperCollins` ×55259 · `Macmillan` ×46263 · `Simon & Schuster` ×38794 · `Oxford University Press` ×34850 · `Hachette Book Group` ×33036 · `Springer` ×32074 · `Pearson` ×29353 · `McGraw-Hill` ×23717
 
 Liste complète : `listes/Books.txt`.
-
-*F11 troncature* — exemples :
-
-- `SEPAN CUANTOS...`
-- `Writers On...`
-- `Never Got The Memo...`
-- `Iglesia de Jesucristo de los Santos...`
-- `Po ideji Kristine i Sergeja Ćetkovića...`
-- `Dimwit's Guide to...`
-- `Infinite Ink Presents...`
-- `The History of the World's Greatest...`
 
 *F3 hapax* — exemples :
 
@@ -201,21 +141,6 @@ Liste complète : `listes/Books.txt`.
 - `Shoe Publishing / Street Talk Media`
 - `W W Norton & Co Inc`
 - `Thames & Hudson`
-
-*F8 casse* — exemples :
-
-- `Gerald Drissner / Gerald Drißner`
-
-*F9 artefacts* — exemples :
-
-- `https://www.myidentifiers.com/`
-- `US Army and www.survivalebooks.com`
-- `www.kit-tinsley.com`
-- `www.bnpublishing.com`
-- `www.fundamental-changes.com`
-- `https://www.isbn-us.com/my-isbns`
-- `www.FamilyAudioLibrary.com`
-- `www.bnpublishing.net`
 
 ### `hasPageRange` — 5 valeurs distinctes
 
@@ -252,24 +177,13 @@ Liste complète : `listes/Books.txt`.
 
 ### `hasGradeLevel` — 128 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F7 numeriques 87**
+**Drapeaux : F1 ouverte**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
 > `7 - 9` ×22920 · `4 - 6` ×20119 · `3 - 7` ×16700 · `1 - 2` ×16213 · `Preschool - 3` ×15840 · `3 - 4` ×11137 · `2 - 3` ×10485 · `Preschool - 2` ×10195 · `10 - 12` ×9201 · `8 and up` ×7092
 
 Liste complète : `listes/Books.txt`.
-
-*F7 numeriques* — exemples :
-
-- `2 - 5`
-- `5 - 9`
-- `7 - 9`
-- `4 - 8`
-- `4 - 6`
-- `1 - 2`
-- `3 - 4`
-- `4 - 7`
 
 ### `hasEdition` — 322 valeurs distinctes
 

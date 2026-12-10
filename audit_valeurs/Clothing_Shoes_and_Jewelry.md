@@ -1,14 +1,14 @@
 # Clothing Shoes and Jewelry — vocabulaire des relations
 
-32 relations, 68367648 triplets, 127573 valeurs distinctes au total. **17 relations portent au moins un drapeau.**
+32 relations, 68367604 triplets, 127571 valeurs distinctes au total. **17 relations portent au moins un drapeau.**
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 24 020 661 | 3 308 | 2079 | 34% | 0.00 | F1 ouverte |
+| `hasCategory` | 24 020 661 | 3 308 | 2153 | 34% | 0.00 | F1 ouverte |
 | `hasTargetAudience` | 8 319 992 | 12 | 101 | 0% | 0.00 | — |
-| `hasBrand` | 6 974 003 | 117 180 | 80407 | 0% | 0.02 | F1 ouverte, F6 separateurs 1381, F9 artefacts 10 |
+| `hasBrand` | 6 973 959 | 117 178 | 80416 | 0% | 0.02 | F1 ouverte, F6 separateurs 1381 |
 | `hasProductType` | 6 395 544 | 56 | 162 | 0% | 0.00 | — |
-| `hasMainCategory` | 6 278 021 | 39 | 92 | 8% | 0.00 | F6 separateurs 12 |
+| `hasMainCategory` | 6 278 021 | 39 | 93 | 8% | 0.00 | F6 separateurs 12 |
 | `hasProductSubtype` | 3 859 071 | 131 | 385 | 0% | 0.00 | F1 ouverte |
 | `hasColor` | 3 279 157 | 49 | 2818 | 0% | 0.00 | F12 effondrement /58 |
 | `hasMaterial` | 2 677 598 | 63 | 9223 | 0% | 0.00 | F1 ouverte, F12 effondrement /146 |
@@ -121,9 +121,9 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 > `Women` ×4270848 · `Men` ×1854457 · `Unisex` ×538939 · `Girls` ×471307 · `Adult` ×383037 · `Boys` ×271123 · `Kids` ×240344 · `Baby` ×193739 · `Toddler` ×63783 · `Teen` ×27638 · `Pets` ×3163 · `Seniors` ×1614
 
-### `hasBrand` — 117 180 valeurs distinctes
+### `hasBrand` — 117 178 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F6 separateurs 1381, F9 artefacts 10**
+**Drapeaux : F1 ouverte, F6 separateurs 1381**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -141,17 +141,6 @@ Liste complète : `listes/Clothing_Shoes_and_Jewelry.txt`.
 - `Rutledge & King`
 - `Weinbrenner Shoe Company, Inc. (Thorogood)`
 - `PAJ, Inc`
-
-*F9 artefacts* — exemples :
-
-- `💗 Orcbee 💗 _Jewelry & Watches`
-- `FEISI22 ❤️ BLACK FRIDAY SALE`
-- `🍒 Spring Color 🍒`
-- `💖 sandals Clearance!Hot Sale!Cheap!`
-- `💎Galaxy Gold💎`
-- `www.indianfashionmart.com`
-- `❤️ Mealeaf ❤️ _ Boy Clothing`
-- `www.Beadingsupplys.com`
 
 ### `hasProductType` — 56 valeurs distinctes
 

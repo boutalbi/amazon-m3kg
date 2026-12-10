@@ -1,24 +1,24 @@
 # Home and Kitchen — vocabulaire des relations
 
-37 relations, 44293262 triplets, 292438 valeurs distinctes au total. **24 relations portent au moins un drapeau.**
+37 relations, 44293169 triplets, 292430 valeurs distinctes au total. **24 relations portent au moins un drapeau.**
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 13 199 202 | 1 490 | 1596 | 20% | 0.00 | F1 ouverte |
-| `hasBrand` | 3 380 935 | 139 312 | 55985 | 0% | 0.04 | F1 ouverte, F9 artefacts 4 |
-| `hasMainCategory` | 3 371 815 | 38 | 67 | 3% | 0.00 | F6 separateurs 12 |
+| `hasCategory` | 13 199 202 | 1 490 | 1623 | 20% | 0.00 | F1 ouverte |
+| `hasBrand` | 3 380 880 | 139 310 | 55991 | 0% | 0.04 | F1 ouverte |
+| `hasMainCategory` | 3 371 815 | 38 | 68 | 3% | 0.00 | F6 separateurs 12 |
 | `hasWeightCategory` | 3 077 287 | 15 | 66 | 0% | 0.00 | — |
-| `hasMaterial` | 2 690 293 | 18 519 | 9209 | 64% | 0.01 | F1 ouverte, F3 hapax 64%, F9 artefacts 19 |
+| `hasMaterial` | 2 690 293 | 18 519 | 9209 | 64% | 0.01 | F1 ouverte, F3 hapax 64% |
 | `hasStyle` | 2 281 594 | 5 427 | 2934 | 1% | 0.00 | F1 ouverte, F6 separateurs 60, F7 numeriques 301 |
-| `hasColor` | 2 080 667 | 6 950 | 2104 | 0% | 0.00 | F1 ouverte, F7 numeriques 350, F9 artefacts 2 |
+| `hasColor` | 2 080 667 | 6 950 | 2104 | 0% | 0.00 | F1 ouverte, F7 numeriques 350 |
 | `hasPackSize` | 1 781 930 | 5 | 23 | 0% | 0.00 | — |
-| `hasSpecialFeature` | 1 727 153 | 8 331 | 3715 | 3% | 0.00 | F1 ouverte, F6 separateurs 91, F9 artefacts 52 |
+| `hasSpecialFeature` | 1 727 153 | 8 331 | 3715 | 3% | 0.00 | F1 ouverte, F6 separateurs 91 |
 | `hasPriceRange` | 1 278 849 | 6 | 14 | 0% | 0.00 | — |
 | `hasCareInstruction` | 1 126 628 | 387 | 242 | 3% | 0.00 | F1 ouverte, F6 separateurs 101 |
 | `hasVolumeCategory` | 1 105 948 | 15 | 39 | 0% | 0.00 | — |
 | `hasRoomType` | 920 570 | 819 | 320 | 3% | 0.00 | F1 ouverte, F6 separateurs 74 |
-| `hasSize` | 782 294 | 105 636 | 32409 | 70% | 0.14 | F1 ouverte, F3 hapax 70%, F6 separateurs 2746, F9 artefacts 14 |
-| `hasIncludedComponent` | 734 362 | 2 371 | 732 | 0% | 0.00 | F1 ouverte, F7 numeriques 132, F9 artefacts 18 |
+| `hasSize` | 782 294 | 105 636 | 32409 | 70% | 0.14 | F1 ouverte, F3 hapax 70%, F6 separateurs 2746 |
+| `hasIncludedComponent` | 734 362 | 2 371 | 732 | 0% | 0.00 | F1 ouverte, F7 numeriques 132 |
 | `hasTargetAudience` | 669 197 | 12 | 29 | 0% | 0.00 | — |
 | `hasMountingType` | 593 984 | 460 | 486 | 4% | 0.00 | F1 ouverte, F6 separateurs 31 |
 | `hasAgeRange` | 553 329 | 8 | 41 | 0% | 0.00 | — |
@@ -27,14 +27,14 @@
 | `hasFrameMaterial` | 288 381 | 307 | 608 | 7% | 0.00 | F1 ouverte, F6 separateurs 32 |
 | `hasCapacityCategory` | 271 916 | 10 | 68 | 0% | 0.00 | — |
 | `hasSeason` | 249 453 | 62 | 806 | 2% | 0.00 | F1 ouverte, F6 separateurs 13, F12 effondrement /13 |
-| `hasClosureType` | 228 178 | 257 | 225 | 0% | 0.00 | F1 ouverte, F5 longues 3, F6 separateurs 11 |
+| `hasClosureType` | 228 150 | 254 | 225 | 0% | 0.00 | F1 ouverte, F6 separateurs 8 |
 | `hasDishwasherSafety` | 164 329 | 1 | — | 0% | 0.00 | — |
 | `hasAssemblyRequirement` | 156 837 | 1 | 2 | 0% | 0.00 | — |
 | `hasFrameType` | 147 897 | 61 | — | 0% | 0.00 | F1 ouverte, F6 separateurs 19 |
 | `hasTopStyle` | 141 500 | 402 | — | 0% | 0.00 | F1 ouverte, F6 separateurs 57 |
 | `hasOrientation` | 136 706 | 31 | — | 0% | 0.00 | F6 separateurs 4 |
-| `hasPowerSource` | 126 798 | 138 | 95 | 3% | 0.00 | F1 ouverte, F6 separateurs 9, F7 numeriques 7 |
-| `hasItemForm` | 96 990 | 655 | 727 | 54% | 0.01 | F1 ouverte, F3 hapax 54%, F6 separateurs 33, F8 casse 2 |
+| `hasPowerSource` | 126 788 | 137 | 95 | 3% | 0.00 | F1 ouverte, F6 separateurs 9, F7 numeriques 7 |
+| `hasItemForm` | 96 990 | 653 | 727 | 54% | 0.01 | F1 ouverte, F3 hapax 54%, F6 separateurs 33 |
 | `hasLoadCategory` | 93 842 | 12 | 90 | 0% | 0.00 | — |
 | `hasReusability` | 52 529 | 80 | 31 | 46% | 0.00 | F1 ouverte, F6 separateurs 2 |
 | `hasBatteryRequirement` | 22 158 | 1 | 7 | 0% | 0.00 | — |
@@ -84,7 +84,7 @@ Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule
 |---|---:|---:|---:|---:|---|
 | `hasFrameMaterial` ↔ `hasMaterial` | 99 | **199 227** | 211 685 | 2 291 401 | `Wood` 90864/254288 · `Metal` 50766/484350 · `Plastic` 26021/321291 · `Glass` 18871/138482 |
 | `hasRoomType` ↔ `hasSpecialFeature` | 480 | **120 117** | 901 557 | 290 242 | `Home` 30076/18009 · `Office` 108818/9076 · `Kitchen` 79655/5616 · `Garden` 5671/4659 |
-| `hasSpecialFeature` ↔ `hasStyle` | 1 214 | **119 787** | 1 054 169 | 1 925 346 | `Party` 9653/12014 · `Wedding` 9214/62045 · `Durable` 128684/8286 · `Adjustable` 35983/7087 |
+| `hasSpecialFeature` ↔ `hasStyle` | 1 215 | **119 803** | 1 054 193 | 1 925 362 | `Party` 9653/12014 · `Wedding` 9214/62045 · `Durable` 128684/8286 · `Adjustable` 35983/7087 |
 | `hasCategory` ↔ `hasRoomType` | 54 | **97 575** | 4 187 466 | 257 562 | `Kitchen` 1172493/79655 · `Travel` 37511/7099 · `Storage` 267455/3258 · `Dining` 1172582/2239 |
 | `hasColor` ↔ `hasFinish` | 231 | **89 857** | 1 913 252 | 287 644 | `Stainless Steel` 25000/13047 · `Black` 270346/12755 · `White` 326944/9081 · `Gold` 69860/8211 |
 | `hasCareInstruction` ↔ `hasSpecialFeature` | 50 | **76 707** | 980 795 | 162 125 | `Dishwasher Safe` 64825/34067 · `Microwave Safe` 29553/54051 · `Oven Safe` 8344/8534 · `Machine Washable` 1334/2155 |
@@ -98,14 +98,14 @@ Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule
 | `hasColor` ↔ `hasMaterial` | 692 | **33 310** | 1 906 715 | 2 408 974 | `Silver` 106197/6247 · `Wood` 4063/254288 · `Stainless` 2065/1553 · `Glass` 1477/138482 |
 | `hasIncludedComponent` ↔ `hasSpecialFeature` | 560 | **30 826** | 408 113 | 327 813 | `Handle` 40447/2568 · `Manual` 2291/6767 · `Chair` 2249/3850 · `Remote Control` 2531/1354 |
 | `hasIncludedComponent` ↔ `hasStyle` | 579 | **26 493** | 374 147 | 196 532 | `Handle` 40447/832 · `Bowl` 822/1673 · `Box` 799/2487 · `Cup` 553/868 |
-| `hasMaterial` ↔ `hasSpecialFeature` | 664 | **26 145** | 2 416 355 | 841 089 | `Insulated` 10498/14863 · `BPA Free` 2546/4737 · `HEPA` 1991/2096 · `Nonstick` 804/5464 |
+| `hasMaterial` ↔ `hasSpecialFeature` | 665 | **26 148** | 2 416 358 | 841 092 | `Insulated` 10498/14863 · `BPA Free` 2546/4737 · `HEPA` 1991/2096 · `Nonstick` 804/5464 |
 | `hasFinish` ↔ `hasStyle` | 170 | **23 051** | 258 151 | 876 496 | `Antique` 3865/9763 · `Rustic` 3611/27962 · `Wood` 21931/3227 · `Silver` 4909/2605 |
 | `hasCategory` ↔ `hasIncludedComponent` | 117 | **20 776** | 5 601 640 | 26 318 | `Shelves` 7599/9875 · `Cups` 1287/3486 · `Hooks` 49240/1155 · `Desk` 2888/787 |
 | `hasMaterial` ↔ `hasStyle` | 663 | **19 772** | 2 356 437 | 1 447 408 | `Wood` 254288/3227 · `Silver` 6247/2605 · `Marble` 3235/1948 · `Memory Foam` 14548/977 |
 | `hasColor` ↔ `hasFrameMaterial` | 106 | **18 384** | 57 449 | 238 089 | `Wood` 4063/90864 · `Stainless Steel` 25000/2827 · `Glass` 1477/18871 · `Aluminum` 956/6744 |
 | `hasReusability` ↔ `hasSpecialFeature` | 10 | **18 068** | 30 523 | 19 465 | `Reusable` 29315/17008 · `Rechargeable` 565/1586 · `Resealable` 521/433 · `Zipper` 89/29 |
-| `hasBrand` ↔ `hasColor` | 734 | **17 759** | 80 202 | 1 254 965 | `Poster` 805/1271 · `Green` 646/100987 · `Vintage` 463/499 · `Crystal` 695/446 |
-| `hasBrand` ↔ `hasSpecialFeature` | 388 | **16 742** | 58 301 | 318 763 | `Home` 5163/18009 · `Kitchen` 1950/5616 · `Handmade` 606/2714 · `Premium` 556/15485 |
+| `hasBrand` ↔ `hasColor` | 736 | **17 770** | 83 212 | 1 254 976 | `Poster` 805/1271 · `Green` 646/100987 · `Vintage` 463/499 · `Crystal` 695/446 |
+| `hasBrand` ↔ `hasSpecialFeature` | 389 | **16 745** | 58 304 | 318 787 | `Home` 5163/18009 · `Kitchen` 1950/5616 · `Handmade` 606/2714 · `Premium` 556/15485 |
 | `hasIncludedComponent` ↔ `hasTopStyle` | 33 | **14 557** | 60 383 | 79 001 | `Grommet` 13483/45937 · `Rod` 544/4240 · `Rod Pocket` 100/28394 · `Cushion` 1815/71 |
 | `hasColor` ↔ `hasSpecialFeature` | 699 | **13 429** | 1 924 683 | 430 377 | `Stainless Steel` 25000/751 · `Unframed` 741/725 · `Christmas` 475/3583 · `Frosted` 402/558 |
 | `hasMountingType` ↔ `hasSpecialFeature` | 102 | **11 553** | 479 742 | 124 277 | `Foldable` 2137/23381 · `Decorative` 2036/1777 · `Decor` 1573/3416 · `Home Decor` 1300/11785 |
@@ -120,12 +120,12 @@ Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule
 | `hasFinish` ↔ `hasIncludedComponent` | 66 | **7 171** | 143 157 | 18 705 | `Glass` 1524/1864 · `Mirror` 2282/1277 · `Wood` 21931/376 · `Black` 12755/375 |
 | `hasFinish` ↔ `hasSpecialFeature` | 167 | **7 119** | 302 140 | 307 216 | `Stainless Steel` 13047/751 · `Enameled` 1497/534 · `Matted` 436/3513 · `Coffee` 371/317 |
 | `hasStyle` ↔ `hasTopStyle` | 165 | **6 619** | 1 206 575 | 97 677 | `Square` 26222/1617 · `Straight` 835/1441 · `Rod Pocket` 439/28394 · `Round` 68714/283 |
-| `hasIncludedComponent` ↔ `hasItemForm` | 45 | **6 071** | 23 475 | 10 455 | `Bag` 3281/3043 · `Liner` 6482/1615 · `Box` 799/1393 · `Bar` 81/413 |
+| `hasIncludedComponent` ↔ `hasItemForm` | 45 | **6 072** | 23 475 | 10 456 | `Bag` 3281/3043 · `Liner` 6482/1616 · `Box` 799/1393 · `Bar` 81/413 |
 | `hasFrameMaterial` ↔ `hasStyle` | 64 | **5 707** | 229 509 | 127 424 | `Wood` 90864/3227 · `Brass` 812/389 · `Polyester` 314/226 · `Leather` 564/216 |
 | `hasIncludedComponent` ↔ `hasMountingType` | 53 | **5 540** | 47 894 | 377 215 | `Tabletop` 2027/62937 · `Table` 1311/599 · `Headboard` 6316/532 · `Hook` 22960/355 |
 | `hasBrand` ↔ `hasMaterial` | 333 | **5 138** | 50 890 | 1 341 590 | `China` 415/298 · `Mahogany` 229/509 · `Cotton` 213/194246 · `Diamond` 469/205 |
 | `hasBrand` ↔ `hasCategory` | 106 | **4 851** | 26 241 | 3 888 857 | `Kitchen` 1950/1172493 · `Bar` 330/23540 · `Incense` 208/13764 · `Travel` 166/37511 |
-| `hasCategory` ↔ `hasItemForm` | 11 | **4 623** | 275 937 | 4 634 | `Liners` 49238/2118 · `Sheets` 56346/2035 · `Bar` 23540/413 · `Candles` 63428/14 |
+| `hasCategory` ↔ `hasItemForm` | 11 | **4 624** | 275 937 | 4 635 | `Liners` 49238/2119 · `Sheets` 56346/2035 · `Bar` 23540/413 · `Candles` 63428/14 |
 | `hasFrameMaterial` ↔ `hasIncludedComponent` | 43 | **4 549** | 211 128 | 8 134 | `Glass` 18871/1864 · `Wood` 90864/376 · `Plastic` 26021/264 · `Canvas` 329/226 |
 | `hasBrand` ↔ `hasFinish` | 62 | **3 973** | 11 869 | 99 438 | `Green` 646/424 · `White` 383/9081 · `Black` 378/12755 · `Rustic` 318/3611 |
 | `hasClosureType` ↔ `hasStyle` | 76 | **3 930** | 193 047 | 114 862 | `Magnetic` 1204/967 · `Foldable` 852/1121 · `Wrap` 810/455 · `Lid` 3119/418 |
@@ -149,7 +149,7 @@ Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule
 | `hasBrand` ↔ `hasFrameMaterial` | 27 | **1 532** | 2 576 | 168 682 | `Bamboo` 310/816 · `Cotton` 213/1481 · `Glass` 157/18871 · `Wood` 147/90864 |
 | `hasItemForm` ↔ `hasMaterial` | 80 | **1 518** | 19 560 | 582 695 | `Oil` 409/800 · `Gel` 234/586 · `Wax` 193/12300 · `Solid` 95/236 |
 | `hasMaterial` ↔ `hasRoomType` | 77 | **1 427** | 350 439 | 412 279 | `Foam` 13249/727 · `Memory Foam` 14548/215 · `Blend` 380/52 · `Water` 42/367 |
-| `hasItemForm` ↔ `hasSpecialFeature` | 64 | **1 358** | 10 476 | 4 661 | `Bag` 3043/541 · `Cream` 196/111 · `Spray` 1473/83 · `Foam` 76/191 |
+| `hasItemForm` ↔ `hasSpecialFeature` | 64 | **1 358** | 10 477 | 4 661 | `Bag` 3043/541 · `Cream` 196/111 · `Spray` 1473/83 · `Foam` 76/191 |
 | `hasClosureType` ↔ `hasMaterial` | 51 | **1 289** | 170 320 | 575 321 | `Elastic` 16126/415 · `Cork` 222/3671 · `Magnetic` 1204/93 · `Rope` 555/82 |
 | `hasColor` ↔ `hasFrameType` | 18 | **1 263** | 8 803 | 126 224 | `Unframed` 741/55326 · `Framed` 162/50454 · `Wrapped Canvas` 111/18972 · `Wood` 4063/55 |
 | `hasMainCategory` ↔ `hasStyle` | 7 | **1 131** | 31 410 | 1 830 | `Baby` 9434/1002 · `Video Games` 248/74 · `Handmade` 14597/27 · `Automotive` 4897/12 |
@@ -169,22 +169,15 @@ Vocabulaire ouvert. Les 10 plus fréquentes :
 
 Liste complète : `listes/Home_and_Kitchen.txt`.
 
-### `hasBrand` — 139 312 valeurs distinctes
+### `hasBrand` — 139 310 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F9 artefacts 4**
+**Drapeaux : F1 ouverte**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
 > `3dRose` ×10445 · `CafePress` ×9474 · `Hallmark` ×9381 · `Enesco` ×7455 · `Disney` ×6259 · `Department 56` ×6104 · `Kurt S. Adler` ×5384 · `Ambesonne` ×5256 · `Home` ×5163 · `mDesign` ×5154
 
 Liste complète : `listes/Home_and_Kitchen.txt`.
-
-*F9 artefacts* — exemples :
-
-- `❤️ Yu2d ❤️_ Home & Kitchen`
-- `www.Beadingsupplys.com`
-- `Alondra's Imports️`
-- `püskül www.puskul.com.tr`
 
 ### `hasMainCategory` — 38 valeurs distinctes
 
@@ -213,7 +206,7 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 ### `hasMaterial` — 18 519 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F3 hapax 64%, F9 artefacts 19**
+**Drapeaux : F1 ouverte, F3 hapax 64%**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -231,17 +224,6 @@ Liste complète : `listes/Home_and_Kitchen.txt`.
 - `8 Pcs`
 - `6 Inch`
 - `Fiber-Tech`
-
-*F9 artefacts* — exemples :
-
-- `👍High-quality Cationic Fabric`
-- `💕420 GSM Flannel and Sherpa`
-- `🌻 Buy It Now`
-- `Get the Biggest Promotion 🌻`
-- `🐇🐇🐇Easter Gift for Girls`
-- `🥇Best Rug Tape`
-- `😊😊 If You Have Any Questions`
-- `👍Durable Fabric`
 
 ### `hasStyle` — 5 427 valeurs distinctes
 
@@ -277,7 +259,7 @@ Liste complète : `listes/Home_and_Kitchen.txt`.
 
 ### `hasColor` — 6 950 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F7 numeriques 350, F9 artefacts 2**
+**Drapeaux : F1 ouverte, F7 numeriques 350**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -296,11 +278,6 @@ Liste complète : `listes/Home_and_Kitchen.txt`.
 - `2-pack`
 - `2 Pieces`
 
-*F9 artefacts* — exemples :
-
-- `M💚`
-- `E💍`
-
 ### `hasPackSize` — 5 valeurs distinctes
 
 Vocabulaire fermé, donné en entier (valeur ×fréquence) :
@@ -309,7 +286,7 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 ### `hasSpecialFeature` — 8 331 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F6 separateurs 91, F9 artefacts 52**
+**Drapeaux : F1 ouverte, F6 separateurs 91**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -327,17 +304,6 @@ Liste complète : `listes/Home_and_Kitchen.txt`.
 - `Super Soft|Super Absorbent`
 - `Curtains & Drapes`
 - `Wreaths & Garlands`
-
-*F9 artefacts* — exemples :
-
-- `❤️Weighted Hem`
-- `🌈Induction Cooktop`
-- `💡Suction Power: 6 KPA`
-- `💡Washable Hepa`
-- `🪄Lightweight & Cordless`
-- `❤️Runtime: 40mins(Standard Mode)`
-- `🎊Runtime: 50mins(Standard Mode)`
-- `🔥 24`
 
 ### `hasPriceRange` — 6 valeurs distinctes
 
@@ -395,7 +361,7 @@ Liste complète : `listes/Home_and_Kitchen.txt`.
 
 ### `hasSize` — 105 636 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F3 hapax 70%, F6 separateurs 2746, F9 artefacts 14**
+**Drapeaux : F1 ouverte, F3 hapax 70%, F6 separateurs 2746**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -425,20 +391,9 @@ Liste complète : `listes/Home_and_Kitchen.txt`.
 - `w52 x l84|pair`
 - `12x12", 50pcs`
 
-*F9 artefacts* — exemples :
-
-- `54 ✖️70`
-- `⭐️ exclusive`
-- `🥈50x70 inch(130x180cm)`
-- `🔥23.6*78.7 inches🔥`
-- `🎁11"x17" noframe`
-- `💎38"×46" 1lbs`
-- `🔥23.6 x 78.7 inch🔥`
-- `🔥51.2 x 59.1 inches`
-
 ### `hasIncludedComponent` — 2 371 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F7 numeriques 132, F9 artefacts 18**
+**Drapeaux : F1 ouverte, F7 numeriques 132**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -456,17 +411,6 @@ Liste complète : `listes/Home_and_Kitchen.txt`.
 - `1 Spoon`
 - `1 Brush`
 - `2 Tiebacks`
-
-*F9 artefacts* — exemples :
-
-- `Battery🎁2`
-- `Long Crevice🎁3`
-- `2-in-1 Brush🎁4`
-- `Mini Motorized Brush Head 🎁5`
-- `Long Crevice🎁2`
-- `2-in-1 Brush🎁3`
-- `User Manual🎁4`
-- `Power Adapter🎁5`
 
 ### `hasTargetAudience` — 12 valeurs distinctes
 
@@ -569,9 +513,9 @@ Liste complète : `listes/Home_and_Kitchen.txt`.
 - `春季, 秋季, 全季节, 冬季, 夏季`
 - `Spring, Summer, Fall, Autumn, Winter`
 
-### `hasClosureType` — 257 valeurs distinctes
+### `hasClosureType` — 254 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F5 longues 3, F6 separateurs 11**
+**Drapeaux : F1 ouverte, F6 separateurs 8**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -579,22 +523,16 @@ Vocabulaire ouvert. Les 10 plus fréquentes :
 
 Liste complète : `listes/Home_and_Kitchen.txt`.
 
-*F5 longues* — exemples :
-
-- `Pinch Pleated Design: Our Duvet Cover Set Is Patterned by Diamond Pintuck Craftsmanship and Based on the Solid Color, Provide a Luxurious and Elegant Look While`
-- `Pinch Pleated Design: Exquisite Pintuck Design Features Diamond Pinfold Craft Patterns That Are Based on Solid Colors, Aim to Achieve an Elegant and Complex Sty`
-- `Made of 100% Cotton Linen Fabric Burlap, Durable and Machine Washable, 18x18 Inch Fall Pillow Covers`
-
 *F6 separateurs* — exemples :
 
 - `Hook & Eye`
 - `Pillowcase, Fitted Sheet`
 - `Polyester & Polyester Blend`
 - `No Cover, No Zipper`
-- `Pinch Pleated Design: Exquisite Pintuck Design Features Diamond Pinfold Craft Patterns That Are Based on Solid Colors, Aim to Achieve an Elegant and Complex Sty`
 - `Fitted Sheet, Flat Sheet`
-- `Made of 100% Cotton Linen Fabric Burlap, Durable and Machine Washable, 18x18 Inch Fall Pillow Covers`
-- `Pinch Pleated Design: Our Duvet Cover Set Is Patterned by Diamond Pintuck Craftsmanship and Based on the Solid Color, Provide a Luxurious and Elegant Look While`
+- `Fitted Pillowcase, Fitted Sheet`
+- `Fitted Pillow Case, Fitted Sheet`
+- `Lens, Fitted Sheet`
 
 ### `hasDishwasherSafety` — 1 valeurs distinctes
 
@@ -665,7 +603,7 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 - `Vertical, Horizontal`
 - `Both Horizontal & Vertical`
 
-### `hasPowerSource` — 138 valeurs distinctes
+### `hasPowerSource` — 137 valeurs distinctes
 
 **Drapeaux : F1 ouverte, F6 separateurs 9, F7 numeriques 7**
 
@@ -696,13 +634,13 @@ Liste complète : `listes/Home_and_Kitchen.txt`.
 - `120v`
 - `120 Volt`
 
-### `hasItemForm` — 655 valeurs distinctes
+### `hasItemForm` — 653 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F3 hapax 54%, F6 separateurs 33, F8 casse 2**
+**Drapeaux : F1 ouverte, F3 hapax 54%, F6 separateurs 33**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
-> `Standard Packaging` ×63348 · `Sticks` ×5227 · `Sheet` ×3484 · `Bag` ×3043 · `Liners` ×2118 · `Sheets` ×2035 · `Advent Calendar` ×2006 · `Liner` ×1615 · `Spray` ×1473 · `Box` ×1393
+> `Standard Packaging` ×63348 · `Sticks` ×5227 · `Sheet` ×3484 · `Bag` ×3043 · `Liners` ×2119 · `Sheets` ×2035 · `Advent Calendar` ×2006 · `Liner` ×1616 · `Spray` ×1473 · `Box` ×1393
 
 Liste complète : `listes/Home_and_Kitchen.txt`.
 
@@ -727,11 +665,6 @@ Liste complète : `listes/Home_and_Kitchen.txt`.
 - `Bar, Wafer`
 - `Custom & Personalized Product`
 - `Comb, Stick, Syrup`
-
-*F8 casse* — exemples :
-
-- `LINER / Liner`
-- `LINERS / Liners`
 
 ### `hasLoadCategory` — 12 valeurs distinctes
 

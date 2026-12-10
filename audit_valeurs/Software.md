@@ -1,6 +1,6 @@
 # Software — vocabulaire des relations
 
-20 relations, 792280 triplets, 18092 valeurs distinctes au total. **7 relations portent au moins un drapeau.**
+20 relations, 792174 triplets, 18086 valeurs distinctes au total. **7 relations portent au moins un drapeau.**
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
@@ -10,12 +10,12 @@
 | `hasReleaseYear` | 68 935 | 20 | 43 | 5% | 0.00 | — |
 | `hasMinimumOS` | 68 674 | 32 | — | 0% | 0.00 | — |
 | `hasSize` | 67 556 | 6 624 | 9988 | 61% | 0.10 | F1 ouverte, F3 hapax 61% |
-| `hasBrand` | 60 488 | 5 836 | 8507 | 0% | 0.10 | F1 ouverte, F6 separateurs 305, F9 artefacts 4 |
-| `hasCategory` | 48 871 | 293 | 94 | 8% | 0.01 | F1 ouverte |
-| `hasDeveloper` | 42 947 | 5 001 | — | 0% | 0.12 | F1 ouverte, F6 separateurs 243, F9 artefacts 4 |
+| `hasBrand` | 60 435 | 5 833 | 8504 | 0% | 0.10 | F1 ouverte, F6 separateurs 305 |
+| `hasCategory` | 48 871 | 293 | 97 | 8% | 0.01 | F1 ouverte |
+| `hasDeveloper` | 42 894 | 4 998 | — | 0% | 0.12 | F1 ouverte, F6 separateurs 243 |
 | `hasTargetAudience` | 5 432 | 12 | 3 | 0% | 0.00 | — |
 | `hasVolumeCategory` | 4 362 | 15 | 2 | 0% | 0.00 | — |
-| `hasLanguage` | 3 710 | 45 | 31 | 56% | 0.01 | F3 hapax 56%, F6 separateurs 34 |
+| `hasLanguage` | 3 710 | 45 | 39 | 56% | 0.01 | F3 hapax 56%, F6 separateurs 34 |
 | `hasAvailabilityStatus` | 3 337 | 1 | 1 | 0% | 0.00 | — |
 | `hasAgeRange` | 1 519 | 8 | 2 | 0% | 0.01 | — |
 | `hasWeightCategory` | 645 | 13 | 1 | 8% | 0.02 | — |
@@ -42,7 +42,7 @@ Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule
 
 | relations | valeurs partagées | arêtes douteuses | arêtes à gauche | arêtes à droite | exemples |
 |---|---:|---:|---:|---:|---|
-| `hasBrand` ↔ `hasDeveloper` | 4 942 | **42 543** | 43 199 | 42 543 | `PlayHOG` 283/283 · `Developer` 264/258 · `Subsplash Inc` 240/240 · `DifferenceGames LLC` 226/225 |
+| `hasBrand` ↔ `hasDeveloper` | 4 939 | **42 490** | 43 146 | 42 490 | `PlayHOG` 283/283 · `Developer` 264/258 · `Subsplash Inc` 240/240 · `DifferenceGames LLC` 226/225 |
 | `hasBrand` ↔ `hasCategory` | 19 | **2 120** | 3 748 | 3 067 | `Corel` 485/494 · `Intuit` 358/519 · `Microsoft` 290/839 · `The Learning Company` 216/332 |
 
 ## Le vocabulaire, relation par relation
@@ -114,9 +114,9 @@ Liste complète : `listes/Software.txt`.
 - `742.9kb`
 - `83.1kb`
 
-### `hasBrand` — 5 836 valeurs distinctes
+### `hasBrand` — 5 833 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F6 separateurs 305, F9 artefacts 4**
+**Drapeaux : F1 ouverte, F6 separateurs 305**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -135,13 +135,6 @@ Liste complète : `listes/Software.txt`.
 - `Intuit, Inc`
 - `mekalabo, Inc`
 
-*F9 artefacts* — exemples :
-
-- `TEACH &amp; DRAW LIMITED`
-- `www.handy-games.com GmbH`
-- `www.janesworks.co`
-- `www.WhatAClick.com`
-
 ### `hasCategory` — 293 valeurs distinctes
 
 **Drapeaux : F1 ouverte**
@@ -152,9 +145,9 @@ Vocabulaire ouvert. Les 10 plus fréquentes :
 
 Liste complète : `listes/Software.txt`.
 
-### `hasDeveloper` — 5 001 valeurs distinctes
+### `hasDeveloper` — 4 998 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F6 separateurs 243, F9 artefacts 4**
+**Drapeaux : F1 ouverte, F6 separateurs 243**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -172,13 +165,6 @@ Liste complète : `listes/Software.txt`.
 - `mekalabo, Inc`
 - `Barron's Educational Series, Inc`
 - `AirKast, Inc`
-
-*F9 artefacts* — exemples :
-
-- `TEACH &amp; DRAW LIMITED`
-- `www.handy-games.com GmbH`
-- `www.janesworks.co`
-- `www.WhatAClick.com`
 
 ### `hasTargetAudience` — 12 valeurs distinctes
 

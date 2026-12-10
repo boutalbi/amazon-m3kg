@@ -1,11 +1,11 @@
 # Digital Music — vocabulaire des relations
 
-23 relations, 260078 triplets, 33863 valeurs distinctes au total. **8 relations portent au moins un drapeau.**
+23 relations, 258586 triplets, 32404 valeurs distinctes au total. **7 relations portent au moins un drapeau.**
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
 | `hasMainCategory` | 70 463 | 1 | 10 | 0% | 0.00 | — |
-| `hasArtist` | 50 141 | 30 021 | 58714 | 82% | 0.60 | F1 ouverte, F3 hapax 82%, F4 quasi-identifiant 0.60, F6 separateurs 5181, F11 troncature 1459 |
+| `hasArtist` | 48 649 | 28 562 | 57873 | 81% | 0.59 | F1 ouverte, F3 hapax 81%, F4 quasi-identifiant 0.59, F6 separateurs 3722 |
 | `hasPriceRange` | 40 088 | 6 | 2 | 0% | 0.00 | — |
 | `hasBrand` | 27 606 | 2 384 | 5747 | 0% | 0.09 | F1 ouverte, F6 separateurs 42 |
 | `hasRecordLabel` | 20 151 | 1 269 | 2476 | 0% | 0.06 | F1 ouverte, F6 separateurs 18 |
@@ -16,7 +16,7 @@
 | `hasTargetAudience` | 2 727 | 12 | 2 | 0% | 0.00 | — |
 | `hasCountryOfOrigin` | 2 302 | 17 | 11 | 0% | 0.01 | F6 separateurs 1 |
 | `hasWeightCategory` | 1 965 | 14 | 2 | 7% | 0.01 | — |
-| `hasEra` | 618 | 8 | 4 | 0% | 0.01 | F7 numeriques 8 |
+| `hasEra` | 618 | 8 | 4 | 0% | 0.01 | — |
 | `hasStyle` | 232 | 2 | 33 | 0% | 0.01 | — |
 | `hasIncludedComponent` | 144 | 2 | 11 | 0% | 0.01 | — |
 | `hasPackSize` | 124 | 3 | 0 | 0% | 0.02 | — |
@@ -61,9 +61,9 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 > `Digital Music` ×70463
 
-### `hasArtist` — 30 021 valeurs distinctes
+### `hasArtist` — 28 562 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F3 hapax 82%, F4 quasi-identifiant 0.60, F6 separateurs 5181, F11 troncature 1459**
+**Drapeaux : F1 ouverte, F3 hapax 81%, F4 quasi-identifiant 0.59, F6 separateurs 3722**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -71,38 +71,27 @@ Vocabulaire ouvert. Les 10 plus fréquentes :
 
 Liste complète : `listes/Digital_Music.txt`.
 
-*F11 troncature* — exemples :
-
-- `Paul McCartney Wings Paul McCartney's Wings & 0 More`
-- `Deepak Chopra , Oprah Winfrey , The Chopra Center & 0 More`
-- `Exo Cbx , Cbx , Chen , Xiumin , Baekhyun & 2 More`
-- `Bev Bos , Tom Hunter , Michael Leeman & 0 More`
-- `Koji Kondo , Akito Nakamura , Kozue Ishikawa , Minako Hamano & 1 More`
-- `Bill Martin Jr. , Michael Sampson , Lois Ehlert , John Archambault & 1 More`
-- `Robert Plant Jimmy Page Page & Plant & 0 More`
-- `Hildegard von Bingen Richard Souther Emily van Evera & 0 More`
-
 *F3 hapax* — exemples :
 
 - `Rob Wasserman`
-- `Guitar Escape , Steve Middleton , Chris Spheeris , Paul Voudouris & 1 More`
 - `Los Cardenales del Exito`
 - `Fastway`
 - `Vienna Art Orchestra`
 - `Lorrie Morgan`
 - `House Red`
 - `David Byron`
+- `Fents`
 
 *F6 separateurs* — exemples :
 
-- `Guitar Escape , Steve Middleton , Chris Spheeris , Paul Voudouris & 1 More`
-- `Anton Rubinstein , Dmitri Kabalevsky , Robert Preston, Pianist & 0 More`
 - `Praise & Worship`
 - `Sinners & Saints The Sinners`
 - `Surie Levilev , Morah Music`
 - `Rene & Sabor!`
 - `Nathan Paul , Heidi Chapman`
 - `Banda Zeta, Zeta, Zeta Banda`
+- `Danny Daniel , Universal`
+- `Croghan, Vera`
 
 ### `hasPriceRange` — 6 valeurs distinctes
 
@@ -214,22 +203,9 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 ### `hasEra` — 8 valeurs distinctes
 
-**Drapeaux : F7 numeriques 8**
-
 Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 > `1970s` ×170 · `1960s` ×158 · `1980s` ×111 · `1950s` ×90 · `1940s` ×32 · `1990s` ×30 · `1930s` ×15 · `2020s` ×12
-
-*F7 numeriques* — exemples :
-
-- `1980s`
-- `1960s`
-- `1950s`
-- `1970s`
-- `2020s`
-- `1930s`
-- `1940s`
-- `1990s`
 
 ### `hasStyle` — 2 valeurs distinctes
 

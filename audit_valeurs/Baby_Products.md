@@ -1,15 +1,15 @@
 # Baby Products — vocabulaire des relations
 
-31 relations, 2415188 triplets, 24134 valeurs distinctes au total. **17 relations portent au moins un drapeau.**
+31 relations, 2415116 triplets, 24127 valeurs distinctes au total. **17 relations portent au moins un drapeau.**
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 649 851 | 396 | 342 | 11% | 0.00 | F1 ouverte |
+| `hasCategory` | 649 851 | 396 | 354 | 11% | 0.00 | F1 ouverte |
 | `hasTargetAudience` | 238 426 | 12 | 17 | 0% | 0.00 | — |
 | `hasMainCategory` | 199 808 | 33 | 16 | 12% | 0.00 | F6 separateurs 11 |
 | `hasBrand` | 174 611 | 11 755 | 14454 | 0% | 0.07 | F1 ouverte, F6 separateurs 209 |
 | `hasWeightCategory` | 171 918 | 15 | 16 | 0% | 0.00 | — |
-| `hasMaterial` | 145 920 | 2 150 | 2148 | 61% | 0.01 | F1 ouverte, F3 hapax 61%, F9 artefacts 2 |
+| `hasMaterial` | 145 920 | 2 150 | 2148 | 61% | 0.01 | F1 ouverte, F3 hapax 61% |
 | `hasPackSize` | 95 955 | 5 | 5 | 0% | 0.00 | — |
 | `hasVolumeCategory` | 92 165 | 15 | 10 | 0% | 0.00 | — |
 | `hasColor` | 89 916 | 912 | 437 | 0% | 0.01 | F1 ouverte |
@@ -18,7 +18,7 @@
 | `hasPriceRange` | 60 253 | 6 | 3 | 0% | 0.00 | — |
 | `hasSpecialFeature` | 55 908 | 214 | 692 | 0% | 0.00 | F1 ouverte, F6 separateurs 17 |
 | `hasCareInstruction` | 47 895 | 82 | 50 | 2% | 0.00 | F1 ouverte, F6 separateurs 17 |
-| `hasSafetyFeature` | 47 068 | 299 | — | 0% | 0.01 | F1 ouverte, F5 longues 7, F6 separateurs 57 |
+| `hasSafetyFeature` | 46 996 | 292 | — | 0% | 0.01 | F1 ouverte, F6 separateurs 50 |
 | `hasSize` | 33 935 | 6 750 | 7079 | 70% | 0.20 | F1 ouverte, F3 hapax 70%, F6 separateurs 168 |
 | `hasRoomType` | 26 605 | 37 | 56 | 3% | 0.00 | F6 separateurs 6 |
 | `hasItemForm` | 20 127 | 66 | 331 | 0% | 0.00 | F1 ouverte |
@@ -145,7 +145,7 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 ### `hasMaterial` — 2 150 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F3 hapax 61%, F9 artefacts 2**
+**Drapeaux : F1 ouverte, F3 hapax 61%**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -163,11 +163,6 @@ Liste complète : `listes/Baby_Products.txt`.
 - `Fleece Backing`
 - `100% Fabric`
 - `Best Fabric`
-
-*F9 artefacts* — exemples :
-
-- `💘💘 Material: Vinyl`
-- `🏆 No.1Toddler Plates`
 
 ### `hasPackSize` — 5 valeurs distinctes
 
@@ -255,9 +250,9 @@ Liste complète : `listes/Baby_Products.txt`.
 - `Machine Wash, Line Dry`
 - `Machine Wash Cold, Lay Flat to Dry`
 
-### `hasSafetyFeature` — 299 valeurs distinctes
+### `hasSafetyFeature` — 292 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F5 longues 7, F6 separateurs 57**
+**Drapeaux : F1 ouverte, F6 separateurs 50**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -265,26 +260,16 @@ Vocabulaire ouvert. Les 10 plus fréquentes :
 
 Liste complète : `listes/Baby_Products.txt`.
 
-*F5 longues* — exemples :
-
-- `Swaddling, Burp Cloth, Nursing Cover, Change Pad Cover, Lightweight Blanket, Receiving Blanket, Car Seat Cover, Stroller Covers, Crib SheetsSwaddling, Burp Clot`
-- `Traditional Easter Basket with Customizable Name, Personalized Gift for Kids, Spouse or Friends, Basket Liner Custom Made Once an Order Is Placed, Reusable Bask`
-- `Promotes a Healthier Hip Position, Quiet Velcro, Breathable Mesh, Escape-proof, Organic Cotton`
-- `Quiet Velcro, Promotes a Healthier Hip Position, Breathable Mesh, Escape-proof, Organic Cotton`
-- `Machine Washable, Adjustable Swaddle, Reduce Startle Reflex, Easy Use, Organic Cotton`
-- `Attached Lovie, Easy-access Diagonal Zipper, Wearable Blanket, Internal Diaper Cover`
-- `Removable Wall Decals, Water-resistant, Pre-cut Decals, Translucent, Repositionable`
-
 *F6 separateurs* — exemples :
 
 - `Quilted, Water Proof, Washable`
-- `Promotes a Healthier Hip Position, Quiet Velcro, Breathable Mesh, Escape-proof, Organic Cotton`
 - `Volume Control, Musical`
 - `Wide Mouth, Lightweight, Straw`
 - `Spill Proof, Leak Pro, Insulated`
 - `Straw, Carrying Loop`
 - `Portable, Bladeless, Foldable`
 - `Spill Proof, Break Resi, Insulated`
+- `Soft Fabric, Cold Protection`
 
 ### `hasSize` — 6 750 valeurs distinctes
 

@@ -1,13 +1,13 @@
 # Industrial and Scientific — vocabulaire des relations
 
-38 relations, 3899130 triplets, 43241 valeurs distinctes au total. **23 relations portent au moins un drapeau.**
+38 relations, 3899097 triplets, 43236 valeurs distinctes au total. **23 relations portent au moins un drapeau.**
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 1 517 794 | 1 745 | 523 | 5% | 0.00 | F1 ouverte |
+| `hasCategory` | 1 517 794 | 1 745 | 541 | 5% | 0.00 | F1 ouverte |
 | `hasMainCategory` | 407 153 | 34 | 23 | 0% | 0.00 | F6 separateurs 12 |
-| `hasBrand` | 363 177 | 20 846 | 18349 | 0% | 0.06 | F1 ouverte, F6 separateurs 367, F9 artefacts 2 |
-| `hasMaterial` | 231 751 | 3 833 | 2703 | 64% | 0.02 | F1 ouverte, F3 hapax 64%, F7 numeriques 520, F9 artefacts 1 |
+| `hasBrand` | 363 164 | 20 844 | 18351 | 0% | 0.06 | F1 ouverte, F6 separateurs 366 |
+| `hasMaterial` | 231 751 | 3 833 | 2703 | 64% | 0.02 | F1 ouverte, F3 hapax 64%, F7 numeriques 520 |
 | `hasPriceRange` | 222 895 | 6 | 6 | 0% | 0.00 | — |
 | `hasWeightCategory` | 175 784 | 15 | 16 | 0% | 0.00 | — |
 | `hasVolumeCategory` | 134 267 | 15 | 12 | 0% | 0.00 | — |
@@ -18,7 +18,7 @@
 | `hasSize` | 61 516 | 12 871 | 9088 | 76% | 0.21 | F1 ouverte, F3 hapax 76%, F6 separateurs 357 |
 | `hasCountryOfOrigin` | 58 703 | 54 | 62 | 0% | 0.00 | F6 separateurs 1 |
 | `hasTargetAudience` | 47 633 | 12 | 7 | 0% | 0.00 | — |
-| `hasSpecialFeature` | 43 477 | 832 | 589 | 1% | 0.02 | F1 ouverte, F9 artefacts 1 |
+| `hasSpecialFeature` | 43 477 | 832 | 589 | 1% | 0.02 | F1 ouverte |
 | `hasMeasurementSystem` | 28 544 | 28 | — | 0% | 0.00 | F6 separateurs 10 |
 | `hasMountingType` | 27 822 | 121 | 102 | 1% | 0.00 | F1 ouverte |
 | `hasHeadStyle` | 21 371 | 142 | — | 0% | 0.01 | F1 ouverte, F6 separateurs 54 |
@@ -26,7 +26,7 @@
 | `hasThreadSize` | 18 017 | 221 | — | 0% | 0.01 | F1 ouverte |
 | `hasFastenerType` | 16 132 | 178 | — | 0% | 0.01 | F1 ouverte, F6 separateurs 34 |
 | `hasItemForm` | 15 545 | 378 | 284 | 57% | 0.02 | F1 ouverte, F3 hapax 57%, F6 separateurs 11 |
-| `hasCompatibleMaterial` | 15 353 | 62 | — | 0% | 0.00 | F1 ouverte, F5 longues 3, F6 separateurs 9 |
+| `hasCompatibleMaterial` | 15 333 | 59 | — | 0% | 0.00 | F6 separateurs 6 |
 | `hasCapacityCategory` | 15 124 | 10 | 16 | 0% | 0.00 | — |
 | `hasDriveSystem` | 14 997 | 51 | — | 0% | 0.00 | F6 separateurs 17 |
 | `hasAgeRange` | 14 714 | 8 | 6 | 0% | 0.00 | — |
@@ -127,9 +127,9 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 - `Camera & Photo`
 - `Home Audio & Theater`
 
-### `hasBrand` — 20 846 valeurs distinctes
+### `hasBrand` — 20 844 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F6 separateurs 367, F9 artefacts 2**
+**Drapeaux : F1 ouverte, F6 separateurs 366**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -148,14 +148,9 @@ Liste complète : `listes/Industrial_and_Scientific.txt`.
 - `HALLY SINKS & TABLES H`
 - `Fred V. Fowler Company, Inc`
 
-*F9 artefacts* — exemples :
-
-- `www.meter-depot.com`
-- `VibraSystems, www.vibrasystems.com`
-
 ### `hasMaterial` — 3 833 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F3 hapax 64%, F7 numeriques 520, F9 artefacts 1**
+**Drapeaux : F1 ouverte, F3 hapax 64%, F7 numeriques 520**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -184,10 +179,6 @@ Liste complète : `listes/Industrial_and_Scientific.txt`.
 - `3564`
 - `40CR`
 - `47391`
-
-*F9 artefacts* — exemples :
-
-- `🥇 Double Sided Tape`
 
 ### `hasPriceRange` — 6 valeurs distinctes
 
@@ -317,17 +308,13 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 ### `hasSpecialFeature` — 832 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F9 artefacts 1**
+**Drapeaux : F1 ouverte**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
 > `Lightweight` ×2127 · `Strong` ×2062 · `Heavy Duty` ×1780 · `Rust Resistant` ×1653 · `Durable` ×1424 · `Waterproof` ×1135 · `Portable` ×924 · `Easy to Install` ×830 · `Adjustable` ×797 · `Disposable` ×753
 
 Liste complète : `listes/Industrial_and_Scientific.txt`.
-
-*F9 artefacts* — exemples :
-
-- `✔️Vacuum`
 
 ### `hasMeasurementSystem` — 28 valeurs distinctes
 
@@ -452,32 +439,22 @@ Liste complète : `listes/Industrial_and_Scientific.txt`.
 - `Bag, Box, Envelope`
 - `Pad, Tablets, Balm, Gel`
 
-### `hasCompatibleMaterial` — 62 valeurs distinctes
+### `hasCompatibleMaterial` — 59 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F5 longues 3, F6 separateurs 9**
+**Drapeaux : F6 separateurs 6**
 
-Vocabulaire ouvert. Les 10 plus fréquentes :
+Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
-> `Wood` ×2463 · `Metal` ×2034 · `Plastic` ×1558 · `Glass` ×1348 · `Rubber` ×917 · `Ceramic` ×680 · `Paper` ×631 · `Aluminum` ×585 · `Alloy Steel` ×478 · `Vinyl` ×456
-
-Liste complète : `listes/Industrial_and_Scientific.txt`.
-
-*F5 longues* — exemples :
-
-- `Pvc Vinyl, Vinyl Film, Vinyl Foam, Vinyl Laminate, Vinyl-coated Materials, Metals, Rigid Plastics, Wood. Note: Hh-66 Is Not Compatible with Tarps Made of Polyet`
-- `Polyethylene Terephthalate Glycol, Wood, Polylactic Acid, Acrylonitrile Butadiene Styrene, High Impact PolystyrenePolyethylene Terephthalate Glycol, Wood, Polyl`
-- `Wood, Glass, Leather, Ceramic, Plastic, Metal, Rubber, Paper, Industrial, Diy and More`
+> `Wood` ×2463 · `Metal` ×2034 · `Plastic` ×1558 · `Glass` ×1348 · `Rubber` ×917 · `Ceramic` ×680 · `Paper` ×631 · `Aluminum` ×585 · `Alloy Steel` ×478 · `Vinyl` ×456 · `Stainless Steel` ×450 · `Leather` ×317 · `Stone` ×313 · `Industrial` ×295 · `Concrete` ×246 · `Acrylic` ×218 · `Fiberglass` ×201 · `Polyvinyl Chloride` ×187 · `Automotive` ×158 · `Fabric` ×133 · `Cement` ×125 · `Diy` ×125 · `Polylactic Acid` ×110 · `Resin` ×103 · `Steel` ×101 · `Foam` ×99 · `Craft` ×92 · `Packaging` ×83 · `Furniture` ×75 · `Brick` ×75 · `Porcelain` ×69 · `Brass` ×65 · `Crafting` ×60 · `Acrylonitrile Butadiene Styrene` ×59 · `Outdoors` ×58 · `Carpet` ×57 · `Decorating` ×43 · `Marble` ×36 · `Decorations` ×32 · `Copper` ×26 · `Wood, Glass, Cardboard, Ceramic, Paper, Leather, Plastic, Metal, Rubber` ×23 · `Asphalt` ×19 · `Iron` ×14 · `Clothes` ×12 · `Polycarbonate` ×12 · `Industrial,pvc` ×11 · `Pvc Plastic Pipe` ×10 · `Wood, Cardboard, Ceramic, Paper, Leather, Plastic, Metal, Rubber` ×10 · `Carbon Steel` ×8 · `Bronze, Aluminum` ×7 · `Stainless Steel, Mild Steel, Cast Iron` ×6 · `Handlebar` ×6 · `Silicone` ×6 · `Gold, Brass, Metal, Copper` ×5 · `Wood,outdoors,glass,rubber,metal,stone,plastics` ×5 · `Aluminum,stainless Steel,steel,plastics` ×5 · `Terracotta` ×5 · `Polylactic Acid, Acrylonitrile Butadiene Styrene, Thermoplastic Polyurethane` ×5 · `Diy,craft` ×3
 
 *F6 separateurs* — exemples :
 
-- `Pvc Vinyl, Vinyl Film, Vinyl Foam, Vinyl Laminate, Vinyl-coated Materials, Metals, Rigid Plastics, Wood. Note: Hh-66 Is Not Compatible with Tarps Made of Polyet`
-- `Wood, Glass, Leather, Ceramic, Plastic, Metal, Rubber, Paper, Industrial, Diy and More`
 - `Stainless Steel, Mild Steel, Cast Iron`
 - `Wood, Glass, Cardboard, Ceramic, Paper, Leather, Plastic, Metal, Rubber`
-- `Polyethylene Terephthalate Glycol, Wood, Polylactic Acid, Acrylonitrile Butadiene Styrene, High Impact PolystyrenePolyethylene Terephthalate Glycol, Wood, Polyl`
 - `Gold, Brass, Metal, Copper`
 - `Wood, Cardboard, Ceramic, Paper, Leather, Plastic, Metal, Rubber`
 - `Polylactic Acid, Acrylonitrile Butadiene Styrene, Thermoplastic Polyurethane`
+- `Bronze, Aluminum`
 
 ### `hasCapacityCategory` — 10 valeurs distinctes
 

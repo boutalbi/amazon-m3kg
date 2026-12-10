@@ -1,14 +1,14 @@
 # Patio Lawn and Garden — vocabulaire des relations
 
-41 relations, 8960141 triplets, 69834 valeurs distinctes au total. **27 relations portent au moins un drapeau.**
+41 relations, 8959945 triplets, 69820 valeurs distinctes au total. **27 relations portent au moins un drapeau.**
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 3 287 820 | 689 | 796 | 16% | 0.00 | F1 ouverte |
+| `hasCategory` | 3 287 820 | 689 | 810 | 16% | 0.00 | F1 ouverte |
 | `hasMainCategory` | 781 946 | 34 | 32 | 0% | 0.00 | F6 separateurs 12 |
-| `hasBrand` | 736 820 | 39 542 | 26136 | 0% | 0.05 | F1 ouverte, F6 separateurs 454, F9 artefacts 6 |
+| `hasBrand` | 736 743 | 39 536 | 26137 | 0% | 0.05 | F1 ouverte, F6 separateurs 454 |
 | `hasWeightCategory` | 640 922 | 15 | 30 | 0% | 0.00 | — |
-| `hasMaterial` | 480 740 | 4 661 | 3893 | 65% | 0.01 | F1 ouverte, F3 hapax 65%, F7 numeriques 234, F9 artefacts 4 |
+| `hasMaterial` | 480 740 | 4 661 | 3893 | 65% | 0.01 | F1 ouverte, F3 hapax 65%, F7 numeriques 234 |
 | `hasPriceRange` | 367 786 | 6 | 8 | 0% | 0.00 | — |
 | `hasColor` | 355 738 | 1 623 | 870 | 0% | 0.00 | F1 ouverte, F7 numeriques 137 |
 | `hasStyle` | 309 937 | 1 551 | 1081 | 1% | 0.01 | F1 ouverte, F6 separateurs 23 |
@@ -19,19 +19,19 @@
 | `hasCareInstruction` | 100 607 | 134 | 72 | 0% | 0.00 | F1 ouverte, F6 separateurs 19 |
 | `hasCountryOfOrigin` | 94 335 | 71 | 78 | 0% | 0.00 | F1 ouverte, F6 separateurs 1 |
 | `hasTargetAudience` | 75 391 | 12 | 9 | 0% | 0.00 | — |
-| `hasSize` | 65 358 | 16 829 | 9368 | 75% | 0.26 | F1 ouverte, F3 hapax 75%, F6 separateurs 249, F9 artefacts 3 |
+| `hasSize` | 65 358 | 16 829 | 9368 | 75% | 0.26 | F1 ouverte, F3 hapax 75%, F6 separateurs 249 |
 | `hasUsageLocation` | 64 636 | 4 | 2 | 0% | 0.00 | F6 separateurs 1 |
 | `hasFinish` | 62 009 | 199 | 190 | 0% | 0.00 | F1 ouverte |
 | `hasRoomType` | 59 555 | 84 | 82 | 1% | 0.00 | F1 ouverte, F6 separateurs 5 |
 | `hasPlantType` | 59 121 | 751 | — | 1% | 0.01 | F1 ouverte, F6 separateurs 8 |
 | `hasSunlightExposure` | 56 607 | 40 | — | 5% | 0.00 | F6 separateurs 6 |
-| `hasPowerSource` | 50 305 | 99 | 60 | 0% | 0.00 | F1 ouverte, F5 longues 1, F6 separateurs 3 |
+| `hasPowerSource` | 50 300 | 98 | 60 | 0% | 0.00 | F1 ouverte, F6 separateurs 3 |
 | `hasIncludedComponent` | 49 543 | 339 | 190 | 0% | 0.01 | F1 ouverte |
-| `hasMoistureNeeds` | 43 966 | 16 | — | 0% | 0.00 | F5 longues 1, F6 separateurs 3 |
+| `hasMoistureNeeds` | 43 913 | 15 | — | 0% | 0.00 | F6 separateurs 2 |
 | `hasBloomingPeriod` | 43 378 | 65 | — | 3% | 0.00 | F1 ouverte, F6 separateurs 9 |
-| `hasFrameMaterial` | 35 084 | 212 | 107 | 0% | 0.01 | F1 ouverte, F6 separateurs 112 |
+| `hasFrameMaterial` | 35 079 | 211 | 107 | 0% | 0.01 | F1 ouverte, F6 separateurs 111 |
 | `hasAssemblyRequirement` | 34 184 | 1 | 0 | 0% | 0.00 | — |
-| `hasHardinessZone` | 30 588 | 210 | — | 0% | 0.01 | F1 ouverte, F5 longues 5, F6 separateurs 71, F7 numeriques 148 |
+| `hasHardinessZone` | 30 532 | 205 | — | 0% | 0.01 | F1 ouverte, F6 separateurs 66 |
 | `hasTargetSpecies` | 29 767 | 161 | 199 | 0% | 0.01 | F1 ouverte, F6 separateurs 52 |
 | `hasSoilType` | 28 695 | 76 | — | 0% | 0.00 | F1 ouverte, F6 separateurs 18 |
 | `hasAgeRange` | 27 536 | 8 | 9 | 0% | 0.00 | — |
@@ -150,9 +150,9 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 - `Cell Phones & Accessories`
 - `Home Audio & Theater`
 
-### `hasBrand` — 39 542 valeurs distinctes
+### `hasBrand` — 39 536 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F6 separateurs 454, F9 artefacts 6**
+**Drapeaux : F1 ouverte, F6 separateurs 454**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -171,15 +171,6 @@ Liste complète : `listes/Patio_Lawn_and_Garden.txt`.
 - `GRAPHICS & MORE`
 - `D DEAN FLOORING COMPANY, LLC`
 
-*F9 artefacts* — exemples :
-
-- `www.aliefgarden.com`
-- `www.accentsforhomeandgarden.com`
-- `www.solarionizer.com`
-- `www.usflags.com`
-- `www.blastedrat.com`
-- `www.LEDpoolLights.net`
-
 ### `hasWeightCategory` — 15 valeurs distinctes
 
 Vocabulaire fermé, donné en entier (valeur ×fréquence) :
@@ -188,7 +179,7 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 ### `hasMaterial` — 4 661 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F3 hapax 65%, F7 numeriques 234, F9 artefacts 4**
+**Drapeaux : F1 ouverte, F3 hapax 65%, F7 numeriques 234**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -217,13 +208,6 @@ Liste complète : `listes/Patio_Lawn_and_Garden.txt`.
 - `1-tier`
 - `2 Tier`
 - `62`
-
-*F9 artefacts* — exemples :
-
-- `🟠 100% LIFETIME WARRANTY`
-- `🔺 LCD Display`
-- `🔺 Enlarged Compass`
-- `❄️Cool Down Your Pool`
 
 ### `hasPriceRange` — 6 valeurs distinctes
 
@@ -359,7 +343,7 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 ### `hasSize` — 16 829 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F3 hapax 75%, F6 separateurs 249, F9 artefacts 3**
+**Drapeaux : F1 ouverte, F3 hapax 75%, F6 separateurs 249**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -388,12 +372,6 @@ Liste complète : `listes/Patio_Lawn_and_Garden.txt`.
 - `red, green, blue (rgb)`
 - `2pcs oval, 48x68 inch`
 - `w55 x l108|2 panels`
-
-*F9 artefacts* — exemples :
-
-- `🏆best choice`
-- `✔️12x8 inch`
-- `🇺🇸 made in usa`
 
 ### `hasUsageLocation` — 4 valeurs distinctes
 
@@ -473,9 +451,9 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 - `Full Sun, Shade`
 - `Full Sun, Partial Sun`
 
-### `hasPowerSource` — 99 valeurs distinctes
+### `hasPowerSource` — 98 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F5 longues 1, F6 separateurs 3**
+**Drapeaux : F1 ouverte, F6 separateurs 3**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -483,14 +461,10 @@ Vocabulaire ouvert. Les 10 plus fréquentes :
 
 Liste complète : `listes/Patio_Lawn_and_Garden.txt`.
 
-*F5 longues* — exemples :
-
-- `Wake the Flag Pole Light Up by Long Pressing the Power Button in the Dark for Initial Use`
-
 *F6 separateurs* — exemples :
 
 - `Propane Gas, Butane`
-- `‎‎‎wall Outlet / Solar Panel / Car / Generator`
+- `wall Outlet / Solar Panel / Car / Generator`
 - `Ac, Dc (solar)`
 
 ### `hasIncludedComponent` — 339 valeurs distinctes
@@ -503,21 +477,16 @@ Vocabulaire ouvert. Les 10 plus fréquentes :
 
 Liste complète : `listes/Patio_Lawn_and_Garden.txt`.
 
-### `hasMoistureNeeds` — 16 valeurs distinctes
+### `hasMoistureNeeds` — 15 valeurs distinctes
 
-**Drapeaux : F5 longues 1, F6 separateurs 3**
+**Drapeaux : F6 separateurs 2**
 
 Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
-> `Moderate Watering` ×35991 · `Regular Watering` ×6424 · `Little to No Watering` ×961 · `Constant-watering` ×296 · `Moderate to Low` ×71 · `Plants Should Get at Least One Inch of Water Each Week, Allowing the Soil to Slightly Dry Out Between Watering. If the Plant Becomes Drought-stressed It Will Drop Its Flower. Put a Thick Mulch Layers Around the Base of the Plant to Conserve Soil Moisture` ×53 · `Drought Tolerant Once Established` ×44 · `Watering` ×40 · `Average` ×19 · `Twice a Week` ×14 · `Moderate to Low in Dormancy` ×13 · `Water Thoroughly When Soil Is Dry to the Touch, Then Let Drain Completely` ×10 · `Moist, Well-Drained` ×10 · `Light Watering` ×8 · `Moderate to Low While Dormant` ×6 · `No Watering` ×6
-
-*F5 longues* — exemples :
-
-- `Plants Should Get at Least One Inch of Water Each Week, Allowing the Soil to Slightly Dry Out Between Watering. If the Plant Becomes Drought-stressed It Will Dr`
+> `Moderate Watering` ×35991 · `Regular Watering` ×6424 · `Little to No Watering` ×961 · `Constant-watering` ×296 · `Moderate to Low` ×71 · `Drought Tolerant Once Established` ×44 · `Watering` ×40 · `Average` ×19 · `Twice a Week` ×14 · `Moderate to Low in Dormancy` ×13 · `Water Thoroughly When Soil Is Dry to the Touch, Then Let Drain Completely` ×10 · `Moist, Well-Drained` ×10 · `Light Watering` ×8 · `Moderate to Low While Dormant` ×6 · `No Watering` ×6
 
 *F6 separateurs* — exemples :
 
-- `Plants Should Get at Least One Inch of Water Each Week, Allowing the Soil to Slightly Dry Out Between Watering. If the Plant Becomes Drought-stressed It Will Dr`
 - `Water Thoroughly When Soil Is Dry to the Touch, Then Let Drain Completely`
 - `Moist, Well-Drained`
 
@@ -542,9 +511,9 @@ Liste complète : `listes/Patio_Lawn_and_Garden.txt`.
 - `Spring, Summer, Fall`
 - `Fall, Spring`
 
-### `hasFrameMaterial` — 212 valeurs distinctes
+### `hasFrameMaterial` — 211 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F6 separateurs 112**
+**Drapeaux : F1 ouverte, F6 separateurs 111**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -569,23 +538,15 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 > `Assembly Required` ×34184
 
-### `hasHardinessZone` — 210 valeurs distinctes
+### `hasHardinessZone` — 205 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F5 longues 5, F6 separateurs 71, F7 numeriques 148**
+**Drapeaux : F1 ouverte, F6 separateurs 66**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
 > `3` ×9086 · `4` ×2188 · `5` ×1852 · `9` ×1575 · `6` ×821 · `7` ×802 · `8` ×729 · `3, 4, 5, 6, 7, 8, 9` ×684 · `3, 4, 5, 6, 7, 8, 9, 10` ×679 · `10` ×655
 
 Liste complète : `listes/Patio_Lawn_and_Garden.txt`.
-
-*F5 longues* — exemples :
-
-- `1 (< -50 °F), 2 (-50 to -40 °F), 3 (-40 to -30 °F), 4 (-30 to -20 °F), 5 (-20 to -10 °F), 6 (-10 to 0 °F), 7 (0 to 10 °F), 8 (10 to 20 °F), 9 (20 to 30 °F), 10 `
-- `3 (-40 to -30 °F), 4 (-30 to -20 °F), 5 (-20 to -10 °F), 6 (-10 to 0 °F), 7 (0 to 10 °F), 8 (10 to 20 °F), 9 (20 to 30 °F), 10 (30 to 40 °F)3 (-40 to -30 °F), 4`
-- `3 (-40 to -30 °F), 4 (-30 to -20 °F), 5 (-20 to -10 °F), 6 (-10 to 0 °F), 7 (0 to 10 °F), 8 (10 to 20 °F), 9 (20 to 30 °F)3 (-40 to -30 °F), 4 (-30 to -20 °F), `
-- `1 (< -50 °F), 2 (-50 to -40 °F), 3 (-40 to -30 °F), 4 (-30 to -20 °F), 5 (-20 to -10 °F), 6 (-10 to 0 °F), 7 (0 to 10 °F), 8 (10 to 20 °F), 9 (20 to 30 °F), 10 `
-- `3 (-40 to -30 °F), 4 (-30 to -20 °F), 5 (-20 to -10 °F), 6 (-10 to 0 °F), 7 (0 to 10 °F), 8 (10 to 20 °F), 9 (20 to 30 °F), 10 (30 to 40 °F)`
 
 *F6 separateurs* — exemples :
 
@@ -597,17 +558,6 @@ Liste complète : `listes/Patio_Lawn_and_Garden.txt`.
 - `1, 2, 3, 4, 5, 6, 7, 8, 9, 10`
 - `4, 5, 6, 7, 8, 9`
 - `2, 3, 4, 5, 6, 7, 8, 9, 10`
-
-*F7 numeriques* — exemples :
-
-- `3`
-- `4,5,6,7,8,9,10,11`
-- `4`
-- `9`
-- `3, 4, 5, 6, 7, 8, 9, 10`
-- `2`
-- `13`
-- `3-10`
 
 ### `hasTargetSpecies` — 161 valeurs distinctes
 

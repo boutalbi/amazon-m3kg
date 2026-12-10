@@ -1,16 +1,16 @@
 # Sports and Outdoors — vocabulaire des relations
 
-48 relations, 16860140 triplets, 143750 valeurs distinctes au total. **34 relations portent au moins un drapeau.**
+48 relations, 16859889 triplets, 143665 valeurs distinctes au total. **34 relations portent au moins un drapeau.**
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 5 576 077 | 1 089 | 1002 | 18% | 0.00 | F1 ouverte |
-| `hasBrand` | 1 429 538 | 54 723 | 36404 | 0% | 0.04 | F1 ouverte, F9 artefacts 5 |
-| `hasMainCategory` | 1 336 770 | 41 | 42 | 0% | 0.00 | F6 separateurs 13 |
+| `hasCategory` | 5 576 077 | 1 089 | 1037 | 18% | 0.00 | F1 ouverte |
+| `hasBrand` | 1 429 459 | 54 720 | 36407 | 0% | 0.04 | F1 ouverte |
+| `hasMainCategory` | 1 336 770 | 41 | 43 | 0% | 0.00 | F6 separateurs 13 |
 | `hasWeightCategory` | 1 079 431 | 15 | 39 | 0% | 0.00 | — |
 | `hasTargetAudience` | 1 019 423 | 12 | 35 | 0% | 0.00 | — |
 | `hasColor` | 841 023 | 3 118 | 1337 | 0% | 0.00 | F1 ouverte, F7 numeriques 246 |
-| `hasMaterial` | 836 176 | 9 073 | 5134 | 63% | 0.01 | F1 ouverte, F3 hapax 63%, F7 numeriques 803, F9 artefacts 3 |
+| `hasMaterial` | 836 176 | 9 071 | 5134 | 63% | 0.01 | F1 ouverte, F3 hapax 63%, F7 numeriques 803 |
 | `hasPriceRange` | 484 507 | 6 | 9 | 0% | 0.00 | — |
 | `hasSize` | 479 097 | 61 994 | 25362 | 70% | 0.13 | F1 ouverte, F3 hapax 70%, F6 separateurs 2526 |
 | `hasVolumeCategory` | 475 054 | 15 | 25 | 0% | 0.00 | — |
@@ -22,33 +22,33 @@
 | `hasIncludedComponent` | 158 166 | 1 447 | 339 | 0% | 0.01 | F1 ouverte |
 | `hasShape` | 108 965 | 166 | — | 0% | 0.00 | F1 ouverte, F6 separateurs 6 |
 | `hasCareInstruction` | 108 253 | 54 | 76 | 2% | 0.00 | F6 separateurs 5 |
-| `hasClosureType` | 107 174 | 148 | 160 | 3% | 0.00 | F1 ouverte, F6 separateurs 6 |
+| `hasClosureType` | 107 167 | 147 | 160 | 3% | 0.00 | F1 ouverte, F6 separateurs 6 |
 | `hasModelYear` | 104 605 | 72 | — | 33% | 0.00 | F1 ouverte |
 | `hasCountryOfOrigin` | 79 920 | 93 | 65 | 0% | 0.00 | F1 ouverte, F6 separateurs 1 |
 | `hasLeague` | 75 013 | 136 | — | 0% | 0.00 | F1 ouverte |
 | `hasHandOrientation` | 73 640 | 3 | 16 | 0% | 0.00 | — |
 | `hasPattern` | 72 759 | 85 | — | 0% | 0.00 | F1 ouverte, F6 separateurs 1 |
 | `hasMountingType` | 68 497 | 232 | 160 | 0% | 0.00 | F1 ouverte |
-| `hasTargetSpecies` | 63 223 | 433 | 191 | 1% | 0.01 | F1 ouverte, F5 longues 17, F6 separateurs 122 |
-| `hasReusability` | 56 035 | 48 | 32 | 58% | 0.00 | F3 hapax 58%, F5 longues 2, F6 separateurs 6 |
+| `hasTargetSpecies` | 63 152 | 416 | 191 | 1% | 0.01 | F1 ouverte, F6 separateurs 106 |
+| `hasReusability` | 56 033 | 46 | 32 | 57% | 0.00 | F3 hapax 57%, F6 separateurs 4 |
 | `hasFinish` | 47 547 | 148 | 174 | 0% | 0.00 | F1 ouverte |
 | `hasTeamName` | 40 512 | 1 547 | — | 0% | 0.04 | F1 ouverte, F6 separateurs 16 |
 | `hasLoadCategory` | 39 180 | 12 | 58 | 0% | 0.00 | — |
 | `hasRoomType` | 38 639 | 71 | 66 | 0% | 0.00 | F1 ouverte, F6 separateurs 3 |
 | `hasCapacityCategory` | 38 047 | 10 | 26 | 0% | 0.00 | — |
-| `hasVehicleType` | 33 279 | 125 | — | 1% | 0.00 | F1 ouverte, F6 separateurs 27 |
+| `hasVehicleType` | 33 273 | 124 | — | 1% | 0.00 | F1 ouverte, F6 separateurs 27 |
 | `hasPowerSource` | 31 774 | 43 | 49 | 0% | 0.00 | F6 separateurs 1 |
 | `hasSkillLevel` | 26 134 | 95 | — | 0% | 0.00 | F1 ouverte, F6 separateurs 52 |
 | `hasFishingTechnique` | 23 010 | 109 | — | 0% | 0.00 | F1 ouverte, F6 separateurs 26 |
-| `hasBikeType` | 22 533 | 161 | — | 0% | 0.01 | F1 ouverte, F5 longues 2, F6 separateurs 81 |
+| `hasBikeType` | 22 523 | 159 | — | 0% | 0.01 | F1 ouverte, F6 separateurs 81 |
 | `hasWaterResistance` | 18 486 | 2 | — | 0% | 0.00 | — |
-| `hasSeason` | 17 237 | 212 | 16 | 47% | 0.01 | F1 ouverte, F2 explosion x13, F5 longues 4, F6 separateurs 104, F7 numeriques 14 |
+| `hasSeason` | 17 233 | 208 | 16 | 46% | 0.01 | F1 ouverte, F2 explosion x13, F6 separateurs 100, F7 numeriques 14 |
 | `hasStrapType` | 14 692 | 73 | — | 0% | 0.00 | F1 ouverte, F6 separateurs 15 |
 | `hasItemForm` | 13 048 | 288 | 260 | 47% | 0.02 | F1 ouverte, F6 separateurs 19 |
 | `hasBrakeStyle` | 9 039 | 45 | — | 0% | 0.00 | F6 separateurs 12 |
 | `hasBladeLengthCategory` | 8 186 | 8 | 83 | 0% | 0.00 | F12 effondrement /10 |
 | `hasAvailabilityStatus` | 6 359 | 1 | 2 | 0% | 0.00 | — |
-| `hasUsage` | 3 347 | 407 | — | 76% | 0.12 | F1 ouverte, F3 hapax 76%, F5 longues 53, F6 separateurs 191 |
+| `hasUsage` | 3 275 | 354 | — | 74% | 0.11 | F1 ouverte, F3 hapax 74%, F6 separateurs 143 |
 | `hasBatteryInclusion` | 2 443 | 1 | 3 | 0% | 0.00 | — |
 | `hasBatteryRequirement` | 2 027 | 1 | 2 | 0% | 0.00 | — |
 | `hasUvProtection` | 87 | 2 | — | 0% | 0.02 | — |
@@ -108,21 +108,21 @@ Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule
 | `hasCategory` ↔ `hasIncludedComponent` | 68 | **6 832** | 2 123 981 | 6 949 | `Airsoft` 11049/482 · `Paintball` 5765/475 · `Rope` 2139/471 · `Gloves` 9632/462 |
 | `hasColor` ↔ `hasFinish` | 67 | **6 628** | 673 363 | 21 394 | `Black` 239749/1579 · `Stainless Steel` 3706/1113 · `Matte` 595/1882 · `Aluminum` 327/902 |
 | `hasSpecialFeature` ↔ `hasStrapType` | 8 | **6 483** | 16 140 | 10 540 | `Adjustable` 15012/5507 · `Removable` 728/1716 · `Detachable` 89/1835 · `Shoulder Strap` 65/1059 |
-| `hasColor` ↔ `hasMaterial` | 202 | **6 419** | 686 144 | 590 839 | `Wood` 991/24783 · `Graphite` 602/9729 · `Silver` 31436/595 · `Carbon` 558/2343 |
+| `hasColor` ↔ `hasMaterial` | 202 | **6 419** | 686 144 | 590 842 | `Wood` 991/24783 · `Graphite` 602/9729 · `Silver` 31436/595 · `Carbon` 558/2343 |
 | `hasStrapType` ↔ `hasStyle` | 10 | **5 996** | 7 896 | 7 374 | `Adjustable` 5507/6437 · `Detachable` 1835/189 · `Single` 73/318 · `Drawstring` 67/132 |
 | `hasBrand` ↔ `hasTeamName` | 438 | **5 139** | 132 904 | 7 607 | `Dallas Cowboys` 679/560 · `Igloo` 798/329 · `Coleman` 2837/138 · `SABRE` 221/130 |
 | `hasStyle` ↔ `hasVehicleType` | 30 | **4 896** | 12 201 | 24 637 | `Car` 3964/4357 · `Truck` 355/1312 · `Bicycle` 93/7776 · `Bike` 57/181 |
 | `hasBrand` ↔ `hasColor` | 305 | **4 806** | 30 845 | 182 251 | `Dallas Cowboys` 679/429 · `Classic` 159/275 · `Royal` 142/1957 · `Silver` 131/31436 |
 | `hasReusability` ↔ `hasSpecialFeature` | 10 | **4 708** | 55 931 | 13 807 | `Reusable` 20523/3011 · `Rechargeable` 2448/828 · `Single Use` 32896/805 · `可充电` 17/24 |
 | `hasCareInstruction` ↔ `hasSpecialFeature` | 8 | **4 325** | 81 533 | 4 425 | `Dishwasher Safe` 3302/3068 · `Microwave Safe` 2383/1034 · `Water` 697/111 · `Machine Washable` 51/151 |
-| `hasMaterial` ↔ `hasSpecialFeature` | 129 | **4 323** | 269 105 | 127 597 | `Insulated` 2936/7356 · `Adjustable` 144/15012 · `Straw` 111/3232 · `Stainless` 565/91 |
+| `hasMaterial` ↔ `hasSpecialFeature` | 129 | **4 323** | 269 106 | 127 597 | `Insulated` 2936/7356 · `Adjustable` 144/15012 · `Straw` 111/3232 · `Stainless` 566/91 |
 | `hasBrand` ↔ `hasLeague` | 23 | **4 262** | 6 199 | 65 906 | `NFL` 1477/7558 · `NCAA` 964/46671 · `NBA` 505/1680 · `MLB` 442/3455 |
-| `hasFinish` ↔ `hasMaterial` | 57 | **4 040** | 31 519 | 611 597 | `Metal` 1615/189087 · `Chrome` 1852/452 · `Zinc` 376/1107 · `Silver` 199/595 |
+| `hasFinish` ↔ `hasMaterial` | 57 | **4 040** | 31 519 | 611 600 | `Metal` 1615/189087 · `Chrome` 1852/452 · `Zinc` 376/1107 · `Silver` 199/595 |
 | `hasIncludedComponent` ↔ `hasSportType` | 43 | **3 604** | 5 610 | 164 009 | `Airsoft` 482/4313 · `Paintball` 475/1706 · `Hunting` 272/27565 · `Scooter` 215/704 |
 | `hasStyle` ↔ `hasTeamName` | 246 | **3 483** | 122 631 | 24 139 | `Soccer` 205/118 · `Green Bay Packers` 73/527 · `Baseball` 729/69 · `Chicago Bears` 66/400 |
 | `hasColor` ↔ `hasIncludedComponent` | 130 | **3 446** | 681 759 | 25 368 | `Black` 239749/638 · `White` 61542/144 · `Red` 58481/126 · `Blue` 93820/103 |
 | `hasBrand` ↔ `hasSeason` | 11 | **3 207** | 4 334 | 3 715 | `NFL` 1477/1208 · `NCAA` 964/1217 · `MLB` 442/539 · `NHL` 428/273 |
-| `hasMaterial` ↔ `hasStyle` | 268 | **3 118** | 712 796 | 59 810 | `Leather` 40358/199 · `Silver` 595/196 · `Adjustable` 144/6437 · `Mesh` 1321/117 |
+| `hasMaterial` ↔ `hasStyle` | 268 | **3 118** | 712 798 | 59 810 | `Leather` 40358/199 · `Silver` 595/196 · `Adjustable` 144/6437 · `Mesh` 1321/117 |
 | `hasColor` ↔ `hasSpecialFeature` | 130 | **3 031** | 283 975 | 68 848 | `Stainless Steel` 3706/1533 · `Reflective` 143/2060 · `Stainless` 292/91 · `Light` 49/365 |
 | `hasFinish` ↔ `hasStyle` | 62 | **2 983** | 19 965 | 5 670 | `Black` 1579/1229 · `Brass` 204/256 · `Silver` 199/196 · `White` 151/548 |
 | `hasBrand` ↔ `hasSportType` | 50 | **2 758** | 7 090 | 124 613 | `NFL` 1477/512 · `Airsoft` 232/4313 · `Combat` 322/198 · `Track` 166/209 |
@@ -162,23 +162,15 @@ Vocabulaire ouvert. Les 10 plus fréquentes :
 
 Liste complète : `listes/Sports_and_Outdoors.txt`.
 
-### `hasBrand` — 54 723 valeurs distinctes
+### `hasBrand` — 54 720 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F9 artefacts 5**
+**Drapeaux : F1 ouverte**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
 > `WinCraft` ×15880 · `adidas` ×15149 · `New Era` ×11228 · `Majestic` ×10962 · `Outerstuff` ×9777 · `Nike` ×9118 · `Reebok` ×7408 · `Twins Enterprise/47 Brand` ×5711 · `SHIMANO` ×5257 · `Under Armour` ×5137
 
 Liste complète : `listes/Sports_and_Outdoors.txt`.
-
-*F9 artefacts* — exemples :
-
-- `www.1swords.com`
-- `🔥Deals of the Day`
-- `www.FanNut.com`
-- `www.mysticalblades.com`
-- `Kiorc_❤️Pillows`
 
 ### `hasMainCategory` — 41 valeurs distinctes
 
@@ -232,9 +224,9 @@ Liste complète : `listes/Sports_and_Outdoors.txt`.
 - `4"`
 - `3 Pieces`
 
-### `hasMaterial` — 9 073 valeurs distinctes
+### `hasMaterial` — 9 071 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F3 hapax 63%, F7 numeriques 803, F9 artefacts 3**
+**Drapeaux : F1 ouverte, F3 hapax 63%, F7 numeriques 803**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -263,12 +255,6 @@ Liste complète : `listes/Sports_and_Outdoors.txt`.
 - `310 G`
 - `1220`
 - `1455`
-
-*F9 artefacts* — exemples :
-
-- `🏅Amazon Recommended🏅`
-- `Foam 🚛【US SHIPPING】- 【Cheap`
-- `👍 Warm:The Thicken 400g`
 
 ### `hasPriceRange` — 6 valeurs distinctes
 
@@ -423,7 +409,7 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 - `Machine Wash, Dry Flat`
 - `Hand Wash Only, Dishwasher Safe`
 
-### `hasClosureType` — 148 valeurs distinctes
+### `hasClosureType` — 147 valeurs distinctes
 
 **Drapeaux : F1 ouverte, F6 separateurs 6**
 
@@ -506,26 +492,15 @@ Vocabulaire ouvert. Les 10 plus fréquentes :
 
 Liste complète : `listes/Sports_and_Outdoors.txt`.
 
-### `hasTargetSpecies` — 433 valeurs distinctes
+### `hasTargetSpecies` — 416 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F5 longues 17, F6 separateurs 122**
+**Drapeaux : F1 ouverte, F6 separateurs 106**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
 > `Bass` ×14057 · `Trout` ×7397 · `Dog` ×6364 · `Walleye` ×2778 · `Salmon` ×2767 · `Northern Pike` ×2208 · `Crappie` ×1822 · `Perch` ×1801 · `Cat` ×1796 · `Tuna` ×1604
 
 Liste complète : `listes/Sports_and_Outdoors.txt`.
-
-*F5 longues* — exemples :
-
-- `Bass, Redfish, Smallmouth Bass, Largemouth Bass, Muskellunge, Trout, Striped Bass, Northern Pike, WalleyeBass, Redfish, Smallmouth Bass, Largemouth Bass, Muskel`
-- `Bass, Redfish, Largemouth Bass, Muskellunge, Catfish, Trout, Ocean Sunfish, Striped Bass, Grouper, Mackerel, Common Snook, Northern Pike`
-- `Bass, Smallmouth Bass, Largemouth Bass, Muskellunge, Trout, Salmon, Striped Bass, Crappie, Common Snook, Northern Pike, Walleye`
-- `Redfish, Bass, Largemouth Bass, Panfish, Muskellunge, Trout, Ocean Sunfish, Striped Bass, Crappie, Common Snook`
-- `Bass, Smallmouth Bass, Muskellunge, Perch, Trout, Salmon, Striped Bass, Common Snook, Northern Pike`
-- `Trout, Tunas, Blue Fin, Yellow Fin, Kingfish, Cobia, Amberjacks, Jacks, Bonito, Snappers, Groupers`
-- `Largemouth Bass, Smallmouth Bass, Spotted Bass, Striper, Muskie, Pike, Tarpon, Yellow Perch, Trout`
-- `Redfish, Largemouth Bass, Muskellunge, Trout, Striped Bass, Common Snook, Northern Pike, Walleye`
 
 *F6 separateurs* — exemples :
 
@@ -535,16 +510,16 @@ Liste complète : `listes/Sports_and_Outdoors.txt`.
 - `Bass, Redfish, Catfish, Trout, Common Snook, Walleye`
 - `Bass, Muskellunge, Trout, Striped Bass, Crappie, Common Snook, Flounder, Walleye`
 - `Sauger, Perch, Pike, Crappie, Walleye`
-- `Trout, Tunas, Blue Fin, Yellow Fin, Kingfish, Cobia, Amberjacks, Jacks, Bonito, Snappers, Groupers`
 - `Trout, Salmon, Steelhead, Bass, Panfish, Carp`
+- `Bass, Redfish, Trout, Salmon, Common Snook, Northern Pike, Walleye`
 
-### `hasReusability` — 48 valeurs distinctes
+### `hasReusability` — 46 valeurs distinctes
 
-**Drapeaux : F3 hapax 58%, F5 longues 2, F6 separateurs 6**
+**Drapeaux : F3 hapax 57%, F6 separateurs 4**
 
 Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
-> `Single Use` ×32896 · `Reusable` ×20523 · `Rechargeable` ×2448 · `Disposable,reusable` ×31 · `Any` ×17 · `可充电` ×17 · `Double` ×12 · `Zipper` ×11 · `Refillable` ×9 · `Recycled` ×8 · `Attribute Not Applicable for Product` ×6 · `Yes` ×6 · `Heat` ×5 · `Washable But If the Decal Is Removed, It Can Not Be Reused` ×5 · `Reutilizable` ×3 · `Resealable` ×2 · `Rechargeable Heated Gloves for Men Women` ×2 · `Machine Washable and Hand Wash Electric Socks for Men Womens` ×2 · `Reusable,disposable` ×2 · `Durable` ×2 · `Electric Hand Warmer Gloves` ×1 · `Rechargeable Battery Heated Socks` ×1 · `Chargable` ×1 · `Indoor Outdoor Heated Gloves Camping Hand Warmers Cold Weather Gloves` ×1 · `Washable. Once Removed, It Is Not Reusable` ×1 · `Reusable & Washable` ×1 · `Disposable,heat,reusable` ×1 · `Snowmobiles and Other Outdoor Work in Winter` ×1 · `Disposable,recyclable` ×1 · `Rechargeable, Charging for 3h, Heating for 12h` ×1 · `Einmalgebrauch` ×1 · `Reusable,resealable` ×1 · `Manual` ×1 · `One Pair of Winter Gloves, 2 Rechargeable Battery, 1 Usb Charging Cable ( No Charging Plug Include )` ×1 · `Unsharped` ×1 · `Battery Powered Heated Gloves Cold Weather Gloves` ×1 · `再利用可能` ×1 · `Washable But If Removed It Is Not Reusable` ×1 · `Resuable` ×1 · `Rechargeable Hand Warmers` ×1 · `Recyclable` ×1 · `Heat,reusable` ×1 · `Seal` ×1 · `Battery Resistant` ×1 · `Heat,disposable` ×1 · `Heat Sealable` ×1 · `To Maximize the Reusability of Your Heated Socks,, Follow Proper Maintenance and Care Instructions` ×1 · `Fixed Blade Knife` ×1
+> `Single Use` ×32896 · `Reusable` ×20523 · `Rechargeable` ×2448 · `Disposable,reusable` ×31 · `Any` ×17 · `可充电` ×17 · `Double` ×12 · `Zipper` ×11 · `Refillable` ×9 · `Recycled` ×8 · `Attribute Not Applicable for Product` ×6 · `Yes` ×6 · `Heat` ×5 · `Washable But If the Decal Is Removed, It Can Not Be Reused` ×5 · `Reutilizable` ×3 · `Resealable` ×2 · `Rechargeable Heated Gloves for Men Women` ×2 · `Machine Washable and Hand Wash Electric Socks for Men Womens` ×2 · `Reusable,disposable` ×2 · `Durable` ×2 · `Electric Hand Warmer Gloves` ×1 · `Rechargeable Battery Heated Socks` ×1 · `Chargable` ×1 · `Indoor Outdoor Heated Gloves Camping Hand Warmers Cold Weather Gloves` ×1 · `Washable. Once Removed, It Is Not Reusable` ×1 · `Reusable & Washable` ×1 · `Disposable,heat,reusable` ×1 · `Snowmobiles and Other Outdoor Work in Winter` ×1 · `Disposable,recyclable` ×1 · `Rechargeable, Charging for 3h, Heating for 12h` ×1 · `Einmalgebrauch` ×1 · `Reusable,resealable` ×1 · `Manual` ×1 · `Unsharped` ×1 · `Battery Powered Heated Gloves Cold Weather Gloves` ×1 · `再利用可能` ×1 · `Washable But If Removed It Is Not Reusable` ×1 · `Resuable` ×1 · `Rechargeable Hand Warmers` ×1 · `Recyclable` ×1 · `Heat,reusable` ×1 · `Seal` ×1 · `Battery Resistant` ×1 · `Heat,disposable` ×1 · `Heat Sealable` ×1 · `Fixed Blade Knife` ×1
 
 *F3 hapax* — exemples :
 
@@ -557,19 +532,12 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 - `Disposable,heat,reusable`
 - `Snowmobiles and Other Outdoor Work in Winter`
 
-*F5 longues* — exemples :
-
-- `One Pair of Winter Gloves, 2 Rechargeable Battery, 1 Usb Charging Cable ( No Charging Plug Include )`
-- `To Maximize the Reusability of Your Heated Socks,, Follow Proper Maintenance and Care Instructions`
-
 *F6 separateurs* — exemples :
 
 - `Washable. Once Removed, It Is Not Reusable`
 - `Reusable & Washable`
 - `Washable But If the Decal Is Removed, It Can Not Be Reused`
 - `Rechargeable, Charging for 3h, Heating for 12h`
-- `One Pair of Winter Gloves, 2 Rechargeable Battery, 1 Usb Charging Cable ( No Charging Plug Include )`
-- `To Maximize the Reusability of Your Heated Socks,, Follow Proper Maintenance and Care Instructions`
 
 ### `hasFinish` — 148 valeurs distinctes
 
@@ -630,7 +598,7 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 > `CAP03-Small` ×12163 · `CAP10-Massive` ×10791 · `CAP04-Medium Small` ×4078 · `CAP05-Medium` ×2433 · `CAP09-Extra Large` ×2152 · `CAP08-Very Large` ×1656 · `CAP07-Large` ×1584 · `CAP02-Very Small` ×1080 · `CAP06-Medium Large` ×1056 · `CAP01-Tiny` ×1054
 
-### `hasVehicleType` — 125 valeurs distinctes
+### `hasVehicleType` — 124 valeurs distinctes
 
 **Drapeaux : F1 ouverte, F6 separateurs 27**
 
@@ -705,20 +673,15 @@ Liste complète : `listes/Sports_and_Outdoors.txt`.
 - `Fly, Spinning`
 - `Casting, Fly`
 
-### `hasBikeType` — 161 valeurs distinctes
+### `hasBikeType` — 159 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F5 longues 2, F6 separateurs 81**
+**Drapeaux : F1 ouverte, F6 separateurs 81**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
 > `Mountain Bike` ×5755 · `Road Bike` ×5269 · `Road Bike, Mountain Bike` ×1591 · `Electric Bike` ×1505 · `BMX Bike` ×1038 · `City Bike` ×1022 · `Cruiser Bike` ×940 · `Kids Bike` ×520 · `Balance Bike` ×327 · `Folding Bike` ×295
 
 Liste complète : `listes/Sports_and_Outdoors.txt`.
-
-*F5 longues* — exemples :
-
-- `All Mountain Cross Country Road Racing Road Touring Downhill Cyclocross Triathalon Track Tandem Road Sport Touring Race Jumping Jump-Dirt Freestyle Freeride`
-- `Mtb Bike,Bmx,Mtb,Hybrid,Mountain,Cruiser,Track Bike,Mountain Bike,Road,Dirt,Folding Bike`
 
 *F6 separateurs* — exemples :
 
@@ -737,22 +700,15 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 > `Water Resistant` ×17191 · `Not Water Resistant` ×1295
 
-### `hasSeason` — 212 valeurs distinctes
+### `hasSeason` — 208 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F2 explosion x13, F5 longues 4, F6 separateurs 104, F7 numeriques 14**
+**Drapeaux : F1 ouverte, F2 explosion x13, F6 separateurs 100, F7 numeriques 14**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
 > `All Seasons` ×4377 · `4 Season` ×3170 · `3 Season` ×2695 · `Summer` ×1221 · `NCAA` ×1217 · `NFL` ×1208 · `Winter` ×751 · `MLB` ×539 · `NHL` ×273 · `NBA` ×252
 
 Liste complète : `listes/Sports_and_Outdoors.txt`.
-
-*F5 longues* — exemples :
-
-- `Summer Spring Autumn Winter Outdoor Indoor All Seasons This Pop-up Beach Tent Is Suitable for 3~4 People, Like a Canopy, Beach Umbrella or Sun Tent, It Can Prov`
-- `Collapsible Camping Bowl with Lid-Silicone Foldable Travel Bowl -Expandable Folding Reusable Portable Bowl-Microwave and Fridge Food Storage Bowl for Travel, Ca`
-- `Spring Picnic Blanket, Autumn Picnic Blanket, Winter Picnic Blankets Waterproof Foldable, Summer Beach Blanket`
-- `Beach Blanket for Spring, Beach Blanket for Summer, Beach Blanket for Autumn, Beach Blanket for Winter`
 
 *F6 separateurs* — exemples :
 
@@ -851,9 +807,9 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 > `Discontinued` ×6359
 
-### `hasUsage` — 407 valeurs distinctes
+### `hasUsage` — 354 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F3 hapax 76%, F5 longues 53, F6 separateurs 191**
+**Drapeaux : F1 ouverte, F3 hapax 74%, F6 separateurs 143**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -869,19 +825,8 @@ Liste complète : `listes/Sports_and_Outdoors.txt`.
 - `All Mountain, Wet-or-dry-environment, Technical`
 - `Indoor or Outdoor Use`
 - `Stud Cutting`
-- `Mandalorian Water Bottles, Baby Yoda Water Bottle, Star Wars Water Bottle, Mandalorian School Supplies, Baby Yoda School Supplies, Star Wars School Supplies, Ma`
 - `Inside, Outside , Amateur, Professional`
-
-*F5 longues* — exemples :
-
-- `Workouts: Whether You're Hitting the Gym or Going for a Run, This Water Bottle Will Keep You Hydrated Throughout Your Workout. Outdoors: Perfect for Hiking, Cam`
-- `Paw Patrol Water Bottle, Paw Patrol School Supplies, Paw Patrol Travel, Paw Patrol Activity Set, Paw Patrol School Supplies, Paw Patrol Water Bottle Stickers, P`
-- `Disney Frozen Water Bottle, Frozen Water Bottle for Girls, Frozen School Supplies, Frozen Water Bottle Kids, Frozen Sports Water Bottle, Girls School Supplies, `
-- `Spiderman Water Bottle, Spiderman Water Bottle for Boys, Spiderman Water Bottle Kids, Marvel Spiderman Sports Water Bottle, Spiderman Sports Bottle, Spiderman P`
-- `Baby Yoda Water Bottle, Baby Yoda Water Bottle for Kids, Baby Yoda School Supplies, Mandalorian Water Bottles for Kids, Star Wars Water Bottle Kids, Baby Yoda S`
-- `Disney Minnie Stainless Steel Bottle, Minnie Mouse Water Bottle, Classic Disney Water Bottle, Disney Girls Water Bottle, Plastic Water Bottle, Reusable Refillab`
-- `Spidey and Friends Toys, Spidey Water Bottle, Spiderman Water Bottle, Marvel Comics Water Bottle, Plastic Water Bottle, Reusable Refillable Water Bottle, Spider`
-- `Ryans World School Supplies, Ryans World School Stuff, Ryan's World Water Bottle, Ryans World Water Bottle, Ryans World School Supplies for Kids, Ryans World Pa`
+- `Portable, Waterproof, Fireproof`
 
 *F6 separateurs* — exemples :
 
@@ -892,7 +837,7 @@ Liste complète : `listes/Sports_and_Outdoors.txt`.
 - `Inside; Amateur`
 - `All Mountain, Wet-or-dry-environment, Technical`
 - `Outside; Amateur`
-- `Mandalorian Water Bottles, Baby Yoda Water Bottle, Star Wars Water Bottle, Mandalorian School Supplies, Baby Yoda School Supplies, Star Wars School Supplies, Ma`
+- `Inside, Outside , Amateur, Professional`
 
 ### `hasBatteryInclusion` — 1 valeurs distinctes
 
