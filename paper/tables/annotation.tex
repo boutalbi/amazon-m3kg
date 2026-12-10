@@ -1,0 +1,23 @@
+% GENERE PAR paper/annotation_macros.py -- NE PAS EDITER A LA MAIN
+\begin{table}[tb]
+\centering
+\caption{Human validation, \annotParStrate{} decisions per stratum, judged independently by \annotJuges{} annotators who did not build the pipeline. \textbf{A} and \textbf{B} give each annotator's counts as correct\,/\,incorrect\,/\,unsure; \textbf{Agr.} is raw agreement and $\kappa$ Cohen's. We print both because $\kappa$ collapses when one answer dominates, which is the case here: it is nil on \emph{plural} at \annotStratePluralAccord\,\% agreement and undefined on \emph{subsumption}, where a single category was used. \textbf{Endorsed} is the share of pairs both annotators resolved on which both answered correct, with that count. The last row is reported apart and carries no coefficient: see the text.}
+\label{tab:annotation}
+\footnotesize
+\begin{tabular}{llrccrc}
+\toprule
+Stratum & Question & $n$ & A & B & Agr. & Endorsed \\
+\midrule
+canon & Two spellings denote the same thing & 60 & 46/13/1 & 55/1/4 & 80\,\% ($\kappa$ 0.32) & 82.1\,\% (56) \\
+plural & Singular and plural denote the same thing & 60 & 57/0/3 & 60/0/0 & 95\,\% ($\kappa$ 0.00) & 100\,\% (57) \\
+weak split & The field held several values, split correctly & 60 & 56/3/1 & 58/2/0 & 96.7\,\% ($\kappa$ 0.65) & 94.9\,\% (59) \\
+subsumption & The contributor is already given more precisely & 60 & 60/0/0 & 60/0/0 & 100\,\% ($\kappa$ n/a) & 100\,\% (60) \\
+roles & The role was correctly stripped from the name & 60 & 40/0/20 & 43/0/17 & 95\,\% ($\kappa$ 0.88) & 100\,\% (40) \\
+lexicons & The type is the product's, judged on its title & 60 & 48/5/7 & 53/1/6 & 91.7\,\% ($\kappa$ 0.70) & 90.6\,\% (53) \\
+measures & The quantity class is the right one & 60 & 8/1/51 & 11/1/48 & 95\,\% ($\kappa$ 0.83) & 88.9\,\% (9) \\
+tables & The normalised value is right for this product & 60 & 19/3/38 & 24/2/34 & 80\,\% ($\kappa$ 0.61) & 88.9\,\% (18) \\
+\midrule
+\emph{persons} & The person name is well formed and the product's & 60 & 3/0/57 & 55/0/5 & \multicolumn{2}{c}{\emph{reported apart}} \\
+\bottomrule
+\end{tabular}
+\end{table}

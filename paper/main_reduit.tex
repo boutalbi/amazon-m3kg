@@ -1,0 +1,222 @@
+% ============================================================================
+% VERSION REDUITE POUR ESWC 2027 -- piste ressource, 15 pages hors references.
+%
+% NE PAS CONFONDRE AVEC main.tex, QUI RESTE LA VERSION LONGUE ET INTACTE.
+% Ce fichier ne duplique rien : il appelle les memes sections et les memes
+% tableaux que main.tex, a une exception pres.
+%
+% CE QUI CHANGE, ET RIEN D'AUTRE :
+%   sections/06_usage_reduit.tex remplace sections/06_usage.tex. C'est la
+%   section 6 privee du bloc << Does the normalisation survive into a model? >>
+%   et de son Tableau 3 (tables/downstream.tex), soit 75 lignes.
+%
+% POURQUOI CE BLOC EST ABANDONNE (decision de l'auteur, 8 decembre 2026) :
+%   1. son affirmation centrale est tombee -- elle demandait que la plus basse
+%      graine normalisee depasse la plus haute verbatim, et la graine 13 du
+%      bras verbatim (0,0688) est passee au-dessus de la graine 7 du bras
+%      normalise (0,0664), deja mesuree et definitive ;
+%   2. c'est la seule experience du papier dont les nombres dependent de
+%      re-executions, et la machine en detruisait un run sur deux ;
+%   3. la section 4 etablit l'effet de la normalisation par une mesure
+%      structurelle, sans modele et sans graine, qui est le mecanisme meme.
+%   Les trois autres experiences -- cold-start item, face-a-face avec
+%   Amazon-KG, reglage inter-domaines -- sont deja calculees et ne bougent pas.
+%
+% LE PAPIER DECRIT v1.2 TELLE QU'ELLE EST DEPOSEE. Tout repack ulterieur
+% devient une v1.3 avec son delta documente, et ne remet pas ce papier en jeu.
+%
+% Les macros aval* restent definies dans tables/numbers.tex : elles ne sont
+% plus appelees ici, ce qui est sans effet, et main.tex en a toujours besoin.
+% ============================================================================
+% =============================================================================
+% Amazon-M3KG -- ECIR 2027, Resource Paper
+%
+% CONTRAINTES DE L'APPEL (verifiees sur ecir2027.co.uk) :
+%   Soumission   2 novembre 2026     Notification  7 decembre 2026
+%   Format       Springer LNCS       Limite        12 pages HORS references
+%                                                  (annexes INCLUSES dans les 12)
+%   Relecture    SIMPLE aveugle -> les auteurs sont nommes a la soumission
+%   Exigences    URL permanente + licence ouverte + documentation + tutoriel
+%                ressource accessible aux relecteurs AU MOMENT de la relecture
+%                section obligatoire sur les biais et leur attenuation
+%                ORCID recommande ; un auteur doit presenter sur place
+%   Criteres     Nouveaute / Disponibilite / Fiabilite-Utilite / Impact
+%
+% Ce fichier reprend le premier jet (format ACM, 3 pages) converti en LNCS.
+% =============================================================================
+\documentclass[runningheads]{llncs}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+% hyperref AVANT orcidlink : orcidlink le charge sans option, ce qui provoque
+% sinon un "Option clash for package hyperref".
+\usepackage[hidelinks]{hyperref}
+\usepackage{orcidlink}
+
+% --- commandes du projet -----------------------------------------------------
+\newcommand{\resourcename}{Amazon-M3KG}
+\newcommand{\zenodoDOI}{10.5281/zenodo.22898760}
+\newcommand{\zenodoURL}{https://doi.org/\zenodoDOI}
+\newcommand{\repoURL}{https://github.com/boutalbi/amazon-m3kg}
+
+% Notes de travail.
+%   \montrertodofalse   -> les notes apparaissent en rouge (travail en cours)
+%   \montrertodofalse  -> version de soumission, notes masquees
+% ATTENTION : la limite ECIR est de 12 pages HORS references. Verifier la
+% pagination avec \montrertodofalse, pas avec les notes affichees.
+\newif\ifmontrertodo
+\montrertodofalse
+\newcommand{\todo}[1]{\ifmontrertodo\textcolor{red}{\textbf{[TODO: #1]}}\fi}
+
+% Mise en forme des nombres. Volontairement neutre : si le style Springer
+% impose une convention, il suffit de redefinir ici.
+\newcommand{\num}[1]{#1}
+
+% Chiffres de tete, REGENERES par paper/generate_tables.py en meme temps que
+% le tableau. Aucun nombre decrivant la ressource ne doit etre ecrit a la main
+% dans le texte : il decrirait sinon une version qui n'est pas celle deposee.
+\input{tables/numbers}
+\input{tables/annotation_numbers}
+\input{tables/v12_numbers}
+% Macros ajoutees par les analyses de fin de construction (finalize.sh) ;
+% valeurs de repli visibles ('??') tant qu'elles n'ont pas ete mesurees.
+\providecommand{\tauxLiensMorts}{??}
+\providecommand{\tauxLiensMortsHaut}{??}
+\providecommand{\tauxLiensMortsMax}{??}
+\providecommand{\catLiensMortsMax}{??}
+\providecommand{\nbLiensTestes}{??}
+\providecommand{\dateLiensMorts}{??}
+\providecommand{\effetAudienceProduits}{??}
+\providecommand{\effetAudienceCats}{??}
+\providecommand{\effetLexiquesTriplets}{??}
+\providecommand{\effetMesuresTriplets}{??}
+\providecommand{\effetSubsomptionTriplets}{??}
+\providecommand{\paireEntitesMax}{??}
+\providecommand{\jaccardEntitesMax}{??}
+\providecommand{\nbEntitesPaireMax}{??}
+\providecommand{\relEntitesPaireMax}{??}
+\providecommand{\nbEntitesRelPaireMax}{??}
+\providecommand{\nbPairesEntitesDix}{??}
+\providecommand{\nbPairesEntites}{??}
+\providecommand{\nbCategoriesAutres}{??}
+\providecommand{\nbUtilisateursTotal}{??}
+\providecommand{\nbUtilisateursMultiCat}{??}
+\providecommand{\partUtilisateursMultiCat}{??}
+\providecommand{\paireUtilisateursMax}{??}
+\providecommand{\nbUtilisateursPaireMax}{??}
+\providecommand{\nbInteractionsTotal}{??}
+\providecommand{\nbInteractionsCinqCore}{??}
+\providecommand{\partAvisRetenusMin}{??}
+\providecommand{\catAvisRetenusMin}{??}
+\providecommand{\nbCatCinqCoreVide}{??}
+\providecommand{\catsCinqCoreVide}{??}
+\providecommand{\nbGrainesFace}{??}
+\providecommand{\nbAlgosFace}{??}
+\providecommand{\akgTriplesBooks}{??}
+\providecommand{\akgTriplesMovies}{??}
+\providecommand{\akgTppBooks}{??}
+\providecommand{\akgTppMovies}{??}
+\providecommand{\akgRelBooks}{??}
+\providecommand{\akgRelMovies}{??}
+\providecommand{\akgLinkedBooks}{??}
+\providecommand{\akgLinkedMovies}{??}
+\providecommand{\mkgTriplesBooks}{??}
+\providecommand{\mkgTriplesMovies}{??}
+\providecommand{\mkgTppBooks}{??}
+\providecommand{\mkgTppMovies}{??}
+\providecommand{\mkgRelBooks}{??}
+\providecommand{\mkgRelMovies}{??}
+\providecommand{\mkgLinkedBooks}{??}
+\providecommand{\mkgLinkedMovies}{??}
+\providecommand{\akgEntBooks}{??}
+\providecommand{\mkgEntBooks}{??}
+\providecommand{\akgEntMovies}{??}
+\providecommand{\mkgEntMovies}{??}
+\providecommand{\ratioEntBooks}{??}
+\providecommand{\ratioTriBooks}{??}
+\providecommand{\ratioEntMovies}{??}
+\providecommand{\ratioTriMovies}{??}
+
+% Extraits de code de la section 6. Style volontairement sobre : pas de
+% coloration, une police a chasse fixe plus petite, pas de cadre.
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\scriptsize, columns=fullflexible,
+        keepspaces=true, breaklines=true, showstringspaces=false,
+        xleftmargin=0.6em, aboveskip=0.6em, belowskip=0.4em}
+
+% Par defaut LaTeX refuse de placer en haut de page un flottant occupant plus
+% de 70 % de la hauteur (\topfraction). Nos figures de graphe depassent ce
+% seuil : sans ce reglage elles sont toutes repoussees en fin de document.
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.80}
+
+\begin{document}
+
+\title{\resourcename: A Normalised Product Knowledge Graph Aligned with
+       Text and Images across \nbCategories{} Categories}
+
+% Relecture SIMPLE aveugle : les auteurs sont visibles des la soumission.
+\author{Prenom Nom\orcidlink{0000-0000-0000-0000}\inst{1} \and
+        Prenom Nom\inst{1} \and
+        Prenom Nom\inst{1}}
+% Sans titre court, LNCS imprime "Title Suppressed Due to Excessive Length"
+% dans l'en-tete courant de chaque page.
+\titlerunning{\resourcename: A Normalised Product Knowledge Graph}
+\authorrunning{Nom et al.}
+\institute{Laboratoire, Universite, Ville, Pays\\
+           \email{prenom.nom@univ.fr}}
+
+\maketitle
+
+\begin{abstract}
+Cross-domain recommendation faces persistent data sparsity and cold-start
+problems. Knowledge graphs offer structured semantic signal, but the
+publicly available KG-enhanced recommendation datasets suffer from sparse
+entity linking, unnormalised relations, narrow domain coverage and the
+absence of multimodal integration. We introduce \resourcename{} --- multimodal,
+multi-domain and metadata-derived --- which builds its knowledge graph
+\emph{from Amazon product metadata itself} rather than by linking to an
+encyclopaedic knowledge base. Removing
+the linkage step removes the coverage bottleneck: the procedure applies to
+any product category, including those DBpedia does not cover. We release
+\nbCategories{} categories, \nbProduits{} products and \nbTriplets{}
+normalised triples, every product carrying its text, its image and its graph
+neighbourhood on a single identifier, together with the construction pipeline,
+the normalisation rules and an audit tool that measures the quality of the
+produced graph relation by relation. Reference settings are frozen with the
+data, including \nbPairesCdr{} cross-domain pairs with fixed held-out users, on
+which the graph alone and untrained ranks a cold user's target items well above
+chance and still below popularity. Data and code are available under open
+licences on Zenodo and GitHub.
+\keywords{Recommender systems \and Knowledge graphs \and Multimodal
+resources \and Cross-domain recommendation \and Dataset}
+\end{abstract}
+
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_construction_reduit}
+\input{sections/04_normalisation_reduit}
+\input{sections/04b_annotation}
+\input{sections/05_statistics_reduit}
+\input{sections/06_usage_reduit}
+\input{sections/07_availability_reduit}
+\input{sections/08_limitations}
+\input{sections/09_conclusion}
+
+% Pas de financement a declarer. Si un soutien doit etre mentionne, rouvrir
+% ce bloc : LNCS attend les remerciements juste avant la bibliographie.
+% \subsubsection*{Acknowledgements.} ...
+
+\bibliographystyle{splncs04}
+\bibliography{bib/references}
+
+\end{document}

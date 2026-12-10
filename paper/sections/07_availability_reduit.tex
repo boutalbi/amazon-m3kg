@@ -1,0 +1,37 @@
+% =============================================================================
+% DISPONIBILITE -- version ESWC, resserree (10/12/2026). Appelee par
+% main_reduit.tex SEULEMENT ; sections/07_availability.tex reste inchangee.
+%
+% La piste Ressources d'ESWC juge explicitement la disponibilite, donc rien
+% d'exigible n'a ete retire : URL permanente et versionnement, licence ouverte,
+% documentation, et l'aveu des trois regimes de contenu, qui est la partie
+% juridiquement la plus utile. Ce qui est parti : les repetitions de
+% << for research >>, l'enumeration detaillee du contenu du depot, le detail
+% des trois reglages d'evaluation, et quelques subordonnees.
+%
+% A FAIRE AVANT SOUMISSION : deposer, remplacer \zenodoDOI, verifier le lien de
+% relecture depuis une session privee, faire confirmer la licence par la
+% tutelle.
+% =============================================================================
+
+\section{Availability and Maintenance}
+\label{sec:availability}
+
+The resource is deposited on Zenodo under DOI
+\texttt{\zenodoDOI}\footnote{\url{\zenodoURL}}, preserved independently of us,
+each version carrying its own DOI under one concept DOI. Three kinds of content
+carry distinct terms. The \emph{normalised attributes}, the value maps and the
+audit reports are ours: CC~BY~4.0, code under MIT. Product \emph{titles and
+descriptions} are carried verbatim from Amazon Reviews
+2023~\cite{hou2024amazonreviews}, whose authors distribute them publicly
+without stating a licence; we pass them on for research use with attribution,
+and the pipeline rebuilds them from the upstream dump. The \emph{images} are
+URLs only, never pixels: they are copyrighted works of sellers, and we will
+honour any takedown request. Code is at \url{\repoURL} --- one Python script
+needing only a YAML parser, a README with the file formats and rebuild
+commands, the relation vocabulary, and every audit report. The evaluation
+settings ship as code rather than as numbers to be taken on trust, each script
+recording the SHA-256 of what it writes. We commit to rebuilding against future
+releases of Amazon Reviews and to tracking corrections as public issues; the
+pipeline being deterministic and cheap, a reported error can be fixed and the
+category republished in hours.

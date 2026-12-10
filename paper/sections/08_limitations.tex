@@ -67,6 +67,26 @@ Nor does a product name identify a product --- \num{34.9}\,\% of CDs and
 keyed on names merged thirty-five distinct \emph{A Christmas Carol} into one
 subject --- so every subject now carries its identifier.
 
+\paragraph{The edition-marker correction has a measured ceiling.} The rule that
+strips edition markers from \texttt{hasAuthor} asks the prefix to be a value of
+\texttt{hasLanguage} in the same category, in the singular and case-sensitively,
+so that it removes \texttt{German Edition} without touching a person whose name
+ends in that word. It reaches \partEditionRetirees\,\% of the artefact in Books:
+\editionRetireesTriplets{} triples carry a marker the test recognises, and
+\resteEditionTriplets{} triples over \resteEditionValeurs{} values carry one it
+does not. We document that residue instead of widening the rule, because it is
+not homogeneous. Part of it is the same artefact under a language the category
+never declares (\texttt{Chinese Edition}, \texttt{Castilian Edition}), and part
+is not a language marker at all (\texttt{Smart Edition}, \texttt{Workbook
+Edition}): a pattern loose enough to catch the first would also strip the
+second, and there the remaining string is not a name. The plural is left out on
+purpose --- the \editionPlurielValeurs{} values and \editionPlurielTriplets{}
+triples of the form \texttt{\ldots{} Editions} are publishers, \emph{Insight
+Editions} foremost --- and the rule is declared on one relation of one category,
+while the same marker sits in \texttt{hasAuthor} on \editionHorsPorteeCat{}
+(\editionHorsPorteeTriplets{} triples), untouched. The arbitration register
+carries the measurement and the decision for each of the three.
+
 \paragraph{Images are URLs.} We distribute links, not pixels, which keeps the
 resource within the terms of the source corpus but makes it depend on a third
 party. Amazon serves images under two schemas --- catalogue keys and, for

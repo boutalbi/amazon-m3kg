@@ -1,0 +1,160 @@
+% =============================================================================
+% EXPERIENCES -- protocole de reference et face-a-face Amazon-KG. L'usage
+% (chargement, formats, reproduction) est dans le README du depot GitHub.
+%
+% Resserree pour les 12 pages : extrait de code ramene a l'essentiel (la
+% jointure sur .link), protocole des experiences fige mais condense, commandes
+% de reproduction en une ligne chacune. Le format des fichiers est deja dans
+% le tableau de la section 3, il n'est pas repete.
+% =============================================================================
+
+\section{Experiments}
+\label{sec:usage}
+
+\paragraph{Where the three modalities have to earn their place: cold items.}
+\label{sec:usage:cold}
+The 5-core keeps a median \couvCoeurMediane\,\% of the items the graph
+describes, so most of what we release concerns items no interaction reaches,
+and an item no model has seen can be ranked by nothing but its content. That
+makes item cold-start the setting this resource is for, and the one where the
+three modalities can be asked a question that matters: does the graph
+\emph{add} to the text and the image, or merely restate what the product page
+already says? On \catFroid{} we take \itemsFroids{} items out of training
+entirely, keep the released splits otherwise, and rank those items for the
+\usersFroid{} users whose test rows touch one. A user is the mean of the
+content vectors of the warm items they touched, a candidate is scored by cosine
+with it, and the graph and the text are given the same treatment --- TF-IDF
+over \texttt{relation=value} tokens on one side and over title and description
+on the other, reduced identically --- so that neither is favoured by its
+encoder. Popularity is not a baseline here: a cold item has no interaction and
+popularity assigns it nothing, which is the whole difficulty, so the floor is a
+random order (Table~\ref{tab:coldstart}).
+
+\input{tables/coldstart}
+
+Each signal alone lifts Recall@20 above the \froidHasard{} of a random order ---
+\froidTexte{} for the text, \froidGraphe{} for the graph, \froidImage{} for the
+image --- and the \nbModalitesFroid{} together reach \froidComplet{},
+\froidGain{} over the best single one, \froidGainPct\,\% in relative terms, with
+$p=\froidP{}$ on a Wilcoxon signed-rank test paired on users and
+Holm-corrected, \froidGagnants{} of the users with a non-zero difference
+improving. The graph is therefore \emph{complementary} to the text rather than
+a noisier copy of it, which is the claim a tri-modal resource has to support and
+the one our warm settings could not establish.
+
+The asymmetry between the two additions is the part we would highlight. Added to
+the same text baseline, the graph is worth \froidApportGraphe{}
+($p=\froidApportGrapheP{}$) and the image \froidApportImage{}
+($p=\froidApportImageP{}$): the graph contributes several times what a
+pretrained visual encoder does on these products, which is an argument for
+building the graph at all. Two caveats keep it in proportion. The image encoder
+is a generic ImageNet network, and a stronger one would narrow the gap --- the
+protocol is unchanged by that choice, and the released URLs let anyone redo it
+with their own encoder. And this is the narrowest kind of evidence: content
+similarity, not a trained recommender, on one category.
+
+\paragraph{A whole category, and what the 5-core leaves of the graph.}
+\label{sec:usage:baselines}
+A resource owes a reference point rather than a method, so we fix the narrowest
+comparison that isolates the graph at full category scale:
+LightGCN~\cite{he2020lightgcn} against the
+same model, same interactions, same released chronological splits (5-core, per
+user, 80/10/10, against all non-interacted items), whose item embeddings merely
+\emph{start} from the graph --- a TF-IDF over each item's
+\texttt{relation=value} tokens reduced to \dimSvdPleine{} dimensions by
+truncated SVD, rescaled to the variance the default initialiser would have
+drawn, so that the direction of the starting point differs and its scale does
+not. Two categories an order of magnitude apart in how much of the graph
+survives the 5-core, run with \nbGrainesFace{} seeds, give
+\ecartPleineBasse{} Recall@20 on \catPleineBasse{} (from \refPleineBasse{}) and
+\ecartPleineHaute{} on \catPleineHaute{} (from \refPleineHaute{}),
+\ecartNdcgPleineBasse{} and \ecartNdcgPleineHaute{} NDCG@20, with
+\positifsPleineBasse{} and \positifsPleineHaute{} seeds positive. At
+\nbGrainesFace{} seeds that is noise, and we report it as noise; the per-seed
+table is in the supplementary material.
+
+Two bounds on that reading concern the resource more than the model. The first
+is the coverage the previous paragraph starts from, in its sharpest form: on
+\catPleineBasse{} the initialisation reaches \itemsInitPleine{} items while
+\itemsHorsPleine{} further items the graph describes have no interaction to be
+evaluated on at all. A warm benchmark measures the resource on a small and
+popular corner of itself, which is why the cold setting above, and the
+cross-domain one below, are where we look. Training was also capped at
+\nbEpoquesPleine{} epochs on a single \num{4}\,GB GPU, a cap one reference run
+reached while still improving; it binds both arms alike, so the comparison
+holds, but neither arm is a tuned number.
+
+\paragraph{A cross-domain setting, and what the graph alone reaches on it.}
+Spanning \nbCategories{} categories that share entities and users affords a
+setting a single-category resource cannot express, so we freeze one:
+\nbPairesCdr{} source--target pairs on the measured user overlap,
+\nbFroidsCdr{} users per target held out of training and scored against a warm
+test set of the others. A cold user has no target interaction, so a target-only
+model can offer nothing but popularity; we ask what the graph offers without any
+model at all, ranking target items by the inverse-frequency weight of the
+entities they share with that user's source items. All \nbPairesCdr{} pairs beat
+a random order by an order of magnitude and none reaches popularity, from
+\cdrRatioMin{} to \cdrRatioMax{} of its Recall@20: the graph alone carries a
+real signal and an insufficient one, popularity remaining the baseline to beat.
+One observation comes with the ranking, which inverts the entity overlap exactly
+over these \nbPairesCdr{} pairs (Spearman $\rho=\cdrRho{}$, $p=\cdrRhoP{}$ by
+exact permutation --- the smallest value five pairs can produce, so it
+establishes nothing on its own). \cdrPaireRecouvrementMax{} shares the most
+entities of any pair, \cdrJaccardRecouvrementMax\,\%, and reaches the least,
+\cdrRatioRecouvrementMax{}, while \cdrPaireMax{} shares the fewest and reaches
+the most. The reading we propose, and do not test here, is that what a bridge is
+worth is not how many entities carry it but how few items each of them names,
+which is the cardinality effect the hub measurement shows elsewhere. Pairs,
+held-out user lists and checksums are released, so the setting rather than the
+score is what later work inherits.
+
+\paragraph{Head-to-head with Amazon-KG.} A second setting isolates the
+\emph{graph}: on the exact items and interactions of Amazon-KG v2.0
+(\num{8\,696} books, \num{4\,896} films), our graph is rebuilt for those
+items alone --- from the 2023 metadata, and from the 2014 metadata for the
+\num{471} books and \num{221} films no longer listed --- giving
+\mkgTriplesBooks{} and \mkgTriplesMovies{} triples under \mkgRelBooks{} and
+\mkgRelMovies{} named relations, against their \akgTriplesBooks{} and
+\akgTriplesMovies{} under \akgRelBooks{}; per item, \mkgTppBooks{} versus
+\akgTppBooks{} on books and \mkgTppMovies{} versus \akgTppMovies{} on films,
+where DBpedia's \texttt{dct:subject} makes their graph denser. The same
+\nbAlgosFace{} RecBole~\cite{zhao2021recbole} models ---
+CKE~\cite{zhang2016collaborative}, CFKG~\cite{ai2018cfkg},
+KGCN~\cite{wang2019kgcn} and RippleNet~\cite{wang2018ripplenet}, against
+BPR~\cite{rendle2009bpr} and LightGCN as graph-free references ---
+identical hyperparameters, random 80/10/10
+splits --- the protocol of Amazon-KG v2.0 itself, kept here so that their
+published numbers stay comparable, where everything else in this resource
+ships chronological splits --- and \nbGrainesFace{} seeds run with either graph
+(Table~\ref{tab:faceaface}). Both settings are released as RecBole
+directories; the full graph statistics are in the supplement.
+
+\input{tables/head_to_head}
+
+The two runs serve the same users, so the comparison is paired on users rather
+than on seeds --- thousands of pairs instead of the \nbGrainesFace{} a seed-wise
+test would offer, which is why we pair rather than add seeds: a Wilcoxon
+signed-rank test per model and category, Holm-corrected over the eight
+comparisons of each metric. \nbNonSignifRecall{} of the \nbComparRecall{} are
+indistinguishable in Recall@20 and \nbNonSignifNdcg{} in NDCG@20, though our
+graph holds \ratioEntBooks{} and \ratioEntMovies{} times fewer entities. The
+differences that survive --- \nbSignifRecall{} in Recall@20, \nbSignifNdcg{} in
+NDCG@20 --- all favour the DBpedia graph, and we state that plainly:
+KGCN on Books, RippleNet on Movies \& TV by a wide margin, and CFKG on
+Movies \& TV in NDCG@20 alone. Half the size therefore buys parity for the
+models that read triples one by one and a loss for the one that walks the
+graph, and the loss has a structural cause rather than a mysterious one:
+RippleNet propagates along chains of entity--entity edges, of which this graph
+holds \aretesEntiteEntite{} in all (Section~\ref{sec:stats}), where
+DBpedia's \texttt{dct:subject} supplies them in quantity. Neither graph, in
+this setting, lifts a knowledge-aware model above LightGCN without one: what
+the comparison establishes is a size--quality trade-off between two graphs, not
+that either helps.
+
+Our coarsest relations attach a
+near-constant value to almost every item: our largest Books entity covers
+\hubPartMkgbooks\,\% of them against \hubPartAkgbooks\,\% for theirs, and
+pruning every entity above a tenth of the items costs us \elagueMkgbooks\,\% of
+our triples and them \elagueAkgbooks\,\% (supplementary material). Both graphs
+run the released configuration, with one early-stopping exception noted in the
+supplementary material.

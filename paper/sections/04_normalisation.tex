@@ -188,3 +188,99 @@ accordingly lower, \qNonPondereMoyen{} against \qPondereMoyen{} across the
 \nbCategories{} categories. We report the weighted figure because it describes
 the triples a user actually loads, and release the per-relation scores because
 they are the ones to read before building on a relation.
+
+\subsection{Auditing the Published Values}
+\label{sec:norm:drapeaux}
+
+The score of Section~\ref{sec:norm:audit} says how good a relation is; it does
+not say which of its values are wrong. We therefore read the published archives
+a second time, value by value, with \nbDrapeaux{} detectors
+(Table~\ref{tab:flags}): \nbCouplesDrapeau{} of the \nbCouplesAudit{}
+(category, relation) couples carry at least one flag, \partCouplesDrapeau\,\% of
+them. Each detector is deliberately cheap and legible --- a separator still
+sitting inside a value, a value seen only once, a vocabulary ten times larger or
+smaller than the same relation elsewhere --- because its job is not to be right
+on its own but to put a bounded number of decisions in front of a reader.
+
+\input{tables/flags}
+
+\paragraph{Four detectors reduce to a correction; the others do not.} Values
+carrying an HTML entity or a control character, case duplicates that
+canonicalisation missed, values Amazon truncated at \texttt{\& 3 More}, values
+too long to be an attribute: none of these asks a judgement, and all were
+corrected mechanically, which is why \nbDrapeauxVides{} of the detectors now
+read zero. The rest do not collapse into a list of fixes, and reporting that is
+the finding rather than an excuse for it. \couplesOuverts{} couples are flagged
+only for having an open vocabulary, which is a property of brands and authors
+rather than a fault. \couplesEffondres{} are flagged for carrying far fewer
+values than the same relation elsewhere, and on \texttt{hasMainCategory} one
+value per category is the intended behaviour. A detector that fires on correct
+data is still worth shipping, provided the report says which case it is in.
+
+\paragraph{Shared values are a statement about the schema, not a defect list.}
+The largest flag by volume is also the one that needs the most reading. F13
+weighs a value carried by two relations by the traffic of the side where it is
+\emph{least} at home, since what can be wrong cannot exceed the smaller of the
+two: \texttt{Women} is overwhelmingly a category and marginally a brand, and
+only the brand edges are in question. It reports \nbPairesPartagees{} pairs and
+\aretesPartagees{} edges, of which \nbPairesLegitimes{} pairs alone carry
+\baissePartagees\,\%: in Clothing, \texttt{hasCategory} against
+\texttt{hasTargetAudience} and against \texttt{hasProductType}. At its first
+level Amazon's taxonomy \emph{is} the audience and the product type, so those
+are not errors, and setting them aside leaves \nbPairesPartageesRetenues{} pairs
+and \aretesPartageesRetenues{} edges. Of what remains, the pairs whose two
+traffic columns are strongly asymmetric are subsumptions --- a frame material is
+a material, an ink colour is a colour --- and belong in the schema rather than
+in a correction; most of the others involve one of three unconstrained buckets,
+\texttt{hasSpecialFeature}, \texttt{hasStyle} and \texttt{hasCategory}, which
+absorb values owned by other relations. The pairs where two relations plainly
+read one field --- the clearest being \relPairePartageeMax{} in
+\catPairePartageeMax{}, \aretesPairePartageeMax{} edges with near-complete
+overlap on both sides --- we leave standing. Once a value is normalised it is
+findable whichever relation carries it, and merging the two relations would
+erase the fact that the seller filled two fields. F13 therefore changes no value
+in the resource: it tells a user which relations overlap before they build on
+one.
+
+\paragraph{A detector we keep because it failed.} F14 looks for a frequent value
+whose tokens belong to another operator family. \texttt{German Edition} is among
+the most frequent authors in Books and no other detector sees it: it is
+frequent, so not an hapax, and short, with neither separator nor digit. What
+betrays it is that an edition marker is normally read by a lexicon or a table
+operator, never by a person-name one. Of the \nbValeursJetons{} values it
+returns, \nbValeursJetonsFortes{} rest on the strong form of the evidence, where
+the whole value is a value of a non-naming relation, and
+\nbValeursJetonsFaibles{} on the weak form, where only one token is. We read the
+weak list instead of applying it, and most of it is correct data: \texttt{Blue
+Note} and \texttt{CD Baby} are real labels whose names contain common words.
+Worse, on the very case it was built for, the detector recovered a small
+fraction of the real artefacts, because the vocabulary it compares against is
+capped at each relation's most frequent values. We release it and report it as a
+negative result. A detector whose evidence is of the right kind and whose
+precision is too low to act on is a more useful thing to publish than a silent
+omission, and the asymmetry between its two forms of evidence is the part worth
+reusing.
+
+\paragraph{An exemption list is part of the detector.} F7 flags numeric values
+in a qualitative relation and exempts the relations whose name says the value is
+a measure. Five words were missing from that list, and a USDA hardiness zone, a
+screen resolution, a string count, a grade range and a decade are each a number
+in their own right. Adding the five words retired those relations from the flag
+entirely and left \couplesNumeriques{} couples over \relNumeriques{} relations
+and \valeursNumeriques{} values. One false positive survives on purpose:
+\texttt{hasLightSource}, where \texttt{9005} is a bulb base and nothing in the
+relation's name says measure. The exemption list is published with the detector,
+because a reader who disagrees with it needs to see it to disagree.
+
+\paragraph{What the audit leaves open.} Two corrections follow from it and are
+held deliberately for a single rebuild rather than applied piecemeal, since each
+invalidates the downstream runs of every category it touches: the splits F6
+retains once a candidate is judged on how much \emph{new} vocabulary the split
+would invent rather than on the separator alone --- a true list splits into
+parts the relation already carries, a false one into parts nobody else carries
+--- and the removal of the edition markers F14 isolates in \texttt{hasAuthor},
+where the singular form is an artefact and the plural names real publishers. How
+far that second rule reaches, and what it leaves standing, is measured in
+Section~\ref{sec:limitations}. The
+arbitration register ships with the resource and carries the measurement behind
+every decision, including those we declined to apply.

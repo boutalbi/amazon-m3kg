@@ -1,0 +1,25 @@
+% COPIE CORRIGEE, ECRITE PAR paper/v12_numbers.py -- NE PAS EDITER
+% Identique a tables/stats_short.tex, sauf le total de la ligne Total,
+% que generate_tables.py avait calcule sur v1.1 a travers la jonction.
+% Appelee par sections/05_statistics_reduit.tex seulement.
+\begin{table}[t]
+\centering
+\caption{\resourcename{} statistics: the 5 largest categories, the 28 others aggregated, the total; the full table is in the supplement. Every published product carries all three modalities, and \textbf{Kept} is the share of built products that passed that filter. \textbf{Rel.} counts relation types with at least one triple, \textbf{T/P} triples per product (evaluation signals excluded), \textbf{Q} the audit score (Section~\ref{sec:norm:audit}).}
+\label{tab:stats}
+\setlength{\tabcolsep}{3pt}
+\scriptsize
+\begin{tabular}{lrrrrrr}
+\toprule
+Category & Products & Triples & Rel. & T/P & Kept & Q \\
+\midrule
+Clothing Shoes \& Jewelry & 7\,207\,737 & 68\,367\,604 & 32 & 9.49 & 99.9\% & 99 \\
+Home \& Kitchen & 3\,735\,089 & 44\,293\,169 & 37 & 11.86 & 100.0\% & 97 \\
+Books & 3\,047\,740 & 26\,147\,455 & 11 & 8.58 & 69.3\% & 96 \\
+Automotive & 2\,002\,827 & 19\,547\,769 & 32 & 9.76 & 100.0\% & 97 \\
+Electronics & 1\,609\,424 & 16\,647\,066 & 37 & 10.34 & 100.0\% & 97 \\
+\emph{28 other categories} & 15\,224\,465 & 150\,535\,849 & 8--48 & 9.89 & 73.4--100.0\% & 92--100 \\
+\midrule
+\textbf{Total (33)} & \textbf{32\,827\,282} & \textbf{325\,567\,495} & & \textbf{9.92} & \textbf{94.8\%} & \textbf{92--100} \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,29 @@
+% GENERE PAR paper/flag_macros.py -- NE PAS EDITER A LA MAIN
+\begin{table}[t]
+\caption{The \nbDrapeaux{} value-level detectors, run on the published archives. \nbCouplesDrapeau{} of the \nbCouplesAudit{} (category, relation) couples carry at least one flag. The four detectors at zero are those the mechanical pass emptied.}
+\label{tab:flags}
+\centering\footnotesize
+\begin{tabular}{@{}llr@{}}
+\toprule
+& what it catches & flagged \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{per (category, relation) couple}}\\
+F1 & open vocabulary: a reading condition, not a fault & \num{390} \\
+F6 & residual separators: a split the pipeline missed & \num{318} \\
+F3 & a majority of values seen only once & \num{80} \\
+F7 & numeric values in a qualitative relation & \num{46} \\
+F12 & far fewer values than the same relation elsewhere & \num{17} \\
+F2 & far more values than the same relation elsewhere & \num{1} \\
+F4 & one value per product: the relation connects nothing & \num{1} \\
+F5 & values too long to be attributes & \textbf{0} \\
+F8 & case or accent duplicates: a canonicalisation missed & \textbf{0} \\
+F9 & artefacts: URLs, HTML entities, emoji, control characters & \textbf{0} \\
+F11 & a value Amazon truncated (\texttt{\& 3 More}) & \textbf{0} \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{across categories, counted in their own unit}}\\
+F10 & one value under two relations, closed vocabulary & see F13 \\
+F13 & one value under two relations, weighted by traffic & \nbPairesPartagees{} pairs \\
+F14 & a frequent value whose tokens belong to another operator family & \nbValeursJetons{} values \\
+\bottomrule
+\end{tabular}
+\end{table}

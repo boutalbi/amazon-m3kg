@@ -9,8 +9,16 @@ fixant le modele et non le decoupage puisque les splits sont figes.
 
 Ecrit aussi tables/full_category.tex, le tableau des deux categories.
 
+Refuse d'ecrire si une categorie deja rapportee n'a plus de resultats : un
+resultat deplace faisait disparaitre sa ligne du tableau et retomber
+\nbCatPleine de 2 a 1, en sortant 0, pendant que le texte continuait
+d'annoncer deux categories. Un generateur n'ecrit pas un chiffre partiel dans
+l'article (voir paper/regenerate.py et audit_valeurs/LISEZ_MOI.md).
+
     python full_category_macros.py
+    python full_category_macros.py --accepter-perte   # perte voulue, assumee
 """
+import argparse
 import glob
 import io
 import json
@@ -28,6 +36,38 @@ CHIFFRES = os.path.join(RACINE, "paper", "tables", "numbers.tex")
 COUV = os.path.join(RACINE, "out_final", "coverage_5core.json")
 CATEGORIES = [("Industrial_and_Scientific", "Industrial \\& Scientific"),
               ("Video_Games", "Video Games")]
+# Le tableau porte en commentaire les categories qu'il rapporte, pour que la
+# comparaison avec la generation suivante soit exacte plutot que devinee.
+JETON = "% CATEGORIES RAPPORTEES :"
+
+
+def precedentes():
+    """Les categories que le tableau en place rapporte deja, et leur compte.
+
+    Le jeton est la source exacte. Un tableau d'avant le jeton n'en porte pas :
+    on relit alors les libelles de ses lignes. Le compte de \\nbCatPleine est
+    releve a part, comme controle -- s'il depasse ce qu'on sait nommer, il
+    reste une perte, qu'on signale sans pouvoir la nommer.
+    """
+    noms, compte = set(), None
+    if os.path.exists(TEX):
+        texte = io.open(TEX, encoding="utf-8").read()
+        jeton = [l for l in texte.split("\n") if l.startswith(JETON)]
+        if jeton:
+            noms = set(x.strip() for x in jeton[0][len(JETON):].split(",")
+                       if x.strip())
+        else:
+            for cat, libelle in CATEGORIES:
+                if "\n" + libelle + " &" in "\n" + texte:
+                    noms.add(cat)
+    if os.path.exists(CHIFFRES):
+        for l in io.open(CHIFFRES, encoding="utf-8").read().split("\n"):
+            if l.startswith(r"\newcommand{\nbCatPleine}"):
+                try:
+                    compte = int(l.split("}{")[1].split("}")[0])
+                except (IndexError, ValueError):
+                    compte = None
+    return noms, compte
 
 
 def couvertures():
@@ -49,14 +89,15 @@ def milliers(n):
     return "{:,}".format(int(n)).replace(",", "\\,")
 
 
-def main():
+def main(accepter_perte=False):
     COUVERTURE = couvertures()
     lignes = []
     for cat, libelle in CATEGORIES:
         ref, ini = lot("LightGCN", cat), lot("LightGCNkg", cat)
         communes = sorted(set(ref) & set(ini))
         if not communes:
-            print("%s : aucune paire, ignoree" % cat)
+            sys.stderr.write("%s : aucune paire LightGCN/LightGCNkg, ignoree\n"
+                             % cat)
             continue
         r = {"cat": cat, "libelle": libelle, "graines": communes,
              "couverture": COUVERTURE.get(cat),
@@ -73,7 +114,39 @@ def main():
     if not lignes:
         sys.exit("aucun resultat trouve dans %s" % EXP)
 
+    # Rien n'est ecrit avant ce point : une categorie qui perd ses resultats
+    # retirerait sa ligne du tableau et redefinirait les macros Haute et Basse
+    # sur la seule qui reste, ce que ni la compilation ni la lecture ne
+    # signalent.
+    trouvees = set(r["cat"] for r in lignes)
+    avant, compte_avant = precedentes()
+    perdues = sorted(avant - trouvees)
+    sous_compte = compte_avant is not None and compte_avant > len(trouvees)
+    if perdues or sous_compte:
+        e = sys.stderr
+        e.write("\n!! RESULTATS DISPARUS -- RIEN N'A ETE ECRIT\n\n")
+        e.write("   rapportees avant    : %s\n"
+                % (", ".join(sorted(avant)) or "(inconnues)"))
+        e.write("   trouvees maintenant : %s\n" % ", ".join(sorted(trouvees)))
+        for c in perdues:
+            e.write("   PERDUE : %s -- attendu "
+                    "%s/{LightGCN,LightGCNkg}_%s_*.json\n" % (c, EXP, c))
+        if sous_compte:
+            e.write("   \\nbCatPleine valait %d, on n'en trouve que %d\n"
+                    % (compte_avant, len(trouvees)))
+        e.write("\n   %s et les macros Pleine sont laisses intacts : un\n"
+                "   generateur n'ecrit pas un chiffre partiel dans l'article.\n"
+                "   Remettre les resultats, ou assumer la perte :\n"
+                "       python full_category_macros.py --accepter-perte\n\n"
+                % TEX)
+        if not accepter_perte:
+            sys.exit("REFUS : categorie(s) sans resultats : %s"
+                     % (", ".join(perdues) if perdues
+                        else "nbCatPleine en baisse"))
+        e.write("   --accepter-perte : on ecrit quand meme.\n\n")
+
     t = [r"% GENERE PAR paper/full_category_macros.py -- NE PAS EDITER A LA MAIN",
+         "%s %s" % (JETON, ",".join(sorted(trouvees))),
          r"\begin{table}[tb]", r"\centering",
          r"\caption{Whole categories, on the chronological splits released with the "
          r"resource: LightGCN against the same model whose item embeddings start from "
@@ -150,4 +223,9 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    # A n'employer que pour une reduction voulue du perimetre, jamais pour
+    # faire passer une execution incomplete.
+    ap.add_argument("--accepter-perte", action="store_true",
+                    help="ecrire malgre des categories perdues")
+    sys.exit(main(ap.parse_args().accepter_perte))

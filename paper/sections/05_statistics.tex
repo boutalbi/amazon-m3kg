@@ -120,3 +120,36 @@ and Section~\ref{sec:usage} shows one such model paying for it. Linking the
 canonical values that are real-world things, people and studios and brands,
 to an encyclopaedic identifier where one exists would add that layer; it is
 the obvious extension and it is not in this release.
+
+\paragraph{Value vocabularies are sized very unevenly, and that is the reading
+a user needs.} How many distinct values a relation carries is what has to be
+known before choosing it, and across the \nbCouplesVocab{} (category, relation)
+couples of the release it spans five orders of magnitude
+(Table~\ref{tab:vocabulary_profile}). The median couple holds
+\medianeValeurs{} values; the largest, \relMaxValeurs{} in \catMaxValeurs{},
+holds \maxValeurs{}, and \nbCouplesOuvertsVocab{} couples alone account for
+\partValeursOuvertes\,\% of every distinct value in the resource. This is not a
+tail of noise but two regimes. \nbCouplesFermes{} couples,
+\partCouplesFermes\,\% of them, hold at most \seuilFerme{} values and behave
+like a controlled field, and together they carry \partTripletsFermes\,\% of the
+triples: most of the graph's traffic runs over a vocabulary small enough to
+print. We release that vocabulary in full for exactly this reason, value by
+value with its triple count, and the complete enumeration of the open relations
+beside it, so that a relation can be chosen on its vocabulary rather than on
+its name.
+
+\input{tables/vocabulary_profile}
+
+The ratio of the two counts reads more sharply than either alone.
+\relReemploiFort{}, the relation carrying the most triples
+(\tripletsReemploiFort{}), spreads them over \valeursReemploiFort{} values ---
+\parMilleReemploiFort{} distinct values per thousand triples --- while
+\relReemploiFaible{}, the relation with the largest vocabulary, spends
+\parMilleReemploiFaible{} per thousand, a factor of \facteurReemploi{}.
+Normalisation is what produces the first figure: the same descriptive content
+spread over a vocabulary that small has to be shared, and shared values are
+what put two products in touch that no interaction connects
+(Section~\ref{sec:norm:audit}). A relation at the other end is not broken --- an
+author's name is a name, and no merging should make two authors one --- but it
+will connect almost nothing, and the ratio says so before a model is trained on
+it.

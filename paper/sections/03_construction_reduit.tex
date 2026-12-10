@@ -1,0 +1,86 @@
+% =============================================================================
+% CONSTRUCTION -- version ESWC, resserree une seconde fois (10/12/2026).
+% Appelee par main_reduit.tex SEULEMENT ; sections/03_construction.tex, la
+% version longue, reste inchangee.
+%
+% CE QUI EST CONSERVE, parce que chacun de ces points est la ressource meme
+% ou une objection de relecteur qu'il vaut mieux avoir devancee :
+%   - la source et la date de lecture ;
+%   - l'impossibilite d'epingler les entrees et le choix d'epingler les
+%     sorties (SHA-256 + .report.json) ;
+%   - la liste des fichiers livres et la jointure a trois voies ;
+%   - le filtre tri-modal et son taux de retention le plus bas ;
+%   - la fuite de signal que porteraient average_rating et rating_number, et
+%     l'aveu sur price et store, valeurs d'instantane tardif ;
+%   - le sujet name##product_id et sa raison ;
+%   - la selection d'attributs et l'exemple Automotive, qui montre le critere.
+%
+% CE QUI EST PARTI : les clauses de justification redondantes, la phrase sur
+% le  tri-modal de nom seulement , le detail du service des fichiers depuis la
+% branche par defaut, et la fusion des paragraphes Subject et Attribute
+% selection en un seul, qui economise un intertitre.
+%
+% Les nombres litteraux (34,9 ; 23,8 ; 28 849 ; 8,4 ; 40) viennent de la
+% version longue ou ils sont ecrits a la main. Je les ai recopies tels quels
+% plutot que d'en profiter pour changer quelque chose, mais ils devraient
+% passer par des macros comme le reste du papier.
+% =============================================================================
+
+\section{Resource Construction}
+\label{sec:construction}
+
+We build on the per-category metadata of Amazon Reviews
+2023~\cite{hou2024amazonreviews}, read from the \texttt{raw/meta\_categories}
+files of its public repository in September 2026; the \nbCatDatees{} categories
+were built on \dateBuild{} with version \versionPipeline{} of the pipeline.
+Those files sit on a mutable default branch and carry no per-file checksum, so
+we cannot promise an identical re-download. We therefore pin the outputs rather
+than inputs we do not control: every released file is listed with its SHA-256,
+and each category's \texttt{.report.json} records the product and triple counts,
+and the pipeline version, that a rebuild has to reproduce.
+
+Each category is distributed as tab-separated files keyed on
+\texttt{parent\_asin}: \texttt{.kg} (subject, relation, value), \texttt{.link}
+(subject, product identifier, homonym count, display name), \texttt{.text}
+(title and description), \texttt{.image} (variant, URL), \texttt{.signal}
+(rating and popularity classes, kept out of the graph), plus
+\texttt{.report.json} (per-relation statistics) and \texttt{.valuemap.json}
+(the learned canonicalisation, inspectable and reversible); an N-Triples
+serialisation and the RecBole files of Section~\ref{sec:usage} accompany them.
+Subjects carry their identifier, so joining the three modalities is a
+three-way join on \texttt{product\_id}; loading code and rebuild commands are
+in the repository README.
+
+\paragraph{Tri-modal by construction.} A product is published only if it
+carries all three modalities --- triples, text and image. Of
+\nbProduitsConstruits{} products built, \nbProduits{} pass this filter; the
+category that loses most is \catRetentionMin{}, at \retentionMin{} retained,
+because many of its records carry no image. The filter lets
+Table~\ref{tab:stats} report one product count rather than three.
+
+\paragraph{Evaluation signals kept out of the graph.}
+\texttt{average\_rating} and \texttt{rating\_number} aggregate \emph{all}
+reviews, including those an experiment will place in its test split, so as
+graph relations they would hand any KG-aware model the test signal. They are
+distributed in a separate \texttt{.signal} file, with a warning in its header,
+for analysis and never for training, and the triple counts in this paper
+exclude them; \texttt{Best Sellers Rank} is read by no relation of any
+category. Two fields we do keep are nevertheless late-snapshot values and we
+flag them rather than imply otherwise: \texttt{price}, which becomes a coarse
+\texttt{hasPriceRange} class, and \texttt{store}, a seller name the seller can
+edit. Neither aggregates reviews, so neither carries the test labels, but both
+describe the catalogue as of the download and not as of the interactions.
+
+\paragraph{Subject and attribute selection.} The subject is
+\texttt{name~\#\#product\_id}, not the name alone: \num{34.9}\,\% of CDs \&
+Vinyl products share their name with another item
+(Section~\ref{sec:limitations}), and \texttt{.link} keeps the display name.
+Metadata carry hundreds of keys per category, most useless for recommendation
+--- identifiers, free text, shipping notes. Rather than curate per category, we
+score every key on a sample and keep those \emph{shared} between products:
+sufficient coverage, moderate cardinality, low per-product uniqueness. On
+Automotive, \texttt{OEM Part Number} has \num{23.8}\,\% coverage but
+\num{28\,849} distinct values and is rejected as a quasi-identifier, while
+\texttt{Auto Part Position}, at \num{8.4}\,\% coverage and 40 values, is kept:
+a value nearly unique to each product carries no collaborative signal, however
+informative it looks to a reader.

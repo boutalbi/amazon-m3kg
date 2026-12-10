@@ -36,6 +36,19 @@ SANS_GRAPHE = ["BPR", "LightGCN"]
 _TEST = re.compile(r"test result: OrderedDict\(\[(.*)\]\)")
 _KV = re.compile(r"\('([a-z]+@\d+)', ([0-9.]+)\)")
 
+# Les macros que ce script possede, et les seules qu'il ait le droit de retirer
+# de numbers.tex avant de les reecrire. Les suffixes sont ceux des deux boucles
+# de main() : les metriques d'abord, les deux categories ensuite.
+MIENNES = (["nbGrainesFace", "nbAlgosFace", "nbAlgosSansGrapheFace"]
+           + ["nb%s%s" % (p, s)
+              for p in ("Compar", "Signif", "NonSignif", "SignifAkg")
+              for s in ("Recall", "Ndcg")]
+           + ["%s%s" % (p, s)
+              for p in ("plancherSansGraphe", "plancherModele",
+                        "nbBattentPlancher", "meilleurKg", "meilleurKgValeur",
+                        "avancePlancher", "avancePlancherRel")
+              for s in ("Books", "Movies")])
+
 
 def runs_experience():
     """Les enregistrements d'execution RecBole du dossier de resultats.
@@ -221,10 +234,16 @@ def main():
         s = io.open(CHIFFRES, encoding="utf-8").read()
         # Retirer les definitions precedentes de ce script : sans quoi elles
         # s'empilent et LaTeX garde la premiere, donc la plus ancienne.
+        #
+        # La comparaison porte sur le nom entier. Un filtre par sous-chaine,
+        # « Ndcg} » par exemple, emportait aussi les macros des autres scripts
+        # dont le nom finit pareil : \avalEcartNormNdcg, ecrit par
+        # downstream_macros.py, disparaissait sans un mot et l'article ne
+        # compilait plus.
+        noms = set("\\" + n for n in MIENNES)
         s = "\n".join(l for l in s.splitlines()
-                      if "Face}" not in l and "Recall}" not in l and "Ndcg}" not in l
-                      and "Plancher" not in l and "\\plancher" not in l
-                      and "\\meilleurKg" not in l)
+                      if not (l.startswith(r"\newcommand")
+                              and l.split("{")[1].split("}")[0] in noms))
         s += ("\n\\newcommand{\\nbGrainesFace}{%d}\n\\newcommand{\\nbAlgosFace}{%d}\n"
               "\\newcommand{\\nbAlgosSansGrapheFace}{%d}\n"
               % (max(n_graines) if n_graines else 0, n_algos, n_sans))

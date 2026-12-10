@@ -1,0 +1,97 @@
+% ============================================================================
+% Validation humaine de la normalisation. Sous-section 4.6, appelee par
+% main_reduit.tex SEULEMENT : main.tex, la version longue, reste inchangee.
+%
+% TOUS LES NOMBRES VIENNENT DE tables/annotation_numbers.tex, ecrit par
+% paper/annotation_macros.py depuis data/annotation_sheet.csv. Aucun n'est
+% ecrit a la main ici. Si la fiche change, relancer le generateur, et la
+% section suit.
+%
+% LES DEUX BLOCS NE SONT JAMAIS AGREGES, et la strate personnes est rapportee
+% a part sans coefficient d'accord : la raison est dans la prose et dans
+% l'en-tete du generateur. Ne pas << simplifier >> en donnant un chiffre
+% global, il ne voudrait rien dire.
+% ============================================================================
+
+\subsection{Human Validation of the Normalisation}
+\label{sec:norm:humain}
+
+The audit of Section~\ref{sec:norm:audit} scores each relation with rules from
+the same family as those that produced it, so it can report that the pipeline
+did what it was told and not that what it was told was right. We therefore had
+\annotJuges{} annotators who did not build the pipeline judge
+\annotLignes{} of its decisions, drawn in \annotStrates{} strata of
+\annotParStrate{}, one stratum per kind of decision the pipeline makes. Each
+annotator saw the same sheet and worked independently, with one question per
+stratum and three answers: correct, incorrect, or unsure. The third was
+offered deliberately, so that nobody has to guess, and its rate is a
+measurement in its own right --- of what the sheet lets a human check at all.
+Table~\ref{tab:annotation} gives the result per stratum.
+
+\input{tables/annotation}
+
+\paragraph{Two kinds of decision, never pooled.} The strata do not ask the
+same sort of question. \annotVocStrates{} of them turn on the vocabulary
+alone: whether two spellings, or a singular and a plural, denote one thing,
+whether a field really held several values, whether a role was correctly
+stripped. These are settled by looking at the strings. \annotProdStrates{}
+others turn on a product: whether a type, a quantity class or a normalised
+value is the right one for this item. A single figure over all nine would
+average two difficulties and mean nothing, so we do not compute one. On the
+vocabulary block the \annotJuges{} annotators agree on \annotVocAccord\,\% of
+\annotVocN{} decisions ($\kappa=\annotVocKappa$), and on the
+\annotVocTranchees{} they both resolved they both call the pipeline right
+\annotVocValide\,\% of the time. On the product block they agree on
+\annotProdAccord\,\% of \annotProdN{} ($\kappa=\annotProdKappa$) and endorse
+\annotProdValide\,\% of the \annotProdTranchees{} they resolved.
+
+The gap between the blocks is not in the agreement but in how often a human
+could answer. Unsure runs at \annotVocIncertainA\,\% and
+\annotVocIncertainB\,\% on the vocabulary, against
+\annotProdIncertainA\,\% and \annotProdIncertainB\,\% on the product. Roughly
+half of the value-level decisions cannot be checked against a catalogue record
+from the title the record carries, and that is a property of the records
+rather than of the annotators or of the pipeline. We report the endorsement
+rates with their denominators for that reason, and we do not extrapolate them
+to the decisions nobody could judge.
+
+\paragraph{Why both coefficients are printed.} Cohen's $\kappa$ is unstable
+here and would be read backwards if given alone. It corrects for agreement
+expected by chance, and when one answer dominates a stratum that expectation
+rises to meet the observed agreement: on \emph{plural} the annotators concur
+on \annotStratePluralAccord\,\% of the sample for a $\kappa$ of nil, and on
+\emph{subsumption} they concur on every item, which leaves $\kappa$ undefined
+because only one category was ever used. Neither is a disagreement. The table
+therefore carries raw agreement beside $\kappa$ throughout, and the two must
+be read together.
+
+\paragraph{One stratum measures less than it asks, and says something.} The
+\emph{persons} row is reported apart and carries no coefficient. Its question
+asked whether a contributor name is well formed \emph{and} whether it is the
+one of the product, while the only context the sheet supplies is the product
+title --- which names the contributor \annotPersDansTitre{} times out of
+\annotPersN{}. One annotator answered unsure \annotPersIncertainA{} times,
+which is the correct response to a question the sheet cannot support; the
+other judged the half that is verifiable and found \annotPersCorrectB{}
+well-formed names. They did not disagree: they answered different questions,
+and no agreement coefficient over the two is meaningful. The stratum covers
+\annotPersRelations{}.
+
+What it does establish is a limit of the resource, and we state it rather than
+work around it. A catalogue record carries no source against which a
+contributor can be checked, so for \annotPersRelPrincipale{} and its
+neighbours we claim that the values are well-formed person names, which this
+sample supports, and we do not claim that the attribution is right. Verifying
+that would require a bibliographic or filmographic authority outside the
+dump, which the resource does not ship and this paper does not use.
+
+\paragraph{What the sample supports.} Taken together: the decisions that
+rewrite the vocabulary are endorsed by two independent readers at
+\annotVocValide\,\% with substantial agreement, which is the claim the audit
+of Section~\ref{sec:norm:audit} could not make on its own; the decisions that
+attach a value to a product are endorsed at \annotProdValide\,\%, on the half
+of them a human can check from the record; and attribution for the contributor
+relations is outside what either the sheet or the resource can establish. The
+sheet, the \annotLignes{} rows with both verdicts, and the script that computes
+every figure in this subsection ship with the resource, so a reader can
+recount them or re-annotate the same sample.

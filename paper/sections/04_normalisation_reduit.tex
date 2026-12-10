@@ -1,0 +1,301 @@
+% =============================================================================
+% NORMALISATION -- version ESWC. Appelee par main_reduit.tex SEULEMENT ;
+% sections/04_normalisation.tex, la version longue, reste inchangee.
+%
+% SEULE DIFFERENCE AVEC LA VERSION LONGUE : la sous-section 4.3
+% << Reading the Title When the Record Is Empty >> est resserree (10/12/2026).
+% Tout le reste est copie par decoupage du fichier d'origine, jamais recopie a
+% la main, pour qu'aucune autre ligne ne puisse deriver. Un controle
+% programmatique verifie l'egalite des deux blocs conserves.
+%
+% CE QUI A ETE RETIRE DE 4.3, et rien d'autre :
+%   - deux des quatre taux de vacuite d'Amazon Fashion (materiau, taille) ;
+%     les deux gardes, 1,9 % de couleur et aucun type, suffisent a l'argument ;
+%   - la parenthese tee / tshirt / t-shirt, illustration du meme point que la
+%     phrase qui la precede ;
+%   - la mention du cout des n-grammes ; l'argument de correction, << tie >>
+%     qui ne peut plus s'allumer dans << Aesthetic >>, est le bon et il reste ;
+%   - le compte des produits ayant gagne un artiste ; le compte des
+%     correspondances ecartees reste, c'est lui qui montre la prudence ;
+%   - les chiffres du lexique d'audience.
+% Les six mecanismes de la sous-section sont tous conserves.
+% =============================================================================
+
+% =============================================================================
+% NORMALISATION -- la contribution technique reelle.
+%
+% Coupee une seconde fois le 12/09 (1 459 -> ~950 mots) pour tenir les 12
+% pages avec les resultats a 15 categories. Tout chiffre mesure est conserve ;
+% la table des titres (tab:titres) et l'effet par categorie (tab:effet) sont
+% passes au supplement, le texte cite les totaux par macros. Principe
+% inchange : la normalisation est APPRISE SUR LE CORPUS, les tables ecrites a
+% la main ne couvrent que ce que la statistique ne peut pas deviner.
+% =============================================================================
+
+\section{Normalising the Knowledge Graph}
+\label{sec:normalisation}
+
+Raw metadata cannot be used as a graph as-is. Three problems must be solved in
+order: which keys denote the same relation, which values denote the same
+entity, and what to do when the record is empty.
+
+\paragraph{Procedure.} Each relation is a declared pipeline of operators
+(listed with their thresholds in the supplement) applied in two streaming
+passes over the category. Pass~1 \emph{learns}: every learning operator counts the variants,
+prefixes, surnames, plural pairs or fragments it will need; the learned
+tables are frozen to \texttt{valuemap.json}. Pass~2 \emph{applies} them and
+writes the triples; nothing is decided from a single record. Hand-written
+tables enter only where frequency cannot infer the answer --- that \texttt{R}
+means \texttt{Red}, that 40 minutes separates a short from a feature --- and
+their weight is measurable: \partApprise{} of the published triples come from
+the \nbRelationsApprises{} relations whose values are learned
+(\partAppriseCorr{} of them with a small correction table on top),
+\partManuelle{} from the \nbRelationsManuelles{} relations whose values are a
+closed vocabulary --- classes of quantities, age bands, title lexicons ---
+where a learned vocabulary would be meaningless.
+
+\subsection{Relation Names}
+\label{sec:norm:names}
+
+Several keys routinely denote one relation. We detect them by comparing value
+sets, splitting multi-valued fields first: \texttt{Actors} and
+\texttt{Starring} coincide exactly on Movies (Jaccard $1.0$), \texttt{store}
+and \texttt{Brand} at $0.76$ with $0.995$ containment on All Beauty; on Books,
+\texttt{Print length}, \texttt{Hardcover}, \texttt{Paperback} and two more all
+carry the page count. Two guards keep false positives out: a candidate pair
+needs at least four non-generic values, since boolean keys match everything;
+and case-insensitive lookup must merge rather than drop, since key names vary
+\emph{within} a record. A generic key may also repeat a specific one:
+\texttt{Contributor} lists cast, director and producers, so every actor was
+emitted twice --- the defect we hold against Amazon-KG, where the author sits
+under both \textit{author} and \textit{subject}. A relation may therefore
+declare itself \emph{subsumed} by more specific ones and keep only what they
+have not stated; on Movies \& TV this removes \num{456\,505} triples.
+
+\subsection{Values}
+\label{sec:norm:values}
+
+Values are clustered on a key that ignores case, accents and punctuation ---
+optionally whitespace, merging \texttt{J. K. Rowling}, \texttt{JK Rowling}
+and \texttt{jkrowling} --- and the most frequent surface form is kept. Two
+more foldings are learned: a long value is absorbed into a shorter, more
+frequent one it extends on whole words, and a bare surname is attached to its
+full name \emph{only when unambiguous} --- \texttt{King} is left alone while
+Stephen and Tabitha King both occur. Singular and plural of a taxonomy node
+are merged only when both are attested and only on taxonomic relations:
+\texttt{Thriller} (\num{217\,030}) and \texttt{Thrillers} (\num{135\,737})
+become one, \texttt{Glasses} and \texttt{Shorts} are protected; on Books this
+fires on 32 pairs, all correct on inspection.
+
+\paragraph{Multi-valued attributes.} \texttt{Blankets \& Swaddling} is two
+categories; \texttt{Bath \& Body Works} is one brand. No syntactic rule
+separates these: taxonomic relations always split on a conjunction, since a
+node such as \texttt{Swaddling} rarely occurs alone; everywhere else a weak
+separator splits only if \emph{each fragment is attested on its own in the
+same relation}. No brand or artist name was broken.
+
+\paragraph{Quantities.} Raw quantities are near-continuous and carry no
+collaborative signal, so we distribute a class, never the figure: physical
+quantities are converted to one unit per family and binned, runtime follows the
+AMPAS short/feature threshold. They are among the best-populated keys
+(\texttt{Item Weight} on \num{88.8}\,\% of products) yet were unusable, each
+seller picking a unit. An unknown unit is rejected, never guessed:
+\texttt{16 Teeth} in a capacity field is dropped, not read as 16~ml. Booleans
+emit only the positive case under a value that names the fact, since a shared
+\texttt{Yes} node would be a spurious edge; ages become developmental bands.
+These classes add \effetMesuresTriplets{} triples on relations that previously
+produced none. Bin edges and thresholds are in the released configuration.
+
+\paragraph{Role annotations.} Amazon appends the role and fragments of the
+sheet to a name (\texttt{Wayv (Artist) Format: Audio Cd}); \num{720\,592}
+values carried such a suffix. Two closed lists strip them without touching
+\texttt{BMG Rights Management (US) LLC}, and \num{13\,261} triples whose
+\emph{entire} object was a sheet label are removed rather than repaired.
+
+\subsection{Reading the Title When the Record Is Empty}
+\label{sec:norm:titles}
+
+Normalisation cannot create a fact the record lacks, and on Amazon Fashion the
+record lacks almost everything: \num{1.9}\,\% of \num{826\,049} products carry
+a colour and none a product type. The title carries both ---
+\emph{Women's Cotton Maxi Dress Black XL} states audience, material, type,
+sub-type, colour and size in six words.
+
+We read it with a \emph{closed lexicon}, deliberately not named-entity
+recognition: a term absent from the lexicon produces nothing, so the values of
+these relations are exactly those of the lexicon we distribute, which
+normalises in the same pass. Three decisions were forced by the data. Matching
+is on word $n$-grams, not regular expressions, so \texttt{tie} cannot fire
+inside \emph{Aesthetic}. The product type is the \emph{most repeated} term,
+ties broken on the right, because marketplace titles stack keywords. And
+sub-types are searched only under their own type --- or \emph{Boot Cut Jeans}
+becomes a boot --- each yielding a taxonomy edge whose subject is the type.
+Artists, an open vocabulary, are \emph{learned} instead, published only where
+the primary relation produced nothing (\num{6\,325} matches were discarded on
+that ground). The lexicons add \effetLexiquesTriplets{} triples, Amazon Fashion
+going from \num{2.30} to \num{6.50} per product; the per-relation breakdown is
+in the supplementary material.
+\subsection{Measuring Quality}
+\label{sec:norm:audit}
+
+Reduction rate is a poor signal --- high when normalisation over-merges, low
+when the attribute was clean --- so we release an audit tool that scores every
+relation on four axes: under-normalisation (final values that should have
+merged), over-normalisation (learned merges between forms sharing no word),
+pollution (HTML, \texttt{n/a}, bare numbers) and quasi-identifiers.
+Table~\ref{tab:stats} gives the score per category. Frequency-based
+canonicalisation does not over-merge: on All Beauty the audit finds zero
+learned merger between forms sharing no word. But normalisation cannot repair
+a misused field: \texttt{hasColor} scored 37/100 because sellers repurpose it
+as a variant label (\texttt{2pcs}, \texttt{Set 1}) and \num{87}\,\% of its
+values occurred once; such a relation calls for selection, not clustering,
+and the released report lets a user see which relations are which before
+building on them.
+
+\paragraph{Reaching a category nobody configured.} A category needs no block of
+its own: it inherits a sibling's, or the generic profile of \nbRelGenerique{}
+relations. \nbCatHeritees{} of the \nbCategories{} were built that way, so the
+transfer is measured, not promised. Quality survives, coverage does not: median
+audit score \qMedianHeritee{} against \qMedianConfig{} for the
+\nbCatConfigurees{} configured categories, but \relMedianHeritee{} relations
+against \relMedianConfig{} and \tppMedianHeritee{} triples per product against
+\tppMedianConfig{}. A sibling costs almost nothing --- \catSoeur{} keeps
+\catSoeurRel{} relations on the \catSoeurSource{} block alone --- while the
+generic profile, used by \nbCatGenerique{} small categories, gives the thin end.
+
+\paragraph{Does normalisation connect the catalogue?} The point of merging
+forms that denote the same thing is to put products in touch that no
+interaction connects, so we measure that directly rather than assert it. On
+\nbCatAblation{} categories --- two configured, one built by inheritance --- we
+rebuild the graph from the same products without normalising, in two variants:
+every \texttt{details} key with its values verbatim, which is the graph a
+dump gives, and the keys our configuration selects with the values still
+verbatim, which separates key selection from value treatment. Each graph is
+then asked what share of item pairs sit two hops apart, that is share an
+entity, after pruning the entities carried by more than a tenth of the items,
+since one attached to everything connects everything and measures nothing.
+Pairs are drawn at random from the products all four graphs describe, so the
+arms are compared on one population (Table~\ref{tab:ablation}).
+
+\input{tables/ablation_court}
+
+Normalisation multiplies two-hop connectivity by \facteurAblationMin{} to
+\facteurAblationMax{} at identical keys and inputs --- on \catAblationMax{},
+\ablationAvant\,\% of pairs become \ablationApres\,\% --- and it does so while
+\emph{shrinking} the entity vocabulary, on \catAblationRef{} from
+\entAblationBrut{} entities to \entAblationNorm{}, a factor of
+\ratioVocabAblation{}. That is the mechanism rather than a side effect: the same
+descriptive content spread over a vocabulary that small must be shared. Key
+selection on its own explains none of it, and if anything costs a little
+(\ablationToutesCles\,\% with every key against \ablationCles\,\% with ours).
+One caveat belongs here rather than in a rebuttal: on Movies \& TV the complete
+pipeline ends up no better connected than the raw dump, because the keys our
+configuration drops there would themselves have connected items; what it buys
+on that category is the same connectivity over far fewer entities, which is
+worth having for a model but is not a gain in reach.
+
+\paragraph{Reading the audit score.} The per-category score is the mean of the
+per-relation scores \emph{weighted by triples}, which is why \texttt{hasColor}
+at 37/100 barely moves a category: it is one relation among many and not a
+large one. The weighting is a choice worth stating, since it lets a poor
+relation with few triples hide, and the unweighted mean over relations is
+accordingly lower, \qNonPondereMoyen{} against \qPondereMoyen{} across the
+\nbCategories{} categories. We report the weighted figure because it describes
+the triples a user actually loads, and release the per-relation scores because
+they are the ones to read before building on a relation.
+
+\subsection{Auditing the Published Values}
+\label{sec:norm:drapeaux}
+
+The score of Section~\ref{sec:norm:audit} says how good a relation is; it does
+not say which of its values are wrong. We therefore read the published archives
+a second time, value by value, with \nbDrapeaux{} detectors
+(Table~\ref{tab:flags}): \nbCouplesDrapeau{} of the \nbCouplesAudit{}
+(category, relation) couples carry at least one flag, \partCouplesDrapeau\,\% of
+them. Each detector is deliberately cheap and legible --- a separator still
+sitting inside a value, a value seen only once, a vocabulary ten times larger or
+smaller than the same relation elsewhere --- because its job is not to be right
+on its own but to put a bounded number of decisions in front of a reader.
+
+\input{tables/flags}
+
+\paragraph{Four detectors reduce to a correction; the others do not.} Values
+carrying an HTML entity or a control character, case duplicates that
+canonicalisation missed, values Amazon truncated at \texttt{\& 3 More}, values
+too long to be an attribute: none of these asks a judgement, and all were
+corrected mechanically, which is why \nbDrapeauxVides{} of the detectors now
+read zero. The rest do not collapse into a list of fixes, and reporting that is
+the finding rather than an excuse for it. \couplesOuverts{} couples are flagged
+only for having an open vocabulary, which is a property of brands and authors
+rather than a fault. \couplesEffondres{} are flagged for carrying far fewer
+values than the same relation elsewhere, and on \texttt{hasMainCategory} one
+value per category is the intended behaviour. A detector that fires on correct
+data is still worth shipping, provided the report says which case it is in.
+
+\paragraph{Shared values are a statement about the schema, not a defect list.}
+The largest flag by volume is also the one that needs the most reading. F13
+weighs a value carried by two relations by the traffic of the side where it is
+\emph{least} at home, since what can be wrong cannot exceed the smaller of the
+two: \texttt{Women} is overwhelmingly a category and marginally a brand, and
+only the brand edges are in question. It reports \nbPairesPartagees{} pairs and
+\aretesPartagees{} edges, of which \nbPairesLegitimes{} pairs alone carry
+\baissePartagees\,\%: in Clothing, \texttt{hasCategory} against
+\texttt{hasTargetAudience} and against \texttt{hasProductType}. At its first
+level Amazon's taxonomy \emph{is} the audience and the product type, so those
+are not errors, and setting them aside leaves \nbPairesPartageesRetenues{} pairs
+and \aretesPartageesRetenues{} edges. Of what remains, the pairs whose two
+traffic columns are strongly asymmetric are subsumptions --- a frame material is
+a material, an ink colour is a colour --- and belong in the schema rather than
+in a correction; most of the others involve one of three unconstrained buckets,
+\texttt{hasSpecialFeature}, \texttt{hasStyle} and \texttt{hasCategory}, which
+absorb values owned by other relations. The pairs where two relations plainly
+read one field --- the clearest being \relPairePartageeMax{} in
+\catPairePartageeMax{}, \aretesPairePartageeMax{} edges with near-complete
+overlap on both sides --- we leave standing. Once a value is normalised it is
+findable whichever relation carries it, and merging the two relations would
+erase the fact that the seller filled two fields. F13 therefore changes no value
+in the resource: it tells a user which relations overlap before they build on
+one.
+
+\paragraph{A detector we keep because it failed.} F14 looks for a frequent value
+whose tokens belong to another operator family. \texttt{German Edition} is among
+the most frequent authors in Books and no other detector sees it: it is
+frequent, so not an hapax, and short, with neither separator nor digit. What
+betrays it is that an edition marker is normally read by a lexicon or a table
+operator, never by a person-name one. Of the \nbValeursJetons{} values it
+returns, \nbValeursJetonsFortes{} rest on the strong form of the evidence, where
+the whole value is a value of a non-naming relation, and
+\nbValeursJetonsFaibles{} on the weak form, where only one token is. We read the
+weak list instead of applying it, and most of it is correct data: \texttt{Blue
+Note} and \texttt{CD Baby} are real labels whose names contain common words.
+Worse, on the very case it was built for, the detector recovered a small
+fraction of the real artefacts, because the vocabulary it compares against is
+capped at each relation's most frequent values. We release it and report it as a
+negative result. A detector whose evidence is of the right kind and whose
+precision is too low to act on is a more useful thing to publish than a silent
+omission, and the asymmetry between its two forms of evidence is the part worth
+reusing.
+
+\paragraph{An exemption list is part of the detector.} F7 flags numeric values
+in a qualitative relation and exempts the relations whose name says the value is
+a measure. Five words were missing from that list, and a USDA hardiness zone, a
+screen resolution, a string count, a grade range and a decade are each a number
+in their own right. Adding the five words retired those relations from the flag
+entirely and left \couplesNumeriques{} couples over \relNumeriques{} relations
+and \valeursNumeriques{} values. One false positive survives on purpose:
+\texttt{hasLightSource}, where \texttt{9005} is a bulb base and nothing in the
+relation's name says measure. The exemption list is published with the detector,
+because a reader who disagrees with it needs to see it to disagree.
+
+\paragraph{What the audit leaves open.} Two corrections follow from it and are
+held deliberately for a single rebuild rather than applied piecemeal, since each
+invalidates the downstream runs of every category it touches: the splits F6
+retains once a candidate is judged on how much \emph{new} vocabulary the split
+would invent rather than on the separator alone --- a true list splits into
+parts the relation already carries, a false one into parts nobody else carries
+--- and the removal of the edition markers F14 isolates in \texttt{hasAuthor},
+where the singular form is an artefact and the plural names real publishers. How
+far that second rule reaches, and what it leaves standing, is measured in
+Section~\ref{sec:limitations}. The
+arbitration register ships with the resource and carries the measurement behind
+every decision, including those we declined to apply.
