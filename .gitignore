@@ -42,3 +42,10 @@ audit_valeurs/listes/
 paper/main_reduit.pdf
 paper/Amazon-M3KG_*.pdf
 paper/overleaf_*.zip
+
+# Artefacts PyTorch et RecBole de experiments/amazonkg_head_to_head/,
+# repris du depot publie : modeles sauvegardes, journaux TensorBoard.
+out/
+saved*/
+log_tensorboard/
+*.pth
