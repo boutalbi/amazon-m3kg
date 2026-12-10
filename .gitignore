@@ -37,3 +37,8 @@ __pycache__/
 ~/
 _md2pdf/
 audit_valeurs/listes/
+
+# Artefacts de compilation du papier : 11 Mo regenerables a la demande.
+paper/main_reduit.pdf
+paper/Amazon-M3KG_*.pdf
+paper/overleaf_*.zip
