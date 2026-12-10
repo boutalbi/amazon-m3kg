@@ -1,29 +1,29 @@
 # Cell Phones and Accessories — vocabulaire des relations
 
-32 relations, 12549366 triplets, 102811 valeurs distinctes au total. **16 relations portent au moins un drapeau.**
+32 relations, 12549302 triplets, 102765 valeurs distinctes au total. **16 relations portent au moins un drapeau.**
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 3 621 769 | 171 | 836 | 13% | 0.00 | F1 ouverte |
+| `hasCategory` | 3 621 769 | 171 | 850 | 13% | 0.00 | F1 ouverte |
 | `hasBrand` | 1 181 472 | 33 095 | 37599 | 0% | 0.03 | F1 ouverte |
-| `hasMainCategory` | 1 173 632 | 39 | 39 | 8% | 0.00 | F6 separateurs 13 |
-| `hasSpecialFeature` | 1 133 892 | 5 674 | 3010 | 5% | 0.01 | F1 ouverte, F6 separateurs 130, F9 artefacts 24, F11 troncature 1 |
-| `hasCompatibility` | 1 066 334 | 54 880 | 45559 | 54% | 0.05 | F1 ouverte, F3 hapax 54%, F9 artefacts 64 |
+| `hasMainCategory` | 1 173 632 | 39 | 40 | 8% | 0.00 | F6 separateurs 13 |
+| `hasSpecialFeature` | 1 133 889 | 5 673 | 3010 | 5% | 0.01 | F1 ouverte, F6 separateurs 130 |
+| `hasCompatibility` | 1 066 334 | 54 879 | 45559 | 54% | 0.05 | F1 ouverte, F3 hapax 54% |
 | `hasWeightCategory` | 1 062 318 | 15 | 39 | 0% | 0.00 | — |
-| `hasMaterial` | 907 415 | 1 654 | 5369 | 54% | 0.00 | F1 ouverte, F3 hapax 54%, F9 artefacts 6 |
+| `hasMaterial` | 907 415 | 1 654 | 5369 | 54% | 0.00 | F1 ouverte, F3 hapax 54% |
 | `hasColor` | 731 606 | 3 533 | 1247 | 0% | 0.00 | F1 ouverte |
 | `hasVolumeCategory` | 546 377 | 15 | 27 | 0% | 0.00 | — |
 | `hasTargetAudience` | 257 259 | 12 | 18 | 0% | 0.00 | — |
 | `hasPriceRange` | 250 233 | 6 | 6 | 0% | 0.00 | — |
 | `hasStyle` | 172 290 | 372 | 905 | 0% | 0.00 | F1 ouverte |
 | `hasPackSize` | 84 419 | 5 | 5 | 0% | 0.00 | — |
-| `hasConnectivity` | 70 482 | 762 | 1077 | 64% | 0.01 | F1 ouverte, F3 hapax 64%, F6 separateurs 15, F9 artefacts 13 |
-| `hasMountingType` | 68 580 | 163 | 162 | 4% | 0.00 | F1 ouverte, F6 separateurs 10, F9 artefacts 2 |
+| `hasConnectivity` | 70 476 | 758 | 1077 | 64% | 0.01 | F1 ouverte, F3 hapax 64%, F6 separateurs 15 |
+| `hasMountingType` | 68 580 | 163 | 162 | 4% | 0.00 | F1 ouverte, F6 separateurs 10 |
 | `hasCountryOfOrigin` | 65 083 | 29 | 65 | 0% | 0.00 | F6 separateurs 1 |
 | `hasAvailabilityStatus` | 33 848 | 1 | 4 | 0% | 0.00 | — |
 | `hasFinish` | 30 824 | 61 | 140 | 0% | 0.00 | F1 ouverte, F6 separateurs 1 |
 | `hasIncludedComponent` | 24 667 | 81 | 140 | 0% | 0.00 | F1 ouverte |
-| `hasOperatingSystem` | 22 784 | 681 | 876 | 65% | 0.03 | F1 ouverte, F3 hapax 65%, F5 longues 40, F6 separateurs 158 |
+| `hasOperatingSystem` | 22 729 | 641 | 874 | 64% | 0.03 | F1 ouverte, F3 hapax 64%, F6 separateurs 121 |
 | `hasItemForm` | 20 894 | 150 | 337 | 48% | 0.01 | F1 ouverte, F6 separateurs 12 |
 | `hasAgeRange` | 6 528 | 8 | 4 | 0% | 0.00 | — |
 | `hasPowerSource` | 4 324 | 11 | 18 | 9% | 0.00 | — |
@@ -82,7 +82,7 @@ Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule
 | `hasConnectivity` ↔ `hasSpecialFeature` | 52 | **6 955** | 47 767 | 102 993 | `Wireless` 6326/11536 · `MagSafe` 735/106 · `Bluetooth` 5837/72 · `Wireless Charging` 66/2828 |
 | `hasColor` ↔ `hasStyle` | 148 | **6 287** | 572 237 | 114 019 | `Flower` 497/713 · `Leopard` 614/472 · `Marble` 433/3071 · `Flowers` 328/337 |
 | `hasColor` ↔ `hasCompatibility` | 262 | **5 421** | 494 464 | 152 101 | `6s` 451/2002 · `6s Plus` 188/1201 · `8 Plus` 151/797 · `Galaxy` 146/393 |
-| `hasColor` ↔ `hasSpecialFeature` | 226 | **4 558** | 619 275 | 249 237 | `Clear` 36268/491 · `Crystal Clear` 1329/396 · `Privacy` 304/715 · `Screen Protector` 282/22688 |
+| `hasColor` ↔ `hasSpecialFeature` | 227 | **4 563** | 619 280 | 249 245 | `Clear` 36268/491 · `Crystal Clear` 1329/396 · `Privacy` 304/715 · `Screen Protector` 282/22688 |
 | `hasBrand` ↔ `hasCompatibility` | 119 | **3 843** | 24 733 | 32 219 | `Apple` 1317/465 · `LG` 2253/433 · `T-Mobile` 273/324 · `HTC` 1147/228 |
 | `hasMaterial` ↔ `hasSpecialFeature` | 133 | **2 304** | 739 664 | 378 093 | `TPU` 88016/356 · `Plastic` 227300/272 · `Leather` 109236/222 · `Rubber` 164940/182 |
 | `hasSpecialFeature` ↔ `hasStyle` | 107 | **2 283** | 137 424 | 104 407 | `Glitter` 445/253 · `Phone` 2305/212 · `Square` 124/570 · `Clear` 491/116 |
@@ -136,19 +136,15 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 - `Tools & Home Improvement`
 - `Health & Personal Care`
 
-### `hasSpecialFeature` — 5 674 valeurs distinctes
+### `hasSpecialFeature` — 5 673 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F6 separateurs 130, F9 artefacts 24, F11 troncature 1**
+**Drapeaux : F1 ouverte, F6 separateurs 130**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
 > `Shock-Absorbent` ×150391 · `Kickstand` ×91746 · `Lightweight` ×67569 · `Scratch Resistant` ×65944 · `Magnetic` ×61576 · `Card Slot` ×46840 · `Durable` ×37122 · `Waterproof` ×36777 · `Slim Fit` ×33142 · `Anti-shock` ×32398
 
 Liste complète : `listes/Cell_Phones_and_Accessories.txt`.
-
-*F11 troncature* — exemples :
-
-- `Key ...`
 
 *F6 separateurs* — exemples :
 
@@ -161,20 +157,9 @@ Liste complète : `listes/Cell_Phones_and_Accessories.txt`.
 - `Skin-friendly & Lightweight`
 - `For Women & Men`
 
-*F9 artefacts* — exemples :
+### `hasCompatibility` — 54 879 valeurs distinctes
 
-- `✔️ Soft Non-Slip Bumper & Excellent Grip`
-- `🌟 Zipper Design`
-- `🌟 Shockproof+Handicraft`
-- `✔️ Smooth Touch & Never Yellow`
-- `💯Military Shockproof Protection`
-- `💯 3-in-1 Protection`
-- `✔️Matte Finish Coating`
-- `🌟 Wallet Function+Card Slots`
-
-### `hasCompatibility` — 54 880 valeurs distinctes
-
-**Drapeaux : F1 ouverte, F3 hapax 54%, F9 artefacts 64**
+**Drapeaux : F1 ouverte, F3 hapax 54%**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -193,17 +178,6 @@ Liste complète : `listes/Cell_Phones_and_Accessories.txt`.
 - `Iphone 4 & 5`
 - `Samsung Galaxy 3 & 4`
 
-*F9 artefacts* — exemples :
-
-- `✔️Only for IPhone 13 Pro Max 6.7 Inch`
-- `✔️Only for IPhone 14 Pro Max 6.7 Inch`
-- `✔️Only for IPhone 14 Pro 6.1 Inch`
-- `✔️Only for IPhone 14 Plus 6.7 Inch`
-- `👍 for Motorola Moto G Play 2023 Case`
-- `✔️For Samsung Galaxy S23 Ultra 6.8 Inch`
-- `✔️ONLY for Samsung Galaxy S22 Ultra`
-- `Purple 14 Pro Max🎵`
-
 ### `hasWeightCategory` — 15 valeurs distinctes
 
 Vocabulaire fermé, donné en entier (valeur ×fréquence) :
@@ -212,7 +186,7 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 ### `hasMaterial` — 1 654 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F3 hapax 54%, F9 artefacts 6**
+**Drapeaux : F1 ouverte, F3 hapax 54%**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -230,15 +204,6 @@ Liste complète : `listes/Cell_Phones_and_Accessories.txt`.
 - `Recycled Synthetic Material`
 - `Carplay`
 - `Screen Proctor`
-
-*F9 artefacts* — exemples :
-
-- `♻️ HD PET Logo Display`
-- `♻️ Hard PC Frame`
-- `♻️ Soft TPE Volume Buttons`
-- `💝3*Screen Protector`
-- `💝Anti-Yellowing`
-- `❤️Ring Holder's Best Choice`
 
 ### `hasColor` — 3 533 valeurs distinctes
 
@@ -284,9 +249,9 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 > `Single` ×39242 · `2-3 Pack` ×38413 · `4-6 Pack` ×5334 · `7-12 Pack` ×873 · `Bulk (13+)` ×557
 
-### `hasConnectivity` — 762 valeurs distinctes
+### `hasConnectivity` — 758 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F3 hapax 64%, F6 separateurs 15, F9 artefacts 13**
+**Drapeaux : F1 ouverte, F3 hapax 64%, F6 separateurs 15**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -300,7 +265,7 @@ Liste complète : `listes/Cell_Phones_and_Accessories.txt`.
 - `Micro USB Male to USB 2.0 Female`
 - `USB Type C Micro USB`
 - `✅Lightning ✅USB Type C`
-- `💪Military Grade Metal💪`
+- `Military Grade Metal`
 - `3 in 1 Qi-Certified 15W Fast Charging Station`
 - `Usb Type a to Micro Usb`
 - `USB Type C Male to USB A Female`
@@ -316,20 +281,9 @@ Liste complète : `listes/Cell_Phones_and_Accessories.txt`.
 - `Wireless & USB`
 - `Type C & USB A (30W QC&30W PD)`
 
-*F9 artefacts* — exemples :
-
-- `📱MAG SAFE📱⭐HIGHLY RATED⭐`
-- `💪Military Grade Metal💪`
-- `✔️【Magnetic Wireless Charging】✔️【Magsafe】`
-- `USB 🥇Prime Early Access`
-- `🏆best Seller Charger`
-- `🏆No.1 Super Fast Charge🏆`
-- `🏆 No.1 Zoom Light`
-- `🏆 NO.1 Overhead Camera Mount`
-
 ### `hasMountingType` — 163 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F6 separateurs 10, F9 artefacts 2**
+**Drapeaux : F1 ouverte, F6 separateurs 10**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -347,11 +301,6 @@ Liste complète : `listes/Cell_Phones_and_Accessories.txt`.
 - `Dashboard & Desk`
 - `Dashboard, Windshield, Desk`
 - `Dashboard, Vent`
-
-*F9 artefacts* — exemples :
-
-- `✔️dash✔️vent✔️windshield`
-- `🌹✔air Vent 🌹✔ Dashboard`
 
 ### `hasCountryOfOrigin` — 29 valeurs distinctes
 
@@ -395,9 +344,9 @@ Vocabulaire ouvert. Les 10 plus fréquentes :
 
 Liste complète : `listes/Cell_Phones_and_Accessories.txt`.
 
-### `hasOperatingSystem` — 681 valeurs distinctes
+### `hasOperatingSystem` — 641 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F3 hapax 65%, F5 longues 40, F6 separateurs 158**
+**Drapeaux : F1 ouverte, F3 hapax 64%, F6 separateurs 121**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -415,17 +364,6 @@ Liste complète : `listes/Cell_Phones_and_Accessories.txt`.
 - `Apple IPhone 11 Screen Protector`
 - `Phone Cases Galaxy A11`
 - `Phone Cases Samsung Galaxy S22 Ultra`
-
-*F5 longues* — exemples :
-
-- `Samsung Galaxy S23/S23+/S23 Ultra/S22/S22+/S22 Ultra/S21/S21+/S21 Ultra/S20/S20+/S20 Ultra/S10+/S10/S10e/S9+/S9/S8+/S8/S7 Edge/Note 20/Note 10/Note 9/Note 8, Go`
-- `Samsung: S7, S7 Edge, S6, S6 Edge, S5, S5 Mini, S5 Plus, S4, S4 Mini, A3, A5, Note 3, Note 4, J5, *Nexus: 5, 5X, 6 *HTC: One M8 and M9 *LG: G4 *Sony: Xperia Z3,`
-- `LG Stylo 4 Case, LG Stylo 4 Plus Case, LG Stylus Case, LG Stylus 4 Case, LG Q Stylus 2018 Case, 3D Cartoon Silicone Cover, Cute Animal Rainbow Unicorn Soft Rubb`
-- `Case for Samsung Galaxy S9 Plus, Cute Silicone Love 3D Cartoon Cool Kawaii Animal Cover, Soft Rubble Skin for Samsung Galaxy S9 Plus, Funny Unique Character Cas`
-- `2G GSM:850/900/1800/1900;3G WCDMA:B2(1900)/ B4(1700)/ B5(850);FDD-LTEB2(1900)/ B4(1700)/ B5(850)/ B7(2600)/ B17(700) Compatible with ATT, T-Mobile, Cricket, Met`
-- `IPhone XS MAX Cases Cover Housing Animal Soft Rubber Shockproof Protector Kawaii Unique Kids Girls Gifts Cases for Kids Child Girl Girls Daughter Wife Granddaug`
-- `LG Aristo, LG Tribute Dynasty,LG Tribute Empire,LG Fortune 2,LG K8 2018, LG K8 Plus+,LG Rebel 3 LTE,LG Aristo 2 Plus,LG Phoenix 4,LG K8 2017,LG K4 2017, LG Rebe`
-- `Google Pixel 5/ 4a 5G/ 4a/ 4 XL/ 4/ 3a XL/ 3a/ 3 XL/ 3/ 2/ 2 XL/ XL/ Nexus 6P/ 6/ 7/ 5X,, Samsung Galaxy S21/ S21+/S20/ S20+/ S20 Ultra/ S10+/ S10/ S10e/ S9+/ S`
 
 *F6 separateurs* — exemples :
 

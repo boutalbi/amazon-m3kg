@@ -1,12 +1,12 @@
 # Grocery and Gourmet Food — vocabulaire des relations
 
-36 relations, 4708152 triplets, 35478 valeurs distinctes au total. **14 relations portent au moins un drapeau.**
+36 relations, 4708135 triplets, 35475 valeurs distinctes au total. **14 relations portent au moins un drapeau.**
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 2 230 597 | 996 | 634 | 13% | 0.00 | F1 ouverte |
+| `hasCategory` | 2 230 597 | 996 | 656 | 13% | 0.00 | F1 ouverte |
 | `hasMainCategory` | 595 161 | 35 | 28 | 6% | 0.00 | F6 separateurs 12 |
-| `hasBrand` | 523 083 | 26 252 | 22021 | 0% | 0.05 | F1 ouverte, F6 separateurs 866, F8 casse 1, F9 artefacts 2 |
+| `hasBrand` | 523 066 | 26 249 | 22023 | 0% | 0.05 | F1 ouverte, F6 separateurs 866 |
 | `hasPriceRange` | 224 291 | 6 | 6 | 0% | 0.00 | — |
 | `hasPackSize` | 185 676 | 5 | 8 | 0% | 0.00 | — |
 | `hasVolumeCategory` | 166 850 | 15 | 13 | 0% | 0.00 | — |
@@ -123,9 +123,9 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 - `Sports & Outdoors`
 - `Cell Phones & Accessories`
 
-### `hasBrand` — 26 252 valeurs distinctes
+### `hasBrand` — 26 249 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F6 separateurs 866, F8 casse 1, F9 artefacts 2**
+**Drapeaux : F1 ouverte, F6 separateurs 866**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -143,15 +143,6 @@ Liste complète : `listes/Grocery_and_Gourmet_Food.txt`.
 - `Lesley Elizabeth, Inc`
 - `Beantown Tea & Spices`
 - `MonMon & Craft`
-
-*F8 casse* — exemples :
-
-- `Messmer / Meßmer`
-
-*F9 artefacts* — exemples :
-
-- `www.Vegky.com`
-- `www.peppermints.com`
 
 ### `hasPriceRange` — 6 valeurs distinctes
 

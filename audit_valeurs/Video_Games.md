@@ -1,10 +1,10 @@
 # Video Games — vocabulaire des relations
 
-38 relations, 1222424 triplets, 7401 valeurs distinctes au total. **18 relations portent au moins un drapeau.**
+38 relations, 1222386 triplets, 7382 valeurs distinctes au total. **18 relations portent au moins un drapeau.**
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 316 215 | 165 | 247 | 14% | 0.00 | F1 ouverte |
+| `hasCategory` | 316 215 | 165 | 251 | 14% | 0.00 | F1 ouverte |
 | `hasReleaseYear` | 129 200 | 53 | 46 | 11% | 0.00 | — |
 | `hasMainCategory` | 126 076 | 34 | 13 | 6% | 0.00 | F6 separateurs 12 |
 | `hasBrand` | 116 103 | 5 394 | 11787 | 0% | 0.05 | F1 ouverte, F6 separateurs 63 |
@@ -18,14 +18,14 @@
 | `hasColor` | 22 421 | 65 | 233 | 0% | 0.00 | F1 ouverte, F7 numeriques 4 |
 | `hasConnectivity` | 19 280 | 63 | 731 | 3% | 0.00 | F1 ouverte, F6 separateurs 12, F12 effondrement /12 |
 | `hasAvailabilityStatus` | 11 824 | 1 | 2 | 0% | 0.00 | — |
-| `hasMaterial` | 11 440 | 221 | 603 | 59% | 0.02 | F1 ouverte, F3 hapax 59%, F9 artefacts 1 |
+| `hasMaterial` | 11 440 | 221 | 603 | 59% | 0.02 | F1 ouverte, F3 hapax 59% |
 | `hasCountryOfOrigin` | 8 308 | 15 | 23 | 0% | 0.00 | F6 separateurs 1 |
 | `hasTargetAudience` | 7 176 | 12 | 3 | 0% | 0.00 | — |
-| `hasLanguage` | 6 967 | 142 | 43 | 65% | 0.02 | F1 ouverte, F3 hapax 65%, F5 longues 16, F6 separateurs 119 |
+| `hasLanguage` | 6 949 | 126 | 54 | 62% | 0.02 | F1 ouverte, F3 hapax 62%, F6 separateurs 103 |
 | `hasStyle` | 6 897 | 121 | 181 | 1% | 0.02 | F1 ouverte |
 | `hasPackSize` | 6 505 | 5 | 1 | 0% | 0.00 | — |
 | `hasFormFactor` | 6 075 | 22 | 39 | 0% | 0.00 | F6 separateurs 1 |
-| `hasOperatingSystem` | 5 308 | 70 | 552 | 0% | 0.01 | F1 ouverte, F5 longues 3, F6 separateurs 12 |
+| `hasOperatingSystem` | 5 288 | 67 | 551 | 0% | 0.01 | F1 ouverte, F6 separateurs 9 |
 | `hasAgeRange` | 4 713 | 8 | 4 | 0% | 0.00 | — |
 | `hasControlType` | 4 505 | 23 | 18 | 0% | 0.01 | F6 separateurs 1 |
 | `hasPowerSource` | 2 692 | 11 | 14 | 0% | 0.00 | F6 separateurs 1 |
@@ -246,7 +246,7 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 ### `hasMaterial` — 221 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F3 hapax 59%, F9 artefacts 1**
+**Drapeaux : F1 ouverte, F3 hapax 59%**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -264,10 +264,6 @@ Liste complète : `listes/Video_Games.txt`.
 - `TPU Film`
 - `丙烯腈-丁二烯-苯乙烯共聚物`
 - `Materials:Alloy`
-
-*F9 artefacts* — exemples :
-
-- `🎀Best Steam Deck Case🎀`
 
 ### `hasCountryOfOrigin` — 15 valeurs distinctes
 
@@ -287,9 +283,9 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 > `Boys` ×1353 · `Unisex` ×1252 · `Men` ×1174 · `Adult` ×1045 · `Kids` ×822 · `Girls` ×598 · `Women` ×452 · `Pets` ×275 · `Baby` ×105 · `Teen` ×63 · `Toddler` ×26 · `Seniors` ×11
 
-### `hasLanguage` — 142 valeurs distinctes
+### `hasLanguage` — 126 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F3 hapax 65%, F5 longues 16, F6 separateurs 119**
+**Drapeaux : F1 ouverte, F3 hapax 62%, F6 separateurs 103**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -307,17 +303,6 @@ Liste complète : `listes/Video_Games.txt`.
 - `German, Italian, English`
 - `Hindi`
 - `Spanish, Spanish`
-
-*F5 longues* — exemples :
-
-- `English (Dolby Digital 5.1), English (Dolby Digital 2.0 Stereo), French (Dolby Digital 2.0 Stereo), Spanish (Dolby Digital 5.1), English (DTS 5.1), French Canad`
-- `Swedish (Dolby Digital 1.0), Italian (Dolby Digital 1.0), German (Dolby Digital 1.0), English (Dolby Digital 1.0), French (Dolby Digital 1.0), Spanish (Dolby Di`
-- `Japanese (Dolby Digital 2.0 Stereo), English (Dolby Digital 5.1), English (Dolby TrueHD 5.1), Japanese (Dolby TrueHD 2.0)`
-- `Spanish (Dolby Digital 5.1), French (Dolby Digital 5.1), English (DTS-HD High Res Audio), English (Dolby Digital 2.0)`
-- `English (Dolby Digital 5.1), Italian (Dolby Digital 5.1), Spanish (Dolby Digital 5.1), French (Dolby Digital 5.1)`
-- `English (Dolby Digital 5.1), Danish (Dolby Digital 5.1), French (Dolby Digital 5.1), Spanish (Dolby Digital 5.1)`
-- `English (Dolby Digital 2.0 Surround), Spanish (Dolby Digital 2.0 Surround), French (Dolby Digital 2.0 Surround)`
-- `English (Dolby Digital 2.0 Surround), French (Dolby Digital 2.0 Surround), Spanish (Dolby Digital 2.0 Surround)`
 
 *F6 separateurs* — exemples :
 
@@ -358,9 +343,9 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 - `Cover, Case`
 
-### `hasOperatingSystem` — 70 valeurs distinctes
+### `hasOperatingSystem` — 67 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F5 longues 3, F6 separateurs 12**
+**Drapeaux : F1 ouverte, F6 separateurs 9**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -368,22 +353,16 @@ Vocabulaire ouvert. Les 10 plus fréquentes :
 
 Liste complète : `listes/Video_Games.txt`.
 
-*F5 longues* — exemples :
-
-- `Windows NT, DOS, Windows 2000, Linux, Windows Vista, Windows XP, Windows ME, Windows 8, Windows 7, MacOS, Windows 95, Windows 10, Windows 98Windows NT, DOS, Win`
-- `Limited Mac OS keyboard support., Windows XP, Windows Vista, Windows 8, Windows 7, Windows 10`
-- `Mac OS(special key codes not fully compatible), Windows 8, Windows 11, Windows 10`
-
 *F6 separateurs* — exemples :
 
-- `Windows NT, DOS, Windows 2000, Linux, Windows Vista, Windows XP, Windows ME, Windows 8, Windows 7, MacOS, Windows 95, Windows 10, Windows 98Windows NT, DOS, Win`
-- `Limited Mac OS keyboard support., Windows XP, Windows Vista, Windows 8, Windows 7, Windows 10`
 - `Windows 8.1, Windows 8, Windows 7, Windows 10`
 - `Mac OS X 10.12 Sierra, Windows 10`
 - `MacOS, Windows 10/11, Linux`
 - `Windows, Mac, Xbox, and Linux. USB port required`
-- `Mac OS(special key codes not fully compatible), Windows 8, Windows 11, Windows 10`
 - `Windows 7 or later, Mac OS X or later`
+- `Windows 7, 8, 10, XP, VISTA, Mac OS, Linux`
+- `Windows 8.1, Windows 7, Windows 10`
+- `PC; Mac`
 
 ### `hasAgeRange` — 8 valeurs distinctes
 

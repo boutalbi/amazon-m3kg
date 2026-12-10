@@ -1,21 +1,21 @@
 # Electronics — vocabulaire des relations
 
-37 relations, 16647989 triplets, 112604 valeurs distinctes au total. **23 relations portent au moins un drapeau.**
+37 relations, 16647066 triplets, 111992 valeurs distinctes au total. **23 relations portent au moins un drapeau.**
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 6 187 761 | 817 | 1093 | 15% | 0.00 | F1 ouverte |
-| `hasMainCategory` | 1 503 103 | 41 | 45 | 5% | 0.00 | F6 separateurs 13 |
-| `hasBrand` | 1 486 275 | 51 771 | 37119 | 0% | 0.03 | F1 ouverte |
+| `hasCategory` | 6 187 761 | 817 | 1111 | 15% | 0.00 | F1 ouverte |
+| `hasMainCategory` | 1 503 103 | 41 | 46 | 5% | 0.00 | F6 separateurs 13 |
+| `hasBrand` | 1 486 275 | 51 771 | 37124 | 0% | 0.03 | F1 ouverte |
 | `hasWeightCategory` | 1 320 613 | 15 | 43 | 0% | 0.00 | — |
 | `hasVolumeCategory` | 767 674 | 15 | 32 | 0% | 0.00 | — |
-| `hasCompatibility` | 708 710 | 37 142 | 44741 | 69% | 0.05 | F1 ouverte, F3 hapax 69%, F6 separateurs 423, F9 artefacts 16, F11 troncature 1 |
-| `hasSpecialFeature` | 678 643 | 5 582 | 2328 | 7% | 0.01 | F1 ouverte, F6 separateurs 68, F9 artefacts 16 |
+| `hasCompatibility` | 708 709 | 37 141 | 44746 | 69% | 0.05 | F1 ouverte, F3 hapax 69%, F6 separateurs 423 |
+| `hasSpecialFeature` | 678 643 | 5 582 | 2328 | 7% | 0.01 | F1 ouverte, F6 separateurs 68 |
 | `hasColor` | 612 484 | 1 832 | 1141 | 0% | 0.00 | F1 ouverte, F7 numeriques 255 |
 | `hasPriceRange` | 526 343 | 6 | 9 | 0% | 0.00 | — |
-| `hasConnectivity` | 483 182 | 5 323 | 1155 | 68% | 0.01 | F1 ouverte, F3 hapax 68%, F6 separateurs 114, F9 artefacts 16, F11 troncature 1 |
+| `hasConnectivity` | 483 126 | 5 271 | 1155 | 67% | 0.01 | F1 ouverte, F3 hapax 67%, F6 separateurs 106 |
 | `hasTargetAudience` | 285 457 | 12 | 19 | 0% | 0.00 | — |
-| `hasMaterial` | 263 692 | 2 900 | 2883 | 69% | 0.01 | F1 ouverte, F3 hapax 69%, F7 numeriques 718, F9 artefacts 1 |
+| `hasMaterial` | 263 692 | 2 900 | 2883 | 69% | 0.01 | F1 ouverte, F3 hapax 69%, F7 numeriques 718 |
 | `hasPackSize` | 214 362 | 5 | 8 | 0% | 0.00 | — |
 | `hasFormFactor` | 213 924 | 149 | 220 | 0% | 0.00 | F1 ouverte, F6 separateurs 2, F7 numeriques 12 |
 | `hasStyle` | 170 073 | 877 | 823 | 1% | 0.01 | F1 ouverte |
@@ -25,11 +25,11 @@
 | `hasMountingType` | 124 185 | 340 | 215 | 1% | 0.00 | F1 ouverte, F6 separateurs 8 |
 | `hasPowerSource` | 107 697 | 92 | 88 | 4% | 0.00 | F1 ouverte, F6 separateurs 9, F7 numeriques 5 |
 | `hasIncludedComponent` | 92 168 | 463 | 259 | 1% | 0.01 | F1 ouverte |
-| `hasOperatingSystem` | 91 536 | 3 219 | 828 | 66% | 0.04 | F1 ouverte, F3 hapax 66%, F5 longues 559, F6 separateurs 1752, F9 artefacts 1 |
+| `hasOperatingSystem` | 90 670 | 2 660 | 824 | 63% | 0.03 | F1 ouverte, F3 hapax 63%, F6 separateurs 1210 |
 | `hasMemoryType` | 66 847 | 68 | — | 0% | 0.00 | F1 ouverte, F6 separateurs 9 |
 | `hasProcessorBrand` | 63 768 | 80 | — | 0% | 0.00 | F1 ouverte |
 | `hasAgeRange` | 62 382 | 8 | 14 | 0% | 0.00 | — |
-| `hasResolution` | 37 902 | 980 | — | 46% | 0.03 | F1 ouverte, F6 separateurs 44, F7 numeriques 753, F9 artefacts 1 |
+| `hasResolution` | 37 902 | 980 | — | 46% | 0.03 | F1 ouverte, F6 separateurs 44 |
 | `hasFinish` | 32 614 | 122 | 144 | 1% | 0.00 | F1 ouverte |
 | `hasReusability` | 32 358 | 16 | 28 | 69% | 0.00 | — |
 | `hasItemForm` | 25 080 | 361 | 370 | 58% | 0.01 | F1 ouverte, F3 hapax 58%, F6 separateurs 27 |
@@ -86,7 +86,7 @@ Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule
 | `hasCompatibility` ↔ `hasSpecialFeature` | 465 | **39 878** | 503 239 | 206 864 | `Laptop` 49479/11880 · `Camera` 26537/8703 · `Monitor` 14427/2194 · `GPS` 1781/1894 |
 | `hasCompatibility` ↔ `hasPlatform` | 61 | **26 979** | 320 789 | 125 631 | `PC` 10918/53435 · `Laptop` 49479/7035 · `Tablet` 24922/2778 · `Smartphone` 36813/854 |
 | `hasConnectivity` ↔ `hasSpecialFeature` | 191 | **25 062** | 413 381 | 166 456 | `Wireless` 39422/15699 · `Bluetooth` 43550/4143 · `Plug` 1226/1472 · `Infrared` 22057/827 |
-| `hasOperatingSystem` ↔ `hasPlatform` | 59 | **24 327** | 78 510 | 100 984 | `Android` 12858/9894 · `Windows` 58080/8495 · `Chrome OS` 2651/1381 · `Linux` 1151/4166 |
+| `hasOperatingSystem` ↔ `hasPlatform` | 60 | **24 333** | 78 516 | 102 934 | `Android` 12858/9894 · `Windows` 58080/8495 · `Chrome OS` 2651/1381 · `Linux` 1151/4166 |
 | `hasCategory` ↔ `hasSpecialFeature` | 53 | **22 254** | 2 344 277 | 77 543 | `Camera` 252606/8703 · `Car` 68986/2345 · `GPS` 20957/1894 · `Bluetooth` 1837/4143 |
 | `hasSpecialFeature` ↔ `hasStyle` | 213 | **12 443** | 280 153 | 63 544 | `Portable` 35015/2086 · `Travel` 10324/1452 · `Phone` 2437/1135 · `Flat` 7271/1037 |
 | `hasPlatform` ↔ `hasSpecialFeature` | 37 | **11 624** | 114 784 | 27 778 | `Laptop` 7035/11880 · `Android` 9894/1531 · `Tablet` 2778/1115 · `Camera` 532/8703 |
@@ -170,19 +170,15 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 > `S08-Medium` ×139510 · `S07-Small Medium` ×99963 · `S05-Small` ×90911 · `S06-Small Plus` ×88545 · `S09-Medium Plus` ×67747 · `S11-Large` ×47481 · `S10-Medium Large` ×44280 · `S04-Very Small` ×44206 · `S02-Tiny` ×36019 · `S03-Mini` ×34321 · `S12-Large Plus` ×25844 · `S01-Micro` ×20755 · `S13-Very Large` ×14421 · `S14-Extra Large` ×8169 · `S15-Massive` ×5502
 
-### `hasCompatibility` — 37 142 valeurs distinctes
+### `hasCompatibility` — 37 141 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F3 hapax 69%, F6 separateurs 423, F9 artefacts 16, F11 troncature 1**
+**Drapeaux : F1 ouverte, F3 hapax 69%, F6 separateurs 423**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
 > `Laptop` ×49479 · `Tablets` ×40220 · `Personal Computer` ×39271 · `Smartphone` ×36813 · `Television` ×34251 · `Laptops` ×31696 · `Camera` ×26537 · `Desktop` ×26326 · `Tablet` ×24922 · `Cameras` ×14542
 
 Liste complète : `listes/Electronics.txt`.
-
-*F11 troncature* — exemples :
-
-- `For Zen DAC Zen CAN and 4.4mm DAC AMP...`
 
 *F3 hapax* — exemples :
 
@@ -206,20 +202,9 @@ Liste complète : `listes/Electronics.txt`.
 - `X380 Yoga & X390 Yoga Laptop`
 - `Airpods 1 & 2`
 
-*F9 artefacts* — exemples :
-
-- `💻2022 IPad Pro 11-inch 12.9 Inch`
-- `🔋 Compatible Battery P`
-- `A1671💡iPad Pro 10.5" 2017- Model A1701`
-- `A1709💡iPad Pro 9.7" 2016- Model A1673`
-- `IPad Pro Charger Cable Cord🔥2021`
-- `11''🔥2020`
-- `✔️Non PoE Device`
-- `✔️ for IPad 10.2" 2021 9th Gen. - A2602`
-
 ### `hasSpecialFeature` — 5 582 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F6 separateurs 68, F9 artefacts 16**
+**Drapeaux : F1 ouverte, F6 separateurs 68**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -237,17 +222,6 @@ Liste complète : `listes/Electronics.txt`.
 - `Free Lifetime Map & Traffic Updates`
 - `Approved FCC & CE`
 - `Available for Android & Apple IOS`
-
-*F9 artefacts* — exemples :
-
-- `📍Native 1080P&4K Support`
-- `📍Shorter Throw Distance`
-- `✔️After-sales Email: Support@wimius.com`
-- `✔️WiFi 6 Support and 5G`
-- `✔️2.4`
-- `✔️±50° Zoom Function`
-- `🔥Bidirectional 5.1 Bluetooth Connection`
-- `💙1200Mbps Dual Band Signal Booster`
 
 ### `hasColor` — 1 832 valeurs distinctes
 
@@ -276,19 +250,15 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 > `10-25` ×178468 · `0-10` ×104376 · `25-50` ×94836 · `50-100` ×58587 · `100-250` ×48298 · `250+` ×41778
 
-### `hasConnectivity` — 5 323 valeurs distinctes
+### `hasConnectivity` — 5 271 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F3 hapax 68%, F6 separateurs 114, F9 artefacts 16, F11 troncature 1**
+**Drapeaux : F1 ouverte, F3 hapax 67%, F6 separateurs 106**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
 > `USB` ×96698 · `Bluetooth` ×43550 · `Wired` ×41031 · `Wireless` ×39422 · `HDMI` ×33640 · `Auxiliary` ×24937 · `Infrared` ×22057 · `Wi-Fi` ×18609 · `USB Type C` ×16227 · `Barrel Connector` ×14479
 
 Liste complète : `listes/Electronics.txt`.
-
-*F11 troncature* — exemples :
-
-- `DC Plug and 10 More Sizes of Tips`
 
 *F3 hapax* — exemples :
 
@@ -312,17 +282,6 @@ Liste complète : `listes/Electronics.txt`.
 - `Wi-Fi Direct NFC & Bluetooth`
 - `Networkable(Wired & Wireless)`
 
-*F9 artefacts* — exemples :
-
-- `🥇Home Mesh Wi-Fi`
-- `👍Better Protection of Car Safety`
-- `😍WIFI 2.4G`
-- `🥇Highly Recommended`
-- `👑Type C to Lightning(❌NO USB A PORT)`
-- `🍀Higher Definition`
-- `🏆 No.1 Home Video Light`
-- `🏆 NO.1 Desk Ring Light`
-
 ### `hasTargetAudience` — 12 valeurs distinctes
 
 Vocabulaire fermé, donné en entier (valeur ×fréquence) :
@@ -331,7 +290,7 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 ### `hasMaterial` — 2 900 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F3 hapax 69%, F7 numeriques 718, F9 artefacts 1**
+**Drapeaux : F1 ouverte, F3 hapax 69%, F7 numeriques 718**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -360,10 +319,6 @@ Liste complète : `listes/Electronics.txt`.
 - `665`
 - `3362`
 - `2087`
-
-*F9 artefacts* — exemples :
-
-- `💜 High Clarity Hard PC Back`
 
 ### `hasPackSize` — 5 valeurs distinctes
 
@@ -508,9 +463,9 @@ Vocabulaire ouvert. Les 10 plus fréquentes :
 
 Liste complète : `listes/Electronics.txt`.
 
-### `hasOperatingSystem` — 3 219 valeurs distinctes
+### `hasOperatingSystem` — 2 660 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F3 hapax 66%, F5 longues 559, F6 separateurs 1752, F9 artefacts 1**
+**Drapeaux : F1 ouverte, F3 hapax 63%, F6 separateurs 1210**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -520,7 +475,6 @@ Liste complète : `listes/Electronics.txt`.
 
 *F3 hapax* — exemples :
 
-- `Mac OS 9, Mac OS X 10.2 Jaguar, Mac OS X 10.5 Leopard, Windows 2000, Mac OS X 10.1 Puma, Linux, Mac OS X 10.4 Tiger, Windows XP, Windows Vista, Mac OS X 10.0 Ch`
 - `Compatibility-Windows, Windows Server, Linux, and Mac OS`
 - `Microsoft Windows CE`
 - `Mac OS 9, Linux, Windows 8, Windows 10`
@@ -528,32 +482,18 @@ Liste complète : `listes/Electronics.txt`.
 - `Chrome OS, Windows, Android`
 - `Chrome OS, MacOS, Linux Kernel 2.6`
 - `Microsoft Windows XP Home Premium`
-
-*F5 longues* — exemples :
-
-- `CentOS 5.7/6.1 32/64-bit, Windows Server 2008 R2, Windows Server 2008 R2 Enterprise, Windows Server 2008 Enterprise 32/64-bit, Windows 7 32/64-bit, RedHat Enter`
-- `Elementary OS, KDE Neon, AntiX Linux, Q4OS, Parrot OS,PureOS, Bodhi, Deepin, Linux Lite, SparkyLinux, Peppermint OS, Devuan, Linux Kernels Up to 6.2, Ubuntu, De`
-- `Kids 10 Kindle Case with Stand Fire 5th Generation Case Childs Kindle Amazon Tablet Kids Case Amazon Fire 10 5th Generation Case Cheap Amazon Case for Fire Hd 1`
-- `MacOS: MacOS 10.9 - MacOS Monterey 12.x, Windows: Windows 7 & Later, Windows Server 2008 & Later, Microsoft Hyper-V; Only Supports 64-bit Operating System., Mac`
-- `MacOS 10.12 Sierra, Unix, Windows NT, Windows 98 SE, Windows 8.1, Mac OS X 10.5 Leopard, Windows 2000, Mac OS X 10.7 Lion, Mac OS X 10.11 El Capitan, Linux, Win`
-- `USB 3.0 - XP, Vista, Windows 7 USB 2.0 - Windows 98SE, Me, 2000, XP, Vista, 7, Linux Kernel 2.6, Solaris 10 and Above, Mac OS X 10.4.x ESATA - DOS, Windows 95, `
-- `MacOS 10.12 Sierra, Windows Server 2012, Windows 8.1, OS X 10.11 El Capitan, Windows Server 2008 R2, Windows Server 2012 R2, Windows Vista, OS X 10.10 Yosemite,`
-- `MacOS 10.12 Sierra, Windows Server 2012, Windows 8.1, OS X 10.11 El Capitan, Windows Server 2008 R2, Windows Server 2012 R2, Windows Vista, OS X 10.10 Yosemite,`
+- `Linux, Windows XP, Windows Vista, Mac`
 
 *F6 separateurs* — exemples :
 
 - `Linux, Windows Vista, Windows XP, Windows 8, Windows 7, Windows 10`
-- `Microsoft Windows 10 64-bit / 8.1 32-bit / 8.1 64-bit / 8 32-bit / 8 64-bit / 7 32-bit / 7 64-bit / Vista 32-bit / Vista 64-bit / XP 32-bit / XP 64-bit`
-- `Mac OS 9, Mac OS X 10.2 Jaguar, Mac OS X 10.5 Leopard, Windows 2000, Mac OS X 10.1 Puma, Linux, Mac OS X 10.4 Tiger, Windows XP, Windows Vista, Mac OS X 10.0 Ch`
 - `Compatibility-Windows, Windows Server, Linux, and Mac OS`
-- `Not Compatible with Mac OS 11.1 or Newer Version, Linux, TV, Support Mac OS 10.9~10.15, Support Windows 11,Windows10,Windows8.1,Windows8,Windows7,WindowsXP,Vist`
 - `Chrome OS, Android`
 - `Linux, Windows XP, Windows Vista, Windows 2000`
 - `Mac OS 9, Linux, Windows 8, Windows 10`
-
-*F9 artefacts* — exemples :
-
-- `TV OS 😊, Fire OS`
+- `Chrome OS, Windows, Android`
+- `Mac OS, Windows 10, Linux, Windows XP, Windows 7, Windows 8, Windows 11`
+- `Linux, Windows XP`
 
 ### `hasMemoryType` — 68 valeurs distinctes
 
@@ -594,7 +534,7 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 ### `hasResolution` — 980 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F6 separateurs 44, F7 numeriques 753, F9 artefacts 1**
+**Drapeaux : F1 ouverte, F6 separateurs 44**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -612,21 +552,6 @@ Liste complète : `listes/Electronics.txt`.
 - `VGA, HD`
 - `XGA Wide, HD`
 - `3672, 4898`
-
-*F7 numeriques* — exemples :
-
-- `115,000`
-- `2048 x 1536`
-- `1 Pixels`
-- `3000x2000 Pixels`
-- `480 x 272`
-- `240 x 240`
-- `110,000`
-- `1024 x 600`
-
-*F9 artefacts* — exemples :
-
-- `🟣HD 1280*800 Pixels`
 
 ### `hasFinish` — 122 valeurs distinctes
 

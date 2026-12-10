@@ -1,23 +1,23 @@
 # Pet Supplies — vocabulaire des relations
 
-32 relations, 4479405 triplets, 42929 valeurs distinctes au total. **18 relations portent au moins un drapeau.**
+32 relations, 4479168 triplets, 42906 valeurs distinctes au total. **18 relations portent au moins un drapeau.**
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 1 620 935 | 520 | 559 | 11% | 0.00 | F1 ouverte |
-| `hasMainCategory` | 461 884 | 36 | 24 | 6% | 0.00 | F6 separateurs 12 |
-| `hasBrand` | 428 427 | 25 293 | 19929 | 0% | 0.06 | F1 ouverte, F6 separateurs 446 |
+| `hasCategory` | 1 620 935 | 520 | 569 | 11% | 0.00 | F1 ouverte |
+| `hasMainCategory` | 461 884 | 36 | 25 | 6% | 0.00 | F6 separateurs 12 |
+| `hasBrand` | 428 427 | 25 293 | 19932 | 0% | 0.06 | F1 ouverte, F6 separateurs 446 |
 | `hasTargetAudience` | 248 455 | 12 | 17 | 0% | 0.00 | — |
-| `hasMaterial` | 229 839 | 2 706 | 2692 | 60% | 0.01 | F1 ouverte, F3 hapax 60%, F9 artefacts 7 |
+| `hasMaterial` | 229 839 | 2 706 | 2692 | 60% | 0.01 | F1 ouverte, F3 hapax 60% |
 | `hasVolumeCategory` | 216 846 | 15 | 17 | 0% | 0.00 | — |
-| `hasTargetSpecies` | 190 263 | 256 | 579 | 1% | 0.00 | F1 ouverte, F5 longues 3, F6 separateurs 34 |
+| `hasTargetSpecies` | 190 239 | 253 | 579 | 1% | 0.00 | F1 ouverte, F6 separateurs 31 |
 | `hasPriceRange` | 161 485 | 6 | 5 | 0% | 0.00 | — |
 | `hasStyle` | 134 387 | 595 | 799 | 0% | 0.00 | F1 ouverte |
-| `hasSpecialFeature` | 133 056 | 1 018 | 1068 | 2% | 0.01 | F1 ouverte, F9 artefacts 6 |
+| `hasSpecialFeature` | 133 056 | 1 018 | 1068 | 2% | 0.01 | F1 ouverte |
 | `hasColor` | 130 798 | 456 | 563 | 0% | 0.00 | F1 ouverte |
 | `hasSize` | 72 735 | 10 364 | 9882 | 74% | 0.14 | F1 ouverte, F3 hapax 74%, F6 separateurs 289 |
 | `hasWeightCategory` | 71 947 | 15 | 10 | 0% | 0.00 | — |
-| `hasBreedRecommendation` | 70 583 | 96 | — | 6% | 0.00 | F1 ouverte, F5 longues 20, F6 separateurs 42 |
+| `hasBreedRecommendation` | 70 370 | 76 | — | 8% | 0.00 | F1 ouverte, F6 separateurs 28 |
 | `hasPackSize` | 54 024 | 5 | 4 | 0% | 0.00 | — |
 | `hasItemForm` | 52 222 | 883 | 521 | 53% | 0.02 | F1 ouverte, F3 hapax 53%, F6 separateurs 44 |
 | `hasClosureType` | 48 983 | 61 | 108 | 2% | 0.00 | F1 ouverte, F6 separateurs 2 |
@@ -139,7 +139,7 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 ### `hasMaterial` — 2 706 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F3 hapax 60%, F9 artefacts 7**
+**Drapeaux : F1 ouverte, F3 hapax 60%**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -158,37 +158,21 @@ Liste complète : `listes/Pet_Supplies.txt`.
 - `190D Soft Oxford Cloth`
 - `1 Pack`
 
-*F9 artefacts* — exemples :
-
-- `🌹🌹 Note : the Parameters`
-- `💙 Knit`
-- `📢High Quality Fabric`
-- `📢Soft Faux Plush`
-- `❤️19 OZ❤️`
-- `🐱100% BPA Free Food Grade🐶`
-- `💛 Scratch Resistant`
-
 ### `hasVolumeCategory` — 15 valeurs distinctes
 
 Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 > `S08-Medium` ×37686 · `S07-Small Medium` ×27512 · `S09-Medium Plus` ×23165 · `S06-Small Plus` ×21331 · `S10-Medium Large` ×18457 · `S05-Small` ×15847 · `S11-Large` ×15737 · `S12-Large Plus` ×11500 · `S13-Very Large` ×8202 · `S15-Massive` ×8001 · `S14-Extra Large` ×7293 · `S04-Very Small` ×7231 · `S02-Tiny` ×6603 · `S03-Mini` ×4438 · `S01-Micro` ×3843
 
-### `hasTargetSpecies` — 256 valeurs distinctes
+### `hasTargetSpecies` — 253 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F5 longues 3, F6 separateurs 34**
+**Drapeaux : F1 ouverte, F6 separateurs 31**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
 > `Dog` ×85305 · `Cat` ×45207 · `Fish` ×6307 · `Rabbit` ×4170 · `Bird` ×3814 · `Guinea Pig` ×3247 · `Hamster` ×3056 · `Horse` ×2752 · `Active` ×2431 · `Aquarium` ×2198
 
 Liste complète : `listes/Pet_Supplies.txt`.
-
-*F5 longues* — exemples :
-
-- `Yak Milk Dog Chews, Himalayan Dog Chews, Dog Chews, Natural & Organic Dog Chews, Dog Treats`
-- `Betta, Guppies, Angelfish, Turtle, Reptile, Jellyfish, Shrimp, Moss, Crab, and Insects`
-- `Planted Aquariums, Feeding Fish, Reef Aquariums, Breeding Fish, Feeding Invertebrates`
 
 *F6 separateurs* — exemples :
 
@@ -219,22 +203,13 @@ Liste complète : `listes/Pet_Supplies.txt`.
 
 ### `hasSpecialFeature` — 1 018 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F9 artefacts 6**
+**Drapeaux : F1 ouverte**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
 > `Lightweight` ×12707 · `Comfortable` ×8851 · `Durable` ×7560 · `Adjustable` ×5632 · `Active` ×3319 · `Breathable` ×3035 · `Indoor` ×2855 · `Easy to Clean` ×2595 · `Orthopedic` ×2481 · `Nonslip` ×2375
 
 Liste complète : `listes/Pet_Supplies.txt`.
-
-*F9 artefacts* — exemples :
-
-- `Breathable 😊😊😊carated`
-- `Breathable 😊😊😊apple`
-- `❤️Removeable&Washable Cover`
-- `❤️Orthopedic Support`
-- `❤️Faux Plush Liner`
-- `Breathable 😊😊😊Warming`
 
 ### `hasColor` — 456 valeurs distinctes
 
@@ -284,26 +259,15 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 > `W05-Light` ×10090 · `W06-Light Plus` ×9665 · `W04-Very Light` ×7674 · `W07-Light Medium` ×7564 · `W03-Ultra Light` ×4944 · `W11-Heavy` ×4460 · `W08-Medium` ×4358 · `W09-Medium Plus` ×4131 · `W10-Medium Heavy` ×3967 · `W01-Micro` ×3162 · `W13-Very Heavy` ×2823 · `W02-Feather` ×2708 · `W12-Heavy Plus` ×2424 · `W15-Extreme` ×2114 · `W14-Ultra Heavy` ×1863
 
-### `hasBreedRecommendation` — 96 valeurs distinctes
+### `hasBreedRecommendation` — 76 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F5 longues 20, F6 separateurs 42**
+**Drapeaux : F1 ouverte, F6 separateurs 28**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
 > `Small Breeds` ×26675 · `Medium Breeds` ×12401 · `All Breed Sizes` ×7278 · `Large Breeds` ×6802 · `Small` ×5701 · `Large` ×3312 · `Medium` ×3247 · `Cat` ×1263 · `Small Breed` ×872 · `Medium Breeds, Small Breeders` ×595
 
 Liste complète : `listes/Pet_Supplies.txt`.
-
-*F5 longues* — exemples :
-
-- `Pomeranian, Boston Terrier, Maltese, French Bulldog, Miniature Schnauzer, Pembroke Welsh Corgi, Cavalier King Charles Spaniel, Havanese, Medium Pets, All Breed `
-- `Labrador,Shepherd,Beagle,Collie,Golden Retriever,Corgi,Yorkshire,Terrier,Bulldog,Poodle,Dachshund,Rottweier,Papillon,Pitbull,Chihuahua,Husky,AlaskanLabrador,She`
-- `American Shorthair Bobtail Curl, Scottish Fold ,Poodle, Terrier, Chihuahua, Beagle, Pomeranian, Papillon,Maltese Dog, Pug,Miniature Schnauzer PinscherAmerican S`
-- `Greyhound, Germanshepherd, Chihuahua, Bulldog, Poodle, Labrador, Youkshire Terrier, Golden Retriever, Beagle, Dachshund, Husky, Weimeraner, Dobermangreyhound, G`
-- `Great Dane Labrador German Shepherd Golden Retriever Bulldog Beagle Yorkshire Terrier Poodle Boxer Dog Rottweiler Collie Bichon Frise Samoyed Sheepdoggreat Dane`
-- `Chihuahua, Yorkie, Dachshund, Bischon Frise, Shih Tzu, Terrier, Yorkshire Terrier, Boston Terrier, French Bulldog, Pug, Bischon, King CharlesChihuahua, Yorkie, `
-- `Ragdoll,British Shorthair,Sphynx,American Shorthair,Siamese,Persian,American Bobtail,Maine Coon,Oriental,American Longhair,Bengal,American CurlRagdoll,British S`
-- `Greyhound, Germanshepherd, Chihuahua, Bulldog, Poodle, Labrador, Youkshire Terrier, Golden Retriever, Beagle, Dachshund, Husky, Weimeraner, DobermanGreyhound, G`
 
 *F6 separateurs* — exemples :
 

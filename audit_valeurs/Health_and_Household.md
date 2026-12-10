@@ -1,15 +1,15 @@
 # Health and Household — vocabulaire des relations
 
-36 relations, 7909215 triplets, 59913 valeurs distinctes au total. **22 relations portent au moins un drapeau.**
+36 relations, 7909120 triplets, 59902 valeurs distinctes au total. **22 relations portent au moins un drapeau.**
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 2 914 023 | 766 | 724 | 7% | 0.00 | F1 ouverte |
-| `hasMainCategory` | 727 441 | 39 | 30 | 3% | 0.00 | F6 separateurs 13 |
-| `hasBrand` | 669 981 | 42 736 | 24922 | 0% | 0.06 | F1 ouverte, F6 separateurs 571, F9 artefacts 1 |
+| `hasCategory` | 2 914 010 | 763 | 750 | 7% | 0.00 | F1 ouverte |
+| `hasMainCategory` | 727 441 | 39 | 31 | 3% | 0.00 | F6 separateurs 13 |
+| `hasBrand` | 669 967 | 42 735 | 24925 | 0% | 0.06 | F1 ouverte, F6 separateurs 571 |
 | `hasPriceRange` | 331 102 | 6 | 7 | 0% | 0.00 | — |
-| `hasSpecialFeature` | 327 454 | 2 837 | 1617 | 2% | 0.01 | F1 ouverte, F9 artefacts 1 |
-| `hasMaterial` | 311 123 | 5 118 | 3132 | 63% | 0.02 | F1 ouverte, F3 hapax 63%, F9 artefacts 4 |
+| `hasSpecialFeature` | 327 454 | 2 837 | 1617 | 2% | 0.01 | F1 ouverte |
+| `hasMaterial` | 311 123 | 5 118 | 3132 | 63% | 0.02 | F1 ouverte, F3 hapax 63% |
 | `hasVolumeCategory` | 302 096 | 15 | 20 | 0% | 0.00 | — |
 | `hasPackSize` | 291 800 | 5 | 9 | 0% | 0.00 | — |
 | `hasTargetAudience` | 279 989 | 12 | 19 | 0% | 0.00 | — |
@@ -20,7 +20,7 @@
 | `hasAgeRange` | 159 633 | 8 | 22 | 0% | 0.00 | — |
 | `hasStyle` | 117 349 | 881 | 665 | 1% | 0.01 | F1 ouverte, F7 numeriques 50 |
 | `hasScent` | 106 207 | 2 500 | 1043 | 0% | 0.02 | F1 ouverte, F6 separateurs 193 |
-| `hasUse` | 78 245 | 492 | 391 | 1% | 0.01 | F1 ouverte, F5 longues 7, F6 separateurs 32 |
+| `hasUse` | 78 177 | 485 | 391 | 1% | 0.01 | F1 ouverte, F6 separateurs 25 |
 | `hasFlavor` | 69 596 | 768 | 400 | 1% | 0.01 | F1 ouverte, F6 separateurs 12 |
 | `hasCountryOfOrigin` | 62 504 | 72 | 57 | 0% | 0.00 | F1 ouverte, F6 separateurs 1 |
 | `hasPackaging` | 55 494 | 109 | 139 | 0% | 0.00 | F1 ouverte, F6 separateurs 18 |
@@ -111,7 +111,7 @@ Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule
 
 ## Le vocabulaire, relation par relation
 
-### `hasCategory` — 766 valeurs distinctes
+### `hasCategory` — 763 valeurs distinctes
 
 **Drapeaux : F1 ouverte**
 
@@ -140,9 +140,9 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 - `Toys & Games`
 - `Cell Phones & Accessories`
 
-### `hasBrand` — 42 736 valeurs distinctes
+### `hasBrand` — 42 735 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F6 separateurs 571, F9 artefacts 1**
+**Drapeaux : F1 ouverte, F6 separateurs 571**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -161,10 +161,6 @@ Liste complète : `listes/Health_and_Household.txt`.
 - `BEIERSDORF/JOBST, INC`
 - `Organic Bath & Body`
 
-*F9 artefacts* — exemples :
-
-- `www.embellishmentworld.com`
-
 ### `hasPriceRange` — 6 valeurs distinctes
 
 Vocabulaire fermé, donné en entier (valeur ×fréquence) :
@@ -173,7 +169,7 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 ### `hasSpecialFeature` — 2 837 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F9 artefacts 1**
+**Drapeaux : F1 ouverte**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -181,13 +177,9 @@ Vocabulaire ouvert. Les 10 plus fréquentes :
 
 Liste complète : `listes/Health_and_Household.txt`.
 
-*F9 artefacts* — exemples :
-
-- `🍀shower Cleaning Brush`
-
 ### `hasMaterial` — 5 118 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F3 hapax 63%, F9 artefacts 4**
+**Drapeaux : F1 ouverte, F3 hapax 63%**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -197,7 +189,7 @@ Liste complète : `listes/Health_and_Household.txt`.
 
 *F3 hapax* — exemples :
 
-- `👍 👍 👍 $8.99 for Now`
+- `$8.99 for Now`
 - `Made in China`
 - `Abundance - C`
 - `Vegan Soy Wax`
@@ -205,13 +197,6 @@ Liste complète : `listes/Health_and_Household.txt`.
 - `PUR Foam`
 - `Natural Baking Soda`
 - `Multispandex`
-
-*F9 artefacts* — exemples :
-
-- `👍 👍 👍 $8.99 for Now`
-- `🙌 🙌 $6.99 for Now`
-- `👉Clearance Sale! Amazon Prime!`
-- `😊100% Velvet`
 
 ### `hasVolumeCategory` — 15 valeurs distinctes
 
@@ -359,9 +344,9 @@ Liste complète : `listes/Health_and_Household.txt`.
 - `Strawberry, Orange`
 - `Lime, Pine`
 
-### `hasUse` — 492 valeurs distinctes
+### `hasUse` — 485 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F5 longues 7, F6 separateurs 32**
+**Drapeaux : F1 ouverte, F6 separateurs 25**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -369,26 +354,16 @@ Vocabulaire ouvert. Les 10 plus fréquentes :
 
 Liste complète : `listes/Health_and_Household.txt`.
 
-*F5 longues* — exemples :
-
-- `Consumer Electronics, Electric Vehicles, Engine Starters, Golf Carts, Hunting, Lawn and Garden Tools, Medical Mobility, Motorcycles, Power Sports, Portable Tool`
-- `Alarm System, Emergency Lighting System, Firefighting Equipment, Standby Power Supply and Telephone Switching System, Uninterrupted Power Supply, Telecommunicat`
-- `Alarm System, Emergency Lighting System, Firefighting Equipment, Standby Power Supply and Telephone Switching System, Uninterrupted Power Supply, Telecommunicat`
-- `Alarm System, Emergency Lighting System, Firefighting Equipment, Standby Power Supply and Telephone Switching System, Uninterrupted Power Supply, Telecommunicat`
-- `Solar Power Storage, Hunting, Fish Finder, Electronics, Medical Mobility, Motorcycles, Portable ToolsSolar Power Storage, Hunting, Fish Finder, Electronics, Med`
-- `Ideal for a Variety of Occasions, Including Weddings, BBQ Parties, Picnics, Camping, Birthdays, Holidays, Indoor & Outdoor Events, and Bohemian Theme Parties`
-- `Smoke Detectors, Remote Controls, Digital Cameras, Baby Monitors, Flashlights, Clocks, Toys`
-
 *F6 separateurs* — exemples :
 
 - `Protein Shakes, Workouts, Fitness`
-- `Alarm System, Emergency Lighting System, Firefighting Equipment, Standby Power Supply and Telephone Switching System, Uninterrupted Power Supply, Telecommunicat`
 - `Protein Shakes, Smoothies, Workouts`
 - `Baby Waste, Toilet Waste, Food Waste, Animal Waste`
 - `Workouts, Sports`
 - `Boost Energy, Immune Support, Gut Health`
 - `Flashlights, Camera, Clock, Toy`
 - `Dusting, Floor Cleaning`
+- `Cleaning, Removes Lime Scale`
 
 ### `hasFlavor` — 768 valeurs distinctes
 

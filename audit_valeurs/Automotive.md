@@ -1,30 +1,30 @@
 # Automotive — vocabulaire des relations
 
-32 relations, 19548019 triplets, 80735 valeurs distinctes au total. **18 relations portent au moins un drapeau.**
+32 relations, 19547769 triplets, 80722 valeurs distinctes au total. **18 relations portent au moins un drapeau.**
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 7 112 318 | 1 086 | 1171 | 4% | 0.00 | F1 ouverte |
+| `hasCategory` | 7 112 318 | 1 086 | 1191 | 4% | 0.00 | F1 ouverte |
 | `hasMainCategory` | 1 968 713 | 37 | 52 | 3% | 0.00 | F6 separateurs 12 |
-| `hasBrand` | 1 913 033 | 36 891 | 47844 | 0% | 0.02 | F1 ouverte, F9 artefacts 2 |
+| `hasBrand` | 1 913 001 | 36 889 | 47843 | 0% | 0.02 | F1 ouverte |
 | `hasWeightCategory` | 1 561 095 | 15 | 47 | 0% | 0.00 | — |
 | `hasPriceRange` | 1 131 903 | 6 | 13 | 0% | 0.00 | — |
 | `hasVolumeCategory` | 817 097 | 15 | 33 | 0% | 0.00 | — |
-| `hasVehicleFitment` | 667 781 | 26 240 | — | 73% | 0.04 | F1 ouverte, F3 hapax 73%, F9 artefacts 160, F11 troncature 1 |
-| `hasMaterial` | 602 224 | 4 346 | 4374 | 63% | 0.01 | F1 ouverte, F3 hapax 63%, F7 numeriques 473, F9 artefacts 22 |
-| `hasFinish` | 563 493 | 450 | 598 | 0% | 0.00 | F1 ouverte, F6 separateurs 5, F9 artefacts 1 |
+| `hasVehicleFitment` | 667 780 | 26 239 | — | 73% | 0.04 | F1 ouverte, F3 hapax 73% |
+| `hasMaterial` | 602 224 | 4 346 | 4374 | 63% | 0.01 | F1 ouverte, F3 hapax 63%, F7 numeriques 474 |
+| `hasFinish` | 563 493 | 450 | 598 | 0% | 0.00 | F1 ouverte, F6 separateurs 5 |
 | `hasColor` | 546 919 | 1 215 | 1079 | 0% | 0.00 | F1 ouverte, F7 numeriques 80 |
 | `hasPartPosition` | 429 497 | 67 | — | 0% | 0.00 | F1 ouverte, F6 separateurs 3 |
-| `hasSpecialFeature` | 402 788 | 7 582 | 1794 | 7% | 0.02 | F1 ouverte, F6 separateurs 84, F7 numeriques 530, F9 artefacts 36, F11 troncature 1 |
+| `hasSpecialFeature` | 402 776 | 7 581 | 1794 | 7% | 0.02 | F1 ouverte, F6 separateurs 83, F7 numeriques 530 |
 | `hasCountryOfOrigin` | 336 105 | 76 | 148 | 0% | 0.00 | F1 ouverte, F6 separateurs 1 |
-| `hasStyle` | 292 657 | 1 259 | 1051 | 0% | 0.00 | F1 ouverte, F9 artefacts 2 |
+| `hasStyle` | 292 657 | 1 259 | 1051 | 0% | 0.00 | F1 ouverte |
 | `hasPackSize` | 282 494 | 5 | 9 | 0% | 0.00 | — |
 | `hasMountingType` | 169 688 | 309 | 251 | 0% | 0.00 | F1 ouverte, F6 separateurs 9 |
-| `hasFitType` | 166 809 | 69 | 1558 | 1% | 0.00 | F1 ouverte, F5 longues 8, F6 separateurs 5, F12 effondrement /23 |
+| `hasFitType` | 166 605 | 61 | 1557 | 2% | 0.00 | F1 ouverte, F6 separateurs 2, F12 effondrement /26 |
 | `hasTargetAudience` | 123 416 | 12 | 12 | 0% | 0.00 | — |
 | `hasAgeRange` | 94 063 | 8 | 17 | 0% | 0.00 | — |
-| `hasLightSource` | 73 372 | 205 | — | 0% | 0.00 | F1 ouverte, F7 numeriques 14, F9 artefacts 5 |
-| `hasReusability` | 57 947 | 9 | 37 | 56% | 0.00 | F5 longues 1, F6 separateurs 2 |
+| `hasLightSource` | 73 372 | 205 | — | 0% | 0.00 | F1 ouverte, F7 numeriques 14 |
+| `hasReusability` | 57 946 | 8 | 37 | 50% | 0.00 | F6 separateurs 1 |
 | `hasClosureType` | 47 253 | 72 | 106 | 3% | 0.00 | F1 ouverte, F6 separateurs 2 |
 | `hasIncludedComponent` | 43 367 | 281 | 178 | 0% | 0.01 | F1 ouverte |
 | `hasItemForm` | 35 788 | 383 | 442 | 59% | 0.01 | F1 ouverte, F3 hapax 59%, F6 separateurs 8 |
@@ -83,8 +83,8 @@ Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule
 | `hasFinish` ↔ `hasMaterial` | 104 | **41 756** | 437 224 | 516 295 | `Metal` 13866/201583 · `Plastic` 7237/112108 · `Chrome` 28909/5215 · `Zinc` 8807/3633 |
 | `hasStyle` ↔ `hasVehicleFitment` | 108 | **18 789** | 57 251 | 503 721 | `Car` 12165/189522 · `Cars` 3057/9130 · `Truck` 687/61029 · `Trucks` 272/5167 |
 | `hasCategory` ↔ `hasSpecialFeature` | 106 | **17 392** | 2 978 036 | 20 118 | `Car` 6507/3122 · `Exterior` 5879/2176 · `Motorcycle` 264433/1755 · `Heavy Duty` 4764/1310 |
-| `hasSpecialFeature` ↔ `hasVehicleFitment` | 450 | **17 288** | 26 882 | 575 910 | `Car` 3122/189522 · `Motorcycle` 1755/32620 · `Front` 1579/53403 · `Truck` 1411/61029 |
-| `hasSpecialFeature` ↔ `hasStyle` | 274 | **15 868** | 72 061 | 210 217 | `Car` 3122/12165 · `Adjustable` 7459/1487 · `Portable` 7051/1318 · `Heavy Duty` 1310/2148 |
+| `hasSpecialFeature` ↔ `hasVehicleFitment` | 451 | **17 294** | 26 888 | 575 916 | `Car` 3122/189522 · `Motorcycle` 1755/32620 · `Front` 1579/53403 · `Truck` 1411/61029 |
+| `hasSpecialFeature` ↔ `hasStyle` | 276 | **15 896** | 72 160 | 210 245 | `Car` 3122/12165 · `Adjustable` 7459/1487 · `Portable` 7051/1318 · `Heavy Duty` 1310/2148 |
 | `hasCategory` ↔ `hasStyle` | 30 | **12 623** | 802 030 | 18 584 | `Car` 6507/12165 · `Heavy Duty` 4764/2148 · `Safety` 7449/1251 · `Body` 217624/883 |
 | `hasFitType` ↔ `hasStyle` | 14 | **6 511** | 63 829 | 108 561 | `Custom` 11308/5938 · `Universal` 47657/191 · `Standard` 4469/124 · `Classic` 76/9375 |
 | `hasColor` ↔ `hasMaterial` | 98 | **4 849** | 448 908 | 464 921 | `Silver` 63223/1361 · `Carbon Fiber` 1073/7134 · `Black` 202020/311 · `Stainless` 267/1367 |
@@ -97,12 +97,12 @@ Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule
 | `hasBrand` ↔ `hasCategory` | 30 | **2 611** | 25 334 | 792 971 | `Decals` 1514/87576 · `Fuel` 356/478 · `Car` 291/6507 · `Body Armor` 105/601 |
 | `hasBrand` ↔ `hasStyle` | 106 | **2 590** | 13 174 | 32 675 | `Car` 291/12165 · `Stickers` 274/347 · `Universal` 120/191 · `Diamond` 107/424 |
 | `hasPartPosition` ↔ `hasSpecialFeature` | 12 | **2 499** | 403 447 | 2 499 | `Front` 152944/1579 · `Rear` 125655/391 · `Inner` 4690/157 · `Outer` 3674/141 |
-| `hasMaterial` ↔ `hasSpecialFeature` | 172 | **2 210** | 467 253 | 111 648 | `Plastic` 112108/216 · `Elastic` 146/261 · `Black` 311/131 · `Chrome` 5215/120 |
+| `hasMaterial` ↔ `hasSpecialFeature` | 174 | **2 224** | 467 267 | 119 738 | `Plastic` 112108/216 · `Elastic` 146/261 · `Black` 311/131 · `Chrome` 5215/120 |
 | `hasFinish` ↔ `hasStyle` | 49 | **2 192** | 182 162 | 13 308 | `Silver` 5293/388 · `Reflective` 366/224 · `Sleek` 198/893 · `Solid` 148/9408 |
 | `hasMountingType` ↔ `hasSpecialFeature` | 40 | **1 878** | 31 840 | 15 138 | `Window` 9842/461 · `Foldable` 266/3698 · `Door` 218/1017 · `Engine` 486/155 |
 | `hasIncludedComponent` ↔ `hasSpecialFeature` | 68 | **1 781** | 10 190 | 7 803 | `Mirror` 616/205 · `Window Regulator` 227/108 · `Motorcycle` 93/1755 · `Power` 80/448 |
 | `hasIncludedComponent` ↔ `hasStyle` | 25 | **1 594** | 5 125 | 2 096 | `Body` 847/883 · `Manual` 198/263 · `Motorcycle` 93/173 · `Auto Part` 82/70 |
-| `hasMaterial` ↔ `hasStyle` | 76 | **1 583** | 75 185 | 33 287 | `Silver` 1361/388 · `Diamond` 193/424 · `Magnet` 157/232 · `Leather` 21126/141 |
+| `hasMaterial` ↔ `hasStyle` | 77 | **1 592** | 75 194 | 33 296 | `Silver` 1361/388 · `Diamond` 193/424 · `Magnet` 157/232 · `Leather` 21126/141 |
 | `hasItemForm` ↔ `hasMaterial` | 25 | **1 507** | 19 646 | 320 404 | `Foam` 455/3005 · `Gel` 628/281 · `Oil` 1818/222 · `Aerosol` 5925/192 |
 | `hasReusability` ↔ `hasSpecialFeature` | 3 | **1 424** | 57 909 | 1 853 | `Reusable` 883/1312 · `Rechargeable` 514/297 · `Single Use` 56512/244 |
 | `hasLightSource` ↔ `hasSpecialFeature` | 26 | **1 408** | 63 621 | 6 843 | `Halogen` 11367/886 · `Low Beam` 243/134 · `High` 92/103 · `LED` 50837/68 |
@@ -138,20 +138,15 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 - `Home Audio & Theater`
 - `Portable Audio & Accessories`
 
-### `hasBrand` — 36 891 valeurs distinctes
+### `hasBrand` — 36 889 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F9 artefacts 2**
+**Drapeaux : F1 ouverte**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
 > `Dorman` ×25322 · `ACDelco` ×21288 · `Evan Fischer` ×11258 · `Honda` ×9557 · `Detroit Axle` ×9343 · `WeatherTech` ×8918 · `A-Premium` ×8625 · `Caltric` ×8478 · `ECCPP` ×7786 · `Standard Motor Products` ×7233
 
 Liste complète : `listes/Automotive.txt`.
-
-*F9 artefacts* — exemples :
-
-- `CYK www. CoverYourKey .de`
-- `www.FanNut.com`
 
 ### `hasWeightCategory` — 15 valeurs distinctes
 
@@ -171,19 +166,15 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 > `S08-Medium` ×119371 · `S11-Large` ×109586 · `S09-Medium Plus` ×85878 · `S10-Medium Large` ×84575 · `S07-Small Medium` ×72935 · `S12-Large Plus` ×70574 · `S06-Small Plus` ×52163 · `S13-Very Large` ×49590 · `S05-Small` ×42032 · `S14-Extra Large` ×33607 · `S04-Very Small` ×25508 · `S02-Tiny` ×23570 · `S03-Mini` ×20631 · `S15-Massive` ×14765 · `S01-Micro` ×12312
 
-### `hasVehicleFitment` — 26 240 valeurs distinctes
+### `hasVehicleFitment` — 26 239 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F3 hapax 73%, F9 artefacts 160, F11 troncature 1**
+**Drapeaux : F1 ouverte, F3 hapax 73%**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
 > `Car` ×189522 · `Truck` ×61029 · `Front` ×53403 · `Rear` ×44714 · `Passenger Car` ×36410 · `Motorcycle` ×32620 · `SUV` ×21548 · `Right` ×16450 · `ATV` ×15485 · `Left` ×9147
 
 Liste complète : `listes/Automotive.txt`.
-
-*F11 troncature* — exemples :
-
-- `Softail Springer FXSTS: 1988–2006.......`
 
 *F3 hapax* — exemples :
 
@@ -196,20 +187,9 @@ Liste complète : `listes/Automotive.txt`.
 - `Compatible for 2009-2017 Chevy Traverse`
 - `Compatible for 2007-2010 Saturn Outlook`
 
-*F9 artefacts* — exemples :
-
-- `🚘1993-2002 for Chevy Camaro`
-- `🚘1982-2002 for Pontiac Firebird`
-- `🚙1984-2007 for Dodge Caravan`
-- `🚙1989-2007 for Dodge Grand Caravan`
-- `🚗2000 2001 2002... See More`
-- `🚙1986-1990 for Jeep Comanche`
-- `🚘1998-2002 for Mazda 626`
-- `🚙2000 2001... See More`
-
 ### `hasMaterial` — 4 346 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F3 hapax 63%, F7 numeriques 473, F9 artefacts 22**
+**Drapeaux : F1 ouverte, F3 hapax 63%, F7 numeriques 474**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -239,20 +219,9 @@ Liste complète : `listes/Automotive.txt`.
 - `1 Pack`
 - `23964`
 
-*F9 artefacts* — exemples :
-
-- `👍High-grade Chip Durable`
-- `👍Lightweight`
-- `🏆Premium Aviation Alloy`
-- `🚘Premium Alloy`
-- `🚘 Real-time Monitoring`
-- `👍High-quality Materials`
-- `🥇Premium Aerospace Alloys🥇`
-- `💝Slim Fit&Great Grip`
-
 ### `hasFinish` — 450 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F6 separateurs 5, F9 artefacts 1**
+**Drapeaux : F1 ouverte, F6 separateurs 5**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -267,10 +236,6 @@ Liste complète : `listes/Automotive.txt`.
 - `No, Chrome`
 - `No, Stainless Steel`
 - `Weather Proof, Laminated`
-
-*F9 artefacts* — exemples :
-
-- `🍀premium Aviation Alloy`
 
 ### `hasColor` — 1 215 valeurs distinctes
 
@@ -309,19 +274,15 @@ Liste complète : `listes/Automotive.txt`.
 - `Top, Right`
 - `Right, Inside`
 
-### `hasSpecialFeature` — 7 582 valeurs distinctes
+### `hasSpecialFeature` — 7 581 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F6 separateurs 84, F7 numeriques 530, F9 artefacts 36, F11 troncature 1**
+**Drapeaux : F1 ouverte, F6 separateurs 83, F7 numeriques 530**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
 > `Waterproof` ×72343 · `Easy to Install` ×28648 · `Durable` ×8316 · `Lightweight` ×8025 · `Head Lights` ×7957 · `Adjustable` ×7459 · `Portable` ×7051 · `Rear Lights` ×5791 · `High Beam` ×5093 · `Tread_wear_indicator` ×4828
 
 Liste complète : `listes/Automotive.txt`.
-
-*F11 troncature* — exemples :
-
-- `RAM Trucks & More...`
 
 *F6 separateurs* — exemples :
 
@@ -345,17 +306,6 @@ Liste complète : `listes/Automotive.txt`.
 - `150`
 - `60`
 
-*F9 artefacts* — exemples :
-
-- `🚘Longer Service Lifetime`
-- `🚘Perfect Match with the Original Vehicle`
-- `👍Exceed OEM Specification`
-- `🚗Better-than-OEM Stopping Power`
-- `🚗Great Stopping Power`
-- `👉Consistent Performance`
-- `👉OE-style Design`
-- `🚗Works and Fits Perfectly`
-
 ### `hasCountryOfOrigin` — 76 valeurs distinctes
 
 **Drapeaux : F1 ouverte, F6 separateurs 1**
@@ -372,18 +322,13 @@ Liste complète : `listes/Automotive.txt`.
 
 ### `hasStyle` — 1 259 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F9 artefacts 2**
+**Drapeaux : F1 ouverte**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
 > `Modern` ×79384 · `Round` ×17286 · `Car` ×12165 · `Automobile` ×12003 · `Solid` ×9408 · `Classic` ×9375 · `Rectangular` ×8914 · `Custom` ×5938 · `Compatible` ×4826 · `Animal` ×3370
 
 Liste complète : `listes/Automotive.txt`.
-
-*F9 artefacts* — exemples :
-
-- `🎄🚘Shocks Absorbers`
-- `👍Pre-programmed`
 
 ### `hasPackSize` — 5 valeurs distinctes
 
@@ -412,32 +357,18 @@ Liste complète : `listes/Automotive.txt`.
 - `Screw-in, Bolt-on`
 - `Free_standing, Foldable Freestanding`
 
-### `hasFitType` — 69 valeurs distinctes
+### `hasFitType` — 61 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F5 longues 8, F6 separateurs 5, F12 effondrement /23**
+**Drapeaux : F1 ouverte, F6 separateurs 2, F12 effondrement /26**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
-> `Vehicle Specific` ×99877 · `Universal` ×47657 · `Custom` ×11308 · `Standard` ×4469 · `Direct Replacement` ×1063 · `Standard Fit` ×855 · `Semi Custom Fit` ×224 · `Semi-fitted` ×159 · `Direct Replacement Accent Purpose LED Bulbs, Please Double Check with Osram Bulb Chart Before Buying` ×135 · `Factory Style` ×130
+> `Vehicle Specific` ×99877 · `Universal` ×47657 · `Custom` ×11308 · `Standard` ×4469 · `Direct Replacement` ×1063 · `Standard Fit` ×855 · `Semi Custom Fit` ×224 · `Semi-fitted` ×159 · `Factory Style` ×130 · `Slim` ×84
 
 Liste complète : `listes/Automotive.txt`.
 
-*F5 longues* — exemples :
-
-- `Universal Fits for All Models with 1.25" Engine Guards. Fit for Harley Touring Road King Street Glide Road Glide Electra Glide Softail Standard Softail Springer`
-- `Complete Vehicle-specific LED Interior Accent Lighting Kit, Make Sure Your Vehicle Is Listed Before Buying!Complete Vehicle-specific LED Interior Accent Lightin`
-- `Fits '09-later Touring Models (except '21-later FLH). Does Not Fit Trike Models. Note: Only Fit for the Motorbike Which Not Modified the Original Fender or Tank`
-- `Direct Replacement Accent Purpose LED Bulbs, Please Double Check with Osram Bulb Chart Before Buying`
-- `Fog Light Lamp Bulb Headlight Headlamp Xenon White HID Lighting Pair Daytime Running DRL Driving Kit`
-- `Please Double Check Your Vehicle Has Enough Clearance/space to Install This Product, Before Buying`
-- `Interior Bulb Parking License Plate Back Up Reverse Backup Clearance Position Side Door Map Dome`
-- `Please Double Check the Light Application Socket/adapter Shape and Pin Before Buying`
-
 *F6 separateurs* — exemples :
 
-- `Direct Replacement Accent Purpose LED Bulbs, Please Double Check with Osram Bulb Chart Before Buying`
-- `Please Double Check Your Vehicle Has Enough Clearance/space to Install This Product, Before Buying`
-- `Complete Vehicle-specific LED Interior Accent Lighting Kit, Make Sure Your Vehicle Is Listed Before Buying!Complete Vehicle-specific LED Interior Accent Lightin`
 - `Universal Fit, Work W/ Most Aftermarket Off-road LED Light Bar Products`
 - `Universal, Vehicle Specific`
 
@@ -455,7 +386,7 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 ### `hasLightSource` — 205 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F7 numeriques 14, F9 artefacts 5**
+**Drapeaux : F1 ouverte, F7 numeriques 14**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -474,30 +405,17 @@ Liste complète : `listes/Automotive.txt`.
 - `9004 High`
 - `9005`
 
-*F9 artefacts* — exemples :
+### `hasReusability` — 8 valeurs distinctes
 
-- `🏆Amazing Choice`
-- `🍀Energy saving`
-- `👍Enhanced driving comfort`
-- `🍀Boost Engine Power`
-- `👍Reliable Operation`
-
-### `hasReusability` — 9 valeurs distinctes
-
-**Drapeaux : F5 longues 1, F6 separateurs 2**
+**Drapeaux : F6 separateurs 1**
 
 Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
-> `Single Use` ×56512 · `Reusable` ×883 · `Rechargeable` ×514 · `Any` ×33 · `Washable But If the Decal Is Removed, It Can Not Be Reused` ×1 · `Long Lasting` ×1 · `Mexico Sticker` ×1 · `Not Aplicable` ×1 · `Laptops, Water Bottles, Mirrors, Macbooks, Snowboards, Motorcycle Helmets, Bicycles, Cars, Bumpers` ×1
-
-*F5 longues* — exemples :
-
-- `Laptops, Water Bottles, Mirrors, Macbooks, Snowboards, Motorcycle Helmets, Bicycles, Cars, Bumpers`
+> `Single Use` ×56512 · `Reusable` ×883 · `Rechargeable` ×514 · `Any` ×33 · `Washable But If the Decal Is Removed, It Can Not Be Reused` ×1 · `Long Lasting` ×1 · `Mexico Sticker` ×1 · `Not Aplicable` ×1
 
 *F6 separateurs* — exemples :
 
 - `Washable But If the Decal Is Removed, It Can Not Be Reused`
-- `Laptops, Water Bottles, Mirrors, Macbooks, Snowboards, Motorcycle Helmets, Bicycles, Cars, Bumpers`
 
 ### `hasClosureType` — 72 valeurs distinctes
 

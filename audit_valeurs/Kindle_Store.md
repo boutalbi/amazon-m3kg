@@ -1,19 +1,19 @@
 # Kindle Store — vocabulaire des relations
 
-13 relations, 13658434 triplets, 634021 valeurs distinctes au total. **8 relations portent au moins un drapeau.**
+13 relations, 13657173 triplets, 633407 valeurs distinctes au total. **8 relations portent au moins un drapeau.**
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 3 364 673 | 114 | 806 | 11% | 0.00 | F1 ouverte |
-| `hasAuthor` | 1 307 051 | 501 205 | 792243 | 67% | 0.38 | F1 ouverte, F3 hapax 67%, F9 artefacts 1, F11 troncature 58 |
+| `hasCategory` | 3 364 673 | 114 | 819 | 11% | 0.00 | F1 ouverte |
+| `hasAuthor` | 1 306 984 | 501 147 | 1067277 | 67% | 0.38 | F1 ouverte, F3 hapax 67% |
 | `hasMainCategory` | 1 158 151 | 3 | 40 | 0% | 0.00 | F12 effondrement /13 |
 | `hasLanguage` | 1 126 513 | 37 | 784 | 16% | 0.00 | F12 effondrement /21 |
-| `hasPublicationYear` | 1 126 096 | 158 | 240 | 20% | 0.00 | F1 ouverte |
+| `hasPublicationYear` | 1 126 096 | 158 | 413 | 20% | 0.00 | F1 ouverte |
 | `hasPageRange` | 1 109 864 | 5 | 3 | 0% | 0.00 | — |
 | `hasTextToSpeech` | 1 081 275 | 1 | — | 0% | 0.00 | — |
 | `hasFormat` | 1 015 783 | 2 | 8 | 50% | 0.00 | — |
 | `hasWordWise` | 980 065 | 1 | — | 0% | 0.00 | — |
-| `hasPublisher` | 726 790 | 132 436 | 107354 | 66% | 0.18 | F1 ouverte, F3 hapax 66%, F6 separateurs 10185, F9 artefacts 549, F11 troncature 8 |
+| `hasPublisher` | 725 596 | 131 880 | 144179 | 66% | 0.18 | F1 ouverte, F3 hapax 66%, F6 separateurs 10158 |
 | `hasDeviceUsage` | 478 847 | 5 | — | 0% | 0.00 | F6 separateurs 4 |
 | `hasXRay` | 157 906 | 1 | — | 0% | 0.00 | — |
 | `hasEdition` | 25 420 | 53 | 114 | 0% | 0.00 | F6 separateurs 51 |
@@ -40,26 +40,15 @@ Vocabulaire ouvert. Les 10 plus fréquentes :
 
 Liste complète : `listes/Kindle_Store.txt`.
 
-### `hasAuthor` — 501 205 valeurs distinctes
+### `hasAuthor` — 501 147 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F3 hapax 67%, F9 artefacts 1, F11 troncature 58**
+**Drapeaux : F1 ouverte, F3 hapax 67%**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
 > `Charles River Editors` ×1657 · `Michael Anderle` ×768 · `Bwwm Club` ×616 · `Bookrags` ×529 · `Charles Dickens` ×449 · `Captivating History` ×431 · `William Shakespeare` ×402 · `Hourly History` ×396 · `Jane Austen` ×392 · `Mark Twain` ×388
 
 Liste complète : `listes/Kindle_Store.txt`.
-
-*F11 troncature* — exemples :
-
-- `By Carlo Zen , Chika Tojo , Shinobu Shinotsuki & 0 More`
-- `By Shigemitsu Harada , Issei Hatsuyoshiya , Akane Shimizu & 0 More`
-- `By G.O. , Chihiro , Tatsuhiko & 0 More`
-- `By Kugane Maruyama , Hugin Miyama , So-Bin , Satoshi Oshio & 1 More`
-- `By Pan Tachibana , Sho Okagiri , Yoshiaki Katsurai & 0 More`
-- `By Kuro , Tsubaki Himana , Yuu Kamiya & 0 More`
-- `By Charles Soule , Giuseppe Camuncoli , Jim Cheung (Cover Art) & 0 More`
-- `By Rick Laprade , J. McClary , Eleonora Dalla Rosa (Artist, Colorist) & 0 More`
 
 *F3 hapax* — exemples :
 
@@ -71,10 +60,6 @@ Liste complète : `listes/Kindle_Store.txt`.
 - `E. Wayne Hart`
 - `Amy Mall`
 - `Pat McNulty`
-
-*F9 artefacts* — exemples :
-
-- `茉由❤️マスクガール`
 
 ### `hasMainCategory` — 3 valeurs distinctes
 
@@ -126,26 +111,15 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 > `Word Wise` ×980065
 
-### `hasPublisher` — 132 436 valeurs distinctes
+### `hasPublisher` — 131 880 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F3 hapax 66%, F6 separateurs 10185, F9 artefacts 549, F11 troncature 8**
+**Drapeaux : F1 ouverte, F3 hapax 66%, F6 separateurs 10158**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
 > `Penguin Random House` ×23874 · `HarperCollins` ×12651 · `Harlequin` ×10478 · `Simon & Schuster` ×10324 · `Macmillan` ×9872 · `Oxford University Press` ×7410 · `Hachette Book Group` ×7325 · `Springer` ×7115 · `Independently published` ×4935 · `Open Road Media` ×3334
 
 Liste complète : `listes/Kindle_Store.txt`.
-
-*F11 troncature* — exemples :
-
-- `Infinite Ink Presents...`
-- `To The Stars...`
-- `Nugent X Nation Publishing House/Word To Vince Presents...`
-- `Teganjaz Books Presents...`
-- `The History of the World's Greatest Entrepreneurs...`
-- `The Buck Stops Here...`
-- `Spinning Wheel Presents...`
-- `The History of the World's Greatest...`
 
 *F3 hapax* — exemples :
 
@@ -168,17 +142,6 @@ Liste complète : `listes/Kindle_Store.txt`.
 - `Weidenfeld & Nicolson`
 - `Empowerment Productions, LLC`
 - `Shmoop University, Inc.`
-
-*F9 artefacts* — exemples :
-
-- `US Army and www.survivalebooks.com`
-- `www.fundamental-changes.com`
-- `www.stauntonhistory.com`
-- `www.GuaranteedCelebrity.com`
-- `www.survival-mastery.com`
-- `Patrick D. Smith, www.PatrickSmithOnline.com`
-- `www.LifestyleAcademy.com l Kris Gilbertson Inc.`
-- `www.the4threalm.com`
 
 ### `hasDeviceUsage` — 5 valeurs distinctes
 

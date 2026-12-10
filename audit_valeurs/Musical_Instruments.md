@@ -1,24 +1,24 @@
 # Musical Instruments — vocabulaire des relations
 
-39 relations, 2187334 triplets, 23460 valeurs distinctes au total. **25 relations portent au moins un drapeau.**
+39 relations, 2187261 triplets, 23457 valeurs distinctes au total. **24 relations portent au moins un drapeau.**
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 757 333 | 387 | 369 | 3% | 0.00 | F1 ouverte |
-| `hasMainCategory` | 210 074 | 34 | 16 | 0% | 0.00 | F6 separateurs 12 |
+| `hasCategory` | 757 333 | 387 | 384 | 3% | 0.00 | F1 ouverte |
+| `hasMainCategory` | 210 074 | 34 | 17 | 0% | 0.00 | F6 separateurs 12 |
 | `hasBrand` | 187 415 | 7 915 | 14975 | 0% | 0.04 | F1 ouverte |
 | `hasWeightCategory` | 176 669 | 15 | 16 | 0% | 0.00 | — |
 | `hasVolumeCategory` | 110 039 | 15 | 11 | 0% | 0.00 | — |
 | `hasMaterial` | 109 041 | 2 101 | 1854 | 63% | 0.02 | F1 ouverte, F3 hapax 63%, F7 numeriques 143 |
 | `hasColor` | 100 706 | 481 | 476 | 0% | 0.00 | F1 ouverte, F7 numeriques 29 |
 | `hasPriceRange` | 84 808 | 6 | 3 | 0% | 0.00 | — |
-| `hasBodyMaterial` | 43 854 | 185 | — | 2% | 0.00 | F1 ouverte, F6 separateurs 6, F9 artefacts 1 |
+| `hasBodyMaterial` | 43 854 | 185 | — | 2% | 0.00 | F1 ouverte, F6 separateurs 6 |
 | `hasSize` | 37 704 | 10 549 | 7115 | 78% | 0.28 | F1 ouverte, F3 hapax 78%, F6 separateurs 214 |
 | `hasCompatibleDevice` | 35 934 | 139 | 93 | 1% | 0.00 | F1 ouverte, F6 separateurs 11 |
 | `hasStyle` | 33 881 | 279 | 401 | 0% | 0.01 | F1 ouverte |
-| `hasConnectorType` | 32 101 | 135 | 180 | 3% | 0.00 | F1 ouverte, F6 separateurs 17, F7 numeriques 9 |
-| `hasNumberOfStrings` | 31 682 | 27 | — | 0% | 0.00 | F7 numeriques 27 |
-| `hasPowerSource` | 31 610 | 54 | 47 | 2% | 0.00 | F5 longues 2, F6 separateurs 1 |
+| `hasConnectorType` | 32 094 | 134 | 180 | 3% | 0.00 | F1 ouverte, F6 separateurs 17, F7 numeriques 9 |
+| `hasNumberOfStrings` | 31 682 | 27 | — | 0% | 0.00 | — |
+| `hasPowerSource` | 31 544 | 52 | 47 | 2% | 0.00 | F6 separateurs 1 |
 | `hasSpecialFeature` | 24 674 | 383 | 460 | 2% | 0.02 | F1 ouverte |
 | `hasTargetAudience` | 21 685 | 12 | 5 | 0% | 0.00 | — |
 | `hasCountryOfOrigin` | 18 883 | 42 | 31 | 0% | 0.00 | F6 separateurs 1 |
@@ -204,7 +204,7 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 ### `hasBodyMaterial` — 185 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F6 separateurs 6, F9 artefacts 1**
+**Drapeaux : F1 ouverte, F6 separateurs 6**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -220,10 +220,6 @@ Liste complète : `listes/Musical_Instruments.txt`.
 - `Maple, Rosewood`
 - `Acacia, Koa`
 - `Mahogany, Sapele`
-
-*F9 artefacts* — exemples :
-
-- `Basswood 🎁【Gifts for Music Lovers】🎁`
 
 ### `hasSize` — 10 549 valeurs distinctes
 
@@ -288,7 +284,7 @@ Vocabulaire ouvert. Les 10 plus fréquentes :
 
 Liste complète : `listes/Musical_Instruments.txt`.
 
-### `hasConnectorType` — 135 valeurs distinctes
+### `hasConnectorType` — 134 valeurs distinctes
 
 **Drapeaux : F1 ouverte, F6 separateurs 17, F7 numeriques 9**
 
@@ -322,35 +318,17 @@ Liste complète : `listes/Musical_Instruments.txt`.
 
 ### `hasNumberOfStrings` — 27 valeurs distinctes
 
-**Drapeaux : F7 numeriques 27**
-
 Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 > `6` ×17936 · `4` ×10660 · `5` ×1041 · `8` ×435 · `12` ×434 · `7` ×320 · `3` ×193 · `10` ×148 · `2` ×98 · `16` ×47 · `11` ×44 · `21` ×41 · `22` ×37 · `24` ×35 · `19` ×33 · `18` ×31 · `15` ×23 · `36` ×21 · `9` ×20 · `17` ×19 · `20` ×15 · `29` ×11 · `26` ×10 · `88` ×9 · `13` ×9 · `32` ×7 · `30` ×5
 
-*F7 numeriques* — exemples :
+### `hasPowerSource` — 52 valeurs distinctes
 
-- `6`
-- `4`
-- `12`
-- `8`
-- `36`
-- `5`
-- `88`
-- `7`
-
-### `hasPowerSource` — 54 valeurs distinctes
-
-**Drapeaux : F5 longues 2, F6 separateurs 1**
+**Drapeaux : F6 separateurs 1**
 
 Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
-> `Corded Electric` ×19593 · `Battery Powered` ×7669 · `Alkaline` ×867 · `Adapter` ×629 · `Lithium Ion` ×343 · `Usb Microphone` ×320 · `Lithium` ×237 · `Lithium Manganese Dioxide` ×227 · `Lithium Polymer` ×190 · `Rechargeable` ×170 · `USB` ×159 · `Plug` ×158 · `Lithium Metal` ×149 · `Usb Condenser` ×123 · `Usb-c` ×108 · `Zinc Carbon` ×87 · `Phantom Power: All Condenser Microphones Require Phantom Power to Operate. Please Refer to the User Manual for More Details on Power Requirements` ×48 · `Manual` ×44 · `Power Adapter` ×32 · `Nimh` ×32 · `Solar Powered` ×30 · `Handheld` ×28 · `Electrical` ×26 · `Manganese` ×26 · `Adaptor` ×24 · `Powersource` ×22 · `Usb Cable` ×22 · `Phantom Power: All Condenser Microphones Require Phantom Power to Operate. Please Refer to the User Manual for More Details on Power Requirements.phantom Power: All Condenser Microphones Require Phantom Power to Operate. Please Refer to the User Manual for More Details on Power Requirements. See More` ×18 · `Zinc` ×16 · `Polymer` ×15 · `Solid-state` ×14 · `100-watt` ×14 · `Audio` ×13 · `Nicad` ×13 · `120w` ×12 · `Aa Batteries` ×11 · `48v Phantom Power` ×11 · `Jack` ×10 · `Organ` ×10 · `Plug in Electric` ×9 · `Analog` ×8 · `Battery Powered,lithium Battery` ×7 · `Aaa,battery Powered` ×7 · `Lead Acid` ×7 · `Battery Powered,dc Adapter` ×6 · `Wired Electric` ×6 · `Lithium-nickel Manganese Cobalt (nmc)` ×6 · `Silver Oxide` ×6 · `Phantom` ×6 · `Ac Adapter` ×6 · `Ion` ×5 · `Dc Power Cord` ×5 · `Coaxial` ×5 · `Corded Electric, Battery Powered` ×1
-
-*F5 longues* — exemples :
-
-- `Phantom Power: All Condenser Microphones Require Phantom Power to Operate. Please Refer to the User Manual for More Details on Power Requirements.phantom Power:`
-- `Phantom Power: All Condenser Microphones Require Phantom Power to Operate. Please Refer to the User Manual for More Details on Power Requirements`
+> `Corded Electric` ×19593 · `Battery Powered` ×7669 · `Alkaline` ×867 · `Adapter` ×629 · `Lithium Ion` ×343 · `Usb Microphone` ×320 · `Lithium` ×237 · `Lithium Manganese Dioxide` ×227 · `Lithium Polymer` ×190 · `Rechargeable` ×170 · `USB` ×159 · `Plug` ×158 · `Lithium Metal` ×149 · `Usb Condenser` ×123 · `Usb-c` ×108 · `Zinc Carbon` ×87 · `Manual` ×44 · `Power Adapter` ×32 · `Nimh` ×32 · `Solar Powered` ×30 · `Handheld` ×28 · `Electrical` ×26 · `Manganese` ×26 · `Adaptor` ×24 · `Powersource` ×22 · `Usb Cable` ×22 · `Zinc` ×16 · `Polymer` ×15 · `Solid-state` ×14 · `100-watt` ×14 · `Audio` ×13 · `Nicad` ×13 · `120w` ×12 · `Aa Batteries` ×11 · `48v Phantom Power` ×11 · `Jack` ×10 · `Organ` ×10 · `Plug in Electric` ×9 · `Analog` ×8 · `Battery Powered,lithium Battery` ×7 · `Aaa,battery Powered` ×7 · `Lead Acid` ×7 · `Battery Powered,dc Adapter` ×6 · `Wired Electric` ×6 · `Lithium-nickel Manganese Cobalt (nmc)` ×6 · `Silver Oxide` ×6 · `Phantom` ×6 · `Ac Adapter` ×6 · `Ion` ×5 · `Dc Power Cord` ×5 · `Coaxial` ×5 · `Corded Electric, Battery Powered` ×1
 
 *F6 separateurs* — exemples :
 

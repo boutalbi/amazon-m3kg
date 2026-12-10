@@ -1,17 +1,17 @@
 # Appliances — vocabulaire des relations
 
-35 relations, 845936 triplets, 7217 valeurs distinctes au total. **20 relations portent au moins un drapeau.**
+35 relations, 845925 triplets, 7215 valeurs distinctes au total. **19 relations portent au moins un drapeau.**
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 312 273 | 100 | 245 | 8% | 0.00 | F1 ouverte |
+| `hasCategory` | 312 273 | 100 | 250 | 8% | 0.00 | F1 ouverte |
 | `hasMainCategory` | 89 639 | 30 | 11 | 13% | 0.00 | F6 separateurs 12 |
 | `hasBrand` | 80 701 | 3 280 | 9827 | 0% | 0.04 | F1 ouverte |
 | `hasWeightCategory` | 71 155 | 15 | 10 | 0% | 0.00 | — |
 | `hasPriceRange` | 46 724 | 6 | 3 | 0% | 0.00 | — |
 | `hasVolumeCategory` | 36 316 | 15 | 6 | 0% | 0.00 | — |
 | `hasPackSize` | 33 588 | 5 | 3 | 0% | 0.00 | — |
-| `hasMaterial` | 29 220 | 813 | 963 | 65% | 0.03 | F1 ouverte, F3 hapax 65%, F9 artefacts 1 |
+| `hasMaterial` | 29 220 | 813 | 963 | 65% | 0.03 | F1 ouverte, F3 hapax 65% |
 | `hasColor` | 24 663 | 78 | 244 | 0% | 0.00 | F1 ouverte |
 | `hasSpecialFeature` | 16 243 | 401 | 360 | 2% | 0.02 | F1 ouverte |
 | `hasStyle` | 12 705 | 146 | 246 | 0% | 0.01 | F1 ouverte, F7 numeriques 13 |
@@ -24,9 +24,9 @@
 | `hasFormFactor` | 6 068 | 52 | 24 | 0% | 0.01 | F6 separateurs 6 |
 | `hasSize` | 5 042 | 1 676 | 2729 | 78% | 0.33 | F1 ouverte, F3 hapax 78%, F6 separateurs 21 |
 | `hasPowerSource` | 4 707 | 11 | 19 | 0% | 0.00 | — |
-| `hasControlType` | 4 169 | 25 | 16 | 0% | 0.01 | F5 longues 1 |
+| `hasControlType` | 4 161 | 24 | 16 | 0% | 0.01 | — |
 | `hasCompatibleDevice` | 4 065 | 42 | 34 | 0% | 0.01 | F6 separateurs 2 |
-| `hasFuelType` | 3 669 | 20 | — | 0% | 0.01 | F5 longues 1, F6 separateurs 9 |
+| `hasFuelType` | 3 666 | 19 | — | 0% | 0.01 | F6 separateurs 9 |
 | `hasAgeRange` | 1 904 | 7 | 2 | 29% | 0.00 | — |
 | `hasCapacityCategory` | 1 627 | 10 | 5 | 0% | 0.01 | — |
 | `hasReusability` | 1 336 | 3 | 6 | 0% | 0.00 | — |
@@ -139,7 +139,7 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 ### `hasMaterial` — 813 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F3 hapax 65%, F9 artefacts 1**
+**Drapeaux : F1 ouverte, F3 hapax 65%**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -157,10 +157,6 @@ Liste complète : `listes/Appliances.txt`.
 - `VF-PS-SS-S-A4`
 - `Teflon Coated Cloth`
 - `Beeper`
-
-*F9 artefacts* — exemples :
-
-- `No Questions Asked!🍁`
 
 ### `hasColor` — 78 valeurs distinctes
 
@@ -338,17 +334,11 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 > `Corded Electric` ×2616 · `Battery Powered` ×1396 · `Gas Powered` ×575 · `Induction` ×39 · `Manual` ×33 · `Hardwire` ×13 · `Powersource` ×9 · `Wired Electric` ×8 · `AC/DC` ×7 · `Air Powered` ×6 · `Propane` ×5
 
-### `hasControlType` — 25 valeurs distinctes
-
-**Drapeaux : F5 longues 1**
+### `hasControlType` — 24 valeurs distinctes
 
 Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
-> `Touch` ×1178 · `Push Button` ×1050 · `Knob` ×919 · `Remote` ×220 · `Fully Integrated` ×165 · `Full Panel` ×125 · `Button Control` ×105 · `Full Console` ×74 · `App` ×54 · `Button` ×38 · `Touch Control` ×30 · `Knobs` ×26 · `Hand Control` ×26 · `Remote Control` ×25 · `Digital Temperature Display` ×22 · `Semi-Integrated` ×21 · `Infrared` ×17 · `Push` ×16 · `Electronic` ×14 · `Jog Dial` ×12 · `Mechanical` ×9 · `Push Button Control Panel (4-Speed Fan Control/Lights/3 Minute AutoTimer with Delayed Shutoff)` ×8 · `Mechanical Knob Control` ×5 · `4 Speeds Touch Control LCD Display and Remote Control` ×5 · `Backlit` ×5
-
-*F5 longues* — exemples :
-
-- `Push Button Control Panel (4-Speed Fan Control/Lights/3 Minute AutoTimer with Delayed Shutoff)`
+> `Touch` ×1178 · `Push Button` ×1050 · `Knob` ×919 · `Remote` ×220 · `Fully Integrated` ×165 · `Full Panel` ×125 · `Button Control` ×105 · `Full Console` ×74 · `App` ×54 · `Button` ×38 · `Touch Control` ×30 · `Knobs` ×26 · `Hand Control` ×26 · `Remote Control` ×25 · `Digital Temperature Display` ×22 · `Semi-Integrated` ×21 · `Infrared` ×17 · `Push` ×16 · `Electronic` ×14 · `Jog Dial` ×12 · `Mechanical` ×9 · `Mechanical Knob Control` ×5 · `4 Speeds Touch Control LCD Display and Remote Control` ×5 · `Backlit` ×5
 
 ### `hasCompatibleDevice` — 42 valeurs distinctes
 
@@ -363,17 +353,13 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 - `Air Conditioner, Furnace`
 - `AeroPress, AeroPress Go`
 
-### `hasFuelType` — 20 valeurs distinctes
+### `hasFuelType` — 19 valeurs distinctes
 
-**Drapeaux : F5 longues 1, F6 separateurs 9**
+**Drapeaux : F6 separateurs 9**
 
 Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
-> `Electric` ×1980 · `Gas` ×1318 · `Dual Fuel` ×136 · `Liquefied Petroleum Gas` ×53 · `Natural Gas` ×48 · `Gas, Electric, Dual Fuel` ×24 · `Gas, Dual Fuel` ×22 · `Gas, Electric` ×21 · `Wood` ×11 · `Electric, Natural Gas` ×9 · `Liquid Propane` ×7 · `Gas, Liquid Propane` ×6 · `Electric, Gas` ×6 · `Gas, Propane` ×6 · `Charcoal` ×5 · `Electric Induction` ×4 · `Propane` ×4 · `Gas, LPG` ×3 · `Electric- Hardwire- 120/240 Volts Amps:50A - Plug Not Included - Residential Use Only` ×3 · `Natural Gas, Propane` ×3
-
-*F5 longues* — exemples :
-
-- `Electric- Hardwire- 120/240 Volts Amps:50A - Plug Not Included - Residential Use Only`
+> `Electric` ×1980 · `Gas` ×1318 · `Dual Fuel` ×136 · `Liquefied Petroleum Gas` ×53 · `Natural Gas` ×48 · `Gas, Electric, Dual Fuel` ×24 · `Gas, Dual Fuel` ×22 · `Gas, Electric` ×21 · `Wood` ×11 · `Electric, Natural Gas` ×9 · `Liquid Propane` ×7 · `Gas, Liquid Propane` ×6 · `Electric, Gas` ×6 · `Gas, Propane` ×6 · `Charcoal` ×5 · `Electric Induction` ×4 · `Propane` ×4 · `Gas, LPG` ×3 · `Natural Gas, Propane` ×3
 
 *F6 separateurs* — exemples :
 

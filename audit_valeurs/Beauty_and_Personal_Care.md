@@ -1,25 +1,25 @@
 # Beauty and Personal Care — vocabulaire des relations
 
-30 relations, 9883105 triplets, 65406 valeurs distinctes au total. **15 relations portent au moins un drapeau.**
+30 relations, 9883056 triplets, 65373 valeurs distinctes au total. **15 relations portent au moins un drapeau.**
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 3 793 249 | 452 | 855 | 16% | 0.00 | F1 ouverte |
-| `hasMainCategory` | 925 854 | 36 | 34 | 8% | 0.00 | F6 separateurs 13 |
-| `hasBrand` | 912 847 | 45 093 | 29090 | 0% | 0.05 | F1 ouverte, F6 separateurs 645, F9 artefacts 4 |
-| `hasItemForm` | 420 024 | 2 179 | 1477 | 60% | 0.01 | F1 ouverte, F3 hapax 60%, F6 separateurs 91, F8 casse 1 |
-| `hasSkinType` | 417 412 | 3 765 | 754 | 64% | 0.01 | F1 ouverte, F3 hapax 64%, F6 separateurs 51, F9 artefacts 2 |
-| `hasMaterial` | 412 327 | 4 363 | 3605 | 60% | 0.01 | F1 ouverte, F3 hapax 60%, F9 artefacts 2 |
+| `hasCategory` | 3 793 249 | 452 | 870 | 16% | 0.00 | F1 ouverte |
+| `hasMainCategory` | 925 854 | 36 | 35 | 8% | 0.00 | F6 separateurs 13 |
+| `hasBrand` | 912 831 | 45 091 | 29094 | 0% | 0.05 | F1 ouverte, F6 separateurs 645 |
+| `hasItemForm` | 420 024 | 2 178 | 1477 | 60% | 0.01 | F1 ouverte, F3 hapax 60%, F6 separateurs 91 |
+| `hasSkinType` | 417 379 | 3 735 | 754 | 64% | 0.01 | F1 ouverte, F3 hapax 64%, F6 separateurs 47 |
+| `hasMaterial` | 412 327 | 4 363 | 3605 | 60% | 0.01 | F1 ouverte, F3 hapax 60% |
 | `hasPriceRange` | 380 579 | 6 | 8 | 0% | 0.00 | — |
 | `hasTargetAudience` | 380 142 | 12 | 22 | 0% | 0.00 | — |
 | `hasVolumeCategory` | 365 285 | 15 | 22 | 0% | 0.00 | — |
-| `hasSpecialFeature` | 312 695 | 2 329 | 1581 | 2% | 0.01 | F1 ouverte, F9 artefacts 2 |
+| `hasSpecialFeature` | 312 695 | 2 329 | 1581 | 2% | 0.01 | F1 ouverte |
 | `hasPackSize` | 284 715 | 5 | 9 | 0% | 0.00 | — |
 | `hasColor` | 262 937 | 1 790 | 748 | 0% | 0.01 | F1 ouverte, F7 numeriques 148 |
 | `hasAgeRange` | 200 150 | 8 | 25 | 0% | 0.00 | — |
 | `hasStyle` | 155 424 | 881 | 766 | 1% | 0.01 | F1 ouverte, F7 numeriques 47 |
 | `hasWeightCategory` | 145 125 | 15 | 14 | 0% | 0.00 | — |
-| `hasScent` | 135 401 | 3 956 | 1178 | 0% | 0.03 | F1 ouverte, F6 separateurs 707, F9 artefacts 1 |
+| `hasScent` | 135 401 | 3 956 | 1178 | 0% | 0.03 | F1 ouverte, F6 separateurs 707 |
 | `hasCapacityCategory` | 103 033 | 10 | 42 | 0% | 0.00 | — |
 | `hasFinish` | 100 018 | 122 | 252 | 1% | 0.00 | F1 ouverte |
 | `hasCountryOfOrigin` | 62 338 | 75 | 57 | 0% | 0.00 | F1 ouverte, F6 separateurs 1 |
@@ -80,8 +80,8 @@ Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule
 | `hasMaterial` ↔ `hasSpecialFeature` | 224 | **9 534** | 182 656 | 136 595 | `Hypoallergenic` 1711/2888 · `Cruelty Free` 11278/992 · `Organic` 6989/749 · `Reusable` 708/1482 |
 | `hasMaterial` ↔ `hasScent` | 134 | **8 936** | 80 661 | 54 334 | `Natural` 33213/4414 · `Fragrance Free` 2615/2255 · `Unscented` 920/15591 · `Wood` 7508/376 |
 | `hasSpecialFeature` ↔ `hasStyle` | 133 | **8 312** | 43 777 | 66 258 | `Durable` 1815/3023 · `Professional` 1183/2709 · `Compact` 1171/907 · `Travel` 624/739 |
-| `hasItemForm` ↔ `hasMaterial` | 102 | **7 702** | 294 336 | 240 404 | `Gel` 41658/3011 · `Foam` 4188/1236 · `Loofah` 1545/1204 · `Elastic` 4171/1056 |
-| `hasFinish` ↔ `hasItemForm` | 35 | **7 237** | 84 836 | 157 701 | `Cream` 5405/64456 · `Creme` 1446/741 · `Oil` 468/24052 · `Glossy` 17835/150 |
+| `hasItemForm` ↔ `hasMaterial` | 102 | **7 702** | 294 338 | 240 404 | `Gel` 41658/3011 · `Foam` 4188/1236 · `Loofah` 1545/1204 · `Elastic` 4171/1056 |
+| `hasFinish` ↔ `hasItemForm` | 35 | **7 237** | 84 836 | 157 703 | `Cream` 5405/64458 · `Creme` 1446/741 · `Oil` 468/24052 · `Glossy` 17835/150 |
 | `hasColor` ↔ `hasScent` | 220 | **6 708** | 186 677 | 60 656 | `Natural` 2300/4414 · `Orange` 3891/1653 · `Amber` 656/199 · `Wood` 128/376 |
 | `hasCategory` ↔ `hasItemForm` | 32 | **6 157** | 529 400 | 24 126 | `Powder` 4723/22673 · `Conditioner` 42179/372 · `Creams` 25472/189 · `Shampoo` 42298/172 |
 | `hasSkinType` ↔ `hasStyle` | 91 | **5 545** | 125 036 | 27 341 | `Straight` 30498/2399 · `Curly` 35767/1211 · `Wavy` 30071/677 · `Flat` 155/1935 |
@@ -104,7 +104,7 @@ Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule
 | `hasReusability` ↔ `hasSpecialFeature` | 4 | **1 547** | 15 033 | 3 688 | `Reusable` 4749/1482 · `Rechargeable` 54/2191 · `Resealable` 6/10 · `Single Use` 10224/5 |
 | `hasColor` ↔ `hasSpecialFeature` | 103 | **1 490** | 152 741 | 12 537 | `Natural` 2300/256 · `Matte` 91/1609 · `Color` 95/84 · `Glitter` 82/493 |
 | `hasMaterial` ↔ `hasSkinType` | 101 | **1 452** | 155 625 | 298 238 | `Synthetic` 26113/379 · `Human Hair` 36606/255 · `Natural` 33213/138 · `Gel` 3011/56 |
-| `hasItemForm` ↔ `hasSpecialFeature` | 93 | **1 306** | 164 094 | 68 209 | `Conditioner` 372/2190 · `Shaver` 226/127 · `Shampoo` 172/123 · `Oil` 24052/52 |
+| `hasItemForm` ↔ `hasSpecialFeature` | 93 | **1 306** | 164 096 | 68 209 | `Conditioner` 372/2190 · `Shaver` 226/127 · `Shampoo` 172/123 · `Oil` 24052/52 |
 | `hasItemForm` ↔ `hasMountingType` | 8 | **1 101** | 11 639 | 5 628 | `Clip` 1280/558 · `Stick` 10156/345 · `Tape` 159/452 · `Round` 22/17 |
 
 ## Le vocabulaire, relation par relation
@@ -138,9 +138,9 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 - `Movies & TV`
 - `Arts, Crafts & Sewing`
 
-### `hasBrand` — 45 093 valeurs distinctes
+### `hasBrand` — 45 091 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F6 separateurs 645, F9 artefacts 4**
+**Drapeaux : F1 ouverte, F6 separateurs 645**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -159,20 +159,13 @@ Liste complète : `listes/Beauty_and_Personal_Care.txt`.
 - `Cutting Edge International, LLC`
 - `Mainspring America, Inc. DBA Direct Cosmetics`
 
-*F9 artefacts* — exemples :
+### `hasItemForm` — 2 178 valeurs distinctes
 
-- `Afazfa_💗Beauty`
-- `SPI STYLES www.spistyles.com`
-- `❤JPJ(TM)❤️_Hot sale`
-- `www.naturalskinshop.com`
-
-### `hasItemForm` — 2 179 valeurs distinctes
-
-**Drapeaux : F1 ouverte, F3 hapax 60%, F6 separateurs 91, F8 casse 1**
+**Drapeaux : F1 ouverte, F3 hapax 60%, F6 separateurs 91**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
-> `Cream` ×64456 · `Liquid` ×58953 · `Gel` ×41658 · `Spray` ×36961 · `Oil` ×24052 · `Powder` ×22673 · `Lotion` ×20522 · `Bar` ×13697 · `Stick` ×10156 · `Balm` ×9125
+> `Cream` ×64458 · `Liquid` ×58953 · `Gel` ×41658 · `Spray` ×36961 · `Oil` ×24052 · `Powder` ×22673 · `Lotion` ×20522 · `Bar` ×13697 · `Stick` ×10156 · `Balm` ×9125
 
 Liste complète : `listes/Beauty_and_Personal_Care.txt`.
 
@@ -198,13 +191,9 @@ Liste complète : `listes/Beauty_and_Personal_Care.txt`.
 - `Liquid, Oil`
 - `Cream, Gel, Lightweight Lotion`
 
-*F8 casse* — exemples :
+### `hasSkinType` — 3 735 valeurs distinctes
 
-- `CREAM / Cream`
-
-### `hasSkinType` — 3 765 valeurs distinctes
-
-**Drapeaux : F1 ouverte, F3 hapax 64%, F6 separateurs 51, F9 artefacts 2**
+**Drapeaux : F1 ouverte, F3 hapax 64%, F6 separateurs 47**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -234,14 +223,9 @@ Liste complète : `listes/Beauty_and_Personal_Care.txt`.
 - `Congested & Acneic Skin`
 - `Dull & Tired Skin. All Skin Types`
 
-*F9 artefacts* — exemples :
-
-- `👑Most Popular Facial Cleansing Brush`
-- `👑Most Popular Hair Straightener Brush`
-
 ### `hasMaterial` — 4 363 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F3 hapax 60%, F9 artefacts 2**
+**Drapeaux : F1 ouverte, F3 hapax 60%**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -259,11 +243,6 @@ Liste complète : `listes/Beauty_and_Personal_Care.txt`.
 - `100% Human Hair Deep Wave Wig`
 - `Natural Plant Derived`
 - `Cream-to-foam`
-
-*F9 artefacts* — exemples :
-
-- `🌹🌹 Note : the Parameters`
-- `👠 Brand New`
 
 ### `hasPriceRange` — 6 valeurs distinctes
 
@@ -285,18 +264,13 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 ### `hasSpecialFeature` — 2 329 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F9 artefacts 2**
+**Drapeaux : F1 ouverte**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
 > `Moisturizing` ×16176 · `Long Lasting` ×14905 · `Hydrating` ×14189 · `Waterproof` ×10750 · `Face Makeup` ×9155 · `Smoothening` ×7730 · `Softening` ×7159 · `Glueless` ×6758 · `Heat Resistant` ×6254 · `Nourishing` ×5957
 
 Liste complète : `listes/Beauty_and_Personal_Care.txt`.
-
-*F9 artefacts* — exemples :
-
-- `🍁Straightening Hair`
-- `🔥Quality Guarantee 5 Years🔥`
 
 ### `hasPackSize` — 5 valeurs distinctes
 
@@ -360,7 +334,7 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 ### `hasScent` — 3 956 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F6 separateurs 707, F9 artefacts 1**
+**Drapeaux : F1 ouverte, F6 separateurs 707**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -378,10 +352,6 @@ Liste complète : `listes/Beauty_and_Personal_Care.txt`.
 - `Renewing Pear & Green Tea`
 - `Fresh, Aloe Vera`
 - `Fruity, Oriental`
-
-*F9 artefacts* — exemples :
-
-- `⭐️ Exclusive`
 
 ### `hasCapacityCategory` — 10 valeurs distinctes
 

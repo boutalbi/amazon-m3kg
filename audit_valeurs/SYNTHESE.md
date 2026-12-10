@@ -1,22 +1,18 @@
 # Audit des valeurs — synthèse
 
-976 couples (catégorie, relation) examinés sur 33 catégories. **517 portent au moins un drapeau.**
+976 couples (catégorie, relation) examinés sur 33 catégories. **512 portent au moins un drapeau.**
 
 Seuils : vocabulaire fermé ≤ 60 valeurs · explosion ≥ ×10 la médiane des autres catégories · hapax ≥ 50% · quasi-identifiant ≥ 0.50 · valeur longue > 80 caractères.
 
-Référence des densités (colonne **attendu**, drapeaux F2 et F12) : comptes releves dans les .kg (passe precedente : mesures_v1.1.csv).
+Référence des densités (colonne **attendu**, drapeaux F2 et F12) : distinct_normalized des .report.json.
 
 | drapeau | ce qu'il attrape | relations touchées |
 |---|---|---:|
-| F1 | vocabulaire ouvert (condition de lecture, pas une faute) | 391 |
+| F1 | vocabulaire ouvert (condition de lecture, pas une faute) | 390 |
 | F6 | séparateurs résiduels : découpage manqué | 318 |
-| F3 | majorité de valeurs vues une seule fois | 81 |
-| F9 | artefacts : URL, entités HTML, emoji, caractères de contrôle | 77 |
-| F7 | valeurs numériques dans une relation qualitative | 52 |
-| F5 | valeurs trop longues pour être des attributs | 24 |
+| F3 | majorité de valeurs vues une seule fois | 80 |
+| F7 | valeurs numériques dans une relation qualitative | 46 |
 | F12 | beaucoup moins de valeurs qu'ailleurs : normalisation trop forte | 17 |
-| F11 | valeur tronquée par Amazon (« & 3 More ») : incomplète par construction | 12 |
-| F8 | doublons de casse ou d'accent : canonicalisation manquée | 9 |
 | F4 | une valeur par produit : la relation ne connecte rien | 1 |
 | F2 | beaucoup plus de valeurs que la même relation ailleurs | 1 |
 
@@ -26,26 +22,7 @@ La relation est son propre témoin : on compare son nombre de valeurs ici à la 
 
 | catégorie | relation | distincts | attendu | facteur | autres drapeaux |
 |---|---|---:|---:|---:|---|
-| Sports_and_Outdoors | `hasSeason` | 212 | 16 | **×13** | F5 longues 4, F6 separateurs 104, F7 numeriques 14 |
-
-## Les valeurs tronquées par la source (F11)
-
-La fiche Amazon coupe une liste et écrit « & 3 More ». La valeur retenue est incomplète **par construction** : aucune normalisation ne la répare, il faut la rejeter ou revenir à la source. Total : 23162 triplets sur 20794 valeurs distinctes.
-
-| catégorie | relation | valeurs | triplets touchés |
-|---|---|---:|---:|
-| CDs_and_Vinyl | `hasArtist` | 19 247 | 21 538 |
-| Digital_Music | `hasArtist` | 1 459 | 1 492 |
-| Kindle_Store | `hasAuthor` | 58 | 67 |
-| Kindle_Store | `hasPublisher` | 8 | 25 |
-| Books | `hasPublisher` | 9 | 13 |
-| Automotive | `hasSpecialFeature` | 1 | 12 |
-| Books | `hasAuthor` | 7 | 7 |
-| Cell_Phones_and_Accessories | `hasSpecialFeature` | 1 | 3 |
-| Movies_and_TV | `hasDirector` | 1 | 2 |
-| Automotive | `hasVehicleFitment` | 1 | 1 |
-| Electronics | `hasCompatibility` | 1 | 1 |
-| Electronics | `hasConnectivity` | 1 | 1 |
+| Sports_and_Outdoors | `hasSeason` | 208 | 16 | **×13** | F6 separateurs 100, F7 numeriques 14 |
 
 ## Les effondrements de vocabulaire (F12)
 
@@ -58,9 +35,9 @@ Le miroir de F2 : beaucoup **moins** de valeurs que la même relation ailleurs, 
 | Amazon_Fashion | `hasMaterial` | 355 017 | 63 | 3358 | **/53** |
 | Clothing_Shoes_and_Jewelry | `hasSize` | 2 008 423 | 1145 | 54461 | **/48** |
 | Amazon_Fashion | `hasSize` | 459 319 | 757 | 26044 | **/34** |
-| Amazon_Fashion | `hasMainCategory` | 826 006 | 1 | 33 | **/33** |
+| Amazon_Fashion | `hasMainCategory` | 826 006 | 1 | 34 | **/34** |
 | Amazon_Fashion | `hasColor` | 660 815 | 49 | 1265 | **/26** |
-| Automotive | `hasFitType` | 166 809 | 69 | 1558 | **/23** |
+| Automotive | `hasFitType` | 166 605 | 61 | 1557 | **/26** |
 | Kindle_Store | `hasLanguage` | 1 126 513 | 37 | 784 | **/21** |
 | Kindle_Store | `hasMainCategory` | 1 158 151 | 3 | 40 | **/13** |
 | Home_and_Kitchen | `hasSeason` | 249 453 | 62 | 806 | **/13** |
@@ -75,46 +52,46 @@ Le miroir de F2 : beaucoup **moins** de valeurs que la même relation ailleurs, 
 
 | catégorie | relation | distincts | hapax | ratio | drapeaux |
 |---|---|---:|---:|---:|---|
-| Books | `hasPublisher` | 209 278 | 66% | 0.08 | F1 ouverte, F3 hapax 66%, F6 separateurs 20144, F8 casse 1, F9 artefacts 189, F11 troncature 9 |
-| Books | `hasAuthor` | 1 312 433 | 65% | 0.37 | F1 ouverte, F3 hapax 65%, F8 casse 21, F9 artefacts 3, F11 troncature 7 |
-| CDs_and_Vinyl | `hasArtist` | 208 982 | 69% | 0.33 | F1 ouverte, F3 hapax 69%, F6 separateurs 54350, F8 casse 27, F11 troncature 19247 |
-| Kindle_Store | `hasPublisher` | 132 436 | 66% | 0.18 | F1 ouverte, F3 hapax 66%, F6 separateurs 10185, F9 artefacts 549, F11 troncature 8 |
-| Electronics | `hasCompatibility` | 37 142 | 69% | 0.05 | F1 ouverte, F3 hapax 69%, F6 separateurs 423, F9 artefacts 16, F11 troncature 1 |
-| Digital_Music | `hasArtist` | 30 021 | 82% | 0.60 | F1 ouverte, F3 hapax 82%, F4 quasi-identifiant 0.60, F6 separateurs 5181, F11 troncature 1459 |
-| Automotive | `hasSpecialFeature` | 7 582 | 7% | 0.02 | F1 ouverte, F6 separateurs 84, F7 numeriques 530, F9 artefacts 36, F11 troncature 1 |
-| Electronics | `hasConnectivity` | 5 323 | 68% | 0.01 | F1 ouverte, F3 hapax 68%, F6 separateurs 114, F9 artefacts 16, F11 troncature 1 |
-| Electronics | `hasOperatingSystem` | 3 219 | 66% | 0.04 | F1 ouverte, F3 hapax 66%, F5 longues 559, F6 separateurs 1752, F9 artefacts 1 |
-| Sports_and_Outdoors | `hasSeason` | 212 | 47% | 0.01 | F1 ouverte, F2 explosion x13, F5 longues 4, F6 separateurs 104, F7 numeriques 14 |
-| Kindle_Store | `hasAuthor` | 501 205 | 67% | 0.38 | F1 ouverte, F3 hapax 67%, F9 artefacts 1, F11 troncature 58 |
-| Home_and_Kitchen | `hasSize` | 105 636 | 70% | 0.14 | F1 ouverte, F3 hapax 70%, F6 separateurs 2746, F9 artefacts 14 |
-| Tools_and_Home_Improvement | `hasSize` | 64 581 | 77% | 0.20 | F1 ouverte, F3 hapax 77%, F6 separateurs 1884, F9 artefacts 6 |
-| Movies_and_TV | `hasDirector` | 57 508 | 57% | 0.25 | F1 ouverte, F3 hapax 57%, F9 artefacts 1, F11 troncature 1 |
-| Movies_and_TV | `hasStore` | 34 126 | 86% | 0.19 | F1 ouverte, F3 hapax 86%, F6 separateurs 16511, F9 artefacts 4 |
-| Toys_and_Games | `hasBrand` | 34 066 | 0% | 0.04 | F1 ouverte, F6 separateurs 526, F8 casse 1, F9 artefacts 4 |
-| Office_Products | `hasSize` | 32 919 | 73% | 0.17 | F1 ouverte, F3 hapax 73%, F6 separateurs 749, F9 artefacts 1 |
-| Grocery_and_Gourmet_Food | `hasBrand` | 26 252 | 0% | 0.05 | F1 ouverte, F6 separateurs 866, F8 casse 1, F9 artefacts 2 |
-| Automotive | `hasVehicleFitment` | 26 240 | 73% | 0.04 | F1 ouverte, F3 hapax 73%, F9 artefacts 160, F11 troncature 1 |
-| Arts_Crafts_and_Sewing | `hasSize` | 18 824 | 73% | 0.18 | F1 ouverte, F3 hapax 73%, F6 separateurs 580, F9 artefacts 2 |
-| Patio_Lawn_and_Garden | `hasSize` | 16 829 | 75% | 0.26 | F1 ouverte, F3 hapax 75%, F6 separateurs 249, F9 artefacts 3 |
-| Toys_and_Games | `hasSize` | 10 302 | 77% | 0.20 | F1 ouverte, F3 hapax 77%, F6 separateurs 154, F9 artefacts 3 |
-| Tools_and_Home_Improvement | `hasMaterial` | 10 155 | 65% | 0.01 | F1 ouverte, F3 hapax 65%, F7 numeriques 832, F9 artefacts 23 |
-| Sports_and_Outdoors | `hasMaterial` | 9 073 | 63% | 0.01 | F1 ouverte, F3 hapax 63%, F7 numeriques 803, F9 artefacts 3 |
-| Office_Products | `hasMaterial` | 6 459 | 70% | 0.02 | F1 ouverte, F3 hapax 70%, F7 numeriques 1956, F9 artefacts 2 |
-| Cell_Phones_and_Accessories | `hasSpecialFeature` | 5 674 | 5% | 0.01 | F1 ouverte, F6 separateurs 130, F9 artefacts 24, F11 troncature 1 |
-| Arts_Crafts_and_Sewing | `hasMaterial` | 4 994 | 62% | 0.01 | F1 ouverte, F3 hapax 62%, F7 numeriques 526, F9 artefacts 2 |
-| Patio_Lawn_and_Garden | `hasMaterial` | 4 661 | 65% | 0.01 | F1 ouverte, F3 hapax 65%, F7 numeriques 234, F9 artefacts 4 |
-| Automotive | `hasMaterial` | 4 346 | 63% | 0.01 | F1 ouverte, F3 hapax 63%, F7 numeriques 473, F9 artefacts 22 |
-| Industrial_and_Scientific | `hasMaterial` | 3 833 | 64% | 0.02 | F1 ouverte, F3 hapax 64%, F7 numeriques 520, F9 artefacts 1 |
-| Beauty_and_Personal_Care | `hasSkinType` | 3 765 | 64% | 0.01 | F1 ouverte, F3 hapax 64%, F6 separateurs 51, F9 artefacts 2 |
-| Electronics | `hasMaterial` | 2 900 | 69% | 0.01 | F1 ouverte, F3 hapax 69%, F7 numeriques 718, F9 artefacts 1 |
-| Beauty_and_Personal_Care | `hasItemForm` | 2 179 | 60% | 0.01 | F1 ouverte, F3 hapax 60%, F6 separateurs 91, F8 casse 1 |
-| Electronics | `hasResolution` | 980 | 46% | 0.03 | F1 ouverte, F6 separateurs 44, F7 numeriques 753, F9 artefacts 1 |
-| Books | `hasLanguage` | 865 | 50% | 0.00 | F1 ouverte, F3 hapax 50%, F5 longues 27, F6 separateurs 673 |
-| Cell_Phones_and_Accessories | `hasConnectivity` | 762 | 64% | 0.01 | F1 ouverte, F3 hapax 64%, F6 separateurs 15, F9 artefacts 13 |
-| Cell_Phones_and_Accessories | `hasOperatingSystem` | 681 | 65% | 0.03 | F1 ouverte, F3 hapax 65%, F5 longues 40, F6 separateurs 158 |
-| Home_and_Kitchen | `hasItemForm` | 655 | 54% | 0.01 | F1 ouverte, F3 hapax 54%, F6 separateurs 33, F8 casse 2 |
-| Sports_and_Outdoors | `hasUsage` | 407 | 76% | 0.12 | F1 ouverte, F3 hapax 76%, F5 longues 53, F6 separateurs 191 |
-| Patio_Lawn_and_Garden | `hasHardinessZone` | 210 | 0% | 0.01 | F1 ouverte, F5 longues 5, F6 separateurs 71, F7 numeriques 148 |
+| Digital_Music | `hasArtist` | 28 562 | 81% | 0.59 | F1 ouverte, F3 hapax 81%, F4 quasi-identifiant 0.59, F6 separateurs 3722 |
+| Sports_and_Outdoors | `hasSeason` | 208 | 46% | 0.01 | F1 ouverte, F2 explosion x13, F6 separateurs 100, F7 numeriques 14 |
+| Books | `hasPublisher` | 209 081 | 66% | 0.08 | F1 ouverte, F3 hapax 66%, F6 separateurs 20137 |
+| CDs_and_Vinyl | `hasArtist` | 189 704 | 67% | 0.31 | F1 ouverte, F3 hapax 67%, F6 separateurs 35102 |
+| Kindle_Store | `hasPublisher` | 131 880 | 66% | 0.18 | F1 ouverte, F3 hapax 66%, F6 separateurs 10158 |
+| Home_and_Kitchen | `hasSize` | 105 636 | 70% | 0.14 | F1 ouverte, F3 hapax 70%, F6 separateurs 2746 |
+| Tools_and_Home_Improvement | `hasSize` | 64 581 | 77% | 0.20 | F1 ouverte, F3 hapax 77%, F6 separateurs 1884 |
+| Sports_and_Outdoors | `hasSize` | 61 994 | 70% | 0.13 | F1 ouverte, F3 hapax 70%, F6 separateurs 2526 |
+| Movies_and_TV | `hasProducer` | 61 628 | 66% | 0.39 | F1 ouverte, F3 hapax 66%, F6 separateurs 1379 |
+| Electronics | `hasCompatibility` | 37 141 | 69% | 0.05 | F1 ouverte, F3 hapax 69%, F6 separateurs 423 |
+| Movies_and_TV | `hasStore` | 34 122 | 86% | 0.19 | F1 ouverte, F3 hapax 86%, F6 separateurs 16511 |
+| Office_Products | `hasSize` | 32 919 | 73% | 0.17 | F1 ouverte, F3 hapax 73%, F6 separateurs 749 |
+| Arts_Crafts_and_Sewing | `hasSize` | 18 824 | 73% | 0.18 | F1 ouverte, F3 hapax 73%, F6 separateurs 580 |
+| Patio_Lawn_and_Garden | `hasSize` | 16 829 | 75% | 0.26 | F1 ouverte, F3 hapax 75%, F6 separateurs 249 |
+| Industrial_and_Scientific | `hasSize` | 12 871 | 76% | 0.21 | F1 ouverte, F3 hapax 76%, F6 separateurs 357 |
+| Musical_Instruments | `hasSize` | 10 549 | 78% | 0.28 | F1 ouverte, F3 hapax 78%, F6 separateurs 214 |
+| Pet_Supplies | `hasSize` | 10 364 | 74% | 0.14 | F1 ouverte, F3 hapax 74%, F6 separateurs 289 |
+| Toys_and_Games | `hasSize` | 10 302 | 77% | 0.20 | F1 ouverte, F3 hapax 77%, F6 separateurs 154 |
+| Tools_and_Home_Improvement | `hasMaterial` | 10 155 | 65% | 0.01 | F1 ouverte, F3 hapax 65%, F7 numeriques 832 |
+| Sports_and_Outdoors | `hasMaterial` | 9 071 | 63% | 0.01 | F1 ouverte, F3 hapax 63%, F7 numeriques 803 |
+| Automotive | `hasSpecialFeature` | 7 581 | 7% | 0.02 | F1 ouverte, F6 separateurs 83, F7 numeriques 530 |
+| Baby_Products | `hasSize` | 6 750 | 70% | 0.20 | F1 ouverte, F3 hapax 70%, F6 separateurs 168 |
+| Office_Products | `hasMaterial` | 6 459 | 70% | 0.02 | F1 ouverte, F3 hapax 70%, F7 numeriques 1956 |
+| Home_and_Kitchen | `hasStyle` | 5 427 | 1% | 0.00 | F1 ouverte, F6 separateurs 60, F7 numeriques 301 |
+| Electronics | `hasConnectivity` | 5 271 | 67% | 0.01 | F1 ouverte, F3 hapax 67%, F6 separateurs 106 |
+| Arts_Crafts_and_Sewing | `hasMaterial` | 4 994 | 62% | 0.01 | F1 ouverte, F3 hapax 62%, F7 numeriques 526 |
+| Patio_Lawn_and_Garden | `hasMaterial` | 4 661 | 65% | 0.01 | F1 ouverte, F3 hapax 65%, F7 numeriques 234 |
+| Automotive | `hasMaterial` | 4 346 | 63% | 0.01 | F1 ouverte, F3 hapax 63%, F7 numeriques 474 |
+| Industrial_and_Scientific | `hasMaterial` | 3 833 | 64% | 0.02 | F1 ouverte, F3 hapax 64%, F7 numeriques 520 |
+| Beauty_and_Personal_Care | `hasSkinType` | 3 735 | 64% | 0.01 | F1 ouverte, F3 hapax 64%, F6 separateurs 47 |
+| Grocery_and_Gourmet_Food | `hasSize` | 3 679 | 65% | 0.26 | F1 ouverte, F3 hapax 65%, F6 separateurs 48 |
+| Electronics | `hasMaterial` | 2 900 | 69% | 0.01 | F1 ouverte, F3 hapax 69%, F7 numeriques 718 |
+| Electronics | `hasOperatingSystem` | 2 660 | 63% | 0.03 | F1 ouverte, F3 hapax 63%, F6 separateurs 1210 |
+| Beauty_and_Personal_Care | `hasItemForm` | 2 178 | 60% | 0.01 | F1 ouverte, F3 hapax 60%, F6 separateurs 91 |
+| Musical_Instruments | `hasMaterial` | 2 101 | 63% | 0.02 | F1 ouverte, F3 hapax 63%, F7 numeriques 143 |
+| Appliances | `hasSize` | 1 676 | 78% | 0.33 | F1 ouverte, F3 hapax 78%, F6 separateurs 21 |
+| Health_and_Household | `hasItemForm` | 1 525 | 57% | 0.01 | F1 ouverte, F3 hapax 57%, F6 separateurs 57 |
+| Cell_Phones_and_Accessories | `hasSize` | 1 332 | 73% | 0.32 | F1 ouverte, F3 hapax 73%, F6 separateurs 35 |
+| Grocery_and_Gourmet_Food | `hasItemForm` | 1 285 | 56% | 0.01 | F1 ouverte, F3 hapax 56%, F6 separateurs 50 |
+| Pet_Supplies | `hasItemForm` | 883 | 53% | 0.02 | F1 ouverte, F3 hapax 53%, F6 separateurs 44 |
 
 ## F10 — la même valeur sous deux relations
 
@@ -157,29 +134,29 @@ Au moins une des deux extractions se trompe. Les 30 paires qui partagent le plus
 
 F10 s'arrête à 1 200 valeurs distinctes. Cette prudence écartait les relations à personnes et à organisations, c'est-à-dire précisément celles où la confusion coûte le plus cher. On les mesure ici au **trafic** : le nombre d'arêtes qui pointent sur une valeur que deux relations se partagent, **du côté où elle est le moins chez elle**. « Women » est une catégorie 4 027 065 fois et une marque 3 fois : ce sont les 3 arêtes de marque qui sont en cause, et on somme donc le minimum des deux côtés, valeur par valeur.
 
-**498 paires** portent au moins 1 000 arêtes douteuses, pour **15 121 359 arêtes** au total.
+**498 paires** portent au moins 1 000 arêtes douteuses, pour **15 121 429 arêtes** au total.
 
 | catégorie | relations | valeurs | arêtes douteuses | arêtes à gauche | arêtes à droite | exemples |
 |---|---|---:|---:|---:|---:|---|
 | Clothing_Shoes_and_Jewelry | `hasCategory` ↔ `hasTargetAudience` | 6 | **6 278 210** | 6 278 210 | 7 301 818 | `Women` 4027065/4270848 · `Men` 1572426/1854457 · `Girls` 297883/471307 |
 | Clothing_Shoes_and_Jewelry | `hasCategory` ↔ `hasProductType` | 14 | **2 690 073** | 3 260 314 | 3 244 759 | `Shoes` 1749357/1505304 · `Jewelry` 804323/762025 · `Sunglasses` 107262/73313 |
-| CDs_and_Vinyl | `hasBrand` ↔ `hasRecordLabel` | 13 091 | **583 266** | 589 042 | 587 143 | `CD Baby` 34672/34676 · `Sony` 21513/21517 · `Universal` 12249/12253 |
+| CDs_and_Vinyl | `hasBrand` ↔ `hasRecordLabel` | 13 089 | **583 233** | 589 009 | 587 110 | `CD Baby` 34672/34676 · `Sony` 21513/21517 · `Universal` 12249/12253 |
 | Home_and_Kitchen | `hasFrameMaterial` ↔ `hasMaterial` | 99 | **199 227** | 211 685 | 2 291 401 | `Wood` 90864/254288 · `Metal` 50766/484350 · `Plastic` 26021/321291 |
 | Health_and_Household | `hasDosageForm` ↔ `hasItemForm` | 303 | **191 518** | 193 336 | 209 521 | `Capsule` 40037/38951 · `Powder` 22685/23751 · `Liquid` 21332/22961 |
 | Electronics | `hasCategory` ↔ `hasCompatibility` | 96 | **161 425** | 2 262 531 | 164 928 | `Tablets` 57236/40220 · `Television` 113959/34251 · `Laptops` 32943/31696 |
 | Automotive | `hasPartPosition` ↔ `hasVehicleFitment` | 63 | **146 257** | 429 256 | 146 257 | `Front` 152944/53403 · `Rear` 125655/44714 · `Right` 51628/16450 |
 | Toys_and_Games | `hasCharacter` ↔ `hasStyle` | 539 | **137 357** | 156 964 | 203 680 | `Anime` 18224/18074 · `Animal` 8198/7717 · `Cartoon` 6766/9019 |
 | Home_and_Kitchen | `hasRoomType` ↔ `hasSpecialFeature` | 480 | **120 117** | 901 557 | 290 242 | `Home` 30076/18009 · `Office` 108818/9076 · `Kitchen` 79655/5616 |
-| Home_and_Kitchen | `hasSpecialFeature` ↔ `hasStyle` | 1 214 | **119 787** | 1 054 169 | 1 925 346 | `Party` 9653/12014 · `Wedding` 9214/62045 · `Durable` 128684/8286 |
+| Home_and_Kitchen | `hasSpecialFeature` ↔ `hasStyle` | 1 215 | **119 803** | 1 054 193 | 1 925 362 | `Party` 9653/12014 · `Wedding` 9214/62045 · `Durable` 128684/8286 |
 | Home_and_Kitchen | `hasCategory` ↔ `hasRoomType` | 54 | **97 575** | 4 187 466 | 257 562 | `Kitchen` 1172493/79655 · `Travel` 37511/7099 · `Storage` 267455/3258 |
-| Tools_and_Home_Improvement | `hasMaterial` ↔ `hasShadeMaterial` | 118 | **93 259** | 971 183 | 95 231 | `Glass` 85162/38383 · `Plastic` 161679/20499 · `Metal` 436912/17590 |
+| Tools_and_Home_Improvement | `hasMaterial` ↔ `hasShadeMaterial` | 119 | **93 261** | 971 185 | 95 237 | `Glass` 85162/38383 · `Plastic` 161679/20499 · `Metal` 436912/17590 |
 | Office_Products | `hasColor` ↔ `hasInkColor` | 48 | **91 800** | 361 586 | 93 685 | `Black` 103453/41772 · `Blue` 42166/15150 · `Yellow` 11033/6836 |
 | Home_and_Kitchen | `hasColor` ↔ `hasFinish` | 231 | **89 857** | 1 913 252 | 287 644 | `Stainless Steel` 25000/13047 · `Black` 270346/12755 · `White` 326944/9081 |
 | Tools_and_Home_Improvement | `hasColor` ↔ `hasFinish` | 294 | **85 288** | 694 478 | 352 035 | `Black` 154704/15948 · `White` 156917/11887 · `Clear` 20252/9812 |
 | Office_Products | `hasCategory` ↔ `hasMaterial` | 15 | **83 027** | 369 345 | 106 484 | `Paper` 81754/103871 · `Card Stock` 40125/402 · `Tape` 15158/337 |
 | Home_and_Kitchen | `hasCareInstruction` ↔ `hasSpecialFeature` | 50 | **76 707** | 980 795 | 162 125 | `Dishwasher Safe` 64825/34067 · `Microwave Safe` 29553/54051 · `Oven Safe` 8344/8534 |
 | Health_and_Household | `hasCategory` ↔ `hasMaterial` | 29 | **71 054** | 163 496 | 94 975 | `Plastic` 46948/41587 · `Paper` 46948/27316 · `Zinc` 1129/639 |
-| Movies_and_TV | `hasActor` ↔ `hasContributor` | 12 689 | **69 412** | 385 422 | 78 231 | `Jim Cummings` 194/129 · `Christopher Lee` 489/92 · `Alec Baldwin` 404/91 |
+| Movies_and_TV | `hasActor` ↔ `hasContributor` | 12 676 | **69 395** | 385 528 | 78 189 | `Jim Cummings` 194/129 · `Christopher Lee` 489/92 · `Alec Baldwin` 404/91 |
 | Health_and_Household | `hasFlavor` ↔ `hasScent` | 752 | **67 904** | 69 560 | 91 581 | `Unflavored` 26183/26138 · `Mint` 3494/3600 · `Chocolate` 2375/2227 |
 | Home_and_Kitchen | `hasFinish` ↔ `hasMaterial` | 184 | **62 900** | 242 163 | 2 296 546 | `Wood` 21931/254288 · `Metal` 12199/484350 · `Silver` 4909/6247 |
 | Home_and_Kitchen | `hasCategory` ↔ `hasSpecialFeature` | 163 | **56 468** | 6 995 985 | 150 864 | `Storage` 267455/26325 · `Window Treatments` 74777/6360 · `Kitchen` 1172493/5616 |
@@ -198,11 +175,11 @@ Le détecteur qui manquait. « German Edition » figure parmi les dix auteurs le
 
 Comparer des valeurs entières ne suffit pas : « German Edition » n'existe sous aucune autre relation. Ce qui le trahit est un cran plus bas — son jeton « German » est, lui, une valeur entière de `hasLanguage`, qui est une relation de table. On construit donc le vocabulaire des relations non nommantes — lexiques, tables, mesures — parmi leurs 500 valeurs les plus fréquentes, puis on signale les valeurs des relations nommantes dont au moins un jeton s'y trouve. Aucun lexique n'est écrit à la main : ce sont les valeurs du jeu lui-même qui disent ce qui ne va pas ensemble.
 
-**930 valeurs.** Le classement porte sur les **arêtes en cause** : le minimum entre l'usage nommant et le vocabulaire qui le contredit, car ce qui est fautif ne peut pas dépasser le plus petit des deux. « Disney » est une marque 38 993 fois et une couleur 11 fois — le défaut, ce sont les 11 arêtes de couleur. Pour mémoire, ces valeurs totalisent 1 161 292 arêtes sous une relation nommante.
+**931 valeurs.** Le classement porte sur les **arêtes en cause** : le minimum entre l'usage nommant et le vocabulaire qui le contredit, car ce qui est fautif ne peut pas dépasser le plus petit des deux. « Disney » est une marque 38 993 fois et une couleur 11 fois — le défaut, ce sont les 11 arêtes de couleur. Pour mémoire, ces valeurs totalisent 1 161 509 arêtes sous une relation nommante.
 
 Les deux natures de preuve ne se classent pas ensemble, et prétendre le contraire donnait un tableau faux. Elles sont donc séparées.
 
-### F14a — la valeur entière est du vocabulaire (151)
+### F14a — la valeur entière est du vocabulaire (152)
 
 Preuve forte : la valeur elle-même est une valeur d'une relation non nommante. `Scholastic` est auteur 881 fois et éditeur 16 541 fois — ce n'est pas une coïncidence de noms.
 

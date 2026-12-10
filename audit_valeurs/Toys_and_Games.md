@@ -1,32 +1,32 @@
 # Toys and Games — vocabulaire des relations
 
-37 relations, 8605683 triplets, 53626 valeurs distinctes au total. **20 relations portent au moins un drapeau.**
+37 relations, 8605630 triplets, 53618 valeurs distinctes au total. **20 relations portent au moins un drapeau.**
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 2 622 490 | 839 | 687 | 15% | 0.00 | F1 ouverte |
-| `hasMainCategory` | 868 914 | 38 | 33 | 5% | 0.00 | F6 separateurs 13 |
-| `hasBrand` | 795 909 | 34 066 | 27163 | 0% | 0.04 | F1 ouverte, F6 separateurs 526, F8 casse 1, F9 artefacts 4 |
+| `hasCategory` | 2 622 490 | 839 | 711 | 15% | 0.00 | F1 ouverte |
+| `hasMainCategory` | 868 914 | 38 | 34 | 5% | 0.00 | F6 separateurs 13 |
+| `hasBrand` | 795 859 | 34 061 | 27166 | 0% | 0.04 | F1 ouverte, F6 separateurs 526 |
 | `hasWeightCategory` | 769 455 | 15 | 33 | 0% | 0.00 | — |
 | `hasAgeRange` | 611 557 | 8 | 43 | 0% | 0.00 | — |
 | `hasVolumeCategory` | 492 350 | 15 | 26 | 0% | 0.00 | — |
 | `hasTargetAudience` | 480 764 | 12 | 24 | 0% | 0.00 | — |
 | `hasPriceRange` | 428 642 | 6 | 8 | 0% | 0.00 | — |
 | `hasStyle` | 241 396 | 1 570 | 954 | 1% | 0.01 | F1 ouverte |
-| `hasMaterial` | 227 589 | 3 422 | 2678 | 68% | 0.02 | F1 ouverte, F3 hapax 68%, F9 artefacts 7 |
+| `hasMaterial` | 227 589 | 3 422 | 2678 | 68% | 0.02 | F1 ouverte, F3 hapax 68% |
 | `hasPackSize` | 170 611 | 5 | 7 | 0% | 0.00 | — |
 | `hasCharacter` | 164 743 | 788 | — | 0% | 0.00 | F1 ouverte, F6 separateurs 8 |
 | `hasColor` | 142 025 | 528 | 586 | 0% | 0.00 | F1 ouverte, F7 numeriques 34 |
 | `hasReleaseYear` | 132 626 | 66 | 41 | 33% | 0.00 | F1 ouverte |
 | `hasCountryOfOrigin` | 91 041 | 64 | 77 | 0% | 0.00 | F1 ouverte, F6 separateurs 1 |
-| `hasSize` | 50 884 | 10 302 | 8266 | 77% | 0.20 | F1 ouverte, F3 hapax 77%, F6 separateurs 154, F9 artefacts 3 |
+| `hasSize` | 50 884 | 10 302 | 8266 | 77% | 0.20 | F1 ouverte, F3 hapax 77%, F6 separateurs 154 |
 | `hasSpecialFeature` | 46 297 | 704 | 608 | 2% | 0.02 | F1 ouverte |
 | `hasRoomType` | 38 915 | 44 | 68 | 2% | 0.00 | F6 separateurs 5 |
 | `hasIncludedComponent` | 34 386 | 214 | 158 | 0% | 0.01 | F1 ouverte |
 | `hasPlayerCount` | 25 706 | 5 | — | 0% | 0.00 | — |
 | `hasPuzzleType` | 23 841 | 12 | — | 0% | 0.00 | — |
 | `hasSafetyWarning` | 20 428 | 6 | — | 0% | 0.00 | — |
-| `hasLanguage` | 17 608 | 319 | 68 | 63% | 0.02 | F1 ouverte, F3 hapax 63%, F6 separateurs 284 |
+| `hasLanguage` | 17 605 | 316 | 85 | 63% | 0.02 | F1 ouverte, F3 hapax 63%, F6 separateurs 281 |
 | `hasAvailabilityStatus` | 16 388 | 1 | 2 | 0% | 0.00 | — |
 | `hasEducationalObjective` | 15 869 | 74 | — | 1% | 0.00 | F1 ouverte, F6 separateurs 4 |
 | `hasReusability` | 14 581 | 13 | 19 | 69% | 0.00 | — |
@@ -128,9 +128,9 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 - `Tools & Home Improvement`
 - `Home Audio & Theater`
 
-### `hasBrand` — 34 066 valeurs distinctes
+### `hasBrand` — 34 061 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F6 separateurs 526, F8 casse 1, F9 artefacts 4**
+**Drapeaux : F1 ouverte, F6 separateurs 526**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -148,17 +148,6 @@ Liste complète : `listes/Toys_and_Games.txt`.
 - `Aurora World, Inc`
 - `Mommy & Me Doll Collection`
 - `KidsGive, LLC`
-
-*F8 casse* — exemples :
-
-- `Weiss Schwarz / Weiß Schwarz`
-
-*F9 artefacts* — exemples :
-
-- `Identity Games [www.identity games.com]`
-- `www.AmericanArtClassics.com`
-- `www.embellishmentworld.com`
-- `www.RCjo.com`
 
 ### `hasWeightCategory` — 15 valeurs distinctes
 
@@ -202,7 +191,7 @@ Liste complète : `listes/Toys_and_Games.txt`.
 
 ### `hasMaterial` — 3 422 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F3 hapax 68%, F9 artefacts 7**
+**Drapeaux : F1 ouverte, F3 hapax 68%**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -220,16 +209,6 @@ Liste complète : `listes/Toys_and_Games.txt`.
 - `PennySleeve_100-Pack_FBA`
 - `Shipped in Multiple Packages`
 - `Marvel Spiderman Party Favors`
-
-*F9 artefacts* — exemples :
-
-- `👠 Brand New`
-- `🐿️❤️Premium Quality`
-- `🐿️❤️Super Light`
-- `Extra Strong String.❤️🐿️`
-- `🎅 Christmas 4 Styles`
-- `💡1 USB`
-- `🏆Amazon's Choice Bubble Gun`
 
 ### `hasPackSize` — 5 valeurs distinctes
 
@@ -305,7 +284,7 @@ Liste complète : `listes/Toys_and_Games.txt`.
 
 ### `hasSize` — 10 302 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F3 hapax 77%, F6 separateurs 154, F9 artefacts 3**
+**Drapeaux : F1 ouverte, F3 hapax 77%, F6 separateurs 154**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -334,12 +313,6 @@ Liste complète : `listes/Toys_and_Games.txt`.
 - `150lb_1000ft | braided`
 - `7 inches, 8 inches`
 - `large, x-large`
-
-*F9 artefacts* — exemples :
-
-- `🇺🇸 made in usa`
-- `💯high rate👍`
-- `⭐️ exclusive`
 
 ### `hasSpecialFeature` — 704 valeurs distinctes
 
@@ -395,9 +368,9 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 > `Choking Hazard - Balloon` ×19454 · `Choking Hazard - Small Parts` ×917 · `Choking Hazard - Contains Small Ball` ×26 · `Contains Small Magnets` ×20 · `No_warning_applicable` ×6 · `Recommended for Ages 3+` ×5
 
-### `hasLanguage` — 319 valeurs distinctes
+### `hasLanguage` — 316 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F3 hapax 63%, F6 separateurs 284**
+**Drapeaux : F1 ouverte, F3 hapax 63%, F6 separateurs 281**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 

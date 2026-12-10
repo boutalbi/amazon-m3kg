@@ -1,26 +1,26 @@
 # Office Products — vocabulaire des relations
 
-37 relations, 7967374 triplets, 76152 valeurs distinctes au total. **23 relations portent au moins un drapeau.**
+37 relations, 7967351 triplets, 76149 valeurs distinctes au total. **23 relations portent au moins un drapeau.**
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 2 932 684 | 356 | 752 | 11% | 0.00 | F1 ouverte |
+| `hasCategory` | 2 932 684 | 356 | 765 | 11% | 0.00 | F1 ouverte |
 | `hasMainCategory` | 683 222 | 37 | 30 | 3% | 0.00 | F6 separateurs 12 |
-| `hasBrand` | 613 156 | 29 951 | 23842 | 0% | 0.05 | F1 ouverte, F6 separateurs 375 |
+| `hasBrand` | 613 156 | 29 951 | 23845 | 0% | 0.05 | F1 ouverte, F6 separateurs 375 |
 | `hasWeightCategory` | 590 147 | 15 | 29 | 0% | 0.00 | — |
-| `hasMaterial` | 423 677 | 6 459 | 3654 | 70% | 0.02 | F1 ouverte, F3 hapax 70%, F7 numeriques 1956, F9 artefacts 2 |
+| `hasMaterial` | 423 677 | 6 459 | 3654 | 70% | 0.02 | F1 ouverte, F3 hapax 70%, F7 numeriques 1956 |
 | `hasColor` | 393 414 | 1 713 | 915 | 0% | 0.00 | F1 ouverte, F7 numeriques 217 |
 | `hasVolumeCategory` | 329 848 | 15 | 21 | 0% | 0.00 | — |
 | `hasPriceRange` | 281 882 | 6 | 7 | 0% | 0.00 | — |
 | `hasPackSize` | 279 891 | 5 | 9 | 0% | 0.00 | — |
 | `hasStyle` | 208 342 | 1 131 | 887 | 1% | 0.01 | F1 ouverte |
-| `hasSize` | 194 781 | 32 919 | 16172 | 73% | 0.17 | F1 ouverte, F3 hapax 73%, F6 separateurs 749, F9 artefacts 1 |
-| `hasSpecialFeature` | 156 719 | 1 045 | 1159 | 2% | 0.01 | F1 ouverte, F9 artefacts 1 |
+| `hasSize` | 194 781 | 32 919 | 16172 | 73% | 0.17 | F1 ouverte, F3 hapax 73%, F6 separateurs 749 |
+| `hasSpecialFeature` | 156 719 | 1 045 | 1159 | 2% | 0.01 | F1 ouverte |
 | `hasTargetAudience` | 134 166 | 12 | 13 | 0% | 0.00 | — |
-| `hasInkColor` | 107 945 | 216 | — | 7% | 0.00 | F1 ouverte, F6 separateurs 35, F7 numeriques 19 |
+| `hasInkColor` | 107 940 | 215 | — | 7% | 0.00 | F1 ouverte, F6 separateurs 34, F7 numeriques 19 |
 | `hasClosureType` | 79 278 | 145 | 133 | 1% | 0.00 | F1 ouverte, F6 separateurs 2 |
 | `hasAgeRange` | 70 945 | 8 | 15 | 0% | 0.00 | — |
-| `hasSheetSize` | 60 110 | 862 | — | 0% | 0.01 | F1 ouverte, F6 separateurs 60 |
+| `hasSheetSize` | 60 092 | 860 | — | 0% | 0.01 | F1 ouverte, F6 separateurs 58 |
 | `hasMountingType` | 49 559 | 94 | 140 | 0% | 0.00 | F1 ouverte, F6 separateurs 2 |
 | `hasItemForm` | 46 917 | 292 | 506 | 48% | 0.01 | F1 ouverte, F6 separateurs 52 |
 | `hasPointType` | 45 800 | 161 | — | 0% | 0.00 | F1 ouverte, F6 separateurs 4, F7 numeriques 9 |
@@ -155,7 +155,7 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 ### `hasMaterial` — 6 459 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F3 hapax 70%, F7 numeriques 1956, F9 artefacts 2**
+**Drapeaux : F1 ouverte, F3 hapax 70%, F7 numeriques 1956**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -184,11 +184,6 @@ Liste complète : `listes/Office_Products.txt`.
 - `8336`
 - `5244`
 - `6156`
-
-*F9 artefacts* — exemples :
-
-- `🔥 7-15 Days Delivery`
-- `🐇🐇🐇Easter Gift for Kids`
 
 ### `hasColor` — 1 713 valeurs distinctes
 
@@ -241,7 +236,7 @@ Liste complète : `listes/Office_Products.txt`.
 
 ### `hasSize` — 32 919 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F3 hapax 73%, F6 separateurs 749, F9 artefacts 1**
+**Drapeaux : F1 ouverte, F3 hapax 73%, F6 separateurs 749**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -271,13 +266,9 @@ Liste complète : `listes/Office_Products.txt`.
 - `extended xx-large, large`
 - `vertical, left corner`
 
-*F9 artefacts* — exemples :
-
-- `🌟 improved version 2021`
-
 ### `hasSpecialFeature` — 1 045 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F9 artefacts 1**
+**Drapeaux : F1 ouverte**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -285,19 +276,15 @@ Vocabulaire ouvert. Les 10 plus fréquentes :
 
 Liste complète : `listes/Office_Products.txt`.
 
-*F9 artefacts* — exemples :
-
-- `📞5 Years Warranty`
-
 ### `hasTargetAudience` — 12 valeurs distinctes
 
 Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 > `Adult` ×38797 · `Unisex` ×23314 · `Kids` ×21513 · `Women` ×20675 · `Men` ×13107 · `Girls` ×6231 · `Baby` ×2895 · `Boys` ×2704 · `Pets` ×1873 · `Teen` ×1515 · `Toddler` ×1033 · `Seniors` ×509
 
-### `hasInkColor` — 216 valeurs distinctes
+### `hasInkColor` — 215 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F6 separateurs 35, F7 numeriques 19**
+**Drapeaux : F1 ouverte, F6 separateurs 34, F7 numeriques 19**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -313,8 +300,8 @@ Liste complète : `listes/Office_Products.txt`.
 - `1 Black, 1 Cyan, 1 Magenta, 1 Yellow`
 - `2 Black, 1 Cyan, 1 Magenta, 1 Yellow`
 - `4Black, 2Cyan, 2Magenta, 2Yellow`
-- `Red, Pink, Baby Pink, Orange, Apricot Orange, Green, Light Blue, Blue, Blue-black, Violet, Brown, BlackRed, Pink, Baby Pink, Orange, Apricot Orange, Green, Ligh`
 - `PGBK, Black, Cyan, Magenta, Yellow, Gray`
+- `1 Black, 1 Tri-Color`
 
 *F7 numeriques* — exemples :
 
@@ -348,9 +335,9 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 > `Adult` ×56944 · `School Age` ×8290 · `Preschool` ×1975 · `Teen` ×1417 · `Toddler` ×767 · `Infant` ×740 · `Preteen` ×665 · `Newborn` ×147
 
-### `hasSheetSize` — 862 valeurs distinctes
+### `hasSheetSize` — 860 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F6 separateurs 60**
+**Drapeaux : F1 ouverte, F6 separateurs 58**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 

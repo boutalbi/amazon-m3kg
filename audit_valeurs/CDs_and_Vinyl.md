@@ -1,14 +1,14 @@
 # CDs and Vinyl — vocabulaire des relations
 
-29 relations, 5476113 triplets, 239798 valeurs distinctes au total. **10 relations portent au moins un drapeau.**
+29 relations, 5454492 triplets, 220515 valeurs distinctes au total. **9 relations portent au moins un drapeau.**
 
 | relation | triplets | distincts | attendu | hapax | ratio | drapeaux |
 |---|---:|---:|---:|---:|---:|---|
-| `hasCategory` | 1 608 317 | 550 | 545 | 1% | 0.00 | F1 ouverte |
+| `hasCategory` | 1 608 317 | 550 | 567 | 1% | 0.00 | F1 ouverte |
 | `hasMainCategory` | 700 361 | 28 | 31 | 11% | 0.00 | F6 separateurs 10 |
-| `hasArtist` | 635 219 | 208 982 | 106854 | 69% | 0.33 | F1 ouverte, F3 hapax 69%, F6 separateurs 54350, F8 casse 27, F11 troncature 19247 |
-| `hasBrand` | 616 303 | 16 331 | 27156 | 0% | 0.03 | F1 ouverte, F6 separateurs 411, F9 artefacts 3 |
-| `hasRecordLabel` | 591 654 | 13 416 | 6876 | 0% | 0.02 | F1 ouverte, F6 separateurs 315, F9 artefacts 2 |
+| `hasBrand` | 616 256 | 16 328 | 27155 | 0% | 0.03 | F1 ouverte, F6 separateurs 410 |
+| `hasArtist` | 613 678 | 189 704 | 105117 | 67% | 0.31 | F1 ouverte, F3 hapax 67%, F6 separateurs 35102 |
+| `hasRecordLabel` | 591 621 | 13 414 | 6876 | 0% | 0.02 | F1 ouverte, F6 separateurs 314 |
 | `hasPriceRange` | 552 059 | 6 | 9 | 0% | 0.00 | — |
 | `hasVolumeCategory` | 431 525 | 15 | 24 | 0% | 0.00 | — |
 | `hasCountryOfOrigin` | 104 767 | 29 | 83 | 0% | 0.00 | F6 separateurs 1 |
@@ -18,7 +18,7 @@
 | `hasTargetAudience` | 18 687 | 12 | 5 | 0% | 0.00 | — |
 | `hasWeightCategory` | 7 995 | 14 | 3 | 14% | 0.00 | — |
 | `hasItemForm` | 5 567 | 276 | 170 | 61% | 0.05 | F1 ouverte, F3 hapax 61%, F6 separateurs 219 |
-| `hasEra` | 3 638 | 10 | 19 | 0% | 0.00 | F7 numeriques 10 |
+| `hasEra` | 3 638 | 10 | 19 | 0% | 0.00 | — |
 | `hasAvailabilityStatus` | 1 500 | 1 | 1 | 0% | 0.00 | — |
 | `hasPackSize` | 706 | 5 | 0 | 0% | 0.01 | — |
 | `hasStyle` | 660 | 20 | 56 | 0% | 0.03 | — |
@@ -64,8 +64,8 @@ Le nombre de valeurs partagées est une borne basse : les valeurs vues une seule
 
 | relations | valeurs partagées | arêtes douteuses | arêtes à gauche | arêtes à droite | exemples |
 |---|---:|---:|---:|---:|---|
-| `hasBrand` ↔ `hasRecordLabel` | 13 091 | **583 266** | 589 042 | 587 143 | `CD Baby` 34672/34676 · `Sony` 21513/21517 · `Universal` 12249/12253 · `Imports` 9030/9031 |
-| `hasArtist` ↔ `hasBrand` | 3 489 | **25 621** | 161 873 | 105 092 | `Karaoke` 263/192 · `Pink Floyd` 509/146 · `Brainwave Mind Voyages` 143/143 · `100 Hits` 180/131 |
+| `hasBrand` ↔ `hasRecordLabel` | 13 089 | **583 233** | 589 009 | 587 110 | `CD Baby` 34672/34676 · `Sony` 21513/21517 · `Universal` 12249/12253 · `Imports` 9030/9031 |
+| `hasArtist` ↔ `hasBrand` | 3 489 | **25 621** | 161 877 | 105 092 | `Karaoke` 263/192 · `Pink Floyd` 509/146 · `Brainwave Mind Voyages` 143/143 · `100 Hits` 180/131 |
 | `hasBrand` ↔ `hasCategory` | 40 | **11 407** | 36 574 | 387 696 | `Imports` 9030/8489 · `Motown` 1339/644 · `Verve` 1758/493 · `Sony` 21513/232 |
 | `hasCategory` ↔ `hasRecordLabel` | 35 | **11 001** | 305 589 | 36 170 | `Imports` 8489/9031 · `Motown` 644/1336 · `Verve` 493/1761 · `Sony` 232/21517 |
 | `hasArtist` ↔ `hasRecordLabel` | 808 | **5 828** | 12 858 | 85 804 | `100 Hits` 180/129 · `Brainwave Mind Voyages` 143/122 · `Hed Kandi` 125/121 · `Karaoke` 263/103 |
@@ -102,63 +102,9 @@ Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 - `Industrial & Scientific`
 - `Arts, Crafts & Sewing`
 
-### `hasArtist` — 208 982 valeurs distinctes
+### `hasBrand` — 16 328 valeurs distinctes
 
-**Drapeaux : F1 ouverte, F3 hapax 69%, F6 separateurs 54350, F8 casse 27, F11 troncature 19247**
-
-Vocabulaire ouvert. Les 10 plus fréquentes :
-
-> `Elvis Presley` ×1171 · `S.o.u.l` ×1011 · `Original Soundtrack` ×793 · `The Beatles` ×702 · `Made Popular` ×614 · `The Rolling Stones` ×613 · `Miles Davis` ×612 · `Bob Dylan` ×573 · `David Bowie` ×549 · `Frank Sinatra` ×517
-
-Liste complète : `listes/CDs_and_Vinyl.txt`.
-
-*F11 troncature* — exemples :
-
-- `Paul McCartney Wings Paul McCartney's Wings & 0 More`
-- `Louis Armstrong & Ella Fitzgerald Ella Fitzgerald Louis Armstrong & 0 More`
-- `Bob Dylan The Band Bob Dylan & The Band & 0 More`
-- `George Jones George Jones & Tammy Wynette Tammy Wynette & 0 More`
-- `Joao Gilberto Stan Getz Astrud Gilberto Stan Getz & Joao Gilberto & 1 More`
-- `Eric Burdon Eric Burdon & War War & 0 More`
-- `Junior Wells Buddy Guy Buddy Guy & Junior Wells & 0 More`
-- `Robert Plant Jimmy Page Page & Plant & 0 More`
-
-*F3 hapax* — exemples :
-
-- `Shrimp City Slim`
-- `Groven, Sigmund / Buen, Knut`
-- `Toto Bissainthe`
-- `John Kander , Fred Ebb , Matt Bogart , Susan Egan & 1 More`
-- `McCarty,kathy`
-- `Kurt Weill , Center City Brass Quintet`
-- `Toni Hustle`
-- `Dear Tonight`
-
-*F6 separateurs* — exemples :
-
-- `John Barry , Barry, John`
-- `Leonhardt, Gustav`
-- `Brooks & Dunn`
-- `Groven, Sigmund / Buen, Knut`
-- `John Kander , Fred Ebb , Matt Bogart , Susan Egan & 1 More`
-- `Kurt Weill , Center City Brass Quintet`
-- `Gustav Mahler , Leonard Bernstein , Vienna Philharmonic Orchestra & 0 More`
-- `Israel & New Breed`
-
-*F8 casse* — exemples :
-
-- `Saint-Saens / Saint-Saëns`
-- `Bela Fleck / Béla Fleck`
-- `Royksopp / Röyksopp`
-- `Nestor Torres / Néstor Torres`
-- `Marcio Faraco / Márcio Faraco`
-- `Leon / Léon`
-- `Andras Schiff / András Schiff`
-- `Shaila Durcal / Shaila Dúrcal`
-
-### `hasBrand` — 16 331 valeurs distinctes
-
-**Drapeaux : F1 ouverte, F6 separateurs 411, F9 artefacts 3**
+**Drapeaux : F1 ouverte, F6 separateurs 410**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -177,15 +123,41 @@ Liste complète : `listes/CDs_and_Vinyl.txt`.
 - `MOTEMA MUSIC, LLC`
 - `Eastgate Music & Art`
 
-*F9 artefacts* — exemples :
+### `hasArtist` — 189 704 valeurs distinctes
 
-- `www.pacificcoastmusic.com`
-- `Junkyard Distribution (www.jydist.com)`
-- `KMConsolidated, LLC - www.KidMusic.com`
+**Drapeaux : F1 ouverte, F3 hapax 67%, F6 separateurs 35102**
 
-### `hasRecordLabel` — 13 416 valeurs distinctes
+Vocabulaire ouvert. Les 10 plus fréquentes :
 
-**Drapeaux : F1 ouverte, F6 separateurs 315, F9 artefacts 2**
+> `Elvis Presley` ×1171 · `S.o.u.l` ×1011 · `Original Soundtrack` ×793 · `The Beatles` ×702 · `Made Popular` ×614 · `The Rolling Stones` ×613 · `Miles Davis` ×612 · `Bob Dylan` ×573 · `David Bowie` ×549 · `Frank Sinatra` ×517
+
+Liste complète : `listes/CDs_and_Vinyl.txt`.
+
+*F3 hapax* — exemples :
+
+- `Shrimp City Slim`
+- `Groven, Sigmund / Buen, Knut`
+- `Toto Bissainthe`
+- `McCarty,kathy`
+- `Kurt Weill , Center City Brass Quintet`
+- `Toni Hustle`
+- `Dear Tonight`
+- `Cinema Bizarre`
+
+*F6 separateurs* — exemples :
+
+- `John Barry , Barry, John`
+- `Leonhardt, Gustav`
+- `Brooks & Dunn`
+- `Groven, Sigmund / Buen, Knut`
+- `Kurt Weill , Center City Brass Quintet`
+- `Israel & New Breed`
+- `Bunny Berigan & His Orchestra`
+- `Kusser , Musica Aeterna, Zajicek`
+
+### `hasRecordLabel` — 13 414 valeurs distinctes
+
+**Drapeaux : F1 ouverte, F6 separateurs 314**
 
 Vocabulaire ouvert. Les 10 plus fréquentes :
 
@@ -203,11 +175,6 @@ Liste complète : `listes/CDs_and_Vinyl.txt`.
 - `MOTEMA MUSIC, LLC`
 - `Eastgate Music & Art`
 - `Big Stir Records, LLC`
-
-*F9 artefacts* — exemples :
-
-- `www.pacificcoastmusic.com`
-- `KMConsolidated, LLC - www.KidMusic.com`
 
 ### `hasPriceRange` — 6 valeurs distinctes
 
@@ -309,22 +276,9 @@ Liste complète : `listes/CDs_and_Vinyl.txt`.
 
 ### `hasEra` — 10 valeurs distinctes
 
-**Drapeaux : F7 numeriques 10**
-
 Vocabulaire fermé, donné en entier (valeur ×fréquence) :
 
 > `1980s` ×965 · `1960s` ×826 · `1970s` ×817 · `1950s` ×461 · `1990s` ×285 · `1930s` ×102 · `1940s` ×88 · `2020s` ×72 · `2000s` ×17 · `2010s` ×5
-
-*F7 numeriques* — exemples :
-
-- `1970s`
-- `1980s`
-- `1960s`
-- `1930s`
-- `1950s`
-- `1990s`
-- `1940s`
-- `2020s`
 
 ### `hasAvailabilityStatus` — 1 valeurs distinctes
 
