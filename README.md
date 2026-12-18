@@ -15,7 +15,9 @@ category), the **per-relation audit report** of each category, the **annotation 
 human evaluation, the full **relation vocabulary**, and the **head-to-head experiment**
 against Amazon-KG v2.0.
 The **data** (33 categories, RecBole splits, N-Triples) are deposited on Zenodo:
-[10.5281/zenodo.25349682](https://doi.org/10.5281/zenodo.25349682).
+[10.5281/zenodo.25349682](https://doi.org/10.5281/zenodo.25349682). The deposit is not
+published yet, so the DOI does not resolve; until it does, the record can be read through
+its [preview link](https://zenodo.org/records/25349682?preview=1&token=eyJhbGciOiJIUzUxMiJ9.eyJpZCI6IjA2YmIyMjI4LTQ0NDYtNDhmYi04OTFjLTk0OTRkNzE1YWVlMCIsImRhdGEiOnt9LCJyYW5kb20iOiJiM2M2MGRiMGY3YTJjYjY4YjI3NWM4NTEwODYxODNkMSJ9.i4SL7AZbc3eetdTlJs_OmhGveK-KMX1RA0_UfD_H61pDRe_Qs58wC1JQqwUlMBd4LJpOub-Xhhi1r5M1tu9p6A).
 
 ## Files produced per category
 
