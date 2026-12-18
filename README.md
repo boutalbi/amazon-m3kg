@@ -1,8 +1,8 @@
 # Amazon-M3KG
 
-**A Normalised Product Knowledge Graph Aligned with Text and Images for Cross-Domain Recommendation at Catalogue Scale.**
+**A Normalised Product Knowledge Graph Aligned with Text and Images across 33 Categories.**
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22898760.svg)](https://doi.org/10.5281/zenodo.22898760)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25349682.svg)](https://doi.org/10.5281/zenodo.25349682)
 
 Amazon-M3KG turns the product metadata of [Amazon Reviews 2023](https://amazon-reviews-2023.github.io/)
 into a normalised knowledge graph, aligned with the product text and image on a single
@@ -10,37 +10,12 @@ identifier, for 33 categories: 32.8 M products and 326 M triples. The graph is d
 the metadata itself, not by linking to an encyclopaedia, so the same pipeline applies to any
 category, including those DBpedia does not cover.
 
-This repository holds the **code**: the construction pipeline, the normalisation rules, the
-audit tool, the exporters (N-Triples, RecBole), the cross-domain analyses (shared entities,
-shared users, dead links) and the head-to-head experiment against Amazon-KG v2.0.
+This repository holds the **declared configurations** (one pipeline per relation, per
+category), the **per-relation audit report** of each category, the **annotation sheet** of the
+human evaluation, the full **relation vocabulary**, and the **head-to-head experiment**
+against Amazon-KG v2.0.
 The **data** (33 categories, RecBole splits, N-Triples) are deposited on Zenodo:
-[10.5281/zenodo.22898760](https://doi.org/10.5281/zenodo.22898760).
-
-## Quick start
-
-```bash
-pip install -r requirements.txt
-export M3KG_DATA=data                 # folder holding meta_<CAT>.jsonl.gz (and <CAT>.jsonl.gz for reviews)
-
-# 1. score the metadata keys of a category (which keys are usable relations)
-python build_trimodal_kg.py discover -i $M3KG_DATA/meta_Baby_Products.jsonl.gz
-
-# 2. build the category: two streaming passes (learn the value variants, then write)
-python build_trimodal_kg.py build -c configs/categories.yaml \
-       --category Baby_Products -i $M3KG_DATA/meta_Baby_Products.jsonl.gz -o out/
-
-# 3. audit the produced graph, relation by relation
-python audit_kg.py -o out/ --category Baby_Products
-
-# 4. keep only tri-modal products and move the evaluation signals out of the graph
-python finalize_outputs.py -o out/ --category Baby_Products
-
-# 5. exports
-python export_ntriples.py -o out/ --category Baby_Products
-python export_recbole.py  -o out/ --category Baby_Products --reviews $M3KG_DATA/Baby_Products.jsonl.gz
-```
-
-`archive_categories.py` zips each category once built and appends it to the global archive.
+[10.5281/zenodo.25349682](https://doi.org/10.5281/zenodo.25349682).
 
 ## Files produced per category
 
@@ -97,28 +72,15 @@ Construction is a two-pass stream (learn the value variants, then write) with bo
 memory, so cost is linear in the number of products: about 25,000 products per minute on one
 laptop core under 400 MB. The largest category, Clothing, Shoes & Jewelry (7.2 M products),
 takes about six hours; the whole resource is rebuildable overnight on a laptop, without a
-cluster or a GPU. `scripts/run_build_batch.sh` runs several categories in parallel (one process
-per category, disjoint lists).
+cluster or a GPU.
 
 ## Layout
 
 ```
-build_trimodal_kg.py                 pipeline: discover / build (two passes, declared operators)
-audit_kg.py                          quality audit: under/over-normalisation, pollution, quasi-identifiers
-finalize_outputs.py                  tri-modal filter, .signal split
-export_ntriples.py                   RDF export
-export_recbole.py                    interactions filtered to released products, 5-core, frozen splits
-check_images.py                      URL form check + HTTP sample
-measure_dead_links.py                dead-link rate, stratified, dated
-fetch_images.py                      resumable image fetcher with failure log
-analyze_overlap.py                   shared entities between categories (Jaccard, per relation)
-analyze_shared_users.py              shared users between categories
-build_amazonkg_subset.py             rebuild our graph on the exact items of Amazon-KG v2.0
-archive_categories.py                one zip per category, then the global archive; raw files deleted after check
-archive_reader.py                    read a category's files straight from the archive
 configs/categories.yaml              one declared pipeline per relation, per category
 configs/rules/*.json                 closed vocabularies: unit bins, title lexicons, role lists, ...
-scripts/                             launchers (batch build, RecBole export, finalisation)
+audit_valeurs/                       per-relation audit report for each of the 33 categories
+annotation/                          sheet and manifest of the human evaluation of the normalisation
 docs/                                full relation vocabulary, PNG figures of the section below
 experiments/amazonkg_head_to_head/   RecBole configs, runner and results of the comparison
 ```
@@ -127,7 +89,7 @@ experiments/amazonkg_head_to_head/   RecBole configs, runner and results of the 
 
 `experiments/amazonkg_head_to_head/` compares the two graphs on the **exact items and
 interactions** of [Amazon-KG v2.0](https://github.com/WangYuhan-0520/Amazon-KG-v2.0-dataset):
-our graph is rebuilt for those items alone (`build_amazonkg_subset.py`), their
+our graph is rebuilt for those items alone, their
 `.inter` is used as is, and the same RecBole models (CKE, CFKG, KGCN, RippleNet), same
 hyperparameters and the same three seeds run with either graph. `datasets/` holds our
 subset graphs; Amazon-KG's own files are taken from their repository. Results are in
@@ -138,8 +100,6 @@ cd experiments/amazonkg_head_to_head
 python run_all.py --datasets M3KG-AKGsubset-Books M3KG-AKGsubset-Movies_and_TV
 python collect_results.py
 ```
-
-File names, identifiers and outputs are in English; comments and docstrings are in French.
 
 <!-- SUPPLEMENT:BEGIN -->
 ## Supplementary material
@@ -276,7 +236,7 @@ Comparison of the archived reports of the first build with the construction logs
 
 ### Cross-domain overlap
 
-Cross-domain overlap between all 33 categories, as Jaccard indices (%): shared entities (left, logarithmic colour scale, `hasMainCategory` excluded) and shared users (right). Computed by `analyze_overlap.py` and `analyze_shared_users.py` (the latter from the interaction files, i.e. counting only reviews on released products). Per-pair counts by relation are in `overlap.json`.
+Cross-domain overlap between all 33 categories, as Jaccard indices (%): shared entities (left, logarithmic colour scale, `hasMainCategory` excluded) and shared users (right). Computed from the released graphs and, for the users, from the interaction files, i.e. counting only reviews on released products. Per-pair counts by relation are in `overlap.json`.
 
 ![Cross-domain overlap](docs/figures/overlap_heatmaps_33.png)
 
@@ -357,7 +317,7 @@ Cross-domain overlap between all 33 categories, as Jaccard indices (%): shared e
 
 ### Interactions and frozen splits
 
-From the `.recbole.json` written by `export_recbole.py`. Splits are chronological per user, 80/10/10, on the 5-core; interaction files carry user, item, rating and timestamp.
+From the `.recbole.json` shipped with each category. Splits are chronological per user, 80/10/10, on the 5-core; interaction files carry user, item, rating and timestamp.
 
 **Table.** Interactions per category: reviews in Amazon Reviews 2023, share whose product is a released (tri-modal) product, resulting interaction file (one row per user–product pair), and the frozen 5-core used for the reference experiments.
 
@@ -486,7 +446,7 @@ The paper is under submission; until it is published, cite the resource as:
 
 ```bibtex
 @misc{amazonm3kg2026,
-  title        = {Amazon-M3KG: A Normalised Product Knowledge Graph Aligned with Text and Images for Cross-Domain Recommendation at Catalogue Scale},
+  title        = {Amazon-M3KG: A Normalised Product Knowledge Graph Aligned with Text and Images across 33 Categories},
   howpublished = {Submitted},
   year         = {2026}
 }
